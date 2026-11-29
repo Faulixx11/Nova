@@ -1,1 +1,31 @@
-# Nova
+# NOVA — Knowledge Universe
+
+Private Entwicklungsablage für NOVA 0.11, ein lokal nutzbares Lernsystem. Der Stand ist ein Entwicklungsentwurf, nicht der abgeschlossene 10X-Ausbau.
+
+## Starten
+
+Repository herunterladen oder klonen und `index.html` im Browser öffnen. Die HTML-Seite lädt ausschließlich die mitgelieferten lokalen JavaScript- und CSS-Dateien. Keine API-Schlüssel oder kostenpflichtigen Dienste erforderlich.
+
+Alternativ: `python scripts/build.py` erzeugt `NOVA.html` als einzelne Offline-Datei sowie den modularen Einstieg.
+
+## Projektstruktur
+
+- `app/`: HTML-Template, CSS, ursprüngliche Anwendungs- und Lernkomponenten; `runtime.js` ist daraus gebaut.
+- `engine/`: ursprüngliche Lern- und Übungslogik.
+- `atlas/`: kompletter eingebetteter Katalog und Wissensdaten aus NOVA 0.11, in kleine JS-Dateien aufgeteilt.
+- `scripts/build.py`: Build und JSON-Export/Import ohne externe Abhängigkeiten.
+- `docs/knowledge011-report.json`: dokumentierter Entwicklungsstand.
+
+Zum Bearbeiten der Wissensdaten `python scripts/build.py export` ausführen. Die erzeugten `atlas/catalog.json` und `atlas/nodes.json` bearbeiten und anschließend `python scripts/build.py import` ausführen. Änderungen an den Anwendungsquellen werden mit `python scripts/build.py` neu gebaut.
+
+## Stand 0.11
+
+100 Wissensgebiete, 1.238 Lernknoten, 4.158 Aufgaben und 165.246 dokumentierte Lehrwörter. Inhaltlicher Ausbau, fachliche Quellenprüfung und echtes FSRS bleiben offen. Die ursprünglichen Lerninhalte, Aufgaben-IDs und Anwendungslogik stammen aus der veröffentlichten lokalen 0.11-Datei.
+
+## Importumfang
+
+Wegen eines Verbindungslimits wurde die vollständige ausführbare Website in kleinere Dateien zerlegt. Das ursprüngliche Entwicklungsarchiv enthält darüber hinaus historische Produktionsskripte, TSV-Quelldaten, Testdateien, Screenshots und die vollständige Ausbaumatrix; diese zusätzlichen Dateien sind nicht Teil dieses Imports. Die ZIP-Datei aus dem Chat ist weiterhin die vollständige ursprüngliche Entwicklungsablage.
+
+Persönliche Lernfortschritte werden im Browser gespeichert und sind nicht Bestandteil des Repositorys. Bei Wechsel von Speicherort oder Origin vorhandene Lernfortschritte vorher über die Anwendung exportieren und anschließend importieren.
+
+Keine Veröffentlichung über GitHub Pages eingerichtet.

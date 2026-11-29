@@ -1,0 +1,5 @@
+NOVA.html
+atlas/catalog.json
+atlas/nodes.json
+__pycache__/
+*.pyc
