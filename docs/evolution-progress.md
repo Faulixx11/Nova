@@ -53,3 +53,6 @@ FSRS-6-Gedächtnisgleichungen nach veröffentlichter Dokumentation mit 21 Standa
 
 ## Interaktive Aufgabenformate
 Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeelementen, lokaler Antwortpersistenz, Vollständigkeitsprüfung, Auswertung und Trainingsfiltern. 20 neue redaktionelle Aufgaben in den zuletzt erweiterten Fächern 21–40. Diese strukturierten Aufgaben liefern vorsichtige Verständnisevidenz, keine unabhängigen Abrufnachweise, XP oder FSRS-Termine. Node- und Browser-Fixtures erweitert.
+
+## Evolution-Batch 04
+40 weitere eigenständige Lernmodule in Fächern 41–60, 120 Aufgaben und 120 Selbstchecks. Für ausgewählte juristische und völkerrechtliche Grundlagen wurden öffentliche Primärnormen verlinkt; auch diese Knoten bleiben redaktionelle Entwürfe. Keine fachliche Freigabe. Frühere CI-Ausführung 46300921988: fünf Node-Testgruppen, Strukturprüfung und Desktop-/Mobilbrowser einschließlich vier strukturierten Aufgabenformaten bestanden. Vor diesem Batch: 198161 einzigartige Lehrwörter, 1626 Knoten, 5658 Aufgaben, 1395 Hauptthemen, 798 Selbstchecks; Rest 51839 Wörter, 624 Knoten, 1542 Aufgaben, 505 Hauptthemen.
