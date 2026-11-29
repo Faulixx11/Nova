@@ -47,3 +47,6 @@ Zeitbudget 5–60 Minuten inkl. individueller Dauer; dynamische, geschätzte Ler
 ## FSRS-6 und verifizierte Basis
 CI-Lauf 46299675543 für dc70f72 bestand Node-Prüfungen, Build und Desktop-/Mobilbrowser-Smoke-Test. Atlas: 196013 einzigartige Lehrwörter, 1606 Knoten, 5578 Aufgaben, 1375 Hauptthemen, 3936 Lernabschnitte, 738 Selbstchecks, 571 URL-Hinweise. Alle 1606 Knoten sind Entwürfe. Rest: 53987 Wörter, 644 Knoten, 1622 Aufgaben, 525 Themen.
 FSRS-6-Gedächtnisgleichungen nach veröffentlichter Dokumentation mit 21 Standardparametern, lokale NOVA-Terminregeln (Again 10 Minuten, fraktionale Tage, Obergrenze); Alttermine bleiben erhalten und migrieren erst beim nächsten echten Abruf. Keine persönliche Parameterschätzung, keine Behauptung vollständiger Parität zur Referenzbibliothek. Neue Tests für Kurve, Bewertungen, Altzustände und Versionswechsel.
+
+## Evolution-Batch 03
+20 eigenständige Module in den Fächern 21–40, 60 redaktionelle Aufgaben, 60 Selbstchecks. Fachlich noch nicht freigegeben; nach Möglichkeit vorhandene passende Voraussetzungen verlinkt. Keine generierten Varianten in der Zielzählung.
