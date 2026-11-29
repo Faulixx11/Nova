@@ -1,0 +1,38 @@
+{
+  "batch": 6,
+  "status": "draft",
+  "newNodes": 12,
+  "newMainTopics": 12,
+  "newTasks": 60,
+  "newTeachingWordsBeforeGlobalDedup": 1765,
+  "subjects": [
+    62,
+    67,
+    69,
+    78,
+    84,
+    94,
+    97,
+    47,
+    61,
+    88,
+    91,
+    93
+  ],
+  "nodeIds": [
+    "s62-k13-b06-contour-lesson",
+    "s67-k13-b06-retest-lesson",
+    "s69-k13-b06-modality-lesson",
+    "s78-k13-b06-mental-accounting-lesson",
+    "s84-k13-b06-person-time-lesson",
+    "s94-k13-b06-closed-loop-lesson",
+    "s97-k13-b06-buffer-lesson",
+    "s47-k13-b06-verification-agreements-lesson",
+    "s61-k13-b06-accessibility-lesson",
+    "s88-k13-b06-error-recovery-lesson",
+    "s91-k13-b06-characterization-lesson",
+    "s93-k13-b06-toulmin-lesson"
+  ],
+  "sourceReview": "not completed",
+  "validation": "Catalog and chunk roundtrip checked, full audit pending."
+}
