@@ -50,3 +50,6 @@ FSRS-6-Gedächtnisgleichungen nach veröffentlichter Dokumentation mit 21 Standa
 
 ## Evolution-Batch 03
 20 eigenständige Module in den Fächern 21–40, 60 redaktionelle Aufgaben, 60 Selbstchecks. Fachlich noch nicht freigegeben; nach Möglichkeit vorhandene passende Voraussetzungen verlinkt. Keine generierten Varianten in der Zielzählung.
+
+## Interaktive Aufgabenformate
+Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeelementen, lokaler Antwortpersistenz, Vollständigkeitsprüfung, Auswertung und Trainingsfiltern. 20 neue redaktionelle Aufgaben in den zuletzt erweiterten Fächern 21–40. Diese strukturierten Aufgaben liefern vorsichtige Verständnisevidenz, keine unabhängigen Abrufnachweise, XP oder FSRS-Termine. Node- und Browser-Fixtures erweitert.

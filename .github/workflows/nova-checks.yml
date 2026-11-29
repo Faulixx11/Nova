@@ -24,6 +24,7 @@ jobs:
           node scripts/test-play.cjs
           node scripts/test-adaptive.cjs
           node scripts/test-memory.cjs
+          node scripts/test-structured.cjs
           node scripts/audit.cjs
       - name: Check generated build
         run: |

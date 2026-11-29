@@ -24,6 +24,12 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.evaluate(()=>Engine.validate(CAT,DATA).length),0);
   assert.match(await page.locator('#app h1').textContent(),/Wissen, das bleibt/);
   const nav=async id=>{await page.locator('nav button[data-id="'+id+'"]').click();await page.locator('#app h1').waitFor()};
+  const solveStructured=async q=>{
+   const fields=page.locator('[data-structured]');
+   if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
+   else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
+   else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
+  };
   await nav('play');
   assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
   await page.locator('[data-action="playLaunch"][data-id="mixed"]').click();
@@ -31,7 +37,7 @@ const server=http.createServer(async(req,res)=>{
   const q=await page.evaluate(()=>getItem(node(session.tasks[session.index].node),session.tasks[session.index].item));
   if(q.type==='choice'){
    await page.locator('[data-action="choose"]').filter({hasText:q.answers[0]}).first().click();
-  }else await page.locator('#answer').fill(q.answers[0]);
+  }else if(['multi','order','match','cloze'].includes(q.type)){await solveStructured(q)}else await page.locator('#answer').fill(q.answers[0]);
   await page.locator('[data-action="submit"]').click();
   await page.waitForFunction(()=>session.stage==='feedback');
   assert.equal(await page.evaluate(()=>session.result),1);
@@ -63,6 +69,10 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile page overflows');
   await nav('heute');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile dashboard overflows');
+  for(const type of ['multi','order','match','cloze']){
+   const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);
+   await solveStructured(q);await page.locator('[data-action="submit"]').click();await page.waitForFunction(()=>session.stage==='feedback');assert.equal(await page.evaluate(()=>session.result),1);
+  }
   assert.deepEqual(errors,[]);
   console.log('Desktop/mobile NOVA browser smoke test passed');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
