@@ -1,0 +1,38 @@
+{
+  "batch": "evolution-01",
+  "status": "draft",
+  "newNodes": 12,
+  "newMainTopics": 12,
+  "newTasks": 60,
+  "studySections": 48,
+  "selfChecks": 48,
+  "subjects": [
+    66,
+    53,
+    80,
+    82,
+    76,
+    77,
+    89,
+    28,
+    29,
+    30,
+    36,
+    90
+  ],
+  "nodeIds": [
+    "s66-evo01-inhibitory-control-lesson",
+    "s53-evo01-reference-groups-lesson",
+    "s80-evo01-cardiac-output-lesson",
+    "s82-evo01-speed-accuracy-lesson",
+    "s76-evo01-retention-analysis-lesson",
+    "s77-evo01-queue-capacity-lesson",
+    "s89-evo01-depth-perspective-lesson",
+    "s28-evo01-biofilm-ecology-lesson",
+    "s29-evo01-tropisms-lesson",
+    "s30-evo01-behavior-budget-lesson",
+    "s36-evo01-class-imbalance-lesson",
+    "s90-evo01-montage-ellipses-lesson"
+  ],
+  "sourceReview": "not completed"
+}
