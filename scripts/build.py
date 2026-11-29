@@ -12,7 +12,7 @@ def write(path, text):
     (root / path).write_text(text, encoding="utf-8", newline="\n")
 
 def raw_data():
-    parts = sorted(atlas.glob("data-*.js"))
+    parts = sorted(atlas.glob("data-*.js"), key=lambda p: int(p.stem.split("-")[-1]))
     if not parts:
         raise ValueError("No knowledge data found")
     prefix = "NOVA_PARTS.push("
@@ -62,9 +62,18 @@ write("app/runtime.js", runtime)
 template = read("app/index.html")
 offline = template.replace("/*STYLE*/",read("app/style.css")).replace("/*DATA*/","const CAT="+cat+";const DATA="+raw+";").replace("/*ENGINE*/",read("engine/core.js")).replace("/*INFINITYENGINE*/",read("engine/infinity.js")).replace("/*APP*/",runtime)
 write("NOVA.html",offline)
-paths = ["atlas/catalog.js","atlas/init.js"]+["atlas/"+p.name for p in sorted(atlas.glob("data-*.js"))]+["atlas/load.js"]
-tags = "\n".join(f'<script src="{p}"></script>' for p in paths)
-index = template.replace("<style>/*STYLE*/</style>",'<link rel="stylesheet" href="app/style.css">').replace("<script>/*DATA*/</script>",tags).replace("<script>/*ENGINE*/</script>",'<script src="engine/core.js"></script>').replace("<script>/*INFINITYENGINE*/</script>",'<script src="engine/infinity.js"></script>').replace("<script>/*APP*/</script>",'<script src="app/runtime.js"></script>')
+paths = ["atlas/catalog.js","atlas/init.js"]+["atlas/"+p.name for p in sorted(atlas.glob("data-*.js"), key=lambda p: int(p.stem.split("-")[-1]))]+["atlas/load.js"]
+# All generated entry-point assets use the same content-derived cache key.
+asset_paths = paths + ["app/style.css", "engine/core.js", "engine/infinity.js", "app/runtime.js", "app/index.html"]
+asset_hash = hashlib.sha256()
+for p in asset_paths:
+    asset_hash.update(p.encode("utf-8"))
+    asset_hash.update(b"\0")
+    asset_hash.update(read(p).encode("utf-8"))
+    asset_hash.update(b"\0")
+cache_key = asset_hash.hexdigest()[:16]
+tags = "\n".join(f'<script src="{p}?v={cache_key}"></script>' for p in paths)
+index = template.replace("<style>/*STYLE*/</style>",f'<link rel="stylesheet" href="app/style.css?v={cache_key}">').replace("<script>/*DATA*/</script>",tags).replace("<script>/*ENGINE*/</script>",f'<script src="engine/core.js?v={cache_key}"></script>').replace("<script>/*INFINITYENGINE*/</script>",f'<script src="engine/infinity.js?v={cache_key}"></script>').replace("<script>/*APP*/</script>",f'<script src="app/runtime.js?v={cache_key}"></script>')
 write("index.html",index)
 print("Nodes:",len(data["nodes"]))
 print("Offline HTML SHA256:",hashlib.sha256((root/"NOVA.html").read_bytes()).hexdigest())

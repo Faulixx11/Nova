@@ -27,3 +27,10 @@ Priorisierung nach tatsächlicher Abdeckung statt nur globaler Gesamtmenge. Pro 
 - [ ] Phase 8: Pull Request prüfen, Veröffentlichung und Live-Funktion verifizieren.
 
 Keine künstliche Erfüllung der Zahlen durch generierte Varianten oder wiederholte Textblöcke. Quantitative Zielerreichung und Produktreife getrennt behandeln. Teststatus dieses Schritts: Messfunktion am Testdatensatz im Connector ausgeführt; Node-CLI und Browser nicht ausgeführt.
+
+## Checkpoint: Evolution-Batch 01
+Commit `7a9ce5229c777e975c051b253f63ccbd7c60e60b`: 12 neue Lernknoten und Hauptthemen, 60 Aufgaben, 48 geführte Abschnitte mit Selbstchecks. Vollständige Atlas-Neuberechnung im Connector: 191289 einzigartige Lehrwörter (+2193), 1566 Lernknoten, 5458 Aufgaben, 1335 Themen, 3816 Lernabschnitte, 618 vollständige Selbstchecks. Strukturprüfung analog Engine.validate einschließlich eindeutiger IDs, Kurszuordnungen und Voraussetzungen: 0 Fehler. Quellenprüfung und tatsächliche Browser-/Node-CLI-Tests sind offen. Keine generierten Varianten als neue Aufgaben gezählt.
+
+Technische Prävention: Startup-Fix aus dem Merge in die tatsächliche App-Quelldatei und HTML-Vorlage übernommen; erneutes Build kann den Fix somit nicht mehr entfernen. Quellcode-Rekonstruktion ergibt exakt das vorhandene runtime.js. Build erzeugt zukünftig eine gemeinsame inhaltsabhängige Cache-Version für lokale Assets und sortiert Datenchunks numerisch. Python-Build selbst noch nicht ausgeführt.
+
+Nächster Arbeitsschritt: Phase 2 fortsetzen. Noch 58711 Lehrwörter, 684 Lernknoten, 1742 Aufgaben und 565 Themenbereiche; priorisiert nach `node scripts/audit.cjs --subjects`. Inhaltliche Überschneidungen und Quellen gesondert prüfen, anschließend Phase 3–8. Aktueller Branch bleibt nova-evolution; main bleibt unverändert.
