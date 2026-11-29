@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),E=require('../engine/core.js');
+const now=Date.UTC(2026,0,1),day=86400000,n={id:'n',version:1},q={id:'q',dimension:'Abruf'};
+const first=E.memorySchedule(null,n,q,1,false,now,.9,'Good');
+assert.equal(first.memory,'fsrs6-v1');assert.equal(first.stability,3.2602);assert.ok(Math.abs(E.recall(first,now+first.stability*day)-.9)<1e-12);
+assert.ok(E.interval(first.stability,.95)<E.interval(first.stability,.9));
+assert.ok(E.interval(first.stability,.85)>E.interval(first.stability,.9));
+const hard=E.memorySchedule(null,n,q,1,false,now,.9,'Hard'),easy=E.memorySchedule(null,n,q,1,false,now,.9,'Easy');
+assert.ok(hard.stability<first.stability&&first.stability<easy.stability);
+const fail=E.memorySchedule(first,n,q,0,false,now+5*day);assert.ok(fail.stability<=first.stability);assert.equal(fail.lastResult,'Again');assert.equal(Date.parse(fail.due),now+5*day+600000);
+const success=E.memorySchedule(first,n,q,1,false,now+5*day);assert.ok(success.stability>first.stability);
+assert.equal(E.memorySchedule(first,n,q,1,true,now+day).lastResult,'Again');
+const legacy={...first,memory:'adaptive-v1',stability:2};assert.ok(Math.abs(E.recall(legacy,now+2*day)-.9)<1e-12);
+const state={...E.initial(),reviews:{q:legacy}};assert.ok(E.validBackup(state));const changed=E.changeRetention(state,.95);assert.equal(changed.reviews.q.memory,'adaptive-v1');assert.equal(state.reviews.q.due,legacy.due);
+assert.equal(E.memorySchedule(legacy,n,q,1,false,now+day).stability,3.2602);assert.ok(E.validBackup({...state,reviews:{q:success}}));assert.equal(E.memorySchedule(success,{...n,version:2},q,1,false,now+day).stability,3.2602);
+console.log('FSRS-6 equation and migration fixtures passed');
