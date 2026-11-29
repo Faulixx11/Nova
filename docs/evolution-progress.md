@@ -62,3 +62,6 @@ Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeeleme
 
 ## Evolution-Batch 06
 40 weitere eigenständige Lernmodule in Fächern 81–100, 120 Aufgaben, 120 Selbstchecks. Damit wurden in diesem Entwicklungsdurchgang alle 100 Wissensgebiete erweitert; die mengenmäßigen Mindestziele und die fachliche Freigabe bleiben getrennt zu prüfen. Gesundheits- und Bewegungsthemen als sachliche Grundlagen, keine individuellen Handlungsanleitungen.
+
+## Evolution-Batch 07
+43 zusätzliche Lernmodule in bisher unterrepräsentierten Sprachen, Mathematik, Naturwissenschaften und Astronomie, 129 Aufgaben und Selbstchecks; fachliche Freigabe offen. Ziel der Verteilung: zunächst mindestens 22 echte Knoten pro Fach, nicht bloß eine Erhöhung aggregierter Zahlen.
