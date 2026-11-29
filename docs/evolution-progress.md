@@ -59,3 +59,6 @@ Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeeleme
 
 ## Evolution-Batch 05
 40 weitere eigenständige Lernmodule in Fächern 61–80, 120 Aufgaben und 120 Selbstchecks. Schwerpunkt räumliche Statistik, Psychologie, Ethik, Wirtschaft und anatomisch-physiologische Grundlagen. Keine individuelle Finanz-, Gesundheits- oder Trainingsberatung. Alle Knoten bleiben Entwürfe.
+
+## Evolution-Batch 06
+40 weitere eigenständige Lernmodule in Fächern 81–100, 120 Aufgaben, 120 Selbstchecks. Damit wurden in diesem Entwicklungsdurchgang alle 100 Wissensgebiete erweitert; die mengenmäßigen Mindestziele und die fachliche Freigabe bleiben getrennt zu prüfen. Gesundheits- und Bewegungsthemen als sachliche Grundlagen, keine individuellen Handlungsanleitungen.
