@@ -1,0 +1,79 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer(async(req,res)=>{
+ try{
+  let pathname=new URL(req.url,'http://127.0.0.1').pathname;
+  const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':decodeURIComponent(pathname)));
+  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+  const data=await fs.readFile(file);const ext=path.extname(file);res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json'}[ext]||'application/octet-stream'});res.end(data);
+ }catch{res.writeHead(404);res.end('Not found')}
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;const url='http://127.0.0.1:'+server.address().port+'/';
+ try{
+  browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  page.on('dialog',d=>d.accept());
+  await page.goto(url,{waitUntil:'load'});
+  await page.locator('#app h1').waitFor({timeout:30000});
+  assert.equal(await page.evaluate(()=>Engine.validate(CAT,DATA).length),0);
+  assert.match(await page.locator('#app h1').textContent(),/Wissen, das bleibt/);
+  const nav=async id=>{await page.locator('nav button[data-id="'+id+'"]').click();await page.locator('#app h1').waitFor()};
+  const solveStructured=async q=>{
+   const fields=page.locator('[data-structured]');
+   if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
+   else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
+   else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
+  };
+  await nav('play');
+  assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
+  await page.locator('[data-action="playLaunch"][data-id="mixed"]').click();
+  await page.waitForFunction(()=>session&&session.mode==='play-mixed'&&session.stage==='question');
+  const q=await page.evaluate(()=>getItem(node(session.tasks[session.index].node),session.tasks[session.index].item));
+  if(q.type==='choice'){
+   await page.locator('[data-action="choose"]').filter({hasText:q.answers[0]}).first().click();
+  }else if(['multi','order','match','cloze'].includes(q.type)){await solveStructured(q)}else await page.locator('#answer').fill(q.answers[0]);
+  await page.locator('[data-action="submit"]').click();
+  await page.waitForFunction(()=>session.stage==='feedback');
+  assert.equal(await page.evaluate(()=>session.result),1);
+  assert.equal(await page.evaluate(()=>state.attempts.length),1);
+  await page.locator('[data-action="next"]').click();
+  for(let n=0;n<20&&await page.evaluate(()=>session.stage!=='done');n++){
+   await page.locator('[data-action="skip"]').click();
+  }
+  assert.equal(await page.evaluate(()=>session.stage),'done');
+  assert.match(await page.locator('#app h1').textContent(),/abgeschlossen/);
+  await nav('play');
+  await page.locator('[data-action="playLaunch"][data-id="lab"]').click();
+  await page.locator('#playLabSlider').waitFor();
+  await page.locator('#playLabSlider').evaluate(el=>{el.value='2';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
+  await page.locator('[data-action="playReveal"]').click();
+  assert.match(await page.locator('.play-lab .callout').textContent(),/y = 8/);
+  await nav('heute');await page.locator('#customMinutes').fill('22');await page.locator('[data-action="customMinutes"]').click();
+  assert.equal(await page.evaluate(()=>state.minutes),22);
+  await page.locator('[data-action="adaptiveStart"]').click();
+  assert.equal(await page.evaluate(()=>session.mode),'adaptive');
+  assert.ok(await page.evaluate(()=>session.tasks.reduce((sum,t)=>sum+t.estimatedMinutes,0)<=22));
+  await nav('settings');await page.locator('[data-action="playToggle"]').click();
+  assert.equal(await page.locator('nav [data-id="play"]').count(),0);
+  await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
+  await page.waitForFunction(()=>state.playEnabled===false&&state.minutes===22);
+  assert.equal(await page.evaluate(()=>state.attempts.length),1);
+  await page.locator('[data-action="playToggle"]').click();
+  await page.setViewportSize({width:390,height:844});await nav('play');
+  assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile page overflows');
+  await nav('heute');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile dashboard overflows');
+  for(const type of ['multi','order','match','cloze']){
+   const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);
+   await solveStructured(q);await page.locator('[data-action="submit"]').click();await page.waitForFunction(()=>session.stage==='feedback');assert.equal(await page.evaluate(()=>session.result),1);
+  }
+  assert.deepEqual(errors,[]);
+  console.log('Desktop/mobile NOVA browser smoke test passed');
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
+})().catch(err=>{console.error(err);process.exitCode=1});

@@ -34,3 +34,25 @@ Commit `7a9ce5229c777e975c051b253f63ccbd7c60e60b`: 12 neue Lernknoten und Hauptt
 Technische Prävention: Startup-Fix aus dem Merge in die tatsächliche App-Quelldatei und HTML-Vorlage übernommen; erneutes Build kann den Fix somit nicht mehr entfernen. Quellcode-Rekonstruktion ergibt exakt das vorhandene runtime.js. Build erzeugt zukünftig eine gemeinsame inhaltsabhängige Cache-Version für lokale Assets und sortiert Datenchunks numerisch. Python-Build selbst noch nicht ausgeführt.
 
 Nächster Arbeitsschritt: Phase 2 fortsetzen. Noch 58711 Lehrwörter, 684 Lernknoten, 1742 Aufgaben und 565 Themenbereiche; priorisiert nach `node scripts/audit.cjs --subjects`. Inhaltliche Überschneidungen und Quellen gesondert prüfen, anschließend Phase 3–8. Aktueller Branch bleibt nova-evolution; main bleibt unverändert.
+
+## Project PLAY – erste integrierte Version
+PR #4 wurde in main übernommen. Neun freiwillige Modi mit bestehenden Aufgaben, drei interaktive Labormodelle, optional deaktivierbare XP-Anzeige aus einzigartigen selbstständigen Antwortfamilien. Mastery berücksichtigt mindestens 24 Stunden Abstand und aktuelle Knotenversion. Expedition, Detective und Scenario verwenden vorhandene Aufgaben in Fachgruppen; ausgearbeitete eigene Geschichten fehlen. 10/20 Minuten als zusätzliche Lernzeitoptionen. Neun reine JS-Fixture-Prüfungen im Connector bestanden. Node-CLI und Browser nicht ausgeführt. Phase 2 bleibt offen; PLAY erhöht nicht künstlich die Inhaltskennzahlen.
+
+## Adaptive Learning – Budget und Langzeitnachweise
+Zeitbudget 5–60 Minuten inkl. individueller Dauer; dynamische, geschätzte Lerneinheit mit fälligen gespeicherten Wiederholungen, Fehlerkorrektur, neuen Lernabschnitten, Anwendung. Berücksichtigt pausierte Knoten, Lernziele und noch nicht erkundete Voraussetzungen; keine künstlichen Sperren. Empfehlungen nutzen aktuelle Knotenversion, jüngste bewertete Aufgabenfamilie und fällige Wiederholungen; Daten werden einmal indexiert statt pro Knoten wiederholt durchsucht. Erstmaliger unabhängiger Erfolg nach einem früheren Fehler wird nicht mehr als Wiederholung abgewertet. Verzögerte Abrufe nach mindestens 24 Stunden werden separat als vorläufige Langzeitnachweise erfasst. Der Scheduler bleibt ausdrücklich experimentell, kein FSRS; generierte Wiederholungskeys bleiben in der normalen Wiederholungsliste. Sieben reine Planungs-Fixtures im Connector bestanden; zusätzliche Node-Evidenztests gespeichert, aber noch nicht ausgeführt. Inhaltskennzahlen unverändert.
+
+## Evolution-Batch 02
+40 neue eigenständige Lernmodule in den Wissensgebieten 1–20, 120 Aufgaben, 120 geführte Abschnitte mit Selbstchecks. Inhalte und Aufgaben sind redaktionelle Entwürfe; keine generierten Varianten. Vollständige Quellenprüfung und globale Metrik-Neuberechnung ausstehend.
+
+## FSRS-6 und verifizierte Basis
+CI-Lauf 46299675543 für dc70f72 bestand Node-Prüfungen, Build und Desktop-/Mobilbrowser-Smoke-Test. Atlas: 196013 einzigartige Lehrwörter, 1606 Knoten, 5578 Aufgaben, 1375 Hauptthemen, 3936 Lernabschnitte, 738 Selbstchecks, 571 URL-Hinweise. Alle 1606 Knoten sind Entwürfe. Rest: 53987 Wörter, 644 Knoten, 1622 Aufgaben, 525 Themen.
+FSRS-6-Gedächtnisgleichungen nach veröffentlichter Dokumentation mit 21 Standardparametern, lokale NOVA-Terminregeln (Again 10 Minuten, fraktionale Tage, Obergrenze); Alttermine bleiben erhalten und migrieren erst beim nächsten echten Abruf. Keine persönliche Parameterschätzung, keine Behauptung vollständiger Parität zur Referenzbibliothek. Neue Tests für Kurve, Bewertungen, Altzustände und Versionswechsel.
+
+## Evolution-Batch 03
+20 eigenständige Module in den Fächern 21–40, 60 redaktionelle Aufgaben, 60 Selbstchecks. Fachlich noch nicht freigegeben; nach Möglichkeit vorhandene passende Voraussetzungen verlinkt. Keine generierten Varianten in der Zielzählung.
+
+## Interaktive Aufgabenformate
+Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeelementen, lokaler Antwortpersistenz, Vollständigkeitsprüfung, Auswertung und Trainingsfiltern. 20 neue redaktionelle Aufgaben in den zuletzt erweiterten Fächern 21–40. Diese strukturierten Aufgaben liefern vorsichtige Verständnisevidenz, keine unabhängigen Abrufnachweise, XP oder FSRS-Termine. Node- und Browser-Fixtures erweitert.
+
+## Evolution-Batch 04
+40 weitere eigenständige Lernmodule in Fächern 41–60, 120 Aufgaben und 120 Selbstchecks. Für ausgewählte juristische und völkerrechtliche Grundlagen wurden öffentliche Primärnormen verlinkt; auch diese Knoten bleiben redaktionelle Entwürfe. Keine fachliche Freigabe. Frühere CI-Ausführung 46300921988: fünf Node-Testgruppen, Strukturprüfung und Desktop-/Mobilbrowser einschließlich vier strukturierten Aufgabenformaten bestanden. Vor diesem Batch: 198161 einzigartige Lehrwörter, 1626 Knoten, 5658 Aufgaben, 1395 Hauptthemen, 798 Selbstchecks; Rest 51839 Wörter, 624 Knoten, 1542 Aufgaben, 505 Hauptthemen.
