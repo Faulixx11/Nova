@@ -1,6 +1,6 @@
 # NOVA — Knowledge Universe
 
-Private Entwicklungsablage für NOVA 0.11, ein lokal nutzbares Lernsystem. Der Stand ist ein Entwicklungsentwurf, nicht der abgeschlossene 10X-Ausbau.
+Private Entwicklungsablage für NOVA 0.12 (Entwicklungsstand), ein lokal nutzbares Lernsystem. Der Stand ist ein Entwicklungsentwurf, nicht der abgeschlossene 10X-Ausbau.
 
 ## Starten
 
@@ -18,7 +18,7 @@ Alternativ: `python scripts/build.py` erzeugt `NOVA.html` als einzelne Offline-D
 
 Zum Bearbeiten der Wissensdaten `python scripts/build.py export` ausführen. Die erzeugten `atlas/catalog.json` und `atlas/nodes.json` bearbeiten und anschließend `python scripts/build.py import` ausführen. Änderungen an den Anwendungsquellen werden mit `python scripts/build.py` neu gebaut.
 
-## Stand 0.11
+## Stand 0.11 (historischer Ausgangspunkt)
 
 100 Wissensgebiete, 1.238 Lernknoten, 4.158 Aufgaben und 165.246 dokumentierte Lehrwörter. Inhaltlicher Ausbau, fachliche Quellenprüfung und echtes FSRS bleiben offen. Die ursprünglichen Lerninhalte, Aufgaben-IDs und Anwendungslogik stammen aus der veröffentlichten lokalen 0.11-Datei.
 
@@ -29,3 +29,7 @@ Wegen eines Verbindungslimits wurde die vollständige ausführbare Website in kl
 Persönliche Lernfortschritte werden im Browser gespeichert und sind nicht Bestandteil des Repositorys. Bei Wechsel von Speicherort oder Origin vorhandene Lernfortschritte vorher über die Anwendung exportieren und anschließend importieren.
 
 Keine Veröffentlichung über GitHub Pages eingerichtet.
+
+## Stand 0.12
+
+Vier neue Lernmodule mit insgesamt 20 Aufgaben; bestehende Module bleiben erhalten. Die Live-Übersicht berechnet den Fortschritt aus den tatsächlich geladenen Daten statt aus dem historischen Bericht. Exakte Textwiederholungen werden bei der konservativen Wortzählung abgezogen. `node scripts/audit.cjs` prüft den Datenbestand; `node scripts/audit.cjs --require-targets` meldet ein Fehlerergebnis, solange die Zwischenziele nicht erreicht sind. Fachprüfung, vollständiger Ausbau und FSRS bleiben offen.
