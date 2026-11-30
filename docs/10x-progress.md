@@ -30,3 +30,9 @@ Second concurrent integration: four overlapping topics (NDVI, pure Nash equilibr
 
 ## Adventure expansion 09
 Four independently authored decision scenarios (museum provenance, statistical reasoning, project dependencies, deductive logic), 16 new decisions with option-specific explanations. The catalogue now has 9 adventures. A separate local saved run per scenario preserves selected feedback, completed decisions and result review across reloads, with optional backward-compatible backup validation, no XP or mastery changes, and no new navigation. Unit and mobile browser fixtures added; full CI required. Scenario content is draft, no independent review. Goals unchanged.
+
+## Batch VOCAB 10 – structured vocabulary and reachable learning
+- 12 new practical city-orientation lessons for Portuguese, Dutch, Swedish, Polish, Danish, Norwegian (Bokmål), Finnish, Romanian, Hungarian, Esperanto, Indonesian and Turkish: 360 independently authored language/headword/meaning entries, 48 exercises, 60 teaching sections, 24 self-checks.
+- Vocabulary is a dedicated metadata schema on actual FSRS cards, not an arbitrary label on generic recall questions. A deck filter distinguishes vocabulary and knowledge cards. Each entry is counted once by normalized language, headword and meaning; a card and a vocabulary entry may describe the same item and must not be added together.
+- Existing flashcard reviews, other learning progress and course IDs are unchanged. The new vocabulary goal is the previously specified 3,300 entries (not an invented historical 10× baseline). The audit and live analytics use the same count.
+- New content remains draft. Translations, dialect variants and grammar require independent dictionary/native-speaker review. No such review is claimed. Historical replay against the pinned batch base, validation and mobile browser flow are required before merge.

@@ -80,11 +80,34 @@ function validFlashcardReviews(records){
  if(!records||typeof records!=='object'||Array.isArray(records))return false;
  return Object.entries(records).every(([id,r])=>r&&typeof r==='object'&&id===r.item&&typeof r.node==='string'&&Number.isInteger(r.version)&&r.version>0&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isInteger(r.lapses)&&r.lapses>=0&&r.memory==='fsrs6-v1'&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))&&Number.isFinite(Date.parse(r.due))&&['Again','Hard','Good','Easy'].includes(r.lastResult));
 }
-function flashcardQueue(state,nodes,subjectId=null,now=Date.now(),limit=20){
+
+/* Vocabulary identity is language + headword + meaning. Generic recall cards are not vocabulary. */
+function vocabularyKey(card,language){
+ const v=card?.vocabulary,clean=x=>typeof x==='string'?x.normalize('NFKC').trim().replace(/\s+/g,' '):'';
+ if(!v||typeof v!=='object'||Array.isArray(v)||!clean(v.language)||!clean(v.lemma)||!clean(v.sense)||!clean(v.translation)||clean(v.language)!==clean(language)||clean(card.back)!==clean(v.translation)||!clean(card.front)||!clean(card.front).includes(clean(v.lemma)))return null;
+ return JSON.stringify([clean(v.language).toLocaleLowerCase('de'),clean(v.lemma),clean(v.sense).toLocaleLowerCase('de')]);
+}
+function vocabularyMetrics(catalog,data){
+ const subjects=new Map((catalog.subjects||[]).filter(s=>s.category===1).map(s=>[s.id,s.title])),seen=new Set(),byLanguage={};let invalid=0,duplicates=0;
+ for(const n of data.nodes||[]){
+  if(['rejected','archived','needs_review'].includes(n.status))continue;
+  for(const card of Array.isArray(n.flashcards)?n.flashcards:[]){
+   if(card?.vocabulary===undefined)continue;
+   const key=vocabularyKey(card,subjects.get(n.subject));
+   if(!key){invalid++;continue}
+   if(seen.has(key)){duplicates++;continue}
+   seen.add(key);byLanguage[card.vocabulary.language]=(byLanguage[card.vocabulary.language]||0)+1;
+  }
+ }
+ return {count:seen.size,byLanguage,invalid,duplicates};
+}
+
+function flashcardQueue(state,nodes,subjectId=null,now=Date.now(),limit=20,kind='all'){
  const due=[],fresh=[],reviews=state.flashcardReviews||{},paused=new Set(state.paused||[]);
  for(const n of nodes){
   if(paused.has(n.id)||['rejected','archived','needs_review'].includes(n.status)||(subjectId!==null&&n.subject!==Number(subjectId)))continue;
   for(const card of n.flashcards||[]){
+   if(kind==='vocabulary'&&!card.vocabulary||kind==='knowledge'&&card.vocabulary)continue;
    const r=Object.hasOwn(reviews,card.id)?reviews[card.id]:null;
    const previous=r?.version===n.version&&r.node===n.id?r:null;
    const entry={node:n,card,review:previous};
@@ -163,7 +186,7 @@ function adaptiveRecommendations(state,nodes,now=Date.now()){
  }).sort((a,b)=>b.score-a.score||a.node.id.localeCompare(b.node.id)).slice(0,3)
 }
 function recommend(state,nodes,now=Date.now()){return adaptiveRecommendations(state,nodes,now)}
-function validate(c,n){let errors=[],ids=new Set(),subjects=new Set(),topics=new Map(),nodes=new Map();const check=(id)=>{if(!id||ids.has(id))errors.push('Doppelte/fehlende ID '+id);ids.add(id)};if(c.schemaVersion!==1||n.schemaVersion!==1)errors.push('Schema-Version');for(const s of c.subjects||[]){check('subject:'+s.id);subjects.add(s.id);const walk=t=>{check(t.id);topics.set(t.id,s.id);(t.children||[]).forEach(walk)};(s.topics||[]).forEach(walk)}for(const x of n.nodes||[]){nodes.set(x.id,x);if(!subjects.has(x.subject)||topics.get(x.topic)!==x.subject||topics.get(x.id)!==x.subject)errors.push('Themenreferenz '+x.id);if(!x.title||!x.goal||!x.explanation||!x.source||!Number.isInteger(x.version)||!x.items?.length||!['draft','structurally_validated','source_checked','factually_reviewed','released','needs_review','rejected','archived'].includes(x.status))errors.push('Knoten '+x.id);for(const q of x.items||[]){check(q.id);if(!q.family||!q.answers?.length||!q.prompt||!['choice','number','free','open','multi','order','match','cloze'].includes(q.type)||!DIM.includes(q.dimension)||!validStructured(q))errors.push('Aufgabe '+q.id);if(q.type==='choice'&&!q.answers.every(a=>q.options.includes(a)))errors.push('Option '+q.id)}if(x.flashcards!==undefined&&!Array.isArray(x.flashcards))errors.push('Karteikartenformat '+x.id);else for(const c of x.flashcards||[]){check(c?.id);if(!c||typeof c.id!=='string'||!c.id.startsWith(x.id+'-')||typeof c.front!=='string'||!c.front.trim()||typeof c.back!=='string'||!c.back.trim()||normalize(c.front)===normalize(c.back))errors.push('Ungültige Karteikarte '+x.id)}}let done=new Set(),visiting=new Set();function visit(id){if(visiting.has(id)){errors.push('Voraussetzungszyklus '+id);return}if(done.has(id))return;let x=nodes.get(id);if(!x){errors.push('Unbekannter Knoten '+id);return}visiting.add(id);(x.prerequisites||[]).forEach(visit);visiting.delete(id);done.add(id)}nodes.forEach(x=>visit(x.id));if(nodes.size!==(n.nodes||[]).length)errors.push('Doppelte Knoten');return errors;}
+function validate(c,n){let errors=[],ids=new Set(),subjects=new Set(),topics=new Map(),nodes=new Map();const check=(id)=>{if(!id||ids.has(id))errors.push('Doppelte/fehlende ID '+id);ids.add(id)};if(c.schemaVersion!==1||n.schemaVersion!==1)errors.push('Schema-Version');for(const s of c.subjects||[]){check('subject:'+s.id);subjects.add(s.id);const walk=t=>{check(t.id);topics.set(t.id,s.id);(t.children||[]).forEach(walk)};(s.topics||[]).forEach(walk)}for(const x of n.nodes||[]){nodes.set(x.id,x);if(!subjects.has(x.subject)||topics.get(x.topic)!==x.subject||topics.get(x.id)!==x.subject)errors.push('Themenreferenz '+x.id);if(!x.title||!x.goal||!x.explanation||!x.source||!Number.isInteger(x.version)||!x.items?.length||!['draft','structurally_validated','source_checked','factually_reviewed','released','needs_review','rejected','archived'].includes(x.status))errors.push('Knoten '+x.id);for(const q of x.items||[]){check(q.id);if(!q.family||!q.answers?.length||!q.prompt||!['choice','number','free','open','multi','order','match','cloze'].includes(q.type)||!DIM.includes(q.dimension)||!validStructured(q))errors.push('Aufgabe '+q.id);if(q.type==='choice'&&!q.answers.every(a=>q.options.includes(a)))errors.push('Option '+q.id)}if(x.flashcards!==undefined&&!Array.isArray(x.flashcards))errors.push('Karteikartenformat '+x.id);else for(const c of x.flashcards||[]){check(c?.id);if(!c||typeof c.id!=='string'||!c.id.startsWith(x.id+'-')||typeof c.front!=='string'||!c.front.trim()||typeof c.back!=='string'||!c.back.trim()||normalize(c.front)===normalize(c.back))errors.push('Ungültige Karteikarte '+x.id)}}const v=vocabularyMetrics(c,n);if(v.invalid)errors.push('Ungültige Vokabeleinträge: '+v.invalid);let done=new Set(),visiting=new Set();function visit(id){if(visiting.has(id)){errors.push('Voraussetzungszyklus '+id);return}if(done.has(id))return;let x=nodes.get(id);if(!x){errors.push('Unbekannter Knoten '+id);return}visiting.add(id);(x.prerequisites||[]).forEach(visit);visiting.delete(id);done.add(id)}nodes.forEach(x=>visit(x.id));if(nodes.size!==(n.nodes||[]).length)errors.push('Doppelte Knoten');return errors;}
 function validAdventureRuns(runs){
  if(!runs||typeof runs!=='object'||Array.isArray(runs)||Object.keys(runs).length>100)return false;
  return Object.entries(runs).every(([id,r])=>/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['constructor','prototype'].includes(id)&&r&&typeof r==='object'&&Number.isInteger(r.version)&&r.version>=1&&r.version<=100&&Array.isArray(r.answers)&&r.answers.length<=100&&r.answers.every(v=>Number.isInteger(v)&&v>=0&&v<10)&&(r.picked===null||Number.isInteger(r.picked)&&r.picked>=0&&r.picked<10));
@@ -229,5 +252,5 @@ function auditMetrics(catalog,data){
  return {stats,targets,gaps,allNumericalTargetsReached:Object.values(gaps).every(n=>n===0),subjects,quality:{countedTasks,countedTopics,exactDuplicateTaskCount:stats.tasks-countedTasks,exactDuplicateTaskGroups:exactDuplicateTaskGroups.length,exactDuplicateTaskExamples:exactDuplicateTaskGroups.slice(0,20),duplicateTopicLabels:topicDuplicates.length,duplicateTopicExamples:topicDuplicates.slice(0,20),depth,difficulty,taskTypes,qualityCounts,repeatedPromptGroups:repeatedPromptGroups.length,repeatedPromptExamples:repeatedPromptGroups.slice(0,20),method:"Unique words count exact normalized teaching blocks once globally, in storage order; semantic duplicates require human review. Source links are not verified citations. Reference per subject is an indicative prioritization, not a curriculum requirement. Missing prerequisite count includes legitimate introductory nodes. Repeated prompts are review candidates, not automatically duplicates. Targets use exact normalized task signatures and distinct nonempty main-topic labels per subject, not raw stored counts. Different phrasing and cross-format duplicates still require editorial review. Depth counts all teaching words per node including repeated blocks; source_checked is a stored status, not independent evidence."}};
 }
 
-return {auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,displayAnswer,record,evidence,stateLabel,due,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,validate,validBackup};})();
+return {auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,displayAnswer,record,evidence,stateLabel,due,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
 if(typeof module!=='undefined')module.exports=Engine;

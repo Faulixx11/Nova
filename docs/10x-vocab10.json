@@ -82,5 +82,7 @@
   "studySections": 60,
   "selfChecks": 24,
   "vocabulary": 360,
-  "sourceReview": false
+  "sourceReview": false,
+  "format": "language/headword/meaning/translation attached to dedicated flashcard",
+  "status": "authored drafts; replay, schema and browser tests required"
 }
