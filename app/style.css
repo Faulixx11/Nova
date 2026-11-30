@@ -65,6 +65,10 @@ nav button.active{background:var(--active);color:var(--accent);border-color:var(
 [data-motion=reduced] *,[data-motion=reduced] *::before,[data-motion=reduced] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.nova-constellation{display:none}.nova-session-settings .row{gap:7px}.nova-session-settings button{min-height:44px}}
 
+/* Dedicated flashcard workspace, accessible in both themes. */
+.flash-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0;background:linear-gradient(130deg,var(--surface),var(--hero));border-top:3px solid var(--accent2)}.flash-entry>div{min-width:0}.flash-entry h2{margin:4px 0 8px}.flash-entry button{flex:none}.flash-config{display:grid;gap:10px;max-width:640px;margin:20px 0}.flash-config button{justify-self:start}.flash-stage{max-width:740px;margin:22px auto;padding:clamp(16px,4vw,36px)}.flash-face{min-height:180px;padding:24px clamp(14px,3vw,26px);margin:16px 0;border:1px solid var(--border);border-radius:18px;background:var(--surface2);overflow-wrap:anywhere}.flash-face h2{font-size:clamp(22px,3vw,31px);margin:10px 0 16px}.flash-answer{margin-top:24px;padding-top:18px;border-top:1px solid var(--accent)}.flash-answer p{color:var(--text);font-size:18px;line-height:1.6}.flash-stage button{min-height:44px}.flash-stage>.actions{margin:14px 0}.flash-stage .bar{margin:18px 0}
+@media(max-width:600px){.flash-entry{align-items:flex-start;flex-direction:column}.flash-entry button{width:100%}.flash-stage>.actions>*{flex:1}.flash-face{min-height:160px}}
+
 /* Active learning: compact in-session cards, accessible native buttons. */
 .active-exercise{margin:1rem 0;padding:clamp(.8rem,2vw,1.3rem);border:1px solid var(--accent);border-radius:16px;background:var(--surface2)}
 .active-exercise h3{margin:.5rem 0}.active-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.6rem;margin:.75rem 0}
