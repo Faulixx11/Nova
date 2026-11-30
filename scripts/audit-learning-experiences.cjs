@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{execFileSy
 const spec=require('../docs/10x-experience-targets.json');
 const coreBaseline=require('../docs/10x-baseline.json');
 const Engine=require('../engine/core.js');
+const AssessmentEngine=require('../app/assessments.js'),assessments=require('../app/assessment-data.js');
 const {NOVA_STATIC_DIAGRAMS,staticDiagramMetrics}=require('../app/static-visuals.js');
 const {readAtlas}=require('./import-batch.cjs');
 const root=path.resolve(__dirname,'..');
@@ -20,9 +21,9 @@ function countAdventures(adventures){
  }
  return {adventures:ids.size,adventureDecisions:decisions.size};
 }
-function report(adventures,catalog={subjects:[]},data={nodes:[]},diagrams=NOVA_STATIC_DIAGRAMS){
+function report(adventures,catalog={subjects:[]},data={nodes:[]},diagrams=NOVA_STATIC_DIAGRAMS,entries=assessments){
  const vocab=Engine.vocabularyMetrics(catalog,data);if(vocab.invalid)throw Error('Invalid vocabulary entries: '+vocab.invalid);
- const counts={...countAdventures(adventures),vocabulary:vocab.count,staticVisualizations:staticDiagramMetrics(catalog,data,diagrams)};
+ const counts={...countAdventures(adventures),...AssessmentEngine.counts(entries,catalog),vocabulary:vocab.count,staticVisualizations:staticDiagramMetrics(catalog,data,diagrams)};
  return Object.fromEntries(Object.entries(spec.rows).map(([key,row])=>{
   const current=row.implemented?counts[key]:null;
   if(row.implemented&&!Number.isInteger(current))throw Error('Missing measurement '+key);
@@ -36,7 +37,7 @@ function selfTest(){
  assert.deepEqual(countAdventures([a,{...a,id:'b'}]),{adventures:2,adventureDecisions:1});
  assert.throws(()=>countAdventures([a,a]),/Invalid adventure/);
  assert.throws(()=>countAdventures([{...a,stages:[['Titel','Kontext','Frage',['A'],3]]}]),/Invalid stage/);
- const r=report([a],{subjects:[]},{nodes:[]},[]);assert.equal(r.adventures.gap,49);assert.equal(r.vocabulary.current,0);assert.equal(r.vocabulary.status,'in_progress');
+ const r=report([a],{subjects:[]},{nodes:[]},[],[]);assert.equal(r.adventures.gap,49);assert.equal(r.vocabulary.current,0);assert.equal(r.vocabulary.status,'in_progress');
  const d={id:'fixture',node:'n',title:'Title',purpose:'Purpose',alt:'Alt',caption:'Caption',svg:'<path d="M0 0H10"/>'};const c={subjects:[{courses:[{nodeIds:['n']}]}]},n={nodes:[{id:'n',status:'draft'}]};assert.equal(staticDiagramMetrics(c,n,[d]),1);assert.throws(()=>staticDiagramMetrics(c,n,[{...d,svg:'<script>bad</script>'}]),/Invalid static diagram/);assert.throws(()=>staticDiagramMetrics(c,{nodes:[]},[d]),/Invalid static diagram/);
 }
 if(require.main===module){
