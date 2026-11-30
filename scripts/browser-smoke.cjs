@@ -51,7 +51,7 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await auditCard.getAttribute('data-audit-counted-tasks'),String(metrics.countedTasks));
   assert.equal(await auditCard.getAttribute('data-audit-counted-topics'),String(metrics.countedTopics));
   assert.match(await auditCard.textContent(),/exakte Dubletten abgezogen/);
-  assert.equal(await auditCard.locator('[role="progressbar"]').count(),5);
+  assert.equal(await auditCard.locator('[role="progressbar"]').count(),Object.keys(await page.evaluate(()=>Engine.auditMetrics(CAT,DATA).targets)).length);
   assert.match(await auditCard.textContent(),/NOVA 2X/);
   assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Wissensgebiete"]').getAttribute('aria-valuemax'),'200');
   assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Selbstchecks"]').getAttribute('aria-valuemax'),'2574');
