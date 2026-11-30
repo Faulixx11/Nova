@@ -63,7 +63,7 @@
     "s135-10x02-capacity",
     "s136-10x02-shadow",
     "s137-10x02-annuity",
-    "s139-10x02-spectral",
+    "s139-10x02-atmospheric",
     "s140-10x02-filters",
     "s142-10x02-integral",
     "s143-10x02-soil-index",
@@ -71,8 +71,8 @@
     "s169-10x02-plural",
     "s172-10x02-adjective",
     "s174-10x02-accusative",
-    "s177-10x02-nash",
-    "s180-10x02-stationary",
+    "s177-10x02-mixed-strategy",
+    "s180-10x02-hitting-time",
     "s183-10x02-metamorphic",
     "s184-10x02-isotopes",
     "s185-10x02-ranges",
@@ -88,12 +88,12 @@
     "s198-10x02-accountability",
     "s199-10x02-representation",
     "s200-10x02-emic-etic",
-    "s203-10x02-authority",
+    "s203-10x02-subject-index",
     "s205-10x02-counterexample"
   ],
   "status": "39 authored draft nodes and 78 reachable cards; automated checks pending; independent content review not performed",
   "flashcardMemory": "FSRS-6 shared equations, separate self-assessment schedule, stored in the local profile; no mastery evidence",
-  "integratedMain": "7c4b48c9bec0fd9719a03bdb4378262e917191de",
+  "integratedMain": "7d95a003c941c243661cc29155f2f4823bc4114c",
   "overlapReplacements": [
     {
       "subject": 126,
@@ -129,6 +129,26 @@
       "subject": 137,
       "node": "s137-10x02-annuity",
       "title": "Barwert gleich hoher periodischer Zahlungen"
+    },
+    {
+      "subject": 139,
+      "node": "s139-10x02-atmospheric",
+      "title": "Atmosphärische Korrektur und Oberflächenreflexion"
+    },
+    {
+      "subject": 177,
+      "node": "s177-10x02-mixed-strategy",
+      "title": "Gemischte Strategien und erwartete Auszahlungen"
+    },
+    {
+      "subject": 180,
+      "node": "s180-10x02-hitting-time",
+      "title": "Erste Treffzeit und erwartete Wartezeit einer Markov-Kette"
+    },
+    {
+      "subject": 203,
+      "node": "s203-10x02-subject-index",
+      "title": "Kontrollierte Schlagwörter und freie Stichwortsuche"
     }
   ]
 }

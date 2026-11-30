@@ -150,3 +150,6 @@ Das Paket wurde nach der parallelen NOVA-10X-Foundation-Änderung integriert; ak
 
 ## NOVA 10X – Tiefenausbau 07
 Zwölf eigenständige Lektionen in Trigonometrie, Differentialgleichungen, Messtechnik, Akustik, Optik, Thermodynamik, Strömungsmechanik, Elektrotechnik, Energietechnik, Verkehrswissenschaft, Operations Research und Finanzmathematik. 48 gespeicherte Aufgaben, 48 Lernabschnitte, 24 getrennte Selbstchecks; fachbezogene Voraussetzungen und Kursintegration. Entwürfe ohne unabhängige Quellenprüfung. 10X-Ziele unverändert; CI erforderlich.
+
+## NOVA 10X – Inhaltspaket 08: schwach ausgebaute Fächer
+Acht eigenständige Vertiefungsmodule mit 32 Aufgaben, 32 Lernabschnitten, acht Selbstchecks und konkreten Quellenhinweisen. Aufgabenformate umfassen Freitext, numerische Aufgaben, Single Choice, Multiple Choice, Reihenfolge, Zuordnung, Lückentext und offenen Transfer. Voraussetzungen verweisen auf vorhandene Einführungsknoten. Alle Module bleiben Entwürfe. Der Replay-Test prüft die tatsächlichen Knoten mit dem redaktionellen Batch-Import gegen den unveränderlichen Ausgangsstand. Keine künstliche Vervielfachung oder unabhängige fachliche Freigabe.
