@@ -1,27 +1,39 @@
 {
   "schemaVersion": 1,
-  "baselineCommit": "685e4ee43fece81d39d3157b2be6e9e9175e3d57",
-  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46453952208",
+  "baselineCommit": "95b753e69e9121cbb6e7826d3d61958dae936ce4",
+  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46459546109",
   "metrics": {
     "subjects": {
       "actual": 100,
-      "target": 100
+      "target": 200
     },
     "nodes": {
-      "actual": 1815,
-      "target": 2250
+      "actual": 1949,
+      "target": 4500
     },
     "tasks": {
-      "actual": 6245,
-      "target": 7200
+      "actual": 6636,
+      "target": 14400
     },
     "mainTopics": {
-      "actual": 1584,
-      "target": 1900
+      "actual": 1718,
+      "target": 3800
     },
     "uniqueWords": {
-      "actual": 217220,
-      "target": 250000
+      "actual": 230843,
+      "target": 500000
+    },
+    "studySections": {
+      "actual": 4977,
+      "target": 9954
+    },
+    "selfChecks": {
+      "actual": 1287,
+      "target": 2574
+    },
+    "visualNodes": {
+      "actual": 20,
+      "target": 40
     },
     "reviewedNodes": 0
   },
@@ -39,12 +51,6 @@
     "play": "partial",
     "deployment": "baseline_verified"
   },
-  "measurement": "Baseline CI audit; rerun scripts/audit.cjs for current counts. Stored tasks are not certified semantically unique. Drafts are not factual reviews.",
-  "nextBatch": {
-    "nodes": 25,
-    "tasks": 75,
-    "status": "pending_ci",
-    "parallelMerge": "e845ce70666c81e25523e7ce13d4aa32063d4ddb",
-    "skipped": []
-  }
+  "measurement": "Fixed starting baseline audited in CI; actual fields are the starting values, not the current live counts. Tasks and topics use conservative exact deduplication. Use node scripts/audit.cjs for live counts. No semantic or independent factual review implied.",
+  "milestone": "NOVA 2X"
 }
