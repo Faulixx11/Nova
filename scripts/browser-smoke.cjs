@@ -56,8 +56,12 @@ const server=http.createServer(async(req,res)=>{
   assert.match(await page.locator('.play-lab .callout').textContent(),/y = 8/);
   await nav('heute');await page.locator('#customMinutes').fill('22');await page.locator('[data-action="customMinutes"]').click();
   assert.equal(await page.evaluate(()=>state.minutes),22);
+  await page.locator('#adaptiveScope').selectOption('1');
+  assert.equal(await page.locator('#adaptiveScope').inputValue(),'1');
+  await page.locator('summary').filter({hasText:'Geplante Themen ansehen'}).click();
   await page.locator('[data-action="adaptiveStart"]').click();
   assert.equal(await page.evaluate(()=>session.mode),'adaptive');
+  assert.ok(await page.evaluate(()=>session.tasks.length>0&&session.tasks.every(t=>node(t.node).subject===1)));
   assert.ok(await page.evaluate(()=>session.tasks.reduce((sum,t)=>sum+t.estimatedMinutes,0)<=22));
   await nav('settings');await page.locator('[data-action="playToggle"]').click();
   assert.equal(await page.locator('nav [data-id="play"]').count(),0);
