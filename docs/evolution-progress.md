@@ -80,3 +80,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 10
 20 zusätzliche Module in Biochemie, Mikrobiologie, Botanik, Zoologie, Informatik, Programmierung, Web- und App-Entwicklung, KI und Data Science; 60 gespeicherte Aufgaben und 20 Selbstchecks. Inhalte sind Entwürfe. CI offen.
+
+## Evolution-Batch 11
+18 Module in Datenbanken, Softwareentwicklung, Robotik, Elektronik, Cloud Computing, Politik, internationalen Beziehungen, Diplomatie und Soziologie. 54 gespeicherte Aufgaben und 18 Selbstchecks. Inhalte sind Entwürfe. CI offen.
