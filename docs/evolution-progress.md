@@ -110,3 +110,6 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ## Evolution-Batch 15
 22 Module in Politik, Verfassungs-, Verwaltungs-, Zivil- und Strafrecht sowie Menschenrechten. 66 Aufgaben und 22 Selbstchecks; amtliche Gesetzestexte als Primärquellen konsultiert. Redaktionelle Entwürfe, keine unabhängige fachliche Freigabe. Mit dem aktuellen Qualitätsdashboard integriert.
+
+## Evolution-Batch 16
+29 eigenständige Module mit fachbezogenen Beispielen, 87 Aufgaben, Voraussetzungen und Selbstchecks. Nicht fachlich freigegeben; Quellenprüfung ausstehend.
