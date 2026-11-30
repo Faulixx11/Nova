@@ -86,3 +86,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 12
 23 Module in Geschichte, Geografie, Kartografie, Psychologie und Philosophie. 69 gespeicherte Aufgaben und 23 Selbstchecks, vier Auswahloptionen je Anwendungsfrage, fachbezogene Voraussetzungen sofern eindeutige Referenz vorhanden. Inhalte sind Entwürfe. CI offen.
+
+## Evolution-Batch 13
+25 Module in Wirtschafts-, Gesundheits-, Musik-, Medien- und weiteren angewandten Wissensgebieten; 75 Aufgaben, 25 Selbstchecks, fachbezogene Voraussetzungen. Redaktionelle Entwürfe. CI offen.
