@@ -1,0 +1,12 @@
+{
+  "batch": "10x-cross11",
+  "baseCommit": "8293a7c4bf358aa7308e89542314c385da31c8cc",
+  "nodes": 4,
+  "tasks": 16,
+  "studySections": 20,
+  "selfChecks": 8,
+  "flashcards": 8,
+  "sourceStatus": "unreviewed",
+  "status": "pending_ci",
+  "notes": "Independent editorial review pending. Atlas catalog references and old final chunk preservation checked; historical importer replay and browser/build CI must pass before merge. Entry point uses explicit version key matching the preceding main integration convention."
+}
