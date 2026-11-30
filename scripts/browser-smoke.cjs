@@ -32,6 +32,14 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='match'){for(let i=0;i<q.solution.length;i++){await page.locator('[data-action="activeMatchLeft"][data-id="'+i+'"]').click();await page.locator('[data-action="activeMatchRight"][data-id="'+q.solution[i]+'"]').click()}}
    else throw Error('Unsupported structured type '+q.type);
   };
+  await page.evaluate(()=>start('s166-2x04-critical-path'));
+  await page.locator('[data-diagram="critical-path"] svg[role="img"]').waitFor();
+  assert.ok(await page.locator('[data-diagram="critical-path"] svg').getAttribute('aria-label'));
+  await page.locator('[data-action="bookToggle"]').click();
+  await page.locator('[data-diagram="critical-path"]').waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Static diagram mobile overflow');
+  await page.setViewportSize({width:1280,height:850});
   await nav('entdecken');
   await page.locator('#search').waitFor();
   assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
