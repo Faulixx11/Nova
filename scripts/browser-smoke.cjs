@@ -186,6 +186,22 @@ const server=http.createServer(async(req,res)=>{
   await page.waitForFunction(()=>Object.keys(state.flashcardReviews||{}).length===2);
   assert.equal(await page.evaluate(()=>Object.values(state.flashcardReviews).filter(r=>r.lastResult==='Again').length),1);
   await nav('heute');
+  await page.locator('[data-action="nav"][data-id="karten"]').click();
+  await page.locator('#cardsKind').selectOption('vocabulary');
+  await page.locator('#cardsSubject').selectOption('101');
+  await page.locator('#cardsCount').selectOption('5');
+  assert.match(await page.locator('.flash-config').textContent(),/30 fällige oder neue Karten/);
+  await page.locator('[data-action="cardsStart"]').click();
+  assert.equal(await page.evaluate(()=>flashRun.entries.length),5);
+  assert.ok(await page.evaluate(()=>flashRun.entries.every(e=>e.node.subject===101&&e.card.vocabulary)));
+  assert.match(await page.locator('.flash-face h2').textContent(),/cidade/);
+  await page.locator('[data-action="cardsReveal"]').click();
+  assert.match(await page.locator('#flashAnswer').textContent(),/Stadt/);
+  await page.locator('[data-action="cardsRate"][data-id="good"]').click();
+  assert.equal(await page.evaluate(()=>state.flashcardReviews['s101-vocab10-cidade-v01'].lastResult),'Good');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Vocabulary deck overflows');
+  assert.equal(await page.evaluate(()=>E.vocabularyMetrics(CAT,DATA).count),360);
+  await nav('heute');
   for(const type of ['multi','order','match','cloze']){
    const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);
    await solveStructured(q);await page.locator('[data-action="submit"]').click();await page.waitForFunction(()=>session.stage==='feedback');assert.equal(await page.evaluate(()=>session.result),1);

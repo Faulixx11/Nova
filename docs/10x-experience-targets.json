@@ -7,8 +7,8 @@
     "vocabulary": {
       "baseline": null,
       "target": 3300,
-      "measurement": "Dedicated, distinct language/lemma/sense entries with translations and reachable review; 100 per 33 language fields at definition time.",
-      "implemented": false
+      "measurement": "Distinct language/headword/meaning entries in vocabulary metadata on reachable FSRS flashcards. Generic recall cards do not count; duplicates are removed by normalized identity. Structural validation is not linguistic review.",
+      "implemented": true
     },
     "simulations": {
       "baseline": null,

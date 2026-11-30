@@ -1,0 +1,88 @@
+{
+  "batch": "vocab10",
+  "baseCommit": "09caea78c778ced05a883081d6a870b34576da73",
+  "nodeIds": [
+    "s101-vocab10-cidade",
+    "s102-vocab10-stad",
+    "s103-vocab10-stad",
+    "s104-vocab10-miasto",
+    "s145-vocab10-by",
+    "s146-vocab10-by",
+    "s167-vocab10-kaupunki",
+    "s169-vocab10-oras",
+    "s171-vocab10-varos",
+    "s174-vocab10-urbo",
+    "s150-vocab10-kota",
+    "s114-vocab10-sehir"
+  ],
+  "languages": [
+    {
+      "subject": 101,
+      "title": "Portugiesisch",
+      "entries": 30
+    },
+    {
+      "subject": 102,
+      "title": "Niederländisch",
+      "entries": 30
+    },
+    {
+      "subject": 103,
+      "title": "Schwedisch",
+      "entries": 30
+    },
+    {
+      "subject": 104,
+      "title": "Polnisch",
+      "entries": 30
+    },
+    {
+      "subject": 145,
+      "title": "Dänisch",
+      "entries": 30
+    },
+    {
+      "subject": 146,
+      "title": "Norwegisch",
+      "entries": 30
+    },
+    {
+      "subject": 167,
+      "title": "Finnisch",
+      "entries": 30
+    },
+    {
+      "subject": 169,
+      "title": "Rumänisch",
+      "entries": 30
+    },
+    {
+      "subject": 171,
+      "title": "Ungarisch",
+      "entries": 30
+    },
+    {
+      "subject": 174,
+      "title": "Esperanto",
+      "entries": 30
+    },
+    {
+      "subject": 150,
+      "title": "Indonesisch",
+      "entries": 30
+    },
+    {
+      "subject": 114,
+      "title": "Türkisch",
+      "entries": 30
+    }
+  ],
+  "nodes": 12,
+  "tasks": 48,
+  "studySections": 60,
+  "selfChecks": 24,
+  "vocabulary": 360,
+  "sourceReview": false,
+  "format": "language/headword/meaning/translation attached to dedicated flashcard",
+  "status": "authored drafts; replay, schema and browser tests required"
+}
