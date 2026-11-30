@@ -96,3 +96,6 @@ Interaktiver Themenatlas mit Filter, echten Entdeckungszahlen und fälligen Wied
 
 ## Next Generation 03
 Manifest, eigenes SVG-App-Icon und versionsgebundener Service Worker für statische NOVA-Daten. Erster Online-Aufruf erforderlich; lokale Lernfortschrittsdaten bleiben unverändert und werden nicht im Service-Worker-Cache gespeichert. Offline-Browser-Fixture ergänzt; plattformübergreifende Installationsprüfung offen.
+
+## Next Generation 04
+25 zusätzliche eigenständige redaktionelle Module in Mathematik, Naturwissenschaften, Informatik, Wirtschaft, Kultur und Alltagskompetenzen; 75 gespeicherte Aufgaben und ebenso viele Selbstchecks wie Module. Keine fachliche Freigabe. CI und neue Metrik ausstehend.
