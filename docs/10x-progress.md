@@ -26,3 +26,7 @@ The immutable baseline is commit `8af2caa0ad01c92746071344371228b0e88ea745`; see
 Concurrent main integration: seven overlapping draft concepts were replaced with different follow-up lessons (logistic growth, uncertainty propagation, heat capacities, Reynolds number, capacity factor, shadow prices and annuity present values). All previously merged IDs and the editorial importer remain unchanged. The batch still adds 39 new topics and 78 cards.
 
 Second concurrent integration: four overlapping topics (NDVI, pure Nash equilibrium, stationary Markov distributions, authority data) were replaced with atmospheric correction, mixed strategies, hitting time, and controlled subject indexing. Verified supplemental counts are now fixed in the baseline manifest; the supplemental audit rejects baseline drift. Knowledge-test and interaction counts remain structural proxies, not proof of the complete requirements.
+
+
+## Adventure expansion 09
+Four independently authored decision scenarios (museum provenance, statistical reasoning, project dependencies, deductive logic), 16 new decisions with option-specific explanations. The catalogue now has 9 adventures. A separate local saved run per scenario preserves selected feedback, completed decisions and result review across reloads, with optional backward-compatible backup validation, no XP or mastery changes, and no new navigation. Unit and mobile browser fixtures added; full CI required. Scenario content is draft, no independent review. Goals unchanged.

@@ -23,3 +23,17 @@ assert.equal(Object.keys(ACTIVE_PREDICTIONS).length,14);
 for(const c of Object.values(ACTIVE_PREDICTIONS)){assert.equal(evaluatePrediction(c,String(c.answer)),true);assert.equal(evaluatePrediction(c,String(c.answer+1)),false);assert.equal(evaluatePrediction(c,''),null);}
 assert.equal(evaluatePrediction(ACTIVE_PREDICTIONS.alphaBlend,'0,5'),true);
 console.log('Active sequence, matching and prediction fixtures passed');
+
+const {checkedAdventureRun}=require('../app/play.js'),E=require('../engine/core.js');
+const demo=LEARNING_ADVENTURES.find(a=>a.id==='paris'),run={version:1,answers:[0,1],picked:0};
+assert.equal(LEARNING_ADVENTURES.length,9);
+assert.deepEqual(checkedAdventureRun(run,demo),run);
+assert.equal(checkedAdventureRun({...run,version:2},demo),null);
+assert.equal(checkedAdventureRun({...run,answers:[9]},demo),null);
+assert.equal(checkedAdventureRun({...run,picked:9},demo),null);
+assert.equal(checkedAdventureRun({...run,answers:[0,1,0,0],picked:0},demo),null);
+assert.equal(E.validBackup(E.initial()),true);
+assert.equal(E.validBackup({...E.initial(),adventureRuns:{paris:run}}),true);
+assert.equal(E.validBackup({...E.initial(),adventureRuns:{paris:{...run,picked:-1}}}),false);
+assert.equal(E.validBackup({...E.initial(),adventureRuns:[]}),false);
+console.log('Adventure resume and backup fixtures passed');

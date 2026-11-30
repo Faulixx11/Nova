@@ -398,12 +398,320 @@ const LEARNING_ADVENTURES=[
     ]
    ]
   ]
+ },
+ {
+  "id": "museum-label",
+  "icon": "🏛️",
+  "field": "Museologie · Quellenkritik",
+  "title": "Das Rätsel der Museumsvitrine",
+  "goal": "Objektgeschichte, Belege und Unsicherheit in einer Ausstellung unterscheiden.",
+  "stages": [
+   [
+    "Eine alte Karte",
+    "Ein Museum erhält eine Karte. Auf der Rückseite steht 1890; das Papier wurde noch nicht untersucht.",
+    "Welche Aussage ist derzeit am besten belegt?",
+    [
+     "Die Karte wurde sicher 1890 hergestellt.",
+     "Auf der Rückseite steht die Jahreszahl 1890.",
+     "Das Papier stammt sicher aus derselben Zeit."
+    ],
+    1,
+    [
+     "Die Aufschrift kann nachträglich hinzugefügt worden sein.",
+     "Das ist eine dokumentierbare Beobachtung ohne unbelegte Datierung.",
+     "Die Materialdatierung ist noch nicht erfolgt."
+    ]
+   ],
+   [
+    "Zwei Quellen",
+    "Ein Inventar von 1950 nennt die Karte. Eine jüngere Broschüre zitiert ausschließlich dieses Inventar.",
+    "Wie viele unabhängige Belege für den Inventareintrag liegen hier vor?",
+    [
+     "Ein ursprünglicher Beleg.",
+     "Zwei unabhängige Belege.",
+     "Kein Beleg, weil das Inventar alt ist."
+    ],
+    0,
+    [
+     "Die Broschüre hängt vom Inventar ab und bestätigt es nicht unabhängig.",
+     "Eine abgeleitete Quelle ist kein weiterer unabhängiger Ursprungsbeleg.",
+     "Das Alter allein macht ein Dokument nicht wertlos."
+    ]
+   ],
+   [
+    "Die Beschriftung",
+    "Die Herkunft vor 1950 ist unbekannt. Die Ausstellung soll trotzdem verständlich bleiben.",
+    "Welche Beschriftung ist angemessen?",
+    [
+     "Unbekannte Herkunft als erwiesene Fälschung bezeichnen.",
+     "Das fehlende Wissen verschweigen.",
+     "Seit 1950 dokumentiert; frühere Herkunft ungeklärt."
+    ],
+    2,
+    [
+     "Fehlende Provenienz ist kein automatischer Fälschungsnachweis.",
+     "Das würde die Beleglage unzutreffend darstellen.",
+     "Die Beschriftung trennt dokumentiertes Wissen von einer offenen Frage."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Bei einem anderen Exponat nennt ein Händler 1870 als Entstehungsjahr, ohne Unterlagen vorzulegen.",
+    "Wie gehst du mit dieser Angabe in der Ausstellung um?",
+    [
+     "Als Händlerangabe kennzeichnen und weitere Belege suchen.",
+     "Als gesicherte Datierung übernehmen.",
+     "Automatisch eine Datierung auf 1950 setzen."
+    ],
+    0,
+    [
+     "Die Quelle bleibt nachvollziehbar und die Unsicherheit sichtbar.",
+     "Eine unbestätigte Angabe ist noch keine gesicherte Datierung.",
+     "Eine andere willkürliche Jahreszahl verbessert die Beleglage nicht."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "chart-detective",
+  "icon": "📊",
+  "field": "Statistik · Datenkompetenz",
+  "title": "Das Diagramm-Detektivbüro",
+  "goal": "Bezugsgrößen, Diagrammskalen und voreilige Schlüsse prüfen.",
+  "stages": [
+   [
+    "Der Vergleich",
+    "Ein Schulprojekt zählt 20 Teilnehmende im Kurs A mit 40 Plätzen und 30 im Kurs B mit 100 Plätzen.",
+    "Welcher Kurs hat den höheren Teilnahmeanteil?",
+    [
+     "Kurs A mit 50 Prozent.",
+     "Kurs B mit 30 Prozent.",
+     "Beide haben 25 Prozent."
+    ],
+    0,
+    [
+     "20 von 40 sind 50 Prozent; 30 von 100 sind 30 Prozent.",
+     "Die absolute Zahl ist größer, aber der Anteil ist kleiner.",
+     "Die beiden unterschiedlichen Bezugsgrößen ergeben verschiedene Anteile."
+    ]
+   ],
+   [
+    "Das Balkendiagramm",
+    "Zwei Werte betragen 98 und 100. Ein Balkendiagramm beginnt bei 97.",
+    "Welches Problem entsteht?",
+    [
+     "Beide Werte werden mathematisch gleich.",
+     "Der sichtbare Längenvergleich übertreibt den Wertunterschied.",
+     "Die Werte sind wegen der Achse automatisch falsch gemessen."
+    ],
+    1,
+    [
+     "Die Werte bleiben unterschiedlich, auch wenn die Achse verändert wird.",
+     "Balkenlängen von eins und drei suggerieren ein Verhältnis, das für 98 und 100 nicht gilt.",
+     "Eine ungeeignete Visualisierung ändert nicht automatisch die Messdaten."
+    ]
+   ],
+   [
+    "Die Erklärung",
+    "In einer Beobachtung lernen Personen mit mehr Lernzeit im Mittel bessere Ergebnisse. Die Gruppen wurden nicht zufällig zugeteilt.",
+    "Was folgt aus den Daten allein?",
+    [
+     "Mehr Lernzeit verursacht in jedem Fall bessere Ergebnisse.",
+     "Alle anderen Einflussgrößen wurden ausgeschlossen.",
+     "Es besteht ein beobachteter Zusammenhang; Kausalität ist noch offen."
+    ],
+    2,
+    [
+     "Vorwissen und andere Faktoren können den Zusammenhang beeinflussen.",
+     "Ohne weitere Untersuchungen lassen sich Alternativerklärungen nicht ausschließen.",
+     "Die Formulierung unterscheidet beobachtete Assoziation von einer kausalen Erklärung."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "In zwei Bibliotheken steigen Ausleihen von 100 auf 120 und von 400 auf 440.",
+    "Welche Bibliothek hat relativ den größeren Zuwachs?",
+    [
+     "Die zweite, weil 40 größer als 20 ist.",
+     "Die erste, weil 20 Prozent größer als 10 Prozent sind.",
+     "Beide haben denselben prozentualen Zuwachs."
+    ],
+    1,
+    [
+     "Das verwechselt absoluten Zuwachs mit relativer Veränderung.",
+     "20 geteilt durch 100 und 40 geteilt durch 400 ergeben 20 und 10 Prozent.",
+     "Für den relativen Vergleich müssen die jeweiligen Ausgangswerte berücksichtigt werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "project-studio",
+  "icon": "🗂️",
+  "field": "Projektmanagement · Planung",
+  "title": "Eine Ausstellung entsteht",
+  "goal": "Abhängigkeiten, parallele Arbeit und überprüfbare Risiken erkennen.",
+  "stages": [
+   [
+    "Die Aufgaben",
+    "Texte dauern drei Tage, Bilder zwei Tage. Beides kann unabhängig beginnen; das Layout dauert danach einen Tag.",
+    "Was ist die frühestmögliche Gesamtdauer?",
+    [
+     "Sechs Tage.",
+     "Vier Tage.",
+     "Zwei Tage."
+    ],
+    1,
+    [
+     "Das addiert Aufgaben, die parallel laufen können.",
+     "Der längere parallele Weg dauert drei Tage, anschließend kommt ein Layouttag hinzu.",
+     "Das Layout muss auf beide Vorarbeiten warten."
+    ]
+   ],
+   [
+    "Der Engpass",
+    "Die Texte brauchen einen Tag länger. Alle übrigen Dauern und Abhängigkeiten bleiben gleich.",
+    "Wie verschiebt sich der frühestmögliche Abschluss?",
+    [
+     "Gar nicht.",
+     "Um drei Tage.",
+     "Um einen Tag."
+    ],
+    2,
+    [
+     "Texte liegen auf dem längsten abhängigen Weg und besitzen hier keinen Puffer.",
+     "Die Verzögerung beträgt einen Tag, nicht die ursprüngliche Textdauer.",
+     "Der Textweg wächst von drei auf vier Tage und verschiebt den Abschluss entsprechend."
+    ]
+   ],
+   [
+    "Das Risiko",
+    "Die Bilddateien könnten verspätet eintreffen. Das Team möchte rechtzeitig reagieren.",
+    "Welcher Eintrag ist am hilfreichsten?",
+    [
+     "Bilder fehlen eventuell; Status zwei Tage vor Übergabe prüfen, zuständige Person benennen.",
+     "Alles wird bestimmt rechtzeitig fertig.",
+     "Risiko ohne Verantwortlichkeit oder Prüftermin notieren."
+    ],
+    0,
+    [
+     "Ein konkreter Auslöser, Prüftermin und eine Verantwortung ermöglichen gezieltes Handeln.",
+     "Optimismus allein macht eine Verzögerung nicht überprüfbar.",
+     "Ohne Zuständigkeit und Prüftermin kann das Risiko unbemerkt bleiben."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein anderes Projekt hat zwei unabhängige Wege von zwei und fünf Tagen, danach folgt ein gemeinsamer Abschlusstag.",
+    "Wie viel Puffer hat der kürzere Weg im vereinfachten Plan?",
+    [
+     "Einen Tag.",
+     "Drei Tage.",
+     "Fünf Tage."
+    ],
+    1,
+    [
+     "Der Abschlusstag ist für beide Wege gleich und bestimmt nicht den Unterschied.",
+     "Der kurze Weg kann sich um fünf minus zwei Tage verzögern, bevor er den Abschluss verschiebt.",
+     "Fünf Tage sind die Dauer des längeren Weges, nicht der Puffer."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "logic-archive",
+  "icon": "🧩",
+  "field": "Logik · Argumentation",
+  "title": "Das Archiv der Schlussfolgerungen",
+  "goal": "Notwendige Bedingungen, gültige Schlüsse und Gegenmodelle unterscheiden.",
+  "stages": [
+   [
+    "Der Archivcode",
+    "Für jedes freigegebene Dokument gilt: Es besitzt eine Kennnummer. Ein Dokument besitzt eine Kennnummer.",
+    "Welche Aussage ist zwingend?",
+    [
+     "Das Dokument ist freigegeben.",
+     "Das Dokument ist gesperrt.",
+     "Aus der Kennnummer allein folgt die Freigabe nicht."
+    ],
+    2,
+    [
+     "Eine Kennnummer kann auch bei nicht freigegebenen Dokumenten vorhanden sein.",
+     "Die Regel erlaubt keinen Schluss auf eine Sperre.",
+     "Die Kennnummer ist in der Regel notwendig, aber nicht als hinreichend festgelegt."
+    ]
+   ],
+   [
+    "Die fehlende Nummer",
+    "Dieselbe Regel gilt. Ein Dokument besitzt keine Kennnummer.",
+    "Was folgt logisch?",
+    [
+     "Es ist nicht freigegeben.",
+     "Es ist freigegeben.",
+     "Die Regel sagt nichts darüber."
+    ],
+    0,
+    [
+     "Wenn Freigabe eine Nummer voraussetzt, schließt die fehlende Nummer Freigabe aus.",
+     "Das widerspricht der angegebenen notwendigen Bedingung.",
+     "Die Kontraposition der Regel erlaubt gerade diesen Schluss."
+    ]
+   ],
+   [
+    "Ein Gegenmodell",
+    "Jemand behauptet: Alle freigegebenen Dokumente haben eine Nummer, also sind alle nummerierten Dokumente freigegeben.",
+    "Welche Beobachtung widerlegt diese Schlussform?",
+    [
+     "Ein freigegebenes Dokument mit Nummer.",
+     "Ein nicht freigegebenes Dokument mit Nummer, während alle freigegebenen eine Nummer haben.",
+     "Ein Dokument ohne Nummer, über dessen Freigabe nichts bekannt ist."
+    ],
+    1,
+    [
+     "Das ist mit beiden Behauptungen vereinbar und widerlegt die Umkehrung nicht.",
+     "Die ursprüngliche Regel bleibt wahr, während ihre Umkehrung falsch ist.",
+     "Ohne Freigabestatus liefert die Beobachtung kein passendes Gegenmodell."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Wenn eine Zahl durch vier teilbar ist, ist sie gerade. Die Zahl 14 ist gerade.",
+    "Welche Schlussfolgerung ist korrekt?",
+    [
+     "14 ist durch vier teilbar.",
+     "Jede gerade Zahl ist durch vier teilbar.",
+     "Geradheit allein reicht nicht aus, um Teilbarkeit durch vier zu folgern."
+    ],
+    2,
+    [
+     "Vier passt nicht ganzzahlig in 14; die Regel ist nicht umkehrbar.",
+     "14 ist ein Gegenbeispiel zur behaupteten allgemeinen Umkehrung.",
+     "Die notwendige Bedingung Geradheit ist nicht automatisch hinreichend."
+    ]
+   ]
+  ]
  }
 ];
-let adventureRun=null;
-function adventureCards(){return '<section class="nova-adventures"><div class="eyebrow">NOVA · Learning Adventures</div><h2>Wissen erleben</h2><p>Entscheide in einer zusammenhängenden Situation und erhalte erklärendes Feedback. Ohne Zeitdruck.</p><div class="play-grid">'+LEARNING_ADVENTURES.map(a=>'<article class="card nova-adventure"><span class="adventure-icon" aria-hidden="true">'+esc(a.icon)+'</span><div class="eyebrow">'+esc(a.field)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p><small>'+a.stages.length+' Entscheidungen · Lernentwurf</small>'+button('Adventure starten','playAdventureStart','primary',a.id)+'</article>').join('')+'</div></section>';}
+let adventureOpenId=null;
+// Persist a separate local draft per scenario; never treat it as mastery.
+function checkedAdventureRun(run,a){
+ if(!run||!a||run.version!==(a.version||1)||!Array.isArray(run.answers)||run.answers.length>a.stages.length)return null;
+ const valid=(v,i)=>Number.isInteger(v)&&v>=0&&v<a.stages[i][3].length;
+ if(!run.answers.every((v,i)=>valid(v,i)))return null;
+ if(run.picked!==null&&(run.answers.length===a.stages.length||!valid(run.picked,run.answers.length)))return null;
+ return run;
+}
+const savedAdventure=a=>checkedAdventureRun(state.adventureRuns?.[a.id],a);
+function saveAdventure(a,run){state={...state,adventureRuns:{...state.adventureRuns,[a.id]:run}};persist();}
+function adventureButton(a){
+ const r=savedAdventure(a);
+ if(!r)return button('Adventure starten','playAdventureStart','primary',a.id);
+ const done=r.answers.length===a.stages.length;
+ return '<small>'+ (done?'Abgeschlossen · freiwillige Auswertung':r.answers.length+' / '+a.stages.length+' Entscheidungen abgeschlossen')+'</small>'+button(done?'Auswertung ansehen':'Adventure fortsetzen','playAdventureResume','primary',a.id);
+}
+function adventureCards(){return '<section class="nova-adventures"><div class="eyebrow">NOVA · Learning Adventures</div><h2>Wissen erleben</h2><p>Entscheide in einer zusammenhängenden Situation und erhalte erklärendes Feedback. Ohne Zeitdruck.</p><div class="play-grid">'+LEARNING_ADVENTURES.map(a=>'<article class="card nova-adventure"><span class="adventure-icon" aria-hidden="true">'+esc(a.icon)+'</span><div class="eyebrow">'+esc(a.field)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p><small>'+a.stages.length+' Entscheidungen · Lernentwurf</small>'+adventureButton(a)+'</article>').join('')+'</div></section>';}
 function adventureView(){
- const r=adventureRun,a=LEARNING_ADVENTURES.find(x=>x.id===r?.id);if(!a){adventureRun=null;return playView()}
+ const a=LEARNING_ADVENTURES.find(x=>x.id===adventureOpenId),r=a&&savedAdventure(a);if(!r){adventureOpenId=null;return playView()}
  const i=r.answers.length,total=a.stages.length;
  const back=button('‹ Alle Missionen','playAdventureBack','ghost');
  if(i===total){const right=r.answers.filter((v,j)=>v===a.stages[j][4]).length;return back+heading('Learning Adventure · Abschluss',a.title,right+' von '+total+' Entscheidungen richtig. Die Ergebnisse dienen deiner Selbstkontrolle.')+'<section class="card"><h2>Dein Rückblick</h2>'+a.stages.map((s,j)=>'<div class="line"><strong>'+esc(s[0])+'</strong><p>'+esc(s[5][r.answers[j]])+'</p><small>Passende Lösung: '+esc(s[3][s[4]])+'</small></div>').join('')+'<p class="muted">Keine XP und kein Langzeit-Kompetenznachweis für diese Auswahlaufgaben. Trainiere anschließend selbstständigen Abruf im Lernsystem.</p><div class="actions">'+button('Adventure wiederholen','playAdventureStart','primary',a.id)+button('Weitere Lerngebiete','nav','ghost','entdecken')+'</div></section>'}
@@ -411,17 +719,23 @@ function adventureView(){
  return back+heading(a.field+' · Learning Adventure',a.title,a.goal)+'<section class="card adventure-stage"><div class="row between"><span class="eyebrow">Abschnitt '+(i+1)+' / '+total+'</span><span class="pill">'+esc(title)+'</span></div><div class="bar" role="progressbar" aria-label="Adventure-Fortschritt" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+i+'"><span style="width:'+100*i/total+'%"></span></div><p class="adventure-context">'+esc(context)+'</p><h2>'+esc(prompt)+'</h2>'+(r.picked===null?options.map((o,j)=>button(o,'playAdventureChoose','option',j)).join(''):'<div class="callout" id="adventureFeedback" role="status"><strong>'+ (r.picked===correct?'Passende Entscheidung':'Noch nicht passend')+'</strong><p>'+esc(feedback[r.picked])+'</p><p><strong>Passende Lösung:</strong> '+esc(options[correct])+'</p>'+button(i===total-1?'Auswertung ansehen':'Weiter','playAdventureNext','primary')+'</div>')+'</section><p class="muted">Freiwilliger Lernentwurf · keine automatische Kompetenzbewertung.</p>';
 }
 function adventureAction(action,id){
- if(action==='playAdventureStart'){if(LEARNING_ADVENTURES.some(a=>a.id===id)){adventureRun={id,answers:[],picked:null};render();window.scrollTo(0,0)}return true}
- if(action==='playAdventureBack'){adventureRun=null;render();return true}
  if(!action.startsWith('playAdventure'))return false;
- const r=adventureRun,a=LEARNING_ADVENTURES.find(x=>x.id===r?.id),s=a?.stages[r.answers.length];if(!s)return true;
- if(action==='playAdventureChoose'&&r.picked===null){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<s[3].length){r.picked=i;render()}}
- if(action==='playAdventureNext'&&r.picked!==null){r.answers.push(r.picked);r.picked=null;render()}
+ if(action==='playAdventureStart'||action==='playAdventureResume'){
+  const a=LEARNING_ADVENTURES.find(x=>x.id===id);
+  if(a){
+   if(action==='playAdventureStart')saveAdventure(a,{version:a.version||1,answers:[],picked:null});
+   if(savedAdventure(a)){adventureOpenId=a.id;render();window.scrollTo(0,0)}
+  }return true;
+ }
+ if(action==='playAdventureBack'){adventureOpenId=null;render();return true}
+ const a=LEARNING_ADVENTURES.find(x=>x.id===adventureOpenId),r=a&&savedAdventure(a),s=r&&a.stages[r.answers.length];if(!s)return true;
+ if(action==='playAdventureChoose'&&r.picked===null){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<s[3].length){saveAdventure(a,{...r,picked:i});render()}}
+ if(action==='playAdventureNext'&&r.picked!==null){saveAdventure(a,{...r,answers:[...r.answers,r.picked],picked:null});render()}
  return true;
 }
 function playView(){
  if(!playEnabled())return heading('NOVA PLAY','Spielmodus deaktiviert','Dein Lernfortschritt bleibt erhalten.')+button('Einstellungen','nav','primary','settings');
- if(adventureRun)return adventureView();
+ if(adventureOpenId)return adventureView();
  let p=playPoints(nodes,state);
  return heading('NOVA PLAY','Dein Wissensabenteuer','Freiwillige Missionen ohne Zeitdruck, Strafmechanismen oder tägliche Pflicht.')+
  '<section class="card play-hero"><div><div class="eyebrow">Entdecken · Anwenden · Meistern</div><h2>Level '+p.level+'</h2><p>'+p.xp+' XP aus '+p.count+' unterschiedlichen selbstständig richtig gelösten Aufgabenfamilien.</p><div class="bar" role="progressbar" aria-label="XP zum nächsten Level" aria-valuenow="'+p.progress+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.progress+'%"></span></div><small>'+p.progress+' / 100 XP · '+p.subjects+' Wissensgebiete mit selbstständigen Lösungen</small></div><span class="play-orbit" aria-hidden="true">✦</span></section>'+
@@ -453,4 +767,4 @@ function playSummary(s,top){
  let p=playPoints(nodes,state),right=s.answers.filter(x=>x===1).length,wrong=s.answers.filter(x=>x===0).length;
  return top+heading('NOVA PLAY',playName(s.mode)+' abgeschlossen','Deine Mission ist beendet. Nutze das Feedback oder lege eine Pause ein.')+'<div class="grid">'+metric('Richtig',right,'Automatisch bewertete Lösungen')+metric('Noch nicht richtig',wrong,'Gelegenheit zur Verbesserung')+metric('Offen / übersprungen',s.answers.length-right-wrong,'Keine automatische Bewertung')+'</div><div class="card"><h3>Dein Wissenslevel: '+p.level+'</h3><p>'+p.xp+' XP. Geeignete Wiederholungen wurden im Lernsystem eingeplant.</p><div class="actions">'+button('Missionen','nav','primary','play')+button('Wiederholungen','nav','ghost','wiederholen')+button('Zum Lernraum','nav','ghost','heute')+'</div></div></div>';
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={planPlay,playPoints,labModel,LEARNING_ADVENTURES};
+if(typeof module!=='undefined'&&module.exports)module.exports={planPlay,playPoints,labModel,LEARNING_ADVENTURES,checkedAdventureRun};

@@ -143,9 +143,25 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.evaluate(()=>state.attempts.length),1);
   await page.locator('[data-action="playToggle"]').click();
   await page.setViewportSize({width:390,height:844});await nav('play');
-  assert.equal(await page.locator('[data-action="playAdventureStart"]').count(),5);
+  assert.equal(await page.locator('[data-action="playAdventureStart"]').count(),9);
   await page.locator('[data-action="playAdventureStart"][data-id="paris"]').click();
-  for(const answer of [0,1,0,0]){await page.locator('[data-action="playAdventureChoose"][data-id="'+answer+'"]').click();await page.locator('#adventureFeedback').waitFor();await page.locator('[data-action="playAdventureNext"]').click();}
+  const beforeAdventure=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
+  await page.locator('[data-action="playAdventureChoose"][data-id="0"]').click();
+  await page.locator('#adventureFeedback').waitFor();
+  await page.waitForFunction(async()=>{if(!db)return false;return await new Promise(resolve=>{const q=db.transaction('user').objectStore('user').get('profile');q.onsuccess=()=>resolve(q.result?.adventureRuns?.paris?.picked===0);q.onerror=()=>resolve(false)})});
+  await page.reload({waitUntil:'load'});await page.locator('[data-action="playAdventureResume"][data-id="paris"]').waitFor();
+  await page.locator('[data-action="playAdventureResume"][data-id="paris"]').click();
+  await page.locator('#adventureFeedback').waitFor();
+  await page.locator('[data-action="playAdventureNext"]').click();
+  for(const answer of [1,0,0]){await page.locator('[data-action="playAdventureChoose"][data-id="'+answer+'"]').click();await page.locator('#adventureFeedback').waitFor();await page.locator('[data-action="playAdventureNext"]').click();}
+  assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),beforeAdventure);
+  assert.match(await page.locator('#app').textContent(),/4 von 4 Entscheidungen richtig/);
+  await page.locator('[data-action="playAdventureBack"]').click();
+  await page.locator('[data-action="playAdventureStart"][data-id="chart-detective"]').click();
+  await page.locator('[data-action="playAdventureChoose"][data-id="0"]').click();
+  await page.locator('[data-action="playAdventureBack"]').click();
+  assert.equal(await page.locator('[data-action="playAdventureResume"]').count(),2);
+  await page.locator('[data-action="playAdventureResume"][data-id="paris"]').click();
   assert.match(await page.locator('#app').textContent(),/4 von 4 Entscheidungen richtig/);
   await page.locator('[data-action="playAdventureBack"]').click();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Adventure navigation overflows');
