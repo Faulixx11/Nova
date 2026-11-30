@@ -93,3 +93,6 @@ Acht eigenständige redaktionelle Module in Musiktheorie, Design, Fotografie, Rh
 
 ## Next Generation 02
 Interaktiver Themenatlas mit Filter, echten Entdeckungszahlen und fälligen Wiederholungen, beschrifteter Evidenz und zugänglicher Listenstruktur. Lokale Suche über Lerntexte, Aufgabentexte und private Notizen; akzentunabhängige Normalisierung und Treffergewichtung. Direkter Aufgabenstart und Notiznavigation. Browser-Fixtures ergänzt; CI ausstehend.
+
+## Next Generation 03
+Manifest, eigenes SVG-App-Icon und versionsgebundener Service Worker für statische NOVA-Daten. Erster Online-Aufruf erforderlich; lokale Lernfortschrittsdaten bleiben unverändert und werden nicht im Service-Worker-Cache gespeichert. Offline-Browser-Fixture ergänzt; plattformübergreifende Installationsprüfung offen.

@@ -33,3 +33,7 @@ Keine Veröffentlichung über GitHub Pages eingerichtet.
 ## Stand 0.12
 
 Vier neue Lernmodule mit insgesamt 20 Aufgaben; bestehende Module bleiben erhalten. Die Live-Übersicht berechnet den Fortschritt aus den tatsächlich geladenen Daten statt aus dem historischen Bericht. Exakte Textwiederholungen werden bei der konservativen Wortzählung abgezogen. `node scripts/audit.cjs` prüft den Datenbestand; `node scripts/audit.cjs --require-targets` meldet ein Fehlerergebnis, solange die Zwischenziele nicht erreicht sind. Fachprüfung, vollständiger Ausbau und FSRS bleiben offen.
+
+## Web- und Offline-Nutzung
+
+Die auf GitHub Pages veröffentlichte modulare Website enthält ein Web-App-Manifest und einen Service Worker. Nach einem erfolgreichen vollständigen Online-Aufruf kann der Browser die statischen Lerninhalte auch offline laden. Installation als App hängt vom Browser und Betriebssystem ab. Persönliche Lernfortschritte bleiben lokal; weiterhin regelmäßig die Backup-Funktion nutzen. Die einzelne `NOVA.html` benötigt keinen Service Worker.
