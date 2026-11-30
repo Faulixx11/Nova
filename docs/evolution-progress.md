@@ -107,3 +107,6 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ## Next Generation 04 – integriert
 25 zusätzliche redaktionelle Module, 75 Aufgaben und 25 Selbstchecks; auf parallel veröffentlichten Evolution-14-Stand integriert. Keine fachliche Freigabe. CI und Metrik ausstehend.
+
+## Evolution-Batch 15
+22 Module in Politik, Verfassungs-, Verwaltungs-, Zivil- und Strafrecht sowie Menschenrechten. 66 Aufgaben und 22 Selbstchecks; amtliche Gesetzestexte als Primärquellen konsultiert. Redaktionelle Entwürfe, keine unabhängige fachliche Freigabe. Mit dem aktuellen Qualitätsdashboard integriert.
