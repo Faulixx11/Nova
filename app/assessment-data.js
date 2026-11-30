@@ -3836,6 +3836,1076 @@ const NOVA_ASSESSMENTS=[
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "case-fr-station",
+    "subject": 1,
+    "kind": "case",
+    "version": 1,
+    "title": "Am französischen Bahnhof",
+    "context": "Eine Reisende liest: « Le train part à neuf heures. Le billet coûte douze euros. La gare est près de la mairie. » Sie möchte Abfahrtszeit, Preis und Weg verstehen.",
+    "evidence": [
+      "Le train part à neuf heures.",
+      "Le billet coûte douze euros.",
+      "La gare est près de la mairie."
+    ],
+    "objectives": [
+      "Zeit- und Preisangaben in einem kurzen französischen Text erschließen."
+    ],
+    "questions": [
+      {
+        "id": "case-fr-station-1",
+        "type": "choice",
+        "prompt": "Wann fährt der Zug laut Aushang ab?",
+        "options": [
+          "Um 9 Uhr",
+          "Um 12 Uhr",
+          "Um 19 Uhr"
+        ],
+        "answers": [
+          "Um 9 Uhr"
+        ],
+        "feedback": "Neuf heures bezeichnet neun Uhr.",
+        "points": 1
+      },
+      {
+        "id": "case-fr-station-2",
+        "type": "choice",
+        "prompt": "Wie viel kostet laut Aushang das Ticket?",
+        "options": [
+          "9 Euro",
+          "12 Euro",
+          "20 Euro"
+        ],
+        "answers": [
+          "12 Euro"
+        ],
+        "feedback": "Douze bedeutet zwölf.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-fr-station",
+    "subject": 1,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Französisch: Artikel, Verben und Zeitangaben",
+    "objectives": [
+      "Bestimmte Artikel, Präsens und Verneinung unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-fr-station-1",
+        "type": "choice",
+        "prompt": "Welcher bestimmte Artikel gehört zu « gare »?",
+        "options": [
+          "le",
+          "la",
+          "les"
+        ],
+        "answers": [
+          "la"
+        ],
+        "feedback": "Gare ist feminin; im Singular steht la.",
+        "points": 1
+      },
+      {
+        "id": "test-fr-station-2",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt « Nous ___ à la gare » im Präsens von aller?",
+        "options": [
+          "vais",
+          "allez",
+          "allons"
+        ],
+        "answers": [
+          "allons"
+        ],
+        "feedback": "Aller ist unregelmäßig: nous allons.",
+        "points": 1
+      },
+      {
+        "id": "test-fr-station-3",
+        "type": "choice",
+        "prompt": "Welche Aussage verneint « Je comprends » im geschriebenen Standardfranzösisch?",
+        "options": [
+          "Je ne comprends pas.",
+          "Je pas comprends.",
+          "Je ne comprends."
+        ],
+        "answers": [
+          "Je ne comprends pas."
+        ],
+        "feedback": "Die vollständige Standardverneinung umschließt das konjugierte Verb: ne ... pas.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-en-library",
+    "subject": 2,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine Nachricht aus der englischen Bibliothek",
+    "context": "Eine Bibliothek verschickt folgende Nachricht: “We open at ten on Saturdays. You can borrow the book for two weeks. Please return it by 14 June.” Ein Leser plant den Besuch.",
+    "evidence": [
+      "We open at ten on Saturdays.",
+      "You can borrow the book for two weeks.",
+      "Please return it by 14 June."
+    ],
+    "objectives": [
+      "Öffnungszeiten, Leihdauer und Frist aus einer Mitteilung ableiten."
+    ],
+    "questions": [
+      {
+        "id": "case-en-library-1",
+        "type": "choice",
+        "prompt": "An welchem Wochentag gilt die genannte Öffnungszeit?",
+        "options": [
+          "Sunday",
+          "Saturday",
+          "Monday"
+        ],
+        "answers": [
+          "Saturday"
+        ],
+        "feedback": "On Saturdays bezeichnet den Samstag als wiederkehrenden Termin.",
+        "points": 1
+      },
+      {
+        "id": "case-en-library-2",
+        "type": "choice",
+        "prompt": "Welche Handlung verlangt die Bibliothek spätestens am 14. Juni?",
+        "options": [
+          "Das Buch bestellen",
+          "Das Buch kaufen",
+          "Das Buch zurückgeben"
+        ],
+        "answers": [
+          "Das Buch zurückgeben"
+        ],
+        "feedback": "Return bedeutet hier zurückgeben.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-en-library",
+    "subject": 2,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Englisch: Zeitbezug und Modalverben",
+    "objectives": [
+      "Simple present, past simple und Modalverben in kurzen Aussagen erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-en-library-1",
+        "type": "choice",
+        "prompt": "Welche Form passt in “She ___ to school every Monday”?",
+        "options": [
+          "walk",
+          "walks",
+          "walking"
+        ],
+        "answers": [
+          "walks"
+        ],
+        "feedback": "In der dritten Person Singular des simple present erhält das Vollverb meist -s.",
+        "points": 1
+      },
+      {
+        "id": "test-en-library-2",
+        "type": "choice",
+        "prompt": "Welcher Satz bezeichnet eindeutig einen abgeschlossenen Besuch gestern?",
+        "options": [
+          "I visit the museum every week.",
+          "I will visit the museum.",
+          "I visited the museum yesterday."
+        ],
+        "answers": [
+          "I visited the museum yesterday."
+        ],
+        "feedback": "Visited und yesterday markieren hier die abgeschlossene Vergangenheit.",
+        "points": 1
+      },
+      {
+        "id": "test-en-library-3",
+        "type": "choice",
+        "prompt": "Welche Form folgt im Satz “You must ___ your ticket” auf must?",
+        "options": [
+          "show",
+          "shows",
+          "showed"
+        ],
+        "answers": [
+          "show"
+        ],
+        "feedback": "Nach must steht die Grundform ohne to.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-es-market",
+    "subject": 3,
+    "kind": "case",
+    "version": 1,
+    "title": "Spanische Nachricht vom Wochenmarkt",
+    "context": "Auf einem fiktiven Markt liest ein Besucher: « El mercado abre a las ocho. Las manzanas cuestan dos euros por kilo. La panadería está al lado del mercado. »",
+    "evidence": [
+      "El mercado abre a las ocho.",
+      "Las manzanas cuestan dos euros por kilo.",
+      "La panadería está al lado del mercado."
+    ],
+    "objectives": [
+      "Uhrzeit und räumliche Beziehungen aus spanischen Sätzen entnehmen."
+    ],
+    "questions": [
+      {
+        "id": "case-es-market-1",
+        "type": "choice",
+        "prompt": "Wann öffnet der Markt nach der Nachricht?",
+        "options": [
+          "Um 8 Uhr",
+          "Um 2 Uhr",
+          "Um 10 Uhr"
+        ],
+        "answers": [
+          "Um 8 Uhr"
+        ],
+        "feedback": "A las ocho bedeutet um acht Uhr.",
+        "points": 1
+      },
+      {
+        "id": "case-es-market-2",
+        "type": "choice",
+        "prompt": "Wo liegt die Bäckerei?",
+        "options": [
+          "Gegenüber dem Rathaus",
+          "Neben dem Markt",
+          "Im Marktzentrum"
+        ],
+        "answers": [
+          "Neben dem Markt"
+        ],
+        "feedback": "Al lado de bedeutet neben.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-es-market",
+    "subject": 3,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Spanisch: Kongruenz und Präsens",
+    "objectives": [
+      "Artikel, Adjektivkongruenz und häufige Präsensformen anwenden."
+    ],
+    "questions": [
+      {
+        "id": "test-es-market-1",
+        "type": "choice",
+        "prompt": "Welche Wortgruppe bedeutet « die roten Äpfel »?",
+        "options": [
+          "el manzana roja",
+          "las manzanas rojas",
+          "los manzanas rojos"
+        ],
+        "answers": [
+          "las manzanas rojas"
+        ],
+        "feedback": "Manzanas ist feminin und plural; Artikel und Adjektiv stimmen überein.",
+        "points": 1
+      },
+      {
+        "id": "test-es-market-2",
+        "type": "choice",
+        "prompt": "Welche Form von vivir ergänzt « Yo ___ en Madrid »?",
+        "options": [
+          "vives",
+          "vivimos",
+          "vivo"
+        ],
+        "answers": [
+          "vivo"
+        ],
+        "feedback": "Die erste Person Singular lautet vivo.",
+        "points": 1
+      },
+      {
+        "id": "test-es-market-3",
+        "type": "choice",
+        "prompt": "Welches Verb ergänzt « La estación ___ cerca »?",
+        "options": [
+          "está",
+          "son",
+          "eres"
+        ],
+        "answers": [
+          "está"
+        ],
+        "feedback": "Estar wird für die Lage eines Ortes verwendet.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-it-museum",
+    "subject": 4,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine italienische Museumsinformation",
+    "context": "Eine Besucherin liest: « Il museo è chiuso il lunedì. Il biglietto costa cinque euro. La visita guidata inizia alle undici. » Sie plant den Besuch an einem anderen Tag.",
+    "evidence": [
+      "Il museo è chiuso il lunedì.",
+      "Il biglietto costa cinque euro.",
+      "La visita guidata inizia alle undici."
+    ],
+    "objectives": [
+      "Öffnungszeiten und Besuchsbedingungen auf Italienisch verstehen."
+    ],
+    "questions": [
+      {
+        "id": "case-it-museum-1",
+        "type": "choice",
+        "prompt": "An welchem Tag ist das Museum geschlossen?",
+        "options": [
+          "Montag",
+          "Freitag",
+          "Sonntag"
+        ],
+        "answers": [
+          "Montag"
+        ],
+        "feedback": "Il lunedì bezeichnet den Montag.",
+        "points": 1
+      },
+      {
+        "id": "case-it-museum-2",
+        "type": "choice",
+        "prompt": "Wann beginnt die Führung?",
+        "options": [
+          "Um 5 Uhr",
+          "Um 11 Uhr",
+          "Um 12 Uhr"
+        ],
+        "answers": [
+          "Um 11 Uhr"
+        ],
+        "feedback": "Alle undici bedeutet um elf Uhr.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-it-museum",
+    "subject": 4,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Italienisch: Artikel und Präsens",
+    "objectives": [
+      "Einfache Artikelwahl, essere und avere unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-it-museum-1",
+        "type": "choice",
+        "prompt": "Welcher bestimmte Artikel ergänzt « ___ libro »?",
+        "options": [
+          "la",
+          "le",
+          "il"
+        ],
+        "answers": [
+          "il"
+        ],
+        "feedback": "Libro ist maskulin; vor l steht hier il.",
+        "points": 1
+      },
+      {
+        "id": "test-it-museum-2",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt « Noi ___ studenti » von essere?",
+        "options": [
+          "siamo",
+          "sono",
+          "siete"
+        ],
+        "answers": [
+          "siamo"
+        ],
+        "feedback": "Noi siamo ist die erste Person Plural.",
+        "points": 1
+      },
+      {
+        "id": "test-it-museum-3",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt « Io ___ un biglietto » von avere?",
+        "options": [
+          "hai",
+          "ho",
+          "ha"
+        ],
+        "answers": [
+          "ho"
+        ],
+        "feedback": "Io ho bedeutet ich habe.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-de-edit",
+    "subject": 5,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine sachliche Textredaktion",
+    "context": "Eine Redaktion erhält den Entwurf: « Weil die Bibliothek renoviert wird, bleibt sie bis Freitag geschlossen. Die Rückgabe ist am Samstag wieder möglich. » Die Redaktion muss Satzstruktur und Inhalt prüfen.",
+    "evidence": [
+      "Kausalsatz mit weil",
+      "Hauptsatz mit bleibt",
+      "Rückgabe ab Samstag"
+    ],
+    "objectives": [
+      "Nebensatzstruktur und textgestützte Schlussfolgerungen erkennen."
+    ],
+    "questions": [
+      {
+        "id": "case-de-edit-1",
+        "type": "choice",
+        "prompt": "Welche Aussage nennt den Grund der Schließung?",
+        "options": [
+          "Die Bibliothek wird renoviert.",
+          "Freitag ist ein Feiertag.",
+          "Es fehlen Bücher."
+        ],
+        "answers": [
+          "Die Bibliothek wird renoviert."
+        ],
+        "feedback": "Weil leitet die im Text genannte Begründung ein.",
+        "points": 1
+      },
+      {
+        "id": "case-de-edit-2",
+        "type": "choice",
+        "prompt": "Welcher Satz gibt die Information zur Rückgabe korrekt wieder?",
+        "options": [
+          "Rückgabe ist bis Freitag möglich.",
+          "Rückgabe ist am Samstag wieder möglich.",
+          "Rückgabe ist dauerhaft unmöglich."
+        ],
+        "answers": [
+          "Rückgabe ist am Samstag wieder möglich."
+        ],
+        "feedback": "Der zweite Satz nennt Samstag als Zeitpunkt der Wiederaufnahme.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-de-edit",
+    "subject": 5,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Deutsch: Syntax und Textlogik",
+    "objectives": [
+      "Subjekt, Nebensatzstellung und argumentative Verknüpfungen erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-de-edit-1",
+        "type": "choice",
+        "prompt": "Was ist das Subjekt in « Den Bericht liest die Schülerin »?",
+        "options": [
+          "Den Bericht",
+          "liest",
+          "die Schülerin"
+        ],
+        "answers": [
+          "die Schülerin"
+        ],
+        "feedback": "Die Schülerin steht im Nominativ und stimmt mit dem Prädikat überein.",
+        "points": 1
+      },
+      {
+        "id": "test-de-edit-2",
+        "type": "choice",
+        "prompt": "Welche Variante hat im Standarddeutschen korrekte Verbendstellung?",
+        "options": [
+          "obwohl es regnet",
+          "obwohl regnet es",
+          "obwohl es regnen"
+        ],
+        "answers": [
+          "obwohl es regnet"
+        ],
+        "feedback": "Die unterordnende Konjunktion obwohl leitet einen Nebensatz mit finitem Verb am Ende ein.",
+        "points": 1
+      },
+      {
+        "id": "test-de-edit-3",
+        "type": "choice",
+        "prompt": "Welches Bindewort drückt einen Gegensatz aus?",
+        "options": [
+          "deshalb",
+          "jedoch",
+          "zudem"
+        ],
+        "answers": [
+          "jedoch"
+        ],
+        "feedback": "Jedoch kennzeichnet eine Gegenüberstellung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-la-garden",
+    "subject": 6,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine lateinische Miniatur",
+    "context": "Ein kurzer selbst verfasster Übungstext lautet: « Puella in horto librum legit. Amicus puellae ad hortum venit. Puella librum amico dat. » Die Namen der Figuren bleiben offen.",
+    "evidence": [
+      "Puella in horto librum legit.",
+      "Amicus puellae ad hortum venit.",
+      "Puella librum amico dat."
+    ],
+    "objectives": [
+      "Kasusfunktionen und einfache Handlungsfolge aus dem Text erschließen."
+    ],
+    "questions": [
+      {
+        "id": "case-la-garden-1",
+        "type": "choice",
+        "prompt": "Was liest das Mädchen im ersten Satz?",
+        "options": [
+          "Einen Brief",
+          "Ein Buch",
+          "Eine Inschrift"
+        ],
+        "answers": [
+          "Ein Buch"
+        ],
+        "feedback": "Librum ist Akkusativ Singular von liber, Buch.",
+        "points": 1
+      },
+      {
+        "id": "case-la-garden-2",
+        "type": "choice",
+        "prompt": "Wem gibt das Mädchen im dritten Satz das Buch?",
+        "options": [
+          "Dem Freund",
+          "Dem Gärtner",
+          "Der Lehrerin"
+        ],
+        "answers": [
+          "Dem Freund"
+        ],
+        "feedback": "Amico ist hier Dativ Singular und bezeichnet den Empfänger.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-la-garden",
+    "subject": 6,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Latein: Kasus und Präsens",
+    "objectives": [
+      "Nominativ, Akkusativ und Verbkongruenz in Grundformen unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-la-garden-1",
+        "type": "choice",
+        "prompt": "Welche Form von puella ist Nominativ Singular?",
+        "options": [
+          "puellam",
+          "puellarum",
+          "puella"
+        ],
+        "answers": [
+          "puella"
+        ],
+        "feedback": "Puella ist die Nominativform der a-Deklination im Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-la-garden-2",
+        "type": "choice",
+        "prompt": "Welche Form von servus ist Akkusativ Singular?",
+        "options": [
+          "servum",
+          "servi",
+          "servus"
+        ],
+        "answers": [
+          "servum"
+        ],
+        "feedback": "Die Endung -um ist hier Akkusativ Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-la-garden-3",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt « Nos libros ___ » von legere?",
+        "options": [
+          "legit",
+          "legimus",
+          "legunt"
+        ],
+        "answers": [
+          "legimus"
+        ],
+        "feedback": "Nos verlangt die erste Person Plural: legimus.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-zh-cafe",
+    "subject": 7,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine Mandarin-Nachricht im Café",
+    "context": "Ein fiktiver Dialog am Empfang lautet: « 你好！我叫李明。我要一杯茶。谢谢！ » Eine Person stellt sich vor und bestellt ein Getränk. Die Aufgabe nutzt vereinfachte Schriftzeichen.",
+    "evidence": [
+      "你好 (nǐ hǎo)",
+      "我叫李明 (wǒ jiào Lǐ Míng)",
+      "我要一杯茶 (wǒ yào yì bēi chá)"
+    ],
+    "objectives": [
+      "Einfache Begrüßung und Getränkebestellung verstehen."
+    ],
+    "questions": [
+      {
+        "id": "case-zh-cafe-1",
+        "type": "choice",
+        "prompt": "Welches Getränk wird bestellt?",
+        "options": [
+          "Kaffee",
+          "Tee",
+          "Milch"
+        ],
+        "answers": [
+          "Tee"
+        ],
+        "feedback": "茶 (chá) bedeutet Tee.",
+        "points": 1
+      },
+      {
+        "id": "case-zh-cafe-2",
+        "type": "choice",
+        "prompt": "Welche Bedeutung hat « 我叫李明 »?",
+        "options": [
+          "Ich heiße Li Ming.",
+          "Ich komme aus Berlin.",
+          "Ich möchte bezahlen."
+        ],
+        "answers": [
+          "Ich heiße Li Ming."
+        ],
+        "feedback": "我叫 + Name ist eine häufige Form der Selbstvorstellung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-zh-cafe",
+    "subject": 7,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Mandarin: Pronomen, Zahlen und Fragepartikel",
+    "objectives": [
+      "Grundzeichen und die Funktion der Fragepartikel 吗 erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-zh-cafe-1",
+        "type": "choice",
+        "prompt": "Welches Zeichen bezeichnet in « 我是学生 » die erste Person?",
+        "options": [
+          "是",
+          "我",
+          "学生"
+        ],
+        "answers": [
+          "我"
+        ],
+        "feedback": "我 (wǒ) bedeutet ich.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-cafe-2",
+        "type": "choice",
+        "prompt": "Welches Zeichen steht für die Zahl drei?",
+        "options": [
+          "二",
+          "五",
+          "三"
+        ],
+        "answers": [
+          "三"
+        ],
+        "feedback": "三 (sān) bedeutet drei.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-cafe-3",
+        "type": "choice",
+        "prompt": "Welche Funktion hat 吗 am Ende eines Aussagesatzes?",
+        "options": [
+          "Es kann eine Ja-Nein-Frage bilden.",
+          "Es bezeichnet immer die Vergangenheit.",
+          "Es macht aus jedem Nomen einen Plural."
+        ],
+        "answers": [
+          "Es kann eine Ja-Nein-Frage bilden."
+        ],
+        "feedback": "吗 (ma) markiert typischerweise eine Ja-Nein-Frage.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ja-classroom",
+    "subject": 8,
+    "kind": "case",
+    "version": 1,
+    "title": "Japanische Vorstellung im Kurs",
+    "context": "Eine kurze fiktive Vorstellung lautet: « はじめまして。わたしはアンナです。ドイツからきました。よろしくおねがいします。 » Die Teilnehmerin begegnet ihrer neuen Lerngruppe.",
+    "evidence": [
+      "わたしはアンナです。",
+      "ドイツからきました。",
+      "よろしくおねがいします。"
+    ],
+    "objectives": [
+      "Selbstvorstellung und Herkunft in einem japanischen Kurztext verstehen."
+    ],
+    "questions": [
+      {
+        "id": "case-ja-classroom-1",
+        "type": "choice",
+        "prompt": "Wie heißt die Sprecherin?",
+        "options": [
+          "Yuki",
+          "Anna",
+          "Mika"
+        ],
+        "answers": [
+          "Anna"
+        ],
+        "feedback": "アンナ ist die Katakana-Schreibweise von Anna.",
+        "points": 1
+      },
+      {
+        "id": "case-ja-classroom-2",
+        "type": "choice",
+        "prompt": "Aus welchem Land kommt sie?",
+        "options": [
+          "Deutschland",
+          "Japan",
+          "Kanada"
+        ],
+        "answers": [
+          "Deutschland"
+        ],
+        "feedback": "ドイツ bedeutet Deutschland; から markiert hier die Herkunft.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ja-classroom",
+    "subject": 8,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Japanisch: Partikeln und Höflichkeitsformen",
+    "objectives": [
+      "Thematische Partikel, Zielmarkierung und einfache Höflichkeitsform erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-ja-classroom-1",
+        "type": "choice",
+        "prompt": "Welche Partikel markiert in « わたしは学生です » das Thema?",
+        "options": [
+          "を",
+          "は",
+          "で"
+        ],
+        "answers": [
+          "は"
+        ],
+        "feedback": "は wird als Themenpartikel wa ausgesprochen.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-2",
+        "type": "choice",
+        "prompt": "Welche Partikel markiert in « 学校へ行きます » die Richtung?",
+        "options": [
+          "へ",
+          "が",
+          "の"
+        ],
+        "answers": [
+          "へ"
+        ],
+        "feedback": "へ wird als Partikel e ausgesprochen und kann die Bewegungsrichtung markieren.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-3",
+        "type": "choice",
+        "prompt": "Welche Form passt als höfliche Nichtvergangenheitsform von 食べる?",
+        "options": [
+          "食べた",
+          "食べない",
+          "食べます"
+        ],
+        "answers": [
+          "食べます"
+        ],
+        "feedback": "食べます ist die höfliche bejahende Nichtvergangenheitsform.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ar-greeting",
+    "subject": 9,
+    "kind": "case",
+    "version": 1,
+    "title": "Arabischer Empfangsdialog",
+    "context": "Ein kurzer fiktiver Dialog im modernen Standardarabisch: « مرحبًا، اسمي نور. أنا من ألمانيا. شكرًا. » Eine Person begrüßt die Gesprächspartner und nennt Name und Herkunft.",
+    "evidence": [
+      "مرحبًا (marḥaban)",
+      "اسمي نور (ismī Nūr)",
+      "أنا من ألمانيا (anā min Almāniyā)"
+    ],
+    "objectives": [
+      "Name und Herkunft aus einer einfachen arabischen Vorstellung erkennen."
+    ],
+    "questions": [
+      {
+        "id": "case-ar-greeting-1",
+        "type": "choice",
+        "prompt": "Welchen Namen nennt die Person?",
+        "options": [
+          "Nūr",
+          "Salmā",
+          "ʿUmar"
+        ],
+        "answers": [
+          "Nūr"
+        ],
+        "feedback": "اسمي نور bedeutet mein Name ist Nūr.",
+        "points": 1
+      },
+      {
+        "id": "case-ar-greeting-2",
+        "type": "choice",
+        "prompt": "Aus welchem Land kommt die Person laut Dialog?",
+        "options": [
+          "Ägypten",
+          "Deutschland",
+          "Jordanien"
+        ],
+        "answers": [
+          "Deutschland"
+        ],
+        "feedback": "ألمانيا bezeichnet Deutschland.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ar-greeting",
+    "subject": 9,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Arabisch: Grundwortschatz und Präpositionen",
+    "objectives": [
+      "Einfache Personalpronomen, Fragewort und Herkunftspräposition erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-ar-greeting-1",
+        "type": "choice",
+        "prompt": "Welches Wort bedeutet « ich » im Standardarabischen?",
+        "options": [
+          "هو",
+          "أنا",
+          "نحن"
+        ],
+        "answers": [
+          "أنا"
+        ],
+        "feedback": "أنا (anā) ist das Personalpronomen der ersten Person Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-greeting-2",
+        "type": "choice",
+        "prompt": "Welches Fragewort bedeutet « wo »?",
+        "options": [
+          "متى",
+          "كيف",
+          "أين"
+        ],
+        "answers": [
+          "أين"
+        ],
+        "feedback": "أين (ayna) fragt nach dem Ort.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-greeting-3",
+        "type": "choice",
+        "prompt": "Welche Präposition bezeichnet in « من ألمانيا » die Herkunft?",
+        "options": [
+          "من",
+          "في",
+          "إلى"
+        ],
+        "answers": [
+          "من"
+        ],
+        "feedback": "من (min) bedeutet hier aus bzw. von.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ru-travel",
+    "subject": 10,
+    "kind": "case",
+    "version": 1,
+    "title": "Russische Fahrgastinformation",
+    "context": "Eine fiktive Mitteilung lautet: « Поезд отправляется в восемь часов. Билет стоит десять евро. Вокзал находится рядом с парком. » Ein Fahrgast möchte Zeit, Preis und Ort verstehen.",
+    "evidence": [
+      "Поезд отправляется в восемь часов.",
+      "Билет стоит десять евро.",
+      "Вокзал находится рядом с парком."
+    ],
+    "objectives": [
+      "Zahlen und Ortsangaben aus einem russischen Kurztext erschließen."
+    ],
+    "questions": [
+      {
+        "id": "case-ru-travel-1",
+        "type": "choice",
+        "prompt": "Wann fährt der Zug laut Mitteilung ab?",
+        "options": [
+          "Um zehn Uhr",
+          "Um acht Uhr",
+          "Um sechs Uhr"
+        ],
+        "answers": [
+          "Um acht Uhr"
+        ],
+        "feedback": "В восемь часов bedeutet um acht Uhr.",
+        "points": 1
+      },
+      {
+        "id": "case-ru-travel-2",
+        "type": "choice",
+        "prompt": "Wo liegt der Bahnhof laut Mitteilung?",
+        "options": [
+          "Neben dem Park",
+          "Neben der Schule",
+          "Am Flughafen"
+        ],
+        "answers": [
+          "Neben dem Park"
+        ],
+        "feedback": "Рядом с парком bedeutet neben dem Park.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ru-travel",
+    "subject": 10,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Russisch: Pronomen, Präsens und Grundwortschatz",
+    "objectives": [
+      "Häufige Formen der ersten Person, Verbkongruenz und Ortsfrage erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-ru-travel-1",
+        "type": "choice",
+        "prompt": "Welches russische Pronomen bedeutet « wir »?",
+        "options": [
+          "я",
+          "ты",
+          "мы"
+        ],
+        "answers": [
+          "мы"
+        ],
+        "feedback": "Мы ist die erste Person Plural.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-travel-2",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt « Я ___ книгу » von читать?",
+        "options": [
+          "читаю",
+          "читает",
+          "читают"
+        ],
+        "answers": [
+          "читаю"
+        ],
+        "feedback": "Я читаю bedeutet ich lese.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-travel-3",
+        "type": "choice",
+        "prompt": "Welches Fragewort fragt nach dem Ort, an dem etwas ist?",
+        "options": [
+          "когда",
+          "где",
+          "почему"
+        ],
+        "answers": [
+          "где"
+        ],
+        "feedback": "Где bedeutet wo; когда bedeutet wann, почему warum.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
   }
 ];
 if(typeof module!=='undefined')module.exports=NOVA_ASSESSMENTS;

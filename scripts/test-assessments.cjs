@@ -3,8 +3,8 @@ const assert=require('node:assert/strict'),A=require('../app/assessments.js'),en
 const {catalog}=readAtlas();
 const errors=A.validate(entries,catalog);assert.deepEqual(errors,[]);
 const counts=A.counts(entries,catalog);assert.ok(counts.caseStudies>=38);assert.ok(counts.standaloneKnowledgeTests>=38);
-assert.equal(new Set(entries.map(a=>a.subject)).size,38);
-assert.equal(counts.assessmentQuestions,190);
+assert.equal(new Set(entries.map(a=>a.subject)).size,48);
+assert.equal(counts.assessmentQuestions,240);
 for(const a of entries){
  const all=a.questions.map(q=>q.answers[0]),r=A.result(a,all);
  assert.equal(r.score,a.questions.length);assert.equal(r.skipped,0);
@@ -14,6 +14,7 @@ for(const a of entries){
  assert.ok(E.validBackup(next));assert.deepEqual(next.attempts,s.attempts);assert.deepEqual(next.reviews,s.reviews);
  assert.equal(A.record(next,a,all).assessmentResults[a.id].attempts,2);
 }
+for(const id of [1,2,3,4,5,6,7,8,9,10]){assert.equal(entries.filter(a=>a.subject===id&&a.kind==='case').length,1);assert.equal(entries.filter(a=>a.subject===id&&a.kind==='knowledge').length,1);}
 assert.equal(A.grade({type:'number',answers:['1.75']},'1,75'),1);assert.equal(A.grade({type:'number',answers:['1.75']},'1,750x'),null);
 assert.equal(A.grade({type:'number',answers:['1.75']},'0'),0);
 assert.throws(()=>A.counts([entries[0],entries[0]],catalog));
