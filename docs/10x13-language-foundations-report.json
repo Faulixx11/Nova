@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "base": "d9a81117bcad717cda7eb1264f1b994c466d0a18",
+  "batch": "10x13-language-foundations",
+  "authored": {
+    "nodes": 8,
+    "mainTopics": 8,
+    "tasks": 32,
+    "studySections": 32,
+    "selfChecks": 8,
+    "flashcards": 48,
+    "vocabulary": 32,
+    "sectionWords": 1366
+  },
+  "independentReview": false,
+  "status": "draft",
+  "notes": "Eight original grammar lessons in four previously underrepresented languages, 32 distinct lexical entries with vocabulary metadata. References located; native-speaker and full editorial review pending. Original target baseline unchanged."
+}
