@@ -139,5 +139,10 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 ## NOVA 2X – Inhaltspaket 05 (integriert)
 17 weitere Wissensgebiete, 55 Lernknoten und Hauptthemen, 165 gespeicherte Aufgaben, 220 Lernabschnitte und 55 Selbstchecks. 17 Fächer mit parallel entwickelten Fächern zusammengeführt; 13 inhaltlich überschneidende Module nicht erneut angelegt. Alle 39 parallel veröffentlichten Fächer und ihre Inhalte bleiben erhalten. Kombinierter Katalog umfasst 222 belegte Wissensgebiete. Browser-Test für Fach 222 ergänzt. Umfangsziele sind keine fachliche Freigabe; neue Module bleiben Entwürfe. CI erforderlich.
 
-## NOVA 2× – Tiefenausbau 06 (integriert)
-24 bereits vorhandene kurze Kurse (Fächer 101–124) erhalten je eine zusätzliche fachlich spezialisierte Lektion. 24 Lernknoten und Hauptthemen, 96 Aufgaben aus vier Aufgabenfamilien je Knoten, 48 separate Selbstchecks und 96 Lernabschnitte mit fachbezogenen Voraussetzungen. Keine neuen Fächer angelegt; Priorität liegt auf Tiefe. Alle parallel veröffentlichten Daten unverändert erhalten. Redaktionelle Entwürfe; Einzelquellenprüfung offen.
+## NOVA 2X – Inhaltspaket 06: Vertiefung mit Quellen
+11 vertiefende Lernknoten und Hauptthemen in Numerischer Mathematik, Rechnernetzen, digitaler Barrierefreiheit, Softwaretest, Compilerbau und Webentwicklung. 44 Aufgaben, 44 Lernabschnitte, 22 zusätzliche Selbstchecks. Fachbezogene Voraussetzungen und konkrete konsultierte Referenzseiten dokumentiert; Originalbeispiele und Rückmeldungen. Alle Module bleiben Entwürfe, keine unabhängige fachliche Freigabe. CI erforderlich.
+
+Das Paket wurde nach der parallelen NOVA-10X-Foundation-Änderung integriert; aktuelle 10X-Ziele, Quellcode, Abenteuer und Design bleiben unverändert. Die 2X-Kennzahlen sind historische Vergleichsziele, keine neue Zielrevision.
+
+## NOVA – Tiefenausbau 06 (integriert)
+24 vorhandene kurze Kurse erhalten je eine weitere fachlich spezialisierte Lektion: 24 Knoten und Hauptthemen, 96 Aufgaben, 48 separate Selbstchecks und 96 Lernabschnitte. Die numerische Mathematik behandelt Simpsonquadratur statt der parallel veröffentlichten Trapezregel. Alle veröffentlichten Daten, Quellennachweise und die 10X-Zielrevision bleiben unverändert. Redaktionelle Entwürfe; Einzelquellenprüfung offen.

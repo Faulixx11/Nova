@@ -42,3 +42,7 @@ Die auf GitHub Pages veröffentlichte modulare Website enthält ein Web-App-Mani
 200 eigenständige Wissensgebiete, 4.500 Lernknoten, 14.400 exakt dublettenbereinigte Aufgaben, 3.800 Hauptthemen und 500.000 Lehrwörter. Der gemeinsame Browser-/CLI-Audit ist maßgeblich; die historischen Ausgangszahlen oben bleiben unverändert. Inhalte sind bis zur dokumentierten Fachfreigabe Lernentwürfe.
 
 Ergänzende 2×-Ziele auf derselben festen CI-Ausgangsbasis: 9.954 Lernabschnitte, 2.574 Selbstchecks und 40 Knoten mit interaktiven Modellen. Diese Ziele werden im gemeinsamen Audit und auf der Analyse-Seite berechnet.
+
+## NOVA 10X – fester Ausgangsbestand
+
+Siehe [10X-Baseline](docs/10x-baseline.json) und [Fortschritt](docs/10x-progress.md). 10×-Ziele gelten ab Commit `8af2caa0ad01c92746071344371228b0e88ea745`: 21.440 Lernknoten, 72.200 exakt dublettenbereinigte Aufgaben, 19.130 Hauptthemen, 2.549.370 Lehrwörter, 57.330 Lernabschnitte, 14.820 Selbstchecks und 400 Knoten mit interaktivem Modell. Alle 205 bestehenden Wissensgebiete sind zu vertiefen. Die früheren 2×-Angaben sind historische Ziele. Ergänzende Kategorien werden mit `node scripts/audit-10x.cjs` aus der unveränderlichen Git-Baseline ermittelt; dafür muss diese in der lokalen Historie vorliegen. Fünf neue freiwillige Learning Adventures stehen unter NOVA PLAY als redaktionelle Entwürfe bereit. Das 10×-Ziel ist noch nicht abgeschlossen.
