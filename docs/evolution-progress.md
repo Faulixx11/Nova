@@ -165,3 +165,7 @@ Für alle 13 Lektionen wurden thematisch passende Referenzseiten recherchiert un
 
 ## Depth 09 – reconciled with vocabulary expansion
 Ten distinct draft lessons, 50 exercises, 50 sections, 20 checks and 20 flashcards from PR #45 integrated with the 13 lessons and the separate vocabulary package already present in main. All ten reference URLs verified as relevant source pages; no independent factual review claimed. All baseline IDs retained. Full CI required.
+
+
+## Depth 12 and unified master audit
+Five distinct draft lessons in previously two-node domains; 25 exercises, 25 sections, five self-checks and ten cards. Five concrete reference links. The unified audit preserves all frozen targets, lists missing subject IDs and reports unmeasured metrics explicitly. See docs/masterprompt-status.md. Independent review remains open.

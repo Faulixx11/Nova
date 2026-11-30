@@ -1,6 +1,6 @@
 {
   "batch": "10x-cross11",
-  "baseCommit": "21e7c56a94c7980ecfe16c4550a6ef009865ed5b",
+  "baseCommit": "e7d400b5078d304fabbf458e5bae0b959bdf1e46",
   "nodes": 4,
   "tasks": 16,
   "studySections": 20,
@@ -8,5 +8,5 @@
   "flashcards": 8,
   "sourceStatus": "unreviewed",
   "status": "pending_ci",
-  "notes": "Replayed against newest main snapshot after passing CI on a4f0a39; includes the corrected mobile flashcard test. New combined tree requires CI."
+  "notes": "Replayed on latest main. Replaced keyboard-focus lesson with independent reversible-action lesson because main now covers keyboard focus. Source references remain unreviewed. Preserves prior browser test fix and invokes replay directly in CI."
 }

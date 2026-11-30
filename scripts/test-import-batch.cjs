@@ -29,6 +29,3 @@ try{
  assert.deepEqual(JSON.parse(decode(f)+decode(next)),p.data);
 }catch(e){throw e}finally{fs.rmSync(dir,{recursive:true,force:true})}
 console.log('Editorial import fixtures passed');
-
-// Validate the authored cross-disciplinary batch in CI.
-require('./test-cross11-replay.cjs');

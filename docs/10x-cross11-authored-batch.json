@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "10x-cross11",
-  "baseCommit": "21e7c56a94c7980ecfe16c4550a6ef009865ed5b",
+  "baseCommit": "e7d400b5078d304fabbf458e5bae0b959bdf1e46",
   "nodes": [
     {
       "id": "s116-10x-cross11-bipartite",
@@ -152,68 +152,68 @@
       ]
     },
     {
-      "id": "s120-10x-cross11-keyboard-focus",
+      "id": "s120-10x-cross11-reversible-actions",
       "subject": 120,
-      "topic": "s120-10x-cross11-keyboard-focus-t",
-      "title": "Tastaturbedienung und sichtbarer Fokus",
-      "goal": "Eine Benutzeroberfläche aus der Perspektive der Tastaturbedienung prüfen und typische Hindernisse erklären.",
-      "explanation": "Die Bedienung mit einer Tastatur erfordert nicht nur sichtbare Bedienelemente, sondern erreichbare und auslösbare Funktionen. Der Fokus kennzeichnet, welches Element als Nächstes auf eine Tastatureingabe reagiert. Native HTML-Schaltflächen und Links bringen passende Tastatureigenschaften bereits mit. Eine bloß wie ein Button aussehende Fläche besitzt diese Eigenschaften nicht automatisch.",
-      "example": "Auf einer Lernseite folgt auf die Aufgabenstellung ein Eingabefeld und dann die Schaltfläche Prüfen. Mit Tab gelangt der Fokus in das Feld und danach auf Prüfen; Enter oder Leertaste aktiviert den fokussierten nativen Button. Ein erkennbarer Fokusring zeigt auch dann die Position, wenn keine Maus bewegt wird.",
-      "trap": "Ein Entwickler entfernt alle Fokusmarkierungen, damit der Bildschirm ruhiger aussieht. Tastaturnutzer verlieren dadurch ihre Orientierung. Auch eine Schaltfläche, die nur bei einem Mausklick reagiert, kann trotz optisch verständlicher Gestaltung eine Barriere erzeugen. Automatische Prüfwerkzeuge allein erfassen nicht alle Probleme in interaktiven Abläufen.",
-      "method": "Lege die Maus beiseite. Gehe mit Tab durch die Oberfläche, beobachte die Reihenfolge und achte darauf, ob der Fokus immer erkennbar ist. Löse jede zentrale Funktion mit ihrer vorgesehenen Tastaturaktion aus. Prüfe auch das Rückwärtsnavigieren und ob ein geöffnetes Dialogfenster wieder verlassen werden kann. Notiere konkrete Schritte und erwartetes Verhalten.",
-      "deepening": "Die WCAG behandeln Tastaturzugang, Fokusreihenfolge und sichtbaren Fokus als verschiedene Anforderungen. Ein erreichbares Element kann trotzdem eine unlogische Reihenfolge haben oder keinen erkennbaren Fokus anzeigen. Eine gute Prüfung betrachtet daher den ganzen Arbeitsablauf und nicht bloß eine Liste einzelner HTML-Elemente.",
+      "topic": "s120-10x-cross11-reversible-actions-t",
+      "title": "Reversible Aktionen und Fehlertoleranz",
+      "goal": "Reversible, kompensierbare und irreversible Benutzeraktionen unterscheiden und eine verlässliche Rückgängig-Funktion beurteilen.",
+      "explanation": "Bei einer digitalen Handlung können Ausführungsfehler auftreten, selbst wenn die Person ihr Ziel richtig verstanden hat. Sie kann versehentlich einen falschen Eintrag auswählen oder eine Änderung zu früh bestätigen. Reversible Aktionen ermöglichen es, einen vorherigen Zustand wiederherzustellen. Damit sinken die Folgen eines Fehlers, ohne dass jede gewöhnliche Aktion einen zusätzlichen Bestätigungsdialog benötigt.",
+      "example": "In einer Lernanwendung entfernt jemand versehentlich eine Karte aus einer persönlichen Sammlung. Ein kurzer Hinweis mit Rückgängig-Schaltfläche kann die Zuordnung wiederherstellen. Der Hinweis muss zugänglich sein und die Aktion muss wirklich die vorherigen Daten zurückbringen. Das ist etwas anderes als eine neue, leere Karte mit demselben Namen anzulegen.",
+      "trap": "Nicht jede Operation lässt sich vollständig rückgängig machen. Eine bereits übermittelte Nachricht kann beispielsweise beim Empfänger angekommen sein, selbst wenn sie aus der lokalen Ansicht verschwindet. Ein irreführender Rückgängig-Button wäre dann problematisch. Bei irreversiblen Aktionen sind verständliche Konsequenzen und angemessene Schutzmaßnahmen wichtiger als ein scheinbares Wiederherstellungsangebot.",
+      "method": "Beschreibe zuerst den Zustand vor und nach einer Aktion. Bestimme, welche Daten zur Wiederherstellung nötig sind. Entscheide, ob die Aktion vollständig reversibel ist oder lediglich lokal kompensiert werden kann. Teste anschließend den normalen Ablauf, das Rückgängigmachen und den Fall, dass sich die Daten zwischenzeitlich geändert haben.",
+      "deepening": "Ein Undo-Verlauf kann mehrere aufeinanderfolgende Änderungen speichern. Bei gemeinsam bearbeiteten Daten reicht es aber nicht immer, einen früheren Gesamtzustand zurückzuschreiben: Dadurch könnten die Änderungen anderer Personen verloren gehen. Eine gezielte Umkehroperation sollte deshalb möglichst nur die Auswirkungen der eigenen Aktion kompensieren.",
       "studySections": [
         {
           "title": "Prinzip",
           "kind": "understand",
-          "text": "Die Bedienung mit einer Tastatur erfordert nicht nur sichtbare Bedienelemente, sondern erreichbare und auslösbare Funktionen. Der Fokus kennzeichnet, welches Element als Nächstes auf eine Tastatureingabe reagiert. Native HTML-Schaltflächen und Links bringen passende Tastatureigenschaften bereits mit. Eine bloß wie ein Button aussehende Fläche besitzt diese Eigenschaften nicht automatisch."
+          "text": "Bei einer digitalen Handlung können Ausführungsfehler auftreten, selbst wenn die Person ihr Ziel richtig verstanden hat. Sie kann versehentlich einen falschen Eintrag auswählen oder eine Änderung zu früh bestätigen. Reversible Aktionen ermöglichen es, einen vorherigen Zustand wiederherzustellen. Damit sinken die Folgen eines Fehlers, ohne dass jede gewöhnliche Aktion einen zusätzlichen Bestätigungsdialog benötigt."
         },
         {
-          "title": "Beispiel",
+          "title": "Praxisbeispiel",
           "kind": "example",
-          "text": "Auf einer Lernseite folgt auf die Aufgabenstellung ein Eingabefeld und dann die Schaltfläche Prüfen. Mit Tab gelangt der Fokus in das Feld und danach auf Prüfen; Enter oder Leertaste aktiviert den fokussierten nativen Button. Ein erkennbarer Fokusring zeigt auch dann die Position, wenn keine Maus bewegt wird."
+          "text": "In einer Lernanwendung entfernt jemand versehentlich eine Karte aus einer persönlichen Sammlung. Ein kurzer Hinweis mit Rückgängig-Schaltfläche kann die Zuordnung wiederherstellen. Der Hinweis muss zugänglich sein und die Aktion muss wirklich die vorherigen Daten zurückbringen. Das ist etwas anderes als eine neue, leere Karte mit demselben Namen anzulegen."
         },
         {
-          "title": "Fehleranalyse",
+          "title": "Grenzen",
           "kind": "understand",
-          "text": "Ein Entwickler entfernt alle Fokusmarkierungen, damit der Bildschirm ruhiger aussieht. Tastaturnutzer verlieren dadurch ihre Orientierung. Auch eine Schaltfläche, die nur bei einem Mausklick reagiert, kann trotz optisch verständlicher Gestaltung eine Barriere erzeugen. Automatische Prüfwerkzeuge allein erfassen nicht alle Probleme in interaktiven Abläufen."
+          "text": "Nicht jede Operation lässt sich vollständig rückgängig machen. Eine bereits übermittelte Nachricht kann beispielsweise beim Empfänger angekommen sein, selbst wenn sie aus der lokalen Ansicht verschwindet. Ein irreführender Rückgängig-Button wäre dann problematisch. Bei irreversiblen Aktionen sind verständliche Konsequenzen und angemessene Schutzmaßnahmen wichtiger als ein scheinbares Wiederherstellungsangebot."
         },
         {
-          "title": "Methode",
+          "title": "Prüfmethode",
           "kind": "method",
-          "text": "Lege die Maus beiseite. Gehe mit Tab durch die Oberfläche, beobachte die Reihenfolge und achte darauf, ob der Fokus immer erkennbar ist. Löse jede zentrale Funktion mit ihrer vorgesehenen Tastaturaktion aus. Prüfe auch das Rückwärtsnavigieren und ob ein geöffnetes Dialogfenster wieder verlassen werden kann. Notiere konkrete Schritte und erwartetes Verhalten.",
+          "text": "Beschreibe zuerst den Zustand vor und nach einer Aktion. Bestimme, welche Daten zur Wiederherstellung nötig sind. Entscheide, ob die Aktion vollständig reversibel ist oder lediglich lokal kompensiert werden kann. Teste anschließend den normalen Ablauf, das Rückgängigmachen und den Fall, dass sich die Daten zwischenzeitlich geändert haben.",
           "check": [
-            "Warum ist ein sichtbarer Button noch kein Nachweis für Tastaturbedienbarkeit?",
-            "Er muss erreichbar sein und sich über eine passende Tastaturaktion auslösen lassen."
+            "Welche Information muss eine Rückgängig-Funktion kennen?",
+            "Den vorherigen Zustand oder ausreichend Daten für eine korrekte Umkehroperation."
           ]
         },
         {
           "title": "Vertiefung",
           "kind": "understand",
-          "text": "Die WCAG behandeln Tastaturzugang, Fokusreihenfolge und sichtbaren Fokus als verschiedene Anforderungen. Ein erreichbares Element kann trotzdem eine unlogische Reihenfolge haben oder keinen erkennbaren Fokus anzeigen. Eine gute Prüfung betrachtet daher den ganzen Arbeitsablauf und nicht bloß eine Liste einzelner HTML-Elemente.",
+          "text": "Ein Undo-Verlauf kann mehrere aufeinanderfolgende Änderungen speichern. Bei gemeinsam bearbeiteten Daten reicht es aber nicht immer, einen früheren Gesamtzustand zurückzuschreiben: Dadurch könnten die Änderungen anderer Personen verloren gehen. Eine gezielte Umkehroperation sollte deshalb möglichst nur die Auswirkungen der eigenen Aktion kompensieren.",
           "check": [
-            "Was unterscheidet Fokus und Auswahl?",
-            "Der Fokus bezeichnet das aktuelle Eingabeziel; Auswahl ist ein Zustand, der davon unabhängig sein kann."
+            "Warum kann ein vollständiger alter Zustand bei gemeinsamen Daten problematisch sein?",
+            "Er kann zwischenzeitliche Änderungen anderer Personen überschreiben."
           ]
         }
       ],
       "flashcards": [
         {
-          "id": "s120-10x-cross11-keyboard-focus-card1",
-          "front": "Was kennzeichnet der Tastaturfokus?",
-          "back": "Das Element, das aktuell Tastatureingaben erhält."
+          "id": "s120-10x-cross11-reversible-actions-card1",
+          "front": "Was unterscheidet Undo von einer bloßen Neuanlage?",
+          "back": "Undo stellt die Auswirkungen der ursprünglichen Aktion gezielt zurück, einschließlich relevanter vorheriger Daten."
         },
         {
-          "id": "s120-10x-cross11-keyboard-focus-card2",
-          "front": "Welche drei Aspekte sollte eine Tastaturprüfung getrennt beobachten?",
-          "back": "Erreichbarkeit und Bedienung, sinnvolle Fokusreihenfolge und sichtbaren Fokus."
+          "id": "s120-10x-cross11-reversible-actions-card2",
+          "front": "Warum sollte eine irreversible Aktion nicht als vollständig rückgängig darstellbar sein?",
+          "back": "Die tatsächlichen Folgen können fortbestehen; ein irreführender Hinweis erzeugt falsche Erwartungen."
         }
       ],
       "status": "draft",
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+      "source": "https://www.nngroup.com/articles/user-control-and-freedom/",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s120-2x06-signifiers"
@@ -221,54 +221,52 @@
       "related": [],
       "items": [
         {
-          "id": "s120-10x-cross11-keyboard-focus-q1",
-          "family": "s120-10x-cross11-keyboard-focus-f1",
-          "points": 1,
           "type": "free",
           "dimension": "Abruf",
-          "prompt": "Wie heißt das aktuelle Ziel einer Tastatureingabe in einer grafischen Benutzeroberfläche?",
+          "prompt": "Welcher Begriff bezeichnet die Wiederherstellung des Zustands vor einer ausgeführten Bedienaktion?",
           "answers": [
-            "Fokus",
-            "Tastaturfokus"
+            "Rückgängig",
+            "Undo",
+            "Rückgängigmachen"
           ],
-          "hint": "Nicht dasselbe wie die Auswahl eines Eintrags.",
-          "feedback": "Der Fokus legt das aktuelle Eingabeziel fest."
+          "hint": "Die Aktion wird nicht einfach wiederholt.",
+          "feedback": "Undo bezeichnet das Rückgängigmachen einer zuvor ausgeführten Aktion.",
+          "id": "s120-10x-cross11-reversible-actions-q1",
+          "family": "s120-10x-cross11-reversible-actions-f1",
+          "points": 1
         },
         {
-          "id": "s120-10x-cross11-keyboard-focus-q2",
-          "family": "s120-10x-cross11-keyboard-focus-f2",
-          "points": 1,
           "type": "multi",
           "dimension": "Verständnis",
-          "prompt": "Welche beiden Beobachtungen sind konkrete Barrieren in einer tastaturbedienten Lernseite?",
+          "prompt": "Welche zwei Bedingungen kennzeichnen eine verlässliche Rückgängig-Funktion?",
           "options": [
-            "Ein Button ist per Tab erreichbar",
-            "Das Dialogfenster lässt sich mit der Tastatur nicht verlassen",
-            "Der Fokusindikator fehlt überall",
-            "Eine Schaltfläche hat einen verständlichen Text"
+            "Sie stellt die relevanten vorherigen Daten wieder her",
+            "Sie ist bei jeder externen Aktion garantiert möglich",
+            "Ihre Grenzen werden verständlich kommuniziert",
+            "Sie muss sämtliche Änderungen aller Nutzer zurücksetzen"
           ],
           "solution": [
-            1,
+            0,
             2
           ],
           "answers": [
-            "Das Dialogfenster lässt sich mit der Tastatur nicht verlassen",
-            "Der Fokusindikator fehlt überall"
+            "Sie stellt die relevanten vorherigen Daten wieder her",
+            "Ihre Grenzen werden verständlich kommuniziert"
           ],
-          "hint": "Denke an Orientierung und Verlassen des Dialogs.",
-          "feedback": "Eine Fokusfalle und fehlende Fokusmarkierungen beeinträchtigen die Bedienbarkeit."
+          "hint": "Berücksichtige Datenintegrität und tatsächliche Grenzen.",
+          "feedback": "Korrekte Wiederherstellung und ehrliche Darstellung sind entscheidend. Externe Effekte können fortbestehen.",
+          "id": "s120-10x-cross11-reversible-actions-q2",
+          "family": "s120-10x-cross11-reversible-actions-f2",
+          "points": 1
         },
         {
-          "id": "s120-10x-cross11-keyboard-focus-q3",
-          "family": "s120-10x-cross11-keyboard-focus-f3",
-          "points": 1,
           "type": "order",
           "dimension": "Anwendung",
-          "prompt": "Ordne den manuellen Test einer interaktiven Aufgabe.",
+          "prompt": "Ordne die Konzeption einer verlässlichen Undo-Funktion für eine persönliche Sammlung.",
           "options": [
-            "Erwartetes und beobachtetes Verhalten dokumentieren",
-            "Aufgabe ohne Maus öffnen",
-            "Bedienelemente per Tastatur erreichen und auslösen"
+            "Wiederherstellung testen",
+            "Vorherigen und neuen Zustand beschreiben",
+            "Notwendige Umkehroperation festlegen"
           ],
           "solution": [
             1,
@@ -276,25 +274,28 @@
             0
           ],
           "answers": [
-            "Aufgabe ohne Maus öffnen",
-            "Bedienelemente per Tastatur erreichen und auslösen",
-            "Erwartetes und beobachtetes Verhalten dokumentieren"
+            "Vorherigen und neuen Zustand beschreiben",
+            "Notwendige Umkehroperation festlegen",
+            "Wiederherstellung testen"
           ],
-          "hint": "Erst öffnen, dann bedienen, dann dokumentieren.",
-          "feedback": "Der Test folgt dem tatsächlichen Nutzerablauf."
+          "hint": "Zuerst die Auswirkungen der Aktion bestimmen.",
+          "feedback": "Zustände beschreiben, Umkehrung definieren und tatsächliche Wiederherstellung testen.",
+          "id": "s120-10x-cross11-reversible-actions-q3",
+          "family": "s120-10x-cross11-reversible-actions-f3",
+          "points": 1
         },
         {
-          "id": "s120-10x-cross11-keyboard-focus-q4",
-          "family": "s120-10x-cross11-keyboard-focus-f4",
-          "points": 1,
           "type": "open",
           "dimension": "Transfer",
-          "prompt": "Ein Prüfprogramm meldet keine Fehler, aber der Nutzer erreicht nach dem Schließen eines Lern-Dialogs den ursprünglichen Button nicht wieder sinnvoll. Was würdest du prüfen?",
+          "prompt": "Zwei Personen bearbeiten eine gemeinsame Lernliste. Weshalb darf das Rückgängigmachen einer eigenen Änderung nicht einfach eine ältere Kopie der gesamten Liste laden?",
           "answers": [
-            "Den Fokus vor dem Öffnen und nach dem Schließen beobachten, die tatsächliche Tab-Reihenfolge prüfen und gegebenenfalls den Fokus zum auslösenden Element zurückführen. Automatische Fehlerfreiheit beweist keinen barrierefreien Ablauf."
+            "Die Änderungen der anderen Person könnten verloren gehen. Stattdessen sollte die eigene Änderung anhand des aktuellen Zustands gezielt kompensiert oder ein Konflikt angezeigt werden."
           ],
-          "hint": "Betrachte den Übergang zwischen Dialog und Lernseite.",
-          "feedback": "Den Fokus vor dem Öffnen und nach dem Schließen beobachten, die tatsächliche Tab-Reihenfolge prüfen und gegebenenfalls den Fokus zum auslösenden Element zurückführen. Automatische Fehlerfreiheit beweist keinen barrierefreien Ablauf."
+          "hint": "Denke an zwischenzeitliche Änderungen anderer Personen.",
+          "feedback": "Eine vollständige alte Kopie kann fremde Änderungen überschreiben. Die gezielte Kompensation der eigenen Aktion erhält unabhängige Änderungen.",
+          "id": "s120-10x-cross11-reversible-actions-q4",
+          "family": "s120-10x-cross11-reversible-actions-f4",
+          "points": 1
         }
       ]
     },

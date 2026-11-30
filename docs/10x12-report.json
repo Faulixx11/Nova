@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "base": "23101594a346b37487e547d9f5ffce23f8527ce1",
+  "batch": "10x12",
+  "nodes": [
+    "s191-10x12-precision-recall",
+    "s204-10x12-accession",
+    "s210-10x12-deposition",
+    "s211-10x12-conditioning",
+    "s217-10x12-public-goods"
+  ],
+  "authored": {
+    "nodes": 5,
+    "tasks": 25,
+    "sections": 25,
+    "selfChecks": 5,
+    "flashcards": 10,
+    "sectionWords": 957
+  },
+  "independentReview": false
+}
