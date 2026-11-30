@@ -211,19 +211,25 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('[data-action="nav"][data-id="karten"]').click();
   await page.locator('#cardsSubject').selectOption('125');
   assert.ok(await page.evaluate(()=>bySubject(125).some(n=>n.id==='s125-10x02-addition')));
+  await page.locator('#cardsCount').selectOption('5');
+  const expectedCards=await page.evaluate(()=>Math.min(5,bySubject(125).reduce((sum,n)=>sum+(n.flashcards||[]).length,0)));
+  assert.ok(expectedCards>=2,'Trigonometrie test requires at least two cards');
   await page.locator('[data-action="cardsStart"]').click();
-  assert.equal(await page.locator('#flashAnswer').count(),0);
-  await page.locator('[data-action="cardsReveal"]').click();await page.locator('#flashAnswer').waitFor();
-  await page.locator('[data-action="cardsRate"][data-id="again"]').click();
-  assert.equal(await page.locator('#flashAnswer').count(),0);
-  await page.locator('[data-action="cardsReveal"]').click();await page.locator('[data-action="cardsRate"][data-id="good"]').click();
-  assert.match(await page.locator('#app').textContent(),/1 von 2 als gewusst bewertet/);
-  await page.waitForFunction(()=>Object.keys(state.flashcardReviews).length===2);
+  assert.equal(await page.evaluate(()=>flashRun.entries.length),expectedCards);
+  assert.ok(await page.evaluate(()=>flashRun.entries.every(e=>e.node.subject===125)));
+  for(let i=0;i<expectedCards;i++){
+   assert.equal(await page.locator('#flashAnswer').count(),0);
+   await page.locator('[data-action="cardsReveal"]').click();await page.locator('#flashAnswer').waitFor();
+   await page.locator('[data-action="cardsRate"][data-id="'+(i===0?'again':'good')+'"]').click();
+  }
+  assert.ok((await page.locator('#app').textContent()).includes((expectedCards-1)+' von '+expectedCards+' als gewusst bewertet'));
+  await page.waitForFunction(count=>Object.keys(state.flashcardReviews).length===count,expectedCards);
   assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),beforeCards);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Flashcard page overflows');
   await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
-  await page.waitForFunction(()=>Object.keys(state.flashcardReviews||{}).length===2);
+  await page.waitForFunction(count=>Object.keys(state.flashcardReviews||{}).length===count,expectedCards);
   assert.equal(await page.evaluate(()=>Object.values(state.flashcardReviews).filter(r=>r.lastResult==='Again').length),1);
+  assert.equal(await page.evaluate(()=>Object.values(state.flashcardReviews).filter(r=>r.lastResult==='Good').length),expectedCards-1);
   await nav('heute');
   await page.locator('[data-action="nav"][data-id="karten"]').click();
   await page.locator('#cardsKind').selectOption('vocabulary');
