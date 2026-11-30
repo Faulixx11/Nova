@@ -74,3 +74,15 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 08
 8 weitere Lernmodule in Physik, Chemie, Biologie, Astronomie, Geowissenschaften, Meteorologie, Klimawissenschaft und Neurowissenschaften. 32 zusätzliche gespeicherte Aufgaben und 8 Selbstchecks. Inhalte sind redaktionelle Entwürfe. CI offen.
+
+## Evolution-Batch 09
+20 neue Module in den zehn niedrigsten Abdeckungsfächern der Audit-Auswertung; 60 gespeicherte Aufgaben und 20 Selbstchecks. Inhalte sind Entwürfe; keine unabhängige Freigabe. CI offen.
+
+## Evolution-Batch 10
+20 zusätzliche Module in Biochemie, Mikrobiologie, Botanik, Zoologie, Informatik, Programmierung, Web- und App-Entwicklung, KI und Data Science; 60 gespeicherte Aufgaben und 20 Selbstchecks. Inhalte sind Entwürfe. CI offen.
+
+## Evolution-Batch 11
+18 Module in Datenbanken, Softwareentwicklung, Robotik, Elektronik, Cloud Computing, Politik, internationalen Beziehungen, Diplomatie und Soziologie. 54 gespeicherte Aufgaben und 18 Selbstchecks. Inhalte sind Entwürfe. CI offen.
+
+## Evolution-Batch 12
+23 Module in Geschichte, Geografie, Kartografie, Psychologie und Philosophie. 69 gespeicherte Aufgaben und 23 Selbstchecks, vier Auswahloptionen je Anwendungsfrage, fachbezogene Voraussetzungen sofern eindeutige Referenz vorhanden. Inhalte sind Entwürfe. CI offen.
