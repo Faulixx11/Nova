@@ -49,8 +49,8 @@
     "finalExams": {
       "baseline": null,
       "target": 222,
-      "measurement": "Explicit course-level assessment with objectives, rubric and coverage; not a single self-check.",
-      "implemented": false
+      "measurement": "One deterministic practice examination blueprint per qualifying subject, covering every node in one complete catalog course level (at least two distinct topics, six distinct machine-gradable questions, application/transfer evidence, explicit objectives and rubric). Uses existing atlas questions; does not increase unique task totals or certify mastery. Ineligible thin courses are not counted.",
+      "implemented": true
     }
   }
 }
