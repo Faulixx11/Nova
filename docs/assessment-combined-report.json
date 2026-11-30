@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "base": "d2425c4c6996da1854a30314fea319fecb0504f8",
+  "sources": [
+    {
+      "pr": 66,
+      "sha": "1d68dea7153c4b6837a7987cab7e9491aac8b3dd"
+    },
+    {
+      "pr": 64,
+      "sha": "7c25d4989ee723b323dd7075b9c6ffb427cc654f"
+    },
+    {
+      "pr": 67,
+      "sha": "8c32f3a2158340c175d541cfa8dff401872fe82a"
+    }
+  ],
+  "counts": {
+    "caseStudies": 87,
+    "standaloneKnowledgeTests": 87,
+    "assessmentQuestions": 435,
+    "finalExams": 0
+  },
+  "distinctSubjects": 87,
+  "decisions": [
+    {
+      "pr": 66,
+      "added": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "skipped": []
+    },
+    {
+      "pr": 64,
+      "added": [
+        106,
+        107,
+        112,
+        115,
+        116
+      ],
+      "skipped": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pr": 67,
+      "added": [
+        139,
+        140,
+        144,
+        166,
+        176,
+        178,
+        180,
+        185,
+        187,
+        190,
+        193,
+        194,
+        203,
+        204,
+        207,
+        209,
+        215,
+        218,
+        221,
+        222
+      ],
+      "skipped": []
+    }
+  ],
+  "independentReview": false
+}
