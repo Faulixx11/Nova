@@ -7752,6 +7752,4126 @@ const NOVA_ASSESSMENTS=[
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "case-fr-cafe",
+    "subject": 1,
+    "kind": "case",
+    "version": 1,
+    "title": "Au café: eine Bestellung verstehen",
+    "context": "Camille liest in einem fiktiven Café: « Un thé, 3 €. Un jus d'orange, 4 €. Je voudrais un thé, s'il vous plaît. »",
+    "evidence": [
+      "thé = Tee",
+      "jus d'orange = Orangensaft",
+      "Je voudrais leitet einen Wunsch ein"
+    ],
+    "objectives": [
+      "Höfliche Bestellungen und Preisangaben verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-fr-cafe-1",
+        "type": "choice",
+        "prompt": "Welches Getränk bestellt Camille im Café?",
+        "options": [
+          "Tee",
+          "Orangensaft",
+          "Kaffee"
+        ],
+        "answers": [
+          "Tee"
+        ],
+        "feedback": "Un thé ist ein Tee; je voudrais drückt einen Wunsch aus.",
+        "points": 1
+      },
+      {
+        "id": "case-fr-cafe-2",
+        "type": "number",
+        "prompt": "Wie viel Euro kosten in diesem Café ein Tee und ein Orangensaft zusammen?",
+        "answers": [
+          "7"
+        ],
+        "feedback": "3 + 4 = 7.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-fr-cafe",
+    "subject": 1,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Französische Alltagssätze",
+    "objectives": [
+      "Artikel, Fragewörter und höfliche Wünsche"
+    ],
+    "questions": [
+      {
+        "id": "test-fr-cafe-1",
+        "type": "choice",
+        "prompt": "Ergänze auf Französisch: ___ est la gare ? (Wo ist der Bahnhof?)",
+        "options": [
+          "Quand",
+          "Où",
+          "Combien"
+        ],
+        "answers": [
+          "Où"
+        ],
+        "feedback": "Où fragt nach einem Ort.",
+        "points": 1
+      },
+      {
+        "id": "test-fr-cafe-2",
+        "type": "choice",
+        "prompt": "Welche Formulierung ist eine höfliche französische Bitte?",
+        "options": [
+          "Je voudrais un verre d'eau.",
+          "Je suis un verre d'eau.",
+          "J'habite un verre d'eau."
+        ],
+        "answers": [
+          "Je voudrais un verre d'eau."
+        ],
+        "feedback": "Je voudrais + Nomen dient als höfliche Wunschformel.",
+        "points": 1
+      },
+      {
+        "id": "test-fr-cafe-3",
+        "type": "choice",
+        "prompt": "Welcher Artikel passt zu maison in einer unbestimmten Wortgruppe?",
+        "options": [
+          "un",
+          "une",
+          "des"
+        ],
+        "answers": [
+          "une"
+        ],
+        "feedback": "Maison ist feminin und Singular: une maison.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-en-library-p64",
+    "subject": 2,
+    "kind": "case",
+    "version": 1,
+    "title": "An announcement at the library",
+    "context": "A fictional library notice says: The library closes at 4 p.m. on Friday. Return borrowed books at the desk before closing. The reading room is open until 3:30 p.m.",
+    "evidence": [
+      "Friday closing: 4 p.m.",
+      "Reading room closes: 3:30 p.m.",
+      "Return books at the desk"
+    ],
+    "objectives": [
+      "Extract key information from a short announcement"
+    ],
+    "questions": [
+      {
+        "id": "case-en-library-p64-1",
+        "type": "choice",
+        "prompt": "Where should a visitor return borrowed books according to the notice?",
+        "options": [
+          "At the desk",
+          "In the reading room",
+          "Outside the building"
+        ],
+        "answers": [
+          "At the desk"
+        ],
+        "feedback": "The notice explicitly says at the desk.",
+        "points": 1
+      },
+      {
+        "id": "case-en-library-p64-2",
+        "type": "number",
+        "prompt": "How many minutes earlier does the reading room close than the library?",
+        "answers": [
+          "30"
+        ],
+        "feedback": "From 3:30 to 4:00 is 30 minutes.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-en-library-p64",
+    "subject": 2,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "English tenses and instructions",
+    "objectives": [
+      "Distinguish simple past, present perfect and polite requests"
+    ],
+    "questions": [
+      {
+        "id": "test-en-library-p64-1",
+        "type": "choice",
+        "prompt": "Complete the sentence: I ___ my homework yesterday.",
+        "options": [
+          "have finished",
+          "finished",
+          "finish"
+        ],
+        "answers": [
+          "finished"
+        ],
+        "feedback": "Yesterday specifies a completed past time; use simple past.",
+        "points": 1
+      },
+      {
+        "id": "test-en-library-p64-2",
+        "type": "choice",
+        "prompt": "Choose a polite request for opening a window.",
+        "options": [
+          "Open you the window?",
+          "You opened the window.",
+          "Could you open the window, please?"
+        ],
+        "answers": [
+          "Could you open the window, please?"
+        ],
+        "feedback": "Could you + base form is a polite request.",
+        "points": 1
+      },
+      {
+        "id": "test-en-library-p64-3",
+        "type": "choice",
+        "prompt": "Which sentence uses the present perfect?",
+        "options": [
+          "She has lost her key.",
+          "She lost her key yesterday.",
+          "She will lose her key."
+        ],
+        "answers": [
+          "She has lost her key."
+        ],
+        "feedback": "Has + past participle forms the present perfect.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-es-market",
+    "subject": 3,
+    "kind": "case",
+    "version": 1,
+    "title": "En el mercado: Preise und Mengen",
+    "context": "Eine fiktive Marktanzeige nennt: « Una manzana cuesta dos euros. Un kilo de peras cuesta cuatro euros. Quiero dos manzanas. »",
+    "evidence": [
+      "manzana = Apfel",
+      "pera = Birne",
+      "cuesta = kostet"
+    ],
+    "objectives": [
+      "Einfache spanische Preis- und Mengenangaben verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-es-market-1",
+        "type": "choice",
+        "prompt": "Was möchte die Person laut Quiero dos manzanas kaufen?",
+        "options": [
+          "Zwei Äpfel",
+          "Zwei Birnen",
+          "Eine Banane"
+        ],
+        "answers": [
+          "Zwei Äpfel"
+        ],
+        "feedback": "Dos manzanas bedeutet zwei Äpfel.",
+        "points": 1
+      },
+      {
+        "id": "case-es-market-2",
+        "type": "number",
+        "prompt": "Wie viele Euro kosten die beiden Äpfel im fiktiven Markt?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "Zwei Äpfel zu je zwei Euro kosten vier Euro.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-es-market",
+    "subject": 3,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Spanisch: einfache Satzbildung",
+    "objectives": [
+      "Numerus, Gegenwartsform und Ortsfragen"
+    ],
+    "questions": [
+      {
+        "id": "test-es-market-1",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt: Yo ___ español. (Ich spreche Spanisch.)",
+        "options": [
+          "hablas",
+          "hablo",
+          "hablan"
+        ],
+        "answers": [
+          "hablo"
+        ],
+        "feedback": "In der ersten Person Singular lautet hablar im Präsens hablo.",
+        "points": 1
+      },
+      {
+        "id": "test-es-market-2",
+        "type": "choice",
+        "prompt": "Was ist der Plural von la casa?",
+        "options": [
+          "las casas",
+          "los casa",
+          "la casas"
+        ],
+        "answers": [
+          "las casas"
+        ],
+        "feedback": "Artikel und Nomen erhalten den femininen Plural.",
+        "points": 1
+      },
+      {
+        "id": "test-es-market-3",
+        "type": "choice",
+        "prompt": "Welche Frage fragt nach einem Ort?",
+        "options": [
+          "¿Cuándo es?",
+          "¿Cuánto cuesta?",
+          "¿Dónde está?"
+        ],
+        "answers": [
+          "¿Dónde está?"
+        ],
+        "feedback": "Dónde bedeutet wo.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-it-station-p64",
+    "subject": 4,
+    "kind": "case",
+    "version": 1,
+    "title": "Alla stazione: eine Fahrkarte lesen",
+    "context": "Eine fiktive Fahrkarte trägt die Angaben: « Partenza: 10:15. Arrivo: 11:00. Binario 2. » Eine Reisende sucht den richtigen Bahnsteig.",
+    "evidence": [
+      "partenza = Abfahrt",
+      "arrivo = Ankunft",
+      "binario = Gleis"
+    ],
+    "objectives": [
+      "Zeitangaben und zentrale Reisewörter auf Italienisch verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-it-station-p64-1",
+        "type": "choice",
+        "prompt": "Welches Gleis steht auf der italienischen Fahrkarte?",
+        "options": [
+          "Gleis 1",
+          "Gleis 2",
+          "Gleis 10"
+        ],
+        "answers": [
+          "Gleis 2"
+        ],
+        "feedback": "Binario 2 bezeichnet Gleis 2.",
+        "points": 1
+      },
+      {
+        "id": "case-it-station-p64-2",
+        "type": "number",
+        "prompt": "Wie viele Minuten liegen zwischen Abfahrt und Ankunft?",
+        "answers": [
+          "45"
+        ],
+        "feedback": "Von 10:15 bis 11:00 vergehen 45 Minuten.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-it-station-p64",
+    "subject": 4,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Italienisch: Artikel und Präsens",
+    "objectives": [
+      "Genus, regelmäßige Verben und Fragewörter"
+    ],
+    "questions": [
+      {
+        "id": "test-it-station-p64-1",
+        "type": "choice",
+        "prompt": "Welcher Artikel gehört zu libro in der bestimmten Einzahl?",
+        "options": [
+          "la",
+          "le",
+          "il"
+        ],
+        "answers": [
+          "il"
+        ],
+        "feedback": "Libro ist maskulin: il libro.",
+        "points": 1
+      },
+      {
+        "id": "test-it-station-p64-2",
+        "type": "choice",
+        "prompt": "Ergänze: Io ___ italiano. (Ich spreche Italienisch.)",
+        "options": [
+          "parlo",
+          "parli",
+          "parlano"
+        ],
+        "answers": [
+          "parlo"
+        ],
+        "feedback": "Parlare hat in der ersten Person Singular die Form parlo.",
+        "points": 1
+      },
+      {
+        "id": "test-it-station-p64-3",
+        "type": "choice",
+        "prompt": "Welche Frage bedeutet Wo ist das Hotel?",
+        "options": [
+          "Quanto costa l'hotel?",
+          "Dov'è l'hotel?",
+          "Quando parte il treno?"
+        ],
+        "answers": [
+          "Dov'è l'hotel?"
+        ],
+        "feedback": "Dove bedeutet wo; dov'è ist die verkürzte Form von dove è.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-de-argument-p64",
+    "subject": 5,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Schulhofvorschlag",
+    "context": "Ein fiktiver Text argumentiert: « Der Schulhof braucht mehr Sitzplätze. In der Pause sind alle sechs Bänke häufig belegt. Zusätzliche Bänke könnten mehr Sitzmöglichkeiten schaffen. »",
+    "evidence": [
+      "These: mehr Sitzplätze nötig",
+      "Beobachtung: sechs Bänke häufig belegt",
+      "Vorschlag: zusätzliche Bänke"
+    ],
+    "objectives": [
+      "These, Begründung und Schlussfolgerung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-de-argument-p64-1",
+        "type": "choice",
+        "prompt": "Welcher Satz formuliert im Schulhoftext die zentrale These?",
+        "options": [
+          "Der Schulhof braucht mehr Sitzplätze.",
+          "Alle Bänke bestehen aus Holz.",
+          "Die Pause beginnt um zehn Uhr."
+        ],
+        "answers": [
+          "Der Schulhof braucht mehr Sitzplätze."
+        ],
+        "feedback": "Die These ist die Behauptung, für die der Text argumentiert.",
+        "points": 1
+      },
+      {
+        "id": "case-de-argument-p64-2",
+        "type": "choice",
+        "prompt": "Welche Ergänzung würde die Behauptung zur Bankbelegung am besten überprüfbar machen?",
+        "options": [
+          "Eine unbelegte Wiederholung",
+          "Beobachtungszahlen an mehreren Pausentagen",
+          "Eine andere Schriftgröße"
+        ],
+        "answers": [
+          "Beobachtungszahlen an mehreren Pausentagen"
+        ],
+        "feedback": "Systematische Beobachtungen stützen die Behauptung besser als eine Wiederholung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-de-argument-p64",
+    "subject": 5,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Deutsch: Satzglieder und Argumente",
+    "objectives": [
+      "Haupt- und Nebensatz, Belege und Konnektoren erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-de-argument-p64-1",
+        "type": "choice",
+        "prompt": "Welches Satzglied ist die Bibliothekarin in Die Bibliothekarin sortiert Bücher?",
+        "options": [
+          "Subjekt",
+          "Akkusativobjekt",
+          "Adverbialbestimmung"
+        ],
+        "answers": [
+          "Subjekt"
+        ],
+        "feedback": "Wer sortiert? Die Bibliothekarin; sie ist das Subjekt.",
+        "points": 1
+      },
+      {
+        "id": "test-de-argument-p64-2",
+        "type": "choice",
+        "prompt": "Welche Konjunktion leitet in Ich bleibe zu Hause, ___ es regnet einen kausalen Nebensatz ein?",
+        "options": [
+          "obwohl",
+          "weil",
+          "damit"
+        ],
+        "answers": [
+          "weil"
+        ],
+        "feedback": "Weil drückt einen Grund aus.",
+        "points": 1
+      },
+      {
+        "id": "test-de-argument-p64-3",
+        "type": "choice",
+        "prompt": "Was unterscheidet ein Beispiel von einer These?",
+        "options": [
+          "Beide müssen immer identisch formuliert sein.",
+          "Ein Beispiel ist grundsätzlich ein Gegenargument.",
+          "Ein Beispiel veranschaulicht eine Behauptung konkret."
+        ],
+        "answers": [
+          "Ein Beispiel veranschaulicht eine Behauptung konkret."
+        ],
+        "feedback": "Ein Beispiel kann eine These illustrieren, ist aber nicht die These selbst.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-latin-message-p64",
+    "subject": 6,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine lateinische Schulnotiz: Lesen und Sehen",
+    "context": "In einer fiktiven Leseübung stehen die Sätze: « Puella librum legit. Puer puellam videt. » Die Wortliste hilft bei der Übersetzung.",
+    "evidence": [
+      "puella = Mädchen",
+      "librum = Buch im Akkusativ",
+      "legit = liest; videt = sieht"
+    ],
+    "objectives": [
+      "Nominativ und Akkusativ bei einfachen Sätzen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-latin-message-p64-1",
+        "type": "choice",
+        "prompt": "Wer liest im Satz Puella librum legit?",
+        "options": [
+          "Das Mädchen",
+          "Der Junge",
+          "Das Buch"
+        ],
+        "answers": [
+          "Das Mädchen"
+        ],
+        "feedback": "Puella ist hier Nominativ Singular und Subjekt.",
+        "points": 1
+      },
+      {
+        "id": "case-latin-message-p64-2",
+        "type": "choice",
+        "prompt": "Wen sieht der Junge laut Puer puellam videt?",
+        "options": [
+          "Ein Buch",
+          "Das Mädchen",
+          "Den Jungen"
+        ],
+        "answers": [
+          "Das Mädchen"
+        ],
+        "feedback": "Puellam ist Akkusativ Singular und direktes Objekt.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-latin-message-p64",
+    "subject": 6,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Latein: Kasus und Verben",
+    "objectives": [
+      "Formen der a-Deklination und Präsensformen erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-latin-message-p64-1",
+        "type": "choice",
+        "prompt": "Welche Form ist Akkusativ Singular von puella?",
+        "options": [
+          "puellae",
+          "puellam",
+          "puellas"
+        ],
+        "answers": [
+          "puellam"
+        ],
+        "feedback": "Die Endung -am markiert hier den Akkusativ Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-latin-message-p64-2",
+        "type": "choice",
+        "prompt": "Welche Übersetzung passt zu servus laborat?",
+        "options": [
+          "Der Sklave arbeitet.",
+          "Die Sklaven arbeiten.",
+          "Der Sklave arbeitete."
+        ],
+        "answers": [
+          "Der Sklave arbeitet."
+        ],
+        "feedback": "Laborat ist dritte Person Singular Präsens.",
+        "points": 1
+      },
+      {
+        "id": "test-latin-message-p64-3",
+        "type": "choice",
+        "prompt": "Welche Form ist Nominativ Plural von amica?",
+        "options": [
+          "amicam",
+          "amicarum",
+          "amicae"
+        ],
+        "answers": [
+          "amicae"
+        ],
+        "feedback": "Die a-Deklination hat im Nominativ Plural die Endung -ae.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-zh-books",
+    "subject": 7,
+    "kind": "case",
+    "version": 1,
+    "title": "Mandarin: Bücher in der Bibliothek",
+    "context": "Eine fiktive Beschriftung lautet « 三本书 » (sān běn shū). Daneben steht « 图书馆 » (túshūguǎn). Die Wortliste erklärt die verwendeten Zeichen.",
+    "evidence": [
+      "三 sān = drei",
+      "本 běn = Zählwort für Bücher",
+      "书 shū = Buch; 图书馆 = Bibliothek"
+    ],
+    "objectives": [
+      "Zahlwortgruppen und einfache Ortswörter lesen"
+    ],
+    "questions": [
+      {
+        "id": "case-zh-books-1",
+        "type": "number",
+        "prompt": "Wie viele Bücher bezeichnet 三本书?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "三 bedeutet drei; 本 ist hier das Zählwort.",
+        "points": 1
+      },
+      {
+        "id": "case-zh-books-2",
+        "type": "choice",
+        "prompt": "Welcher Ort ist 图书馆 (túshūguǎn)?",
+        "options": [
+          "Bahnhof",
+          "Bibliothek",
+          "Restaurant"
+        ],
+        "answers": [
+          "Bibliothek"
+        ],
+        "feedback": "图书馆 bezeichnet eine Bibliothek.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-zh-books",
+    "subject": 7,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Mandarin: Zahlen und Grundwörter",
+    "objectives": [
+      "Zahlzeichen, Fragepartikel und Personenwörter"
+    ],
+    "questions": [
+      {
+        "id": "test-zh-books-1",
+        "type": "choice",
+        "prompt": "Welches Schriftzeichen steht für fünf?",
+        "options": [
+          "二",
+          "五",
+          "八"
+        ],
+        "answers": [
+          "五"
+        ],
+        "feedback": "五 (wǔ) bedeutet fünf.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-books-2",
+        "type": "choice",
+        "prompt": "Welche Partikel bildet häufig eine Ja-Nein-Frage am Satzende?",
+        "options": [
+          "吗 (ma)",
+          "的 (de)",
+          "和 (hé)"
+        ],
+        "answers": [
+          "吗 (ma)"
+        ],
+        "feedback": "吗 kann an einen Aussagesatz angefügt werden, um eine Ja-Nein-Frage zu bilden.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-books-3",
+        "type": "choice",
+        "prompt": "Was bedeutet 我 (wǒ)?",
+        "options": [
+          "du",
+          "er",
+          "ich"
+        ],
+        "answers": [
+          "ich"
+        ],
+        "feedback": "我 ist das Personalpronomen der ersten Person Singular.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ja-classroom",
+    "subject": 8,
+    "kind": "case",
+    "version": 1,
+    "title": "Japanisch: eine kurze Klassenzimmernachricht",
+    "context": "Eine fiktive Nachricht lautet « これは本です。 » (kore wa hon desu). Auf dem nächsten Zettel steht « それはペンです。 » (sore wa pen desu).",
+    "evidence": [
+      "これ kore = dies hier",
+      "本 hon = Buch",
+      "ペン pen = Stift"
+    ],
+    "objectives": [
+      "Demonstrativa und einfache Nominalsätze verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-ja-classroom-1",
+        "type": "choice",
+        "prompt": "Was wird im ersten japanischen Satz bezeichnet?",
+        "options": [
+          "Ein Buch",
+          "Ein Tisch",
+          "Ein Stift"
+        ],
+        "answers": [
+          "Ein Buch"
+        ],
+        "feedback": "本 bedeutet Buch.",
+        "points": 1
+      },
+      {
+        "id": "case-ja-classroom-2",
+        "type": "choice",
+        "prompt": "Welcher Gegenstand steht im zweiten Satz?",
+        "options": [
+          "Ein Heft",
+          "Ein Stift",
+          "Eine Uhr"
+        ],
+        "answers": [
+          "Ein Stift"
+        ],
+        "feedback": "ペン ist das Lehnwort pen für einen Stift.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ja-classroom",
+    "subject": 8,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Japanisch: Kana und Satzstruktur",
+    "objectives": [
+      "Hiragana, Katakana und Themenpartikel unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-ja-classroom-1",
+        "type": "choice",
+        "prompt": "Welche Schreibweise ist Katakana?",
+        "options": [
+          "あ",
+          "ア",
+          "本"
+        ],
+        "answers": [
+          "ア"
+        ],
+        "feedback": "ア ist Katakana; あ ist Hiragana.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-2",
+        "type": "choice",
+        "prompt": "Welche Partikel kennzeichnet häufig das Satzthema und wird dann wa gelesen?",
+        "options": [
+          "は",
+          "を",
+          "に"
+        ],
+        "answers": [
+          "は"
+        ],
+        "feedback": "は wird als Themenpartikel wa ausgesprochen.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-3",
+        "type": "choice",
+        "prompt": "Was bedeutet ありがとう (arigatō)?",
+        "options": [
+          "Guten Morgen",
+          "Auf Wiedersehen",
+          "Danke"
+        ],
+        "answers": [
+          "Danke"
+        ],
+        "feedback": "ありがとう ist eine Dankesformel.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ar-library",
+    "subject": 9,
+    "kind": "case",
+    "version": 1,
+    "title": "Arabisch: eine kurze Wegbeschriftung",
+    "context": "In einer fiktiven Einrichtung stehen die Schilder « مكتبة » (maktaba) und « باب » (bāb). Eine Wortliste erklärt beide Begriffe.",
+    "evidence": [
+      "مكتبة = Bibliothek oder Buchhandlung, hier Bibliothek",
+      "باب = Tür",
+      "Die Schrift verläuft grundsätzlich von rechts nach links"
+    ],
+    "objectives": [
+      "Einfache Beschriftungen mit Kontext deuten"
+    ],
+    "questions": [
+      {
+        "id": "case-ar-library-1",
+        "type": "choice",
+        "prompt": "Welches der beiden Schilder bezeichnet hier die Bibliothek?",
+        "options": [
+          "باب",
+          "مكتبة",
+          "كِتاب"
+        ],
+        "answers": [
+          "مكتبة"
+        ],
+        "feedback": "مكتبة kann Bibliothek oder Buchhandlung bedeuten; die Situation legt Bibliothek fest.",
+        "points": 1
+      },
+      {
+        "id": "case-ar-library-2",
+        "type": "choice",
+        "prompt": "Was bedeutet باب (bāb)?",
+        "options": [
+          "Tür",
+          "Buch",
+          "Schule"
+        ],
+        "answers": [
+          "Tür"
+        ],
+        "feedback": "باب bedeutet Tür.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ar-library",
+    "subject": 9,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Arabisch: Schrift und einfache Wörter",
+    "objectives": [
+      "Schreibrichtung, Begrüßung und Artikelpräfix"
+    ],
+    "questions": [
+      {
+        "id": "test-ar-library-1",
+        "type": "choice",
+        "prompt": "In welche Richtung läuft die arabische Buchstabenschrift gewöhnlich?",
+        "options": [
+          "Von links nach rechts",
+          "Von oben nach unten",
+          "Von rechts nach links"
+        ],
+        "answers": [
+          "Von rechts nach links"
+        ],
+        "feedback": "Arabische Buchstaben werden grundsätzlich von rechts nach links geschrieben.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-library-2",
+        "type": "choice",
+        "prompt": "Welche Form ist eine verbreitete Begrüßung?",
+        "options": [
+          "مرحبا (marḥaban)",
+          "كتاب (kitāb)",
+          "باب (bāb)"
+        ],
+        "answers": [
+          "مرحبا (marḥaban)"
+        ],
+        "feedback": "مرحبا ist eine gebräuchliche Begrüßung.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-library-3",
+        "type": "choice",
+        "prompt": "Welches Präfix markiert im Standardarabischen den bestimmten Artikel?",
+        "options": [
+          "الـ (al-)",
+          "و (wa-)",
+          "بـ (bi-)"
+        ],
+        "answers": [
+          "الـ (al-)"
+        ],
+        "feedback": "الـ ist der bestimmte Artikel; die Aussprache kann sich vor Sonnenbuchstaben anpassen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ru-classroom",
+    "subject": 10,
+    "kind": "case",
+    "version": 1,
+    "title": "Russisch: eine Nachricht über Schulsachen",
+    "context": "Eine fiktive Leseübung enthält « Это книга. Это тетрадь. » (Eto kniga. Eto tetrad'). Ein Glossar hilft beim Entschlüsseln.",
+    "evidence": [
+      "это = das ist",
+      "книга = Buch",
+      "тетрадь = Heft"
+    ],
+    "objectives": [
+      "Einfache russische Identifikationssätze verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-ru-classroom-1",
+        "type": "choice",
+        "prompt": "Was bezeichnet Это книга?",
+        "options": [
+          "Das ist ein Buch.",
+          "Das ist ein Heft.",
+          "Das ist ein Stift."
+        ],
+        "answers": [
+          "Das ist ein Buch."
+        ],
+        "feedback": "Книга bedeutet Buch.",
+        "points": 1
+      },
+      {
+        "id": "case-ru-classroom-2",
+        "type": "choice",
+        "prompt": "Welches Wort bezeichnet im zweiten Satz ein Heft?",
+        "options": [
+          "это",
+          "книга",
+          "тетрадь"
+        ],
+        "answers": [
+          "тетрадь"
+        ],
+        "feedback": "Тетрадь bedeutet Heft.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ru-classroom",
+    "subject": 10,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Russisch: Schrift und Grundwörter",
+    "objectives": [
+      "Kyrillische Zeichen, Pronomen und Begrüßung"
+    ],
+    "questions": [
+      {
+        "id": "test-ru-classroom-1",
+        "type": "choice",
+        "prompt": "Welche lateinische Lautentsprechung hat das russische Zeichen М in мама?",
+        "options": [
+          "m",
+          "t",
+          "s"
+        ],
+        "answers": [
+          "m"
+        ],
+        "feedback": "Das kyrillische М entspricht hier dem Laut m.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-classroom-2",
+        "type": "choice",
+        "prompt": "Was bedeutet я (ja)?",
+        "options": [
+          "du",
+          "ich",
+          "wir"
+        ],
+        "answers": [
+          "ich"
+        ],
+        "feedback": "Я ist das Personalpronomen der ersten Person Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-classroom-3",
+        "type": "choice",
+        "prompt": "Welche Form ist eine informelle russische Begrüßung?",
+        "options": [
+          "Спасибо",
+          "Пожалуйста",
+          "Привет"
+        ],
+        "answers": [
+          "Привет"
+        ],
+        "feedback": "Привет bedeutet informell Hallo.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-chem-particles",
+    "subject": 20,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Teilchenmodell-Werkstatt",
+    "context": "Ein Papiermodell zeigt ein Gefäß mit Wasser und gelösten Zuckerteilchen sowie ein zweites mit ungelöstem Sand. Es geht nur um die Interpretation des Modells.",
+    "evidence": [
+      "Zucker ist im Modell gleichmäßig verteilt",
+      "Sandteilchen sind als separate feste Phase sichtbar",
+      "Keine chemische Reaktion wird dargestellt"
+    ],
+    "objectives": [
+      "Homogene und heterogene Gemische unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-chem-particles-1",
+        "type": "choice",
+        "prompt": "Wie wird die modellierte Zuckerlösung eingeordnet?",
+        "options": [
+          "Homogenes Gemisch",
+          "Reines Element",
+          "Heterogenes Gemisch mit sichtbaren Schichten"
+        ],
+        "answers": [
+          "Homogenes Gemisch"
+        ],
+        "feedback": "Die gelösten Teilchen sind gleichmäßig verteilt; es handelt sich um eine Lösung.",
+        "points": 1
+      },
+      {
+        "id": "case-chem-particles-2",
+        "type": "choice",
+        "prompt": "Welche Aussage trifft auf den dargestellten Sand im Wasser zu?",
+        "options": [
+          "Der Sand wurde zu Wasser.",
+          "Es liegt ein heterogenes Gemisch vor.",
+          "Die Mischung ist zwingend eine chemische Verbindung."
+        ],
+        "answers": [
+          "Es liegt ein heterogenes Gemisch vor."
+        ],
+        "feedback": "Nicht gelöste Sandteilchen bilden eine separate Phase.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-chem-particles",
+    "subject": 20,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Chemische Grundbegriffe",
+    "objectives": [
+      "Stoff, Teilchen und chemische Veränderung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-chem-particles-1",
+        "type": "choice",
+        "prompt": "Woraus besteht ein chemisches Element nach der atomaren Definition?",
+        "options": [
+          "Atomen gleicher Protonenzahl",
+          "Atomen mit stets gleicher Neutronenzahl",
+          "Ausschließlich Molekülen mit zwei Atomen"
+        ],
+        "answers": [
+          "Atomen gleicher Protonenzahl"
+        ],
+        "feedback": "Die Ordnungszahl, also die Protonenzahl, definiert das Element.",
+        "points": 1
+      },
+      {
+        "id": "test-chem-particles-2",
+        "type": "choice",
+        "prompt": "Welche Veränderung ist ein physikalischer Zustandswechsel?",
+        "options": [
+          "Rosten von Eisen",
+          "Schmelzen von Eis",
+          "Bildung eines neuen Stoffes aus zwei Reaktionspartnern"
+        ],
+        "answers": [
+          "Schmelzen von Eis"
+        ],
+        "feedback": "Beim Schmelzen bleibt Wasser chemisch Wasser.",
+        "points": 1
+      },
+      {
+        "id": "test-chem-particles-3",
+        "type": "choice",
+        "prompt": "Welche Aussage passt zu einer Suspension?",
+        "options": [
+          "Sie enthält nur ein einziges Atom.",
+          "Alle Bestandteile sind chemisch gebunden.",
+          "Feststoffteilchen sind in einer Flüssigkeit verteilt."
+        ],
+        "answers": [
+          "Feststoffteilchen sind in einer Flüssigkeit verteilt."
+        ],
+        "feedback": "Eine Suspension ist ein heterogenes Gemisch aus Feststoff und Flüssigkeit.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-number-theory",
+    "subject": 106,
+    "kind": "case",
+    "version": 1,
+    "title": "Die gemeinsamen Veranstaltungsrhythmen",
+    "context": "Ein fiktives Kulturhaus plant zwei regelmäßige Kursangebote. Kurs A findet alle 6 Tage statt, Kurs B alle 8 Tage. Beide starten am selben Tag.",
+    "evidence": [
+      "Rhythmus A: 6 Tage",
+      "Rhythmus B: 8 Tage",
+      "Gesucht: nächster gemeinsamer Termin"
+    ],
+    "objectives": [
+      "Kleinstes gemeinsames Vielfaches und Teilbarkeit anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-number-theory-1",
+        "type": "number",
+        "prompt": "Nach wie vielen Tagen finden die beiden Kurse erstmals wieder am selben Tag statt?",
+        "answers": [
+          "24"
+        ],
+        "feedback": "Das kleinste gemeinsame Vielfache von 6 und 8 ist 24.",
+        "points": 1
+      },
+      {
+        "id": "case-number-theory-2",
+        "type": "number",
+        "prompt": "Wie oft findet Kurs A innerhalb der folgenden 24 Tage statt, ohne den Starttag mitzuzählen?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "24 / 6 = 4 Termine.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-number-theory",
+    "subject": 106,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Zahlentheorie: Teiler und Vielfache",
+    "objectives": [
+      "Primzahlen, größten gemeinsamen Teiler und Rest berechnen"
+    ],
+    "questions": [
+      {
+        "id": "test-number-theory-1",
+        "type": "number",
+        "prompt": "Wie groß ist der größte gemeinsame Teiler von 18 und 30?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "18 = 2·3²; 30 = 2·3·5. Gemeinsame Faktoren: 2·3 = 6.",
+        "points": 1
+      },
+      {
+        "id": "test-number-theory-2",
+        "type": "choice",
+        "prompt": "Welche der folgenden Zahlen ist eine Primzahl?",
+        "options": [
+          "21",
+          "29",
+          "39"
+        ],
+        "answers": [
+          "29"
+        ],
+        "feedback": "29 hat außer 1 und 29 keine positiven Teiler; 21 und 39 sind durch 3 teilbar.",
+        "points": 1
+      },
+      {
+        "id": "test-number-theory-3",
+        "type": "number",
+        "prompt": "Welcher Rest bleibt bei 47 geteilt durch 6?",
+        "answers": [
+          "5"
+        ],
+        "feedback": "47 = 7·6 + 5.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-combinatorics",
+    "subject": 107,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Ausstellungskarten",
+    "context": "Eine fiktive Ausstellung entwirft Eintrittskarten mit einer von drei Hintergrundfarben und einem von vier Symbolen. Jede Farbe darf mit jedem Symbol kombiniert werden.",
+    "evidence": [
+      "3 Farben",
+      "4 Symbole",
+      "Jede Kombination ist erlaubt"
+    ],
+    "objectives": [
+      "Produktregel und eingeschränkte Auswahl anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-combinatorics-1",
+        "type": "number",
+        "prompt": "Wie viele verschiedene Farb-Symbol-Kombinationen sind möglich?",
+        "answers": [
+          "12"
+        ],
+        "feedback": "Für jede der drei Farben gibt es vier Symbole: 3·4 = 12.",
+        "points": 1
+      },
+      {
+        "id": "case-combinatorics-2",
+        "type": "number",
+        "prompt": "Wie viele Kombinationen bleiben, wenn eine Farbe vollständig entfällt?",
+        "answers": [
+          "8"
+        ],
+        "feedback": "Zwei verbleibende Farben mal vier Symbole ergeben acht Kombinationen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-combinatorics",
+    "subject": 107,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Kombinatorik: Anordnen und Auswählen",
+    "objectives": [
+      "Mit und ohne Reihenfolge zählen"
+    ],
+    "questions": [
+      {
+        "id": "test-combinatorics-1",
+        "type": "number",
+        "prompt": "Wie viele Reihenfolgen gibt es für vier verschiedene Bücher?",
+        "answers": [
+          "24"
+        ],
+        "feedback": "4! = 4·3·2·1 = 24.",
+        "points": 1
+      },
+      {
+        "id": "test-combinatorics-2",
+        "type": "number",
+        "prompt": "Wie viele ungeordnete Zweiergruppen lassen sich aus fünf verschiedenen Personen bilden?",
+        "answers": [
+          "10"
+        ],
+        "feedback": "5·4/2 = 10, weil jede Gruppe in zwei Reihenfolgen gezählt würde.",
+        "points": 1
+      },
+      {
+        "id": "test-combinatorics-3",
+        "type": "choice",
+        "prompt": "Wann ist die Reihenfolge bei einer Auswahl relevant?",
+        "options": [
+          "Bei einer unnummerierten Zweiergruppe",
+          "Bei der Vergabe von erstem und zweitem Platz",
+          "Bei einer Menge aus zwei Farben"
+        ],
+        "answers": [
+          "Bei der Vergabe von erstem und zweitem Platz"
+        ],
+        "feedback": "Erster und zweiter Platz sind unterschiedliche Rollen; ein Tausch ändert das Ergebnis.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-archive-origin",
+    "subject": 112,
+    "kind": "case",
+    "version": 1,
+    "title": "Das Archiv der Vereinsakten",
+    "context": "Ein fiktiver Verein übergibt zwei Aktenordner: Protokolle des Vorstands und die persönliche Korrespondenz eines Mitglieds. Ein Archiv möchte ihren Entstehungszusammenhang dokumentieren.",
+    "evidence": [
+      "Ordner A entstand beim Vereinsvorstand",
+      "Ordner B entstand bei einer Privatperson",
+      "Beide enthalten Dokumente zum selben Jahr"
+    ],
+    "objectives": [
+      "Provenienz von bloßer thematischer Ähnlichkeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-archive-origin-1",
+        "type": "choice",
+        "prompt": "Welche Erschließung bewahrt den Entstehungszusammenhang besser?",
+        "options": [
+          "Alle Dokumente allein nach Farbe mischen",
+          "Die Herkunft beider Bestände getrennt dokumentieren",
+          "Jedes Dokument ohne Herkunftsangabe ablegen"
+        ],
+        "answers": [
+          "Die Herkunft beider Bestände getrennt dokumentieren"
+        ],
+        "feedback": "Das Provenienzprinzip berücksichtigt die Herkunft und den Entstehungszusammenhang.",
+        "points": 1
+      },
+      {
+        "id": "case-archive-origin-2",
+        "type": "choice",
+        "prompt": "Was beweist das gemeinsame Entstehungsjahr allein?",
+        "options": [
+          "Dass beide Bestände denselben Urheber haben",
+          "Dass die Dokumente inhaltlich identisch sind",
+          "Nur eine zeitliche Gemeinsamkeit"
+        ],
+        "answers": [
+          "Nur eine zeitliche Gemeinsamkeit"
+        ],
+        "feedback": "Ein gemeinsames Jahr sagt nichts Zwingendes über Urheber oder Inhalt aus.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-archive-origin",
+    "subject": 112,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Archivwissenschaft: Bestandserhaltung",
+    "objectives": [
+      "Provenienz, Metadaten und Prüfsummen"
+    ],
+    "questions": [
+      {
+        "id": "test-archive-origin-1",
+        "type": "choice",
+        "prompt": "Was bezeichnet Provenienz bei Archivgut?",
+        "options": [
+          "Herkunft und Entstehungszusammenhang",
+          "Dateigröße in Bytes",
+          "Preis einer Archivbox"
+        ],
+        "answers": [
+          "Herkunft und Entstehungszusammenhang"
+        ],
+        "feedback": "Provenienz beschreibt, aus welchem Kontext Archivgut stammt.",
+        "points": 1
+      },
+      {
+        "id": "test-archive-origin-2",
+        "type": "choice",
+        "prompt": "Was kann ein Vergleich von Prüfsummen bei einer unveränderten digitalen Archivdatei prüfen?",
+        "options": [
+          "Ob alle Aussagen wahr sind",
+          "Ob die Bitfolge gleich geblieben ist, mit den Grenzen des Hashverfahrens",
+          "Ob der Text gut formuliert ist"
+        ],
+        "answers": [
+          "Ob die Bitfolge gleich geblieben ist, mit den Grenzen des Hashverfahrens"
+        ],
+        "feedback": "Eine Prüfsumme dient der Integritätskontrolle, nicht der inhaltlichen Beurteilung.",
+        "points": 1
+      },
+      {
+        "id": "test-archive-origin-3",
+        "type": "choice",
+        "prompt": "Welche Angabe ist ein Beispiel für beschreibende Metadaten?",
+        "options": [
+          "Die zufällige Bildschirmhelligkeit",
+          "Ein nicht dokumentierter Kopiervorgang",
+          "Titel und Erstellungsdatum eines Dokuments"
+        ],
+        "answers": [
+          "Titel und Erstellungsdatum eines Dokuments"
+        ],
+        "feedback": "Titel und Datum helfen, ein Dokument zu identifizieren und einzuordnen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-linguistic-ambiguity",
+    "subject": 115,
+    "kind": "case",
+    "version": 1,
+    "title": "Die doppeldeutige Meldung",
+    "context": "Ein fiktives Redaktionsteam liest den Satz « Die Reporterin sah den Mann mit dem Fernglas. » Unklar ist, wer das Fernglas verwendet oder besitzt.",
+    "evidence": [
+      "Lesart A: Reporterin verwendet das Fernglas",
+      "Lesart B: Mann besitzt das Fernglas",
+      "Der ursprüngliche Satz lässt beide Lesarten zu"
+    ],
+    "objectives": [
+      "Syntaktische Mehrdeutigkeit erkennen und auflösen"
+    ],
+    "questions": [
+      {
+        "id": "case-linguistic-ambiguity-1",
+        "type": "choice",
+        "prompt": "Wodurch entsteht die Mehrdeutigkeit der Meldung mit dem Fernglas?",
+        "options": [
+          "Durch die mögliche Zuordnung der Präpositionalgruppe zu verschiedenen Satzteilen",
+          "Durch eine unterschiedliche Schreibweise des Wortes Mann",
+          "Durch fehlende Großschreibung des Satzanfangs"
+        ],
+        "answers": [
+          "Durch die mögliche Zuordnung der Präpositionalgruppe zu verschiedenen Satzteilen"
+        ],
+        "feedback": "Die Präpositionalgruppe kann das Sehen oder den Mann näher bestimmen.",
+        "points": 1
+      },
+      {
+        "id": "case-linguistic-ambiguity-2",
+        "type": "choice",
+        "prompt": "Welche Umformulierung legt eindeutig fest, dass die Reporterin das Fernglas benutzt?",
+        "options": [
+          "Die Reporterin sah mit einem Fernglas den Mann.",
+          "Der Mann mit dem Fernglas wurde gesehen.",
+          "Die Reporterin sah den Mann, der ein Fernglas trug."
+        ],
+        "answers": [
+          "Die Reporterin sah mit einem Fernglas den Mann."
+        ],
+        "feedback": "Die vorangestellte Werkzeugangabe bezieht sich hier auf das Sehen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-linguistic-ambiguity",
+    "subject": 115,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Sprachwissenschaft: Laut, Wort und Satz",
+    "objectives": [
+      "Phoneme, Morpheme und syntaktische Funktionen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-linguistic-ambiguity-1",
+        "type": "choice",
+        "prompt": "Welche Wortpaarung unterscheidet im Deutschen die Phoneme /b/ und /p/ in sonst gleicher Umgebung?",
+        "options": [
+          "Bein – Pein",
+          "Haus – Häuser",
+          "laufen – gelaufen"
+        ],
+        "answers": [
+          "Bein – Pein"
+        ],
+        "feedback": "Bein und Pein unterscheiden sich am Wortanfang durch /b/ und /p/.",
+        "points": 1
+      },
+      {
+        "id": "test-linguistic-ambiguity-2",
+        "type": "choice",
+        "prompt": "Was ist ein Morphem?",
+        "options": [
+          "Eine beliebige Buchstabenfolge",
+          "Eine kleinste bedeutungs- oder funktionstragende sprachliche Einheit",
+          "Ein vollständiger Absatz"
+        ],
+        "answers": [
+          "Eine kleinste bedeutungs- oder funktionstragende sprachliche Einheit"
+        ],
+        "feedback": "Morpheme tragen lexikalische Bedeutung oder grammatische Funktion.",
+        "points": 1
+      },
+      {
+        "id": "test-linguistic-ambiguity-3",
+        "type": "choice",
+        "prompt": "Welche Untersuchung betrifft Syntax?",
+        "options": [
+          "Messung der Stimmlippenfrequenz",
+          "Bestimmung einer Druckfarbe",
+          "Untersuchung der Satzgliedstellung"
+        ],
+        "answers": [
+          "Untersuchung der Satzgliedstellung"
+        ],
+        "feedback": "Syntax untersucht unter anderem die Struktur und Anordnung von Satzgliedern.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-graph-route",
+    "subject": 116,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Bücherwagen im Modellnetz",
+    "context": "Eine Bibliothek modelliert vier Räume A, B, C und D als ungerichteten Graphen. Korridore verbinden A–B, B–C, C–D und A–D. Jede Kante kostet einen Schritt.",
+    "evidence": [
+      "Knoten A, B, C, D",
+      "Kanten A–B, B–C, C–D, A–D",
+      "Alle Kanten haben gleiche Kosten"
+    ],
+    "objectives": [
+      "Weg, Grad und minimale Kantenzahl bestimmen"
+    ],
+    "questions": [
+      {
+        "id": "case-graph-route-1",
+        "type": "number",
+        "prompt": "Wie viele Schritte benötigt ein kürzester Weg von A nach C im Modellnetz?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "A–B–C und A–D–C haben jeweils zwei Kanten; eine direkte Kante fehlt.",
+        "points": 1
+      },
+      {
+        "id": "case-graph-route-2",
+        "type": "number",
+        "prompt": "Wie groß ist der Grad des Knotens B in diesem Netz?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "B ist mit A und C verbunden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-graph-route",
+    "subject": 116,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Graphentheorie: grundlegende Strukturen",
+    "objectives": [
+      "Zusammenhang, Bäume und Knotengrade erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-graph-route-1",
+        "type": "choice",
+        "prompt": "Was bedeutet es, dass ein ungerichteter Graph zusammenhängend ist?",
+        "options": [
+          "Jeder Knoten ist von jedem anderen über einen Weg erreichbar.",
+          "Jeder Knoten muss mit jedem anderen direkt verbunden sein.",
+          "Der Graph darf keine Kanten enthalten."
+        ],
+        "answers": [
+          "Jeder Knoten ist von jedem anderen über einen Weg erreichbar."
+        ],
+        "feedback": "Zusammenhang verlangt Wege, nicht zwingend direkte Kanten.",
+        "points": 1
+      },
+      {
+        "id": "test-graph-route-2",
+        "type": "number",
+        "prompt": "Wie viele Kanten hat ein Baum mit sieben Knoten?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "Ein endlicher Baum mit n Knoten hat n−1 Kanten.",
+        "points": 1
+      },
+      {
+        "id": "test-graph-route-3",
+        "type": "number",
+        "prompt": "Ein einfacher ungerichteter Graph besitzt fünf Kanten. Wie groß ist die Summe aller Knotengrade?",
+        "answers": [
+          "10"
+        ],
+        "feedback": "Jede Kante trägt zwei zur Gradsumme bei.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-zh-cafe",
+    "subject": 7,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine Mandarin-Nachricht im Café",
+    "context": "Ein fiktiver Dialog am Empfang lautet: « 你好！我叫李明。我要一杯茶。谢谢！ » Eine Person stellt sich vor und bestellt ein Getränk. Die Aufgabe nutzt vereinfachte Schriftzeichen.",
+    "evidence": [
+      "你好 (nǐ hǎo)",
+      "我叫李明 (wǒ jiào Lǐ Míng)",
+      "我要一杯茶 (wǒ yào yì bēi chá)"
+    ],
+    "objectives": [
+      "Einfache Begrüßung und Getränkebestellung verstehen."
+    ],
+    "questions": [
+      {
+        "id": "case-zh-cafe-1",
+        "type": "choice",
+        "prompt": "Welches Getränk wird bestellt?",
+        "options": [
+          "Kaffee",
+          "Tee",
+          "Milch"
+        ],
+        "answers": [
+          "Tee"
+        ],
+        "feedback": "茶 (chá) bedeutet Tee.",
+        "points": 1
+      },
+      {
+        "id": "case-zh-cafe-2",
+        "type": "choice",
+        "prompt": "Welche Bedeutung hat « 我叫李明 »?",
+        "options": [
+          "Ich heiße Li Ming.",
+          "Ich komme aus Berlin.",
+          "Ich möchte bezahlen."
+        ],
+        "answers": [
+          "Ich heiße Li Ming."
+        ],
+        "feedback": "我叫 + Name ist eine häufige Form der Selbstvorstellung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-zh-cafe",
+    "subject": 7,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Mandarin: Pronomen, Zahlen und Fragepartikel",
+    "objectives": [
+      "Grundzeichen und die Funktion der Fragepartikel 吗 erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-zh-cafe-1",
+        "type": "choice",
+        "prompt": "Welches Zeichen bezeichnet in « 我是学生 » die erste Person?",
+        "options": [
+          "是",
+          "我",
+          "学生"
+        ],
+        "answers": [
+          "我"
+        ],
+        "feedback": "我 (wǒ) bedeutet ich.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-cafe-2",
+        "type": "choice",
+        "prompt": "Welches Zeichen steht für die Zahl drei?",
+        "options": [
+          "二",
+          "五",
+          "三"
+        ],
+        "answers": [
+          "三"
+        ],
+        "feedback": "三 (sān) bedeutet drei.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-cafe-3",
+        "type": "choice",
+        "prompt": "Welche Funktion hat 吗 am Ende eines Aussagesatzes?",
+        "options": [
+          "Es kann eine Ja-Nein-Frage bilden.",
+          "Es bezeichnet immer die Vergangenheit.",
+          "Es macht aus jedem Nomen einen Plural."
+        ],
+        "answers": [
+          "Es kann eine Ja-Nein-Frage bilden."
+        ],
+        "feedback": "吗 (ma) markiert typischerweise eine Ja-Nein-Frage.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ja-classroom-p66",
+    "subject": 8,
+    "kind": "case",
+    "version": 1,
+    "title": "Japanische Vorstellung im Kurs",
+    "context": "Eine kurze fiktive Vorstellung lautet: « はじめまして。わたしはアンナです。ドイツからきました。よろしくおねがいします。 » Die Teilnehmerin begegnet ihrer neuen Lerngruppe.",
+    "evidence": [
+      "わたしはアンナです。",
+      "ドイツからきました。",
+      "よろしくおねがいします。"
+    ],
+    "objectives": [
+      "Selbstvorstellung und Herkunft in einem japanischen Kurztext verstehen."
+    ],
+    "questions": [
+      {
+        "id": "case-ja-classroom-p66-1",
+        "type": "choice",
+        "prompt": "Wie heißt die Sprecherin?",
+        "options": [
+          "Yuki",
+          "Anna",
+          "Mika"
+        ],
+        "answers": [
+          "Anna"
+        ],
+        "feedback": "アンナ ist die Katakana-Schreibweise von Anna.",
+        "points": 1
+      },
+      {
+        "id": "case-ja-classroom-p66-2",
+        "type": "choice",
+        "prompt": "Aus welchem Land kommt sie?",
+        "options": [
+          "Deutschland",
+          "Japan",
+          "Kanada"
+        ],
+        "answers": [
+          "Deutschland"
+        ],
+        "feedback": "ドイツ bedeutet Deutschland; から markiert hier die Herkunft.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ja-classroom-p66",
+    "subject": 8,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Japanisch: Partikeln und Höflichkeitsformen",
+    "objectives": [
+      "Thematische Partikel, Zielmarkierung und einfache Höflichkeitsform erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-ja-classroom-p66-1",
+        "type": "choice",
+        "prompt": "Welche Partikel markiert in « わたしは学生です » das Thema?",
+        "options": [
+          "を",
+          "は",
+          "で"
+        ],
+        "answers": [
+          "は"
+        ],
+        "feedback": "は wird als Themenpartikel wa ausgesprochen.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-p66-2",
+        "type": "choice",
+        "prompt": "Welche Partikel markiert in « 学校へ行きます » die Richtung?",
+        "options": [
+          "へ",
+          "が",
+          "の"
+        ],
+        "answers": [
+          "へ"
+        ],
+        "feedback": "へ wird als Partikel e ausgesprochen und kann die Bewegungsrichtung markieren.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-p66-3",
+        "type": "choice",
+        "prompt": "Welche Form passt als höfliche Nichtvergangenheitsform von 食べる?",
+        "options": [
+          "食べた",
+          "食べない",
+          "食べます"
+        ],
+        "answers": [
+          "食べます"
+        ],
+        "feedback": "食べます ist die höfliche bejahende Nichtvergangenheitsform.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ar-greeting",
+    "subject": 9,
+    "kind": "case",
+    "version": 1,
+    "title": "Arabischer Empfangsdialog",
+    "context": "Ein kurzer fiktiver Dialog im modernen Standardarabisch: « مرحبًا، اسمي نور. أنا من ألمانيا. شكرًا. » Eine Person begrüßt die Gesprächspartner und nennt Name und Herkunft.",
+    "evidence": [
+      "مرحبًا (marḥaban)",
+      "اسمي نور (ismī Nūr)",
+      "أنا من ألمانيا (anā min Almāniyā)"
+    ],
+    "objectives": [
+      "Name und Herkunft aus einer einfachen arabischen Vorstellung erkennen."
+    ],
+    "questions": [
+      {
+        "id": "case-ar-greeting-1",
+        "type": "choice",
+        "prompt": "Welchen Namen nennt die Person?",
+        "options": [
+          "Nūr",
+          "Salmā",
+          "ʿUmar"
+        ],
+        "answers": [
+          "Nūr"
+        ],
+        "feedback": "اسمي نور bedeutet mein Name ist Nūr.",
+        "points": 1
+      },
+      {
+        "id": "case-ar-greeting-2",
+        "type": "choice",
+        "prompt": "Aus welchem Land kommt die Person laut Dialog?",
+        "options": [
+          "Ägypten",
+          "Deutschland",
+          "Jordanien"
+        ],
+        "answers": [
+          "Deutschland"
+        ],
+        "feedback": "ألمانيا bezeichnet Deutschland.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ar-greeting",
+    "subject": 9,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Arabisch: Grundwortschatz und Präpositionen",
+    "objectives": [
+      "Einfache Personalpronomen, Fragewort und Herkunftspräposition erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-ar-greeting-1",
+        "type": "choice",
+        "prompt": "Welches Wort bedeutet « ich » im Standardarabischen?",
+        "options": [
+          "هو",
+          "أنا",
+          "نحن"
+        ],
+        "answers": [
+          "أنا"
+        ],
+        "feedback": "أنا (anā) ist das Personalpronomen der ersten Person Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-greeting-2",
+        "type": "choice",
+        "prompt": "Welches Fragewort bedeutet « wo »?",
+        "options": [
+          "متى",
+          "كيف",
+          "أين"
+        ],
+        "answers": [
+          "أين"
+        ],
+        "feedback": "أين (ayna) fragt nach dem Ort.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-greeting-3",
+        "type": "choice",
+        "prompt": "Welche Präposition bezeichnet in « من ألمانيا » die Herkunft?",
+        "options": [
+          "من",
+          "في",
+          "إلى"
+        ],
+        "answers": [
+          "من"
+        ],
+        "feedback": "من (min) bedeutet hier aus bzw. von.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ru-travel",
+    "subject": 10,
+    "kind": "case",
+    "version": 1,
+    "title": "Russische Fahrgastinformation",
+    "context": "Eine fiktive Mitteilung lautet: « Поезд отправляется в восемь часов. Билет стоит десять евро. Вокзал находится рядом с парком. » Ein Fahrgast möchte Zeit, Preis und Ort verstehen.",
+    "evidence": [
+      "Поезд отправляется в восемь часов.",
+      "Билет стоит десять евро.",
+      "Вокзал находится рядом с парком."
+    ],
+    "objectives": [
+      "Zahlen und Ortsangaben aus einem russischen Kurztext erschließen."
+    ],
+    "questions": [
+      {
+        "id": "case-ru-travel-1",
+        "type": "choice",
+        "prompt": "Wann fährt der Zug laut Mitteilung ab?",
+        "options": [
+          "Um zehn Uhr",
+          "Um acht Uhr",
+          "Um sechs Uhr"
+        ],
+        "answers": [
+          "Um acht Uhr"
+        ],
+        "feedback": "В восемь часов bedeutet um acht Uhr.",
+        "points": 1
+      },
+      {
+        "id": "case-ru-travel-2",
+        "type": "choice",
+        "prompt": "Wo liegt der Bahnhof laut Mitteilung?",
+        "options": [
+          "Neben dem Park",
+          "Neben der Schule",
+          "Am Flughafen"
+        ],
+        "answers": [
+          "Neben dem Park"
+        ],
+        "feedback": "Рядом с парком bedeutet neben dem Park.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ru-travel",
+    "subject": 10,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Russisch: Pronomen, Präsens und Grundwortschatz",
+    "objectives": [
+      "Häufige Formen der ersten Person, Verbkongruenz und Ortsfrage erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-ru-travel-1",
+        "type": "choice",
+        "prompt": "Welches russische Pronomen bedeutet « wir »?",
+        "options": [
+          "я",
+          "ты",
+          "мы"
+        ],
+        "answers": [
+          "мы"
+        ],
+        "feedback": "Мы ist die erste Person Plural.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-travel-2",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt « Я ___ книгу » von читать?",
+        "options": [
+          "читаю",
+          "читает",
+          "читают"
+        ],
+        "answers": [
+          "читаю"
+        ],
+        "feedback": "Я читаю bedeutet ich lese.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-travel-3",
+        "type": "choice",
+        "prompt": "Welches Fragewort fragt nach dem Ort, an dem etwas ist?",
+        "options": [
+          "когда",
+          "где",
+          "почему"
+        ],
+        "answers": [
+          "где"
+        ],
+        "feedback": "Где bedeutet wo; когда bedeutet wann, почему warum.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-ndvi-orchard",
+    "subject": 139,
+    "kind": "case",
+    "version": 1,
+    "title": "Spektralvergleich eines Modellfeldes",
+    "objectives": [
+      "NDVI berechnen",
+      "Messgröße von biologischer Interpretation trennen"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-ndvi-orchard-1",
+        "type": "number",
+        "prompt": "Welchen NDVI besitzt Fläche A?",
+        "answers": [
+          "0.5"
+        ],
+        "feedback": "(0,6 − 0,2)/(0,6 + 0,2) = 0,5.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-ndvi-orchard-2",
+        "type": "choice",
+        "prompt": "Was folgt aus den beiden Reflexionswerten von Fläche B?",
+        "options": [
+          "Ihr NDVI ist null.",
+          "Sie besitzt zwingend keine Pflanzen.",
+          "Ihre Biomasse ist genau null."
+        ],
+        "answers": [
+          "Ihr NDVI ist null."
+        ],
+        "feedback": "Zähler null, Nenner positiv; eine ökologische Diagnose benötigt weitere Informationen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Zwei fiktive Flächen werden bei gleichem Beleuchtungsmodell verglichen. Die Messwerte sind normierte Oberflächenreflexionen, nicht direkt gemessene Pflanzenmassen.",
+    "evidence": [
+      "Fläche A: Rot 0,2; nahes Infrarot 0,6.",
+      "Fläche B: Rot 0,3; nahes Infrarot 0,3."
+    ]
+  },
+  {
+    "id": "test-depth14-ndvi-orchard",
+    "subject": 139,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: NDVI berechnen und Messgröße von biologischer Interpretation trennen",
+    "objectives": [
+      "NDVI berechnen",
+      "Messgröße von biologischer Interpretation trennen"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-ndvi-orchard-1",
+        "type": "number",
+        "prompt": "NDVI bei Rot 0,1 und nahem Infrarot 0,9?",
+        "answers": [
+          "0.8"
+        ],
+        "feedback": "(0,9 − 0,1)/(0,9 + 0,1) = 0,8.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-ndvi-orchard-2",
+        "type": "choice",
+        "prompt": "Welche beiden Spektralbereiche werden beim üblichen NDVI kombiniert?",
+        "options": [
+          "Blau und thermisches Infrarot",
+          "Mikrowellen und Ultraviolett",
+          "Rot und nahes Infrarot"
+        ],
+        "answers": [
+          "Rot und nahes Infrarot"
+        ],
+        "feedback": "Der normierte Differenzindex nutzt rote und nahinfrarote Reflexion.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-ndvi-orchard-3",
+        "type": "choice",
+        "prompt": "Was begrenzt einen Vergleich von NDVI-Bildern unterschiedlicher Aufnahmetage?",
+        "options": [
+          "Jede Vegetation reflektiert exakt dieselbe Menge.",
+          "Atmosphäre, Beleuchtung und Sensorbedingungen können sich unterscheiden.",
+          "Der Index besitzt grundsätzlich nur zwei mögliche Werte."
+        ],
+        "answers": [
+          "Atmosphäre, Beleuchtung und Sensorbedingungen können sich unterscheiden."
+        ],
+        "feedback": "Vergleichbarkeit setzt geeignete Korrekturen und Kontextinformationen voraus.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-pulse-window",
+    "subject": 140,
+    "kind": "case",
+    "version": 1,
+    "title": "Das gefilterte Messprotokoll",
+    "objectives": [
+      "Gleitendes Mittel anwenden",
+      "Filterverzögerung und Grenzen erklären"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-pulse-window-1",
+        "type": "number",
+        "prompt": "Welcher Mittelwert gehört zum dritten Messwert der Sensorfolge?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "(2+2+8)/3=4.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-pulse-window-2",
+        "type": "choice",
+        "prompt": "Was passiert bei diesem Dreierfenster mit der kurzen Spitze?",
+        "options": [
+          "Sie beeinflusst drei aufeinanderfolgende vollständige Fenster.",
+          "Sie verschwindet ohne jede Änderung aller Ausgaben.",
+          "Sie wird auf den neunfachen Wert verstärkt."
+        ],
+        "answers": [
+          "Sie beeinflusst drei aufeinanderfolgende vollständige Fenster."
+        ],
+        "feedback": "Die Spitze ist in den Fenstern 1–3, 2–4 und 3–5 enthalten.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Sensor liefert sechs diskrete Werte. Ein nachlaufender gleitender Mittelwert soll einzelne kurze Spitzen abmildern, ohne eine nicht definierte Randbehandlung anzunehmen.",
+    "evidence": [
+      "Messfolge: 2, 2, 8, 2, 2, 2.",
+      "Fensterbreite: drei aufeinanderfolgende Werte, beginnend beim dritten Messwert."
+    ]
+  },
+  {
+    "id": "test-depth14-pulse-window",
+    "subject": 140,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Gleitendes Mittel anwenden und Filterverzögerung und Grenzen erklären",
+    "objectives": [
+      "Gleitendes Mittel anwenden",
+      "Filterverzögerung und Grenzen erklären"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-pulse-window-1",
+        "type": "number",
+        "prompt": "Welchen Dreiermittelwert ergeben 3, 6 und 12?",
+        "answers": [
+          "7"
+        ],
+        "feedback": "Die Summe 21 geteilt durch drei ergibt sieben.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-pulse-window-2",
+        "type": "choice",
+        "prompt": "Warum sind die ersten zwei Ausgabewerte eines nachlaufenden Dreierfensters ohne Randregel nicht definiert?",
+        "options": [
+          "Alle Eingangswerte sind automatisch null.",
+          "Die Abtastfrequenz ist stets unendlich.",
+          "Es fehlen frühere Stichproben."
+        ],
+        "answers": [
+          "Es fehlen frühere Stichproben."
+        ],
+        "feedback": "Ein vollständiges Fenster benötigt drei Werte.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-pulse-window-3",
+        "type": "choice",
+        "prompt": "Welcher Nachteil kann bei stärkerer Glättung auftreten?",
+        "options": [
+          "Die zeitliche Auflösung steigt zwangsläufig.",
+          "Kurze echte Änderungen werden abgeschwächt.",
+          "Alle Messfehler werden exakt erkannt."
+        ],
+        "answers": [
+          "Kurze echte Änderungen werden abgeschwächt."
+        ],
+        "feedback": "Glättung kann wichtige zeitliche Details verdecken.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-curve-editor",
+    "subject": 144,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Kurve für das Museumslogo",
+    "objectives": [
+      "Endpunkte und Kontrollpunkte unterscheiden",
+      "Endtangenten erklären"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-curve-editor-1",
+        "type": "choice",
+        "prompt": "Welcher innere Kontrollpunkt bestimmt zusammen mit P0 die Starttangente?",
+        "options": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "answers": [
+          "P1"
+        ],
+        "feedback": "Die Ableitung bei t=0 ist 3(P1−P0).",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-curve-editor-2",
+        "type": "choice",
+        "prompt": "Muss die kubische Kurve bei diesem Modell durch P1 und P2 verlaufen?",
+        "options": [
+          "Ja, immer durch beide.",
+          "Nur P2 ist zwingend ein Kurvenpunkt.",
+          "Nein, im Allgemeinen nicht."
+        ],
+        "answers": [
+          "Nein, im Allgemeinen nicht."
+        ],
+        "feedback": "Die inneren Kontrollpunkte steuern die Form; sie sind normalerweise keine Interpolationspunkte.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein Gestaltungsteam verwendet eine kubische Bézier-Kurve mit vier Kontrollpunkten. Es möchte die Austrittsrichtung am Anfang ändern, ohne die beiden Endpunkte zu verschieben.",
+    "evidence": [
+      "P0=(0,0), P1=(1,2), P2=(3,2), P3=(4,0).",
+      "Die Endpunkte sollen P0 und P3 bleiben."
+    ]
+  },
+  {
+    "id": "test-depth14-curve-editor",
+    "subject": 144,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Endpunkte und Kontrollpunkte unterscheiden und Endtangenten erklären",
+    "objectives": [
+      "Endpunkte und Kontrollpunkte unterscheiden",
+      "Endtangenten erklären"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-curve-editor-1",
+        "type": "number",
+        "prompt": "Wie viele Kontrollpunkte besitzt eine kubische Bézier-Kurve?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "Der Grad drei benötigt vier Kontrollpunkte.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-curve-editor-2",
+        "type": "choice",
+        "prompt": "Welche Kombination ergibt den Endpunkt bei Parameter t=1?",
+        "options": [
+          "Mittelwert aller Kontrollpunkte",
+          "P3",
+          "P0"
+        ],
+        "answers": [
+          "P3"
+        ],
+        "feedback": "Am rechten Parameterende bleibt nur das Gewicht von P3.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-curve-editor-3",
+        "type": "choice",
+        "prompt": "Wo liegt die gesamte Bézier-Kurve für t zwischen null und eins?",
+        "options": [
+          "In der konvexen Hülle ihrer Kontrollpunkte.",
+          "Immer auf einer Geraden zwischen P0 und P3.",
+          "Zwingend außerhalb des Kontrollpolygons."
+        ],
+        "answers": [
+          "In der konvexen Hülle ihrer Kontrollpunkte."
+        ],
+        "feedback": "Die Bernstein-Gewichte sind nichtnegativ und summieren sich zu eins.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-project-room",
+    "subject": 166,
+    "kind": "case",
+    "version": 1,
+    "title": "Die parallele Ausstellungsvorbereitung",
+    "objectives": [
+      "Abhängigkeiten erkennen",
+      "Kritischen Pfad und Puffer bestimmen"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-project-room-1",
+        "type": "number",
+        "prompt": "Wie viele Tage beträgt die früheste Projektdauer im Ausstellungsmodell?",
+        "answers": [
+          "8"
+        ],
+        "feedback": "Maximal 6 Tage Vorarbeit plus 2 Tage Abnahme.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-project-room-2",
+        "type": "number",
+        "prompt": "Wie viele Tage Puffer besitzt der Plakatpfad im Modell?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "Die Plakate dauern zwei Tage weniger als die parallele Beschriftung.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Verein plant eine Ausstellung. Plakate und Raumbeschriftung können gleichzeitig erstellt werden; die abschließende Abnahme benötigt beide Ergebnisse.",
+    "evidence": [
+      "Plakate: 4 Tage; Raumbeschriftung: 6 Tage.",
+      "Abnahme: 2 Tage nach Abschluss beider Vorarbeiten."
+    ]
+  },
+  {
+    "id": "test-depth14-project-room",
+    "subject": 166,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Abhängigkeiten erkennen und Kritischen Pfad und Puffer bestimmen",
+    "objectives": [
+      "Abhängigkeiten erkennen",
+      "Kritischen Pfad und Puffer bestimmen"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-project-room-1",
+        "type": "choice",
+        "prompt": "Was beschreibt der kritische Pfad bei festgelegten Abhängigkeiten?",
+        "options": [
+          "Die größte Zahl gleichzeitig aktiver Personen.",
+          "Den Pfad mit den billigsten Aufgaben.",
+          "Den längsten zeitlich abhängigen Vorgangspfad."
+        ],
+        "answers": [
+          "Den längsten zeitlich abhängigen Vorgangspfad."
+        ],
+        "feedback": "Er bestimmt unter den Modellannahmen die früheste Fertigstellung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-project-room-2",
+        "type": "choice",
+        "prompt": "Welche Eigenschaft macht ein Abnahmekriterium prüfbar?",
+        "options": [
+          "Eine beliebige nachträgliche Änderung der Zieldefinition.",
+          "Beobachtbare Bedingung und klarer erwarteter Zustand.",
+          "Möglichst viele unbestimmte Qualitätsadjektive."
+        ],
+        "answers": [
+          "Beobachtbare Bedingung und klarer erwarteter Zustand."
+        ],
+        "feedback": "Prüfbare Kriterien ermöglichen nachvollziehbare Abnahmeentscheidungen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-project-room-3",
+        "type": "choice",
+        "prompt": "Was ist bei einem neuen Projektumfang unmittelbar zu untersuchen?",
+        "options": [
+          "Auswirkungen auf Termine, Ressourcen und abhängige Aufgaben.",
+          "Nur die Dateinamen der Dokumente.",
+          "Ob alle bisherigen Tests gelöscht werden können."
+        ],
+        "answers": [
+          "Auswirkungen auf Termine, Ressourcen und abhängige Aufgaben."
+        ],
+        "feedback": "Änderungsmanagement prüft Folgen, bevor ein Umfang angepasst wird.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-compact-exhibit",
+    "subject": 176,
+    "kind": "case",
+    "version": 1,
+    "title": "Der mathematische Intervallvergleich",
+    "objectives": [
+      "Offenheit und Kompaktheit unterscheiden",
+      "Heine-Borel korrekt anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-compact-exhibit-1",
+        "type": "choice",
+        "prompt": "Welche der beiden Mengen A und B ist kompakt?",
+        "options": [
+          "Nur B",
+          "Beide Mengen",
+          "Nur A"
+        ],
+        "answers": [
+          "Nur A"
+        ],
+        "feedback": "A ist abgeschlossen und beschränkt, B ist nicht abgeschlossen in R.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-compact-exhibit-2",
+        "type": "choice",
+        "prompt": "Warum bilden die Mengen (1/n,1), n≥2, keine endliche Überdeckung von B?",
+        "options": [
+          "B enthält den Randpunkt 0.",
+          "Jede endliche Auswahl lässt hinreichend kleine positive Zahlen frei.",
+          "Die einzelnen Intervalle sind alle leer."
+        ],
+        "answers": [
+          "Jede endliche Auswahl lässt hinreichend kleine positive Zahlen frei."
+        ],
+        "feedback": "Die kleinste linke Grenze der ausgewählten Intervalle bleibt positiv.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine mathematische Ausstellung zeigt zwei Teilmengen der reellen Zahlengeraden. Besucher sollen unterscheiden, welche topologischen Eigenschaften aus den eingezeichneten Endpunkten folgen.",
+    "evidence": [
+      "A=[0,1], B=(0,1); übliche Topologie der reellen Zahlen.",
+      "Betrachtet werden die Mengen jeweils mit ihrer Teilraumtopologie."
+    ]
+  },
+  {
+    "id": "test-depth14-compact-exhibit",
+    "subject": 176,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Offenheit und Kompaktheit unterscheiden und Heine-Borel korrekt anwenden",
+    "objectives": [
+      "Offenheit und Kompaktheit unterscheiden",
+      "Heine-Borel korrekt anwenden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-compact-exhibit-1",
+        "type": "choice",
+        "prompt": "Was fordert die Überdeckungsdefinition eines kompakten Raums?",
+        "options": [
+          "Jede offene Überdeckung besitzt eine endliche Teilüberdeckung.",
+          "Jede offene Menge enthält endlich viele Punkte.",
+          "Jede Teilmenge ist automatisch offen."
+        ],
+        "answers": [
+          "Jede offene Überdeckung besitzt eine endliche Teilüberdeckung."
+        ],
+        "feedback": "Kompaktheit betrifft die Auswahl endlich vieler Mengen aus einer Überdeckung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-compact-exhibit-2",
+        "type": "choice",
+        "prompt": "Welche Eigenschaft besitzt das stetige Bild eines kompakten Raums?",
+        "options": [
+          "Es ist immer unendlich.",
+          "Es ist in jedem Zielraum offen.",
+          "Es ist kompakt."
+        ],
+        "answers": [
+          "Es ist kompakt."
+        ],
+        "feedback": "Stetigkeit erhält Kompaktheit.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-compact-exhibit-3",
+        "type": "choice",
+        "prompt": "Warum darf Heine-Borel nicht blind auf beliebige topologische Räume übertragen werden?",
+        "options": [
+          "Der Begriff Beschränktheit ist in jeder Topologie automatisch definiert.",
+          "Seine klassische Charakterisierung gilt für Teilmengen euklidischer Räume.",
+          "Alle topologischen Räume sind identisch."
+        ],
+        "answers": [
+          "Seine klassische Charakterisierung gilt für Teilmengen euklidischer Räume."
+        ],
+        "feedback": "Zusätzliche Struktur und Voraussetzungen sind notwendig.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-message-groups",
+    "subject": 178,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Gruppenkennung",
+    "objectives": [
+      "Shannon-Entropie berechnen",
+      "Bedingte Unsicherheit interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-message-groups-1",
+        "type": "number",
+        "prompt": "Wie viele Bit Unsicherheit bestehen vor Empfang der Gruppenkennung?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "log₂(8)=3.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-message-groups-2",
+        "type": "number",
+        "prompt": "Wie viele Bit bleiben nach eindeutiger Gruppenkennung über die Nachricht übrig?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "Innerhalb der Gruppe gibt es vier gleich wahrscheinliche Möglichkeiten: log₂(4)=2.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Sender wählt mit gleicher Wahrscheinlichkeit eine von acht Nachrichten. Eine Kennung verrät sicher, in welcher von zwei gleich großen Gruppen die Nachricht liegt, aber nicht die Nachricht selbst.",
+    "evidence": [
+      "8 gleich wahrscheinliche Nachrichten.",
+      "Zwei disjunkte Gruppen mit je vier Nachrichten."
+    ]
+  },
+  {
+    "id": "test-depth14-message-groups",
+    "subject": 178,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Shannon-Entropie berechnen und Bedingte Unsicherheit interpretieren",
+    "objectives": [
+      "Shannon-Entropie berechnen",
+      "Bedingte Unsicherheit interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-message-groups-1",
+        "type": "number",
+        "prompt": "Wie viele Bit Entropie haben 16 gleich wahrscheinliche Ausgänge?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "log₂(16)=4.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-message-groups-2",
+        "type": "choice",
+        "prompt": "Welche Beziehung gilt für eine unabhängige Beobachtung Y?",
+        "options": [
+          "H(X|Y)=H(X).",
+          "H(X|Y) ist immer null.",
+          "H(X|Y) ist immer doppelt so groß wie H(X)."
+        ],
+        "answers": [
+          "H(X|Y)=H(X)."
+        ],
+        "feedback": "Unabhängige Beobachtungen ändern die Verteilung von X nicht.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-message-groups-3",
+        "type": "choice",
+        "prompt": "Welche Größe beschreibt die durchschnittliche Verringerung der Unsicherheit über X durch Y?",
+        "options": [
+          "Die Einheit Hertz",
+          "Die Stichprobengröße allein",
+          "Gegenseitige Information I(X;Y)"
+        ],
+        "answers": [
+          "Gegenseitige Information I(X;Y)"
+        ],
+        "feedback": "I(X;Y)=H(X)−H(X|Y).",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-two-state-stationary",
+    "subject": 180,
+    "kind": "case",
+    "version": 1,
+    "title": "Das Ausleihzustandsmodell",
+    "objectives": [
+      "Übergangswahrscheinlichkeiten lesen",
+      "Stationären Fluss und Verteilung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-two-state-stationary-1",
+        "type": "number",
+        "prompt": "Welcher Anteil befindet sich in A, wenn die Verteilung stationär ist?",
+        "answers": [
+          "0.6"
+        ],
+        "feedback": "0,2p=0,3(1−p) ergibt p=0,6.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-two-state-stationary-2",
+        "type": "number",
+        "prompt": "Wie groß ist bei dieser stationären Verteilung der Fluss von B nach A je Schritt?",
+        "answers": [
+          "0.12"
+        ],
+        "feedback": "Der Anteil B beträgt 0,4; multipliziert mit 0,3 ergibt sich 0,12.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine vereinfachte Markov-Kette beschreibt zwei Zustände eines fiktiven Leihobjekts: verfügbar und ausgeliehen. Pro Zeitschritt sind die angegebenen Übergangswahrscheinlichkeiten konstant.",
+    "evidence": [
+      "A→B: 0,2; A→A: 0,8.",
+      "B→A: 0,3; B→B: 0,7."
+    ]
+  },
+  {
+    "id": "test-depth14-two-state-stationary",
+    "subject": 180,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Übergangswahrscheinlichkeiten lesen und Stationären Fluss und Verteilung unterscheiden",
+    "objectives": [
+      "Übergangswahrscheinlichkeiten lesen",
+      "Stationären Fluss und Verteilung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-two-state-stationary-1",
+        "type": "choice",
+        "prompt": "Was bedeutet die Markov-Eigenschaft im Zustandsmodell?",
+        "options": [
+          "Alle Zustände besitzen zwangsläufig dieselbe Wahrscheinlichkeit.",
+          "Die bedingte Verteilung des nächsten Zustands hängt bei gegebenem aktuellem Zustand nicht zusätzlich von der früheren Zustandsfolge ab.",
+          "Der nächste Zustand bleibt immer gleich."
+        ],
+        "answers": [
+          "Die bedingte Verteilung des nächsten Zustands hängt bei gegebenem aktuellem Zustand nicht zusätzlich von der früheren Zustandsfolge ab."
+        ],
+        "feedback": "Der aktuelle Zustand enthält die relevante Information für den nächsten Übergang im Modell.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-two-state-stationary-2",
+        "type": "choice",
+        "prompt": "Was bedeutet eine stationäre Verteilung?",
+        "options": [
+          "Sie bleibt durch Anwendung der Übergangsmatrix unverändert.",
+          "Jedes einzelne Objekt bleibt dauerhaft im selben Zustand.",
+          "Alle Übergänge sind ausgeschlossen."
+        ],
+        "answers": [
+          "Sie bleibt durch Anwendung der Übergangsmatrix unverändert."
+        ],
+        "feedback": "Stationäre Anteile können trotz individueller Wechsel bestehen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-two-state-stationary-3",
+        "type": "number",
+        "prompt": "Wie groß ist die Wahrscheinlichkeit A→B→A bei Übergängen 0,2 und 0,3?",
+        "answers": [
+          "0.06"
+        ],
+        "feedback": "Die Pfadwahrscheinlichkeit ergibt sich als Produkt 0,2·0,3.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-habitat-sizes",
+    "subject": 185,
+    "kind": "case",
+    "version": 1,
+    "title": "Vergleich fiktiver Schutzflächen",
+    "objectives": [
+      "Arten-Areal-Modell anwenden",
+      "Modellannahmen und Grenzen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-habitat-sizes-1",
+        "type": "number",
+        "prompt": "Welche Artenzahl ergibt das Modell für A1=4?",
+        "answers": [
+          "16"
+        ],
+        "feedback": "8·√4=16.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-habitat-sizes-2",
+        "type": "number",
+        "prompt": "Welche Artenzahl ergibt das Modell für A2=9?",
+        "answers": [
+          "24"
+        ],
+        "feedback": "8·√9=24.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein Modell verwendet S=8·√A als Arten-Areal-Beziehung für zwei hypothetische Flächen. Das Modell dient nur zur Illustration, nicht zur Planung realer Schutzgebiete.",
+    "evidence": [
+      "Fläche A1=4 Flächeneinheiten.",
+      "Fläche A2=9 Flächeneinheiten."
+    ]
+  },
+  {
+    "id": "test-depth14-habitat-sizes",
+    "subject": 185,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Arten-Areal-Modell anwenden und Modellannahmen und Grenzen unterscheiden",
+    "objectives": [
+      "Arten-Areal-Modell anwenden",
+      "Modellannahmen und Grenzen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-habitat-sizes-1",
+        "type": "choice",
+        "prompt": "Was kennzeichnet ein Arten-Areal-Modell mit Exponent z=0,5?",
+        "options": [
+          "Die Artenzahl fällt immer mit zunehmender Fläche.",
+          "Die Artenzahl wächst bei jeder Vergrößerung um denselben absoluten Betrag.",
+          "Die Artenzahl wächst unterproportional mit der Fläche."
+        ],
+        "answers": [
+          "Die Artenzahl wächst unterproportional mit der Fläche."
+        ],
+        "feedback": "Eine Vervierfachung der Fläche verdoppelt bei z=0,5 den Modellwert.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-habitat-sizes-2",
+        "type": "choice",
+        "prompt": "Warum können gleich große Lebensräume verschiedene Artenzahlen besitzen?",
+        "options": [
+          "Eine gleiche Fläche garantiert dieselben Arten.",
+          "Lebensraumqualität, Isolation und Geschichte unterscheiden sich.",
+          "Fläche bestimmt sämtliche Artenzahlen exakt."
+        ],
+        "answers": [
+          "Lebensraumqualität, Isolation und Geschichte unterscheiden sich."
+        ],
+        "feedback": "Fläche allein erklärt nicht alle ökologischen Einflussgrößen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-habitat-sizes-3",
+        "type": "choice",
+        "prompt": "Welche Aussage ist für die Auswertung einer modellierten Artenzahl angemessen?",
+        "options": [
+          "Modellschätzung und beobachtete Artenzahl getrennt kennzeichnen.",
+          "Jeden berechneten Wert als reale Messung ausgeben.",
+          "Modellannahmen aus der Dokumentation entfernen."
+        ],
+        "answers": [
+          "Modellschätzung und beobachtete Artenzahl getrennt kennzeichnen."
+        ],
+        "feedback": "Modelle sind abstrahierte Beschreibungen und benötigen empirische Prüfung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-transcript-archive",
+    "subject": 187,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Transkripte eines Modellgens",
+    "objectives": [
+      "Transkriptverarbeitung erklären",
+      "RNA- und Proteinvarianten unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-transcript-archive-1",
+        "type": "choice",
+        "prompt": "Welche Verarbeitung erklärt die beiden reifen RNA-Varianten im Modell?",
+        "options": [
+          "Chromosomenverdopplung",
+          "Austausch der gesamten DNA",
+          "Alternatives Spleißen"
+        ],
+        "answers": [
+          "Alternatives Spleißen"
+        ],
+        "feedback": "Unterschiedliche Exonwahl erzeugt verschiedene RNA-Produkte.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-transcript-archive-2",
+        "type": "choice",
+        "prompt": "Was folgt ohne weitere Information aus dem Fehlen von Exon B für die Proteinsequenz?",
+        "options": [
+          "Es existiert sicher kein Protein.",
+          "Eine Veränderung ist möglich, aber nicht zwingend.",
+          "Die Proteinsequenz muss doppelt so lang sein."
+        ],
+        "answers": [
+          "Eine Veränderung ist möglich, aber nicht zwingend."
+        ],
+        "feedback": "Nicht alle RNA-Abschnitte werden translatiert; die Konsequenz hängt vom betroffenen Abschnitt ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein vereinfachtes Vorläufertranskript enthält drei Exons und zwei Introns. Bei zwei beobachteten reifen RNA-Varianten ist einmal der mittlere Exonabschnitt enthalten und einmal nicht.",
+    "evidence": [
+      "Vorläufer: A–Intron 1–B–Intron 2–C.",
+      "Reife Varianten: A–B–C und A–C."
+    ]
+  },
+  {
+    "id": "test-depth14-transcript-archive",
+    "subject": 187,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Transkriptverarbeitung erklären und RNA- und Proteinvarianten unterscheiden",
+    "objectives": [
+      "Transkriptverarbeitung erklären",
+      "RNA- und Proteinvarianten unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-transcript-archive-1",
+        "type": "choice",
+        "prompt": "Welche RNA-Abschnitte werden beim beschriebenen gewöhnlichen Spleißen entfernt?",
+        "options": [
+          "Introns",
+          "Sämtliche Exons",
+          "Alle Nukleotide der reifen RNA"
+        ],
+        "answers": [
+          "Introns"
+        ],
+        "feedback": "Introns werden entfernt und ausgewählte Exons verbunden.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-transcript-archive-2",
+        "type": "choice",
+        "prompt": "Welcher Vorgang erzeugt eine RNA anhand einer DNA-Vorlage?",
+        "options": [
+          "Translation",
+          "Diffusion",
+          "Transkription"
+        ],
+        "answers": [
+          "Transkription"
+        ],
+        "feedback": "Die Transkription synthetisiert RNA anhand einer DNA-Vorlage.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-transcript-archive-3",
+        "type": "choice",
+        "prompt": "Welche Aufgabe erfüllt eine tRNA bei der Translation?",
+        "options": [
+          "Sie bestimmt die Zahl der Chromosomen.",
+          "Sie vermittelt zwischen Codon und passender Aminosäure.",
+          "Sie ersetzt das gesamte Ribosom."
+        ],
+        "answers": [
+          "Sie vermittelt zwischen Codon und passender Aminosäure."
+        ],
+        "feedback": "Die passende tRNA trägt eine Aminosäure und erkennt über ihr Anticodon ein Codon.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-membrane-balance",
+    "subject": 190,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Membranvergleich",
+    "objectives": [
+      "Passiven Nettotransport erklären",
+      "Gleichgewicht von Bewegung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-membrane-balance-1",
+        "type": "choice",
+        "prompt": "In welche Richtung erfolgt anfangs der passive Nettotransport des neutralen Stoffs?",
+        "options": [
+          "Von links nach rechts",
+          "Von rechts nach links",
+          "Es findet zwingend kein Transport statt"
+        ],
+        "answers": [
+          "Von links nach rechts"
+        ],
+        "feedback": "Der Konzentrationsgradient begünstigt in diesem vereinfachten Modell den Nettotransport zur niedrigeren Konzentration.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-membrane-balance-2",
+        "type": "choice",
+        "prompt": "Was kann im dynamischen Gleichgewicht trotz fehlenden Nettotransports weiterhin geschehen?",
+        "options": [
+          "Jedes Teilchen steht vollständig still.",
+          "Die Membran muss sich auflösen.",
+          "Teilchen können in beide Richtungen wechseln."
+        ],
+        "answers": [
+          "Teilchen können in beide Richtungen wechseln."
+        ],
+        "feedback": "Gleich große gegenläufige Flüsse können sich im Mittel ausgleichen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Zwei vereinfachte Kammern sind durch eine Membran getrennt. Betrachtet wird ein neutraler Stoff, der über einen geeigneten passiven Kanal transportiert werden kann; weitere treibende Kräfte sind ausgeschlossen.",
+    "evidence": [
+      "Konzentration links: 8 Einheiten/L; rechts: 2 Einheiten/L.",
+      "Keine zusätzliche aktive Energiezufuhr für den betrachteten Transport."
+    ]
+  },
+  {
+    "id": "test-depth14-membrane-balance",
+    "subject": 190,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Passiven Nettotransport erklären und Gleichgewicht von Bewegung unterscheiden",
+    "objectives": [
+      "Passiven Nettotransport erklären",
+      "Gleichgewicht von Bewegung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-membrane-balance-1",
+        "type": "choice",
+        "prompt": "Was unterscheidet primär aktiven Transport von einfacher Diffusion?",
+        "options": [
+          "Er setzt keine Transportproteine oder Energie voraus.",
+          "Er koppelt Transport unmittelbar an eine Energiequelle.",
+          "Er findet ausschließlich entlang eines Konzentrationsgefälles statt."
+        ],
+        "answers": [
+          "Er koppelt Transport unmittelbar an eine Energiequelle."
+        ],
+        "feedback": "Primär aktive Transporter können beispielsweise chemische Energie nutzen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-membrane-balance-2",
+        "type": "choice",
+        "prompt": "Was bedeutet selektive Permeabilität einer biologischen Membran?",
+        "options": [
+          "Unterschiedliche Stoffe passieren sie unterschiedlich gut.",
+          "Jeder Stoff passiert sie mit exakt gleicher Geschwindigkeit.",
+          "Kein Stoff kann jemals eine Membran passieren."
+        ],
+        "answers": [
+          "Unterschiedliche Stoffe passieren sie unterschiedlich gut."
+        ],
+        "feedback": "Membranstruktur und Transportproteine beeinflussen den Durchtritt.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-membrane-balance-3",
+        "type": "choice",
+        "prompt": "Welche Größe muss bei Ionen zusätzlich zum Konzentrationsgradienten berücksichtigt werden?",
+        "options": [
+          "Die Farbe des Gefäßes",
+          "Die alphabetische Reihenfolge der Ionennamen",
+          "Der elektrische Potentialunterschied"
+        ],
+        "answers": [
+          "Der elektrische Potentialunterschied"
+        ],
+        "feedback": "Für geladene Teilchen ist der elektrochemische Gradient relevant.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-merge-list",
+    "subject": 193,
+    "kind": "case",
+    "version": 1,
+    "title": "Die sortierte Buchnummernliste",
+    "objectives": [
+      "Merge-Schritt nachvollziehen",
+      "Sortierinvarianten und Laufzeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-merge-list-1",
+        "type": "choice",
+        "prompt": "Welche Folge entsteht aus den zwei sortierten Teilfolgen?",
+        "options": [
+          "9, 8, 6, 5, 2, 1",
+          "1, 2, 5, 6, 8, 9",
+          "2, 6, 9, 1, 5, 8"
+        ],
+        "answers": [
+          "1, 2, 5, 6, 8, 9"
+        ],
+        "feedback": "Beim Zusammenführen wird jeweils das kleinste nächste Element gewählt.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-merge-list-2",
+        "type": "number",
+        "prompt": "Welches Element wird im beschriebenen Merge-Schritt als viertes ausgegeben?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "Die ersten vier Elemente sind 1, 2, 5 und 6.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein vereinfachter Bibliotheksalgorithmus soll zwei bereits sortierte Teilfolgen zusammenführen. Jeweils die kleinsten noch nicht übernommenen Elemente stehen am Anfang ihrer Folge.",
+    "evidence": [
+      "Linke Teilfolge: 2, 6, 9.",
+      "Rechte Teilfolge: 1, 5, 8."
+    ]
+  },
+  {
+    "id": "test-depth14-merge-list",
+    "subject": 193,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Merge-Schritt nachvollziehen und Sortierinvarianten und Laufzeit unterscheiden",
+    "objectives": [
+      "Merge-Schritt nachvollziehen",
+      "Sortierinvarianten und Laufzeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-merge-list-1",
+        "type": "choice",
+        "prompt": "Welche Voraussetzung benötigt der einfache lineare Merge-Schritt?",
+        "options": [
+          "Beide Eingabefolgen sind bereits sortiert.",
+          "Die Eingabefolgen besitzen dieselbe Länge.",
+          "Alle Elemente sind paarweise verschieden."
+        ],
+        "answers": [
+          "Beide Eingabefolgen sind bereits sortiert."
+        ],
+        "feedback": "Mit sortierten Folgen genügt die Prüfung der jeweils nächsten Elemente.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-merge-list-2",
+        "type": "choice",
+        "prompt": "Welche asymptotische Laufzeit hat gewöhnliches Mergesort für n Elemente?",
+        "options": [
+          "O(1)",
+          "O(2^n)",
+          "O(n log n)"
+        ],
+        "answers": [
+          "O(n log n)"
+        ],
+        "feedback": "Logarithmisch viele Teilungsebenen mit linearer Zusammenführungsarbeit ergeben n log n.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-merge-list-3",
+        "type": "choice",
+        "prompt": "Wie bleibt Mergesort bei gleichen Schlüsseln stabil?",
+        "options": [
+          "Bei jeder Gleichheit wird die gesamte Folge umgedreht.",
+          "Bei Gleichheit wird zuerst das frühere Element aus der linken Teilfolge übernommen.",
+          "Gleiche Schlüssel werden vollständig gelöscht."
+        ],
+        "answers": [
+          "Bei Gleichheit wird zuerst das frühere Element aus der linken Teilfolge übernommen."
+        ],
+        "feedback": "Stabilität erhält die relative Reihenfolge gleichwertiger Elemente.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-uncertainty-bars",
+    "subject": 194,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Schätzungen im Vereinsbericht",
+    "objectives": [
+      "Punktschätzung und Unsicherheit lesen",
+      "Grenzen visueller Inferenz erkennen"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-uncertainty-bars-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Differenz der Punktschätzungen B minus A?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "14−12=2; das ist eine Differenz der Schätzwerte.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-uncertainty-bars-2",
+        "type": "choice",
+        "prompt": "Was lässt sich allein aus der Überlappung der beiden Intervalle ableiten?",
+        "options": [
+          "Sie überlappen; ein konkreter Signifikanztest benötigt weitere Angaben.",
+          "Die Gruppenwerte sind sicher exakt gleich.",
+          "Ein Unterschied ist grundsätzlich unmöglich."
+        ],
+        "answers": [
+          "Sie überlappen; ein konkreter Signifikanztest benötigt weitere Angaben."
+        ],
+        "feedback": "Für eine statistische Prüfung der Differenz sind Methode, Abhängigkeit und Standardfehler relevant.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Bericht zeigt zwei Punktschätzungen mit 95-%-Konfidenzintervallen. Die Grafik soll verständlich sein, ohne aus der bloßen Überlappung einen Signifikanztest abzuleiten.",
+    "evidence": [
+      "Gruppe A: Schätzung 12; Intervall 9–15.",
+      "Gruppe B: Schätzung 14; Intervall 11–17."
+    ]
+  },
+  {
+    "id": "test-depth14-uncertainty-bars",
+    "subject": 194,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Punktschätzung und Unsicherheit lesen und Grenzen visueller Inferenz erkennen",
+    "objectives": [
+      "Punktschätzung und Unsicherheit lesen",
+      "Grenzen visueller Inferenz erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-uncertainty-bars-1",
+        "type": "choice",
+        "prompt": "Welche Darstellungsform unterstützt den genauen Vergleich numerischer Werte oft besonders gut?",
+        "options": [
+          "Ausschließlich zufällige Flächenformen",
+          "Dekorative Symbole ohne Skala",
+          "Positionen auf einer gemeinsamen Skala"
+        ],
+        "answers": [
+          "Positionen auf einer gemeinsamen Skala"
+        ],
+        "feedback": "Positionskodierungen auf gemeinsamer Skala ermöglichen vergleichsweise präzise Vergleiche.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-uncertainty-bars-2",
+        "type": "choice",
+        "prompt": "Was muss bei einem Konfidenzintervall in einer Grafik erläutert werden?",
+        "options": [
+          "Dass die Intervallgrenzen immer absolute Gewissheiten sind.",
+          "Intervallart, Konfidenzniveau und relevante Methode.",
+          "Nur die gewählte Schriftfarbe."
+        ],
+        "answers": [
+          "Intervallart, Konfidenzniveau und relevante Methode."
+        ],
+        "feedback": "Fehlerbalken können verschiedene statistische Bedeutungen besitzen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-uncertainty-bars-3",
+        "type": "choice",
+        "prompt": "Wann kann eine abgeschnittene Balkenachse eine irreführende Wirkung haben?",
+        "options": [
+          "Wenn Balkenlängen dadurch relative Unterschiede übertreiben.",
+          "Wenn die Achse korrekt mit null beginnt.",
+          "Wenn die Legende lesbar ist."
+        ],
+        "answers": [
+          "Wenn Balkenlängen dadurch relative Unterschiede übertreiben."
+        ],
+        "feedback": "Balken kodieren Werte über Länge; eine veränderte Basis beeinflusst deren visuelle Relation.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-authority-catalog",
+    "subject": 203,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei gleichnamige Autoren",
+    "objectives": [
+      "Normdaten zur Identifikation einsetzen",
+      "Identität von Namensähnlichkeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-authority-catalog-1",
+        "type": "choice",
+        "prompt": "Welche Information hilft am zuverlässigsten bei der eindeutigen Zuordnung?",
+        "options": [
+          "Die Farbe des Buchumschlags",
+          "Nur die Anzahl der Buchstaben des Namens",
+          "Der dokumentierte eindeutige Normdatenidentifikator"
+        ],
+        "answers": [
+          "Der dokumentierte eindeutige Normdatenidentifikator"
+        ],
+        "feedback": "Ein Identifikator verweist auf einen bestimmten Normdatensatz.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-authority-catalog-2",
+        "type": "choice",
+        "prompt": "Wie gehst du mit einer Publikation um, deren Zuordnung nicht ausreichend belegt ist?",
+        "options": [
+          "Den Normdatensatz der anderen Person löschen.",
+          "Unsicherheit kennzeichnen und weitere Quellen prüfen.",
+          "Sie automatisch beiden Personen eindeutig zuschreiben."
+        ],
+        "answers": [
+          "Unsicherheit kennzeichnen und weitere Quellen prüfen."
+        ],
+        "feedback": "Unbelegte Zusammenführungen können Fehlzuordnungen in den gesamten Katalog übertragen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Bibliothekskatalog enthält zwei Personen mit identischem Namen. Die vorhandenen Publikationen sollen eindeutig der jeweiligen Person zugeordnet werden, ohne allein nach dem Namen zu entscheiden.",
+    "evidence": [
+      "Person A publiziert zur Musikgeschichte; Person B zur Pflanzenökologie.",
+      "Für beide existieren getrennte dokumentierte Normdatensätze."
+    ]
+  },
+  {
+    "id": "test-depth14-authority-catalog",
+    "subject": 203,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Normdaten zur Identifikation einsetzen und Identität von Namensähnlichkeit unterscheiden",
+    "objectives": [
+      "Normdaten zur Identifikation einsetzen",
+      "Identität von Namensähnlichkeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-authority-catalog-1",
+        "type": "choice",
+        "prompt": "Wozu dienen Normdaten in einem Bibliothekskatalog?",
+        "options": [
+          "Sie machen Entitäten und Namensvarianten konsistent identifizierbar.",
+          "Sie ersetzen sämtliche bibliografischen Angaben.",
+          "Sie garantieren, dass keine zwei Personen gleich heißen."
+        ],
+        "answers": [
+          "Sie machen Entitäten und Namensvarianten konsistent identifizierbar."
+        ],
+        "feedback": "Normdaten unterstützen Verknüpfung und eindeutige Referenzierung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-authority-catalog-2",
+        "type": "choice",
+        "prompt": "Warum können verschiedene Schreibweisen zu demselben Personendatensatz gehören?",
+        "options": [
+          "Alle verschiedenen Namen bezeichnen automatisch dieselbe Person.",
+          "Ein Name ist immer eine unveränderliche eindeutige Kennung.",
+          "Namen können Varianten, Transliterationen und frühere Formen besitzen."
+        ],
+        "answers": [
+          "Namen können Varianten, Transliterationen und frühere Formen besitzen."
+        ],
+        "feedback": "Varianten müssen durch nachvollziehbare Informationen derselben Entität zugeordnet werden.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-authority-catalog-3",
+        "type": "choice",
+        "prompt": "Was ist der Unterschied zwischen einem bibliografischen Datensatz und einem Personennormdatensatz?",
+        "options": [
+          "Ein Normdatensatz darf nie mit Publikationen verknüpft werden.",
+          "Der erste beschreibt eine Publikation, der zweite eine identifizierte Person.",
+          "Beide beschreiben grundsätzlich nur Regalnummern."
+        ],
+        "answers": [
+          "Der erste beschreibt eine Publikation, der zweite eine identifizierte Person."
+        ],
+        "feedback": "Unterschiedliche Entitätstypen erfüllen unterschiedliche Katalogfunktionen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-exhibit-object",
+    "subject": 204,
+    "kind": "case",
+    "version": 1,
+    "title": "Das lückenhafte Objektetikett",
+    "objectives": [
+      "Provenienz von Vermutung unterscheiden",
+      "Unsicherheit verständlich kommunizieren"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-exhibit-object-1",
+        "type": "choice",
+        "prompt": "Welche Formulierung ist auf dem Etikett fachlich vertretbar?",
+        "options": [
+          "Seit 1920 dokumentiert; frühere Herkunft unbekannt.",
+          "Die gesamte Objektgeschichte ist lückenlos belegt.",
+          "Das Objekt wurde sicher 1920 hergestellt."
+        ],
+        "answers": [
+          "Seit 1920 dokumentiert; frühere Herkunft unbekannt."
+        ],
+        "feedback": "Der Inventareintrag belegt einen Erwerb, nicht Herstellungsdatum oder frühere Geschichte.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-exhibit-object-2",
+        "type": "choice",
+        "prompt": "Welche zusätzliche Recherche könnte die Provenienzlücke gezielt verkleinern?",
+        "options": [
+          "Eine passende Herkunftsgeschichte erfinden.",
+          "Die Lücke aus der Dokumentation entfernen.",
+          "Zeitgenössische Kaufunterlagen und frühere Sammlungsinventare prüfen."
+        ],
+        "answers": [
+          "Zeitgenössische Kaufunterlagen und frühere Sammlungsinventare prüfen."
+        ],
+        "feedback": "Weitere belastbare Dokumente können frühere Stationen belegen oder Unsicherheit reduzieren.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktives Museum bereitet ein Etikett für eine historische Schale vor. Ein alter Inventareintrag dokumentiert einen Erwerb, enthält aber keine Angaben zur Zeit davor.",
+    "evidence": [
+      "Inventareintrag von 1920: Erwerb aus einer Privatsammlung.",
+      "Herkunft vor 1920 und Herstellungsort nicht dokumentiert."
+    ]
+  },
+  {
+    "id": "test-depth14-exhibit-object",
+    "subject": 204,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Provenienz von Vermutung unterscheiden und Unsicherheit verständlich kommunizieren",
+    "objectives": [
+      "Provenienz von Vermutung unterscheiden",
+      "Unsicherheit verständlich kommunizieren"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-exhibit-object-1",
+        "type": "choice",
+        "prompt": "Was bedeutet Provenienz eines Museumsobjekts?",
+        "options": [
+          "Nur sein heutiger Versicherungswert.",
+          "Seine dokumentierte Herkunfts- und Besitzgeschichte.",
+          "Ausschließlich seine aktuelle Ausstellungsbeleuchtung."
+        ],
+        "answers": [
+          "Seine dokumentierte Herkunfts- und Besitzgeschichte."
+        ],
+        "feedback": "Provenienz umfasst nachvollziehbare Stationen der Objektgeschichte.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-exhibit-object-2",
+        "type": "choice",
+        "prompt": "Welche Funktion erfüllt eine gute Objektbeschriftung?",
+        "options": [
+          "Sie verbindet beobachtbare Eigenschaften, belegte Informationen und verständlichen Kontext.",
+          "Sie ersetzt die wissenschaftliche Dokumentation vollständig.",
+          "Sie stellt jede Hypothese als gesicherte Tatsache dar."
+        ],
+        "answers": [
+          "Sie verbindet beobachtbare Eigenschaften, belegte Informationen und verständlichen Kontext."
+        ],
+        "feedback": "Eine Beschriftung soll verständlich und zugleich evidenzbewusst sein.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-exhibit-object-3",
+        "type": "choice",
+        "prompt": "Warum sollten Objektbeschreibung und Interpretation unterscheidbar bleiben?",
+        "options": [
+          "Interpretationen sind grundsätzlich verboten.",
+          "Beobachtungen benötigen keine Dokumentation.",
+          "Besucher können Belege und Schlussfolgerungen nachvollziehen."
+        ],
+        "answers": [
+          "Besucher können Belege und Schlussfolgerungen nachvollziehen."
+        ],
+        "feedback": "Transparenz erleichtert kritische Einordnung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-coset-cards",
+    "subject": 207,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Restklassenkartei",
+    "objectives": [
+      "Nebenklassen bilden",
+      "Lagrange-Satz anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-coset-cards-1",
+        "type": "choice",
+        "prompt": "Welche Elemente enthält die Nebenklasse 2+H?",
+        "options": [
+          "2 und 3",
+          "2 und 5",
+          "0 und 2"
+        ],
+        "answers": [
+          "2 und 5"
+        ],
+        "feedback": "2+0=2 und 2+3=5 modulo 6.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-coset-cards-2",
+        "type": "number",
+        "prompt": "Wie viele Nebenklassen besitzt H in dieser Gruppe?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "Die Gruppenordnung 6 geteilt durch die Untergruppenordnung 2 ergibt 3.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine mathematische Kartei enthält die sechs Elemente der additiven Gruppe Z modulo 6. Die Untergruppe H besteht aus den Elementen 0 und 3; die Kartei soll in linke Nebenklassen aufgeteilt werden.",
+    "evidence": [
+      "G={0,1,2,3,4,5} mit Addition modulo 6.",
+      "H={0,3}."
+    ]
+  },
+  {
+    "id": "test-depth14-coset-cards",
+    "subject": 207,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Nebenklassen bilden und Lagrange-Satz anwenden",
+    "objectives": [
+      "Nebenklassen bilden",
+      "Lagrange-Satz anwenden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-coset-cards-1",
+        "type": "number",
+        "prompt": "Wie groß ist der Index einer Untergruppe der Ordnung 5 in einer Gruppe der Ordnung 30?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "30/5=6.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-coset-cards-2",
+        "type": "choice",
+        "prompt": "Was gilt für zwei linke Nebenklassen derselben Untergruppe?",
+        "options": [
+          "Sie sind gleich oder disjunkt.",
+          "Sie überlappen stets teilweise.",
+          "Sie enthalten zwingend das neutrale Element."
+        ],
+        "answers": [
+          "Sie sind gleich oder disjunkt."
+        ],
+        "feedback": "Nebenklassen bilden eine Partition der Gruppe.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-coset-cards-3",
+        "type": "choice",
+        "prompt": "Welche Schlussfolgerung erlaubt der Lagrange-Satz über eine Gruppe der Ordnung 14?",
+        "options": [
+          "Sie besitzt zwingend eine Untergruppe jeder beliebigen Ordnung.",
+          "Jede Teilmenge mit sieben Elementen ist eine Untergruppe.",
+          "Sie kann keine Untergruppe der Ordnung 3 besitzen."
+        ],
+        "answers": [
+          "Sie kann keine Untergruppe der Ordnung 3 besitzen."
+        ],
+        "feedback": "Die Ordnung einer Untergruppe muss die Gruppenordnung teilen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-catchment-map",
+    "subject": 209,
+    "kind": "case",
+    "version": 1,
+    "title": "Die vereinfachte Abflusskarte",
+    "objectives": [
+      "Wasserscheiden und Einzugsgebiete zuordnen",
+      "Grenzen der Oberflächentopografie erklären"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-catchment-map-1",
+        "type": "choice",
+        "prompt": "Welcher Geländebereich trennt in diesem Modell die beiden oberirdischen Abflussrichtungen?",
+        "options": [
+          "Die tiefste Stelle eines Tals",
+          "Der Höhenrücken",
+          "Das Bett eines der Nebenbäche"
+        ],
+        "answers": [
+          "Der Höhenrücken"
+        ],
+        "feedback": "Der Rücken bildet die topografische Wasserscheide.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-catchment-map-2",
+        "type": "choice",
+        "prompt": "Welche Flächen tragen zum topografischen Einzugsgebiet des Pegels in Tal A bei?",
+        "options": [
+          "Die zum Pegel entwässernden Teileinzugsgebiete beider Bäche.",
+          "Alle Flächen im gegenüberliegenden Tal.",
+          "Nur die Wasseroberfläche am Pegel."
+        ],
+        "answers": [
+          "Die zum Pegel entwässernden Teileinzugsgebiete beider Bäche."
+        ],
+        "feedback": "Ein Einzugsgebiet umfasst die zum betrachteten Auslass entwässernden Landflächen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Landschaftsquerschnitt zeigt zwei Täler, getrennt durch einen Höhenrücken. In einem Tal vereinigen sich zwei Bäche vor einem Pegel; unterirdische Fließwege werden nicht dargestellt.",
+    "evidence": [
+      "Tal A und B liegen auf unterschiedlichen Seiten des Höhenrückens.",
+      "Zwei Nebenbäche im Tal A vereinigen sich vor dem Pegel."
+    ]
+  },
+  {
+    "id": "test-depth14-catchment-map",
+    "subject": 209,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Wasserscheiden und Einzugsgebiete zuordnen und Grenzen der Oberflächentopografie erklären",
+    "objectives": [
+      "Wasserscheiden und Einzugsgebiete zuordnen",
+      "Grenzen der Oberflächentopografie erklären"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-catchment-map-1",
+        "type": "choice",
+        "prompt": "Welche Information fehlt für die zuverlässige Abgrenzung unterirdischer Fließwege?",
+        "options": [
+          "Die Schriftgröße auf der Karte.",
+          "Nur die Farbe der Gewässerlinien.",
+          "Geologische und hydraulische Eigenschaften des Untergrunds."
+        ],
+        "answers": [
+          "Geologische und hydraulische Eigenschaften des Untergrunds."
+        ],
+        "feedback": "Grundwasserbewegung kann von oberirdischer Topografie abweichen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-catchment-map-2",
+        "type": "choice",
+        "prompt": "Was kann die Abflussmenge gleichermaßen großer Einzugsgebiete unterscheiden?",
+        "options": [
+          "Ausschließlich die Bezeichnung des Pegels.",
+          "Niederschlag, Speicherung und Verdunstung.",
+          "Nur die gewählte Kartensprache."
+        ],
+        "answers": [
+          "Niederschlag, Speicherung und Verdunstung."
+        ],
+        "feedback": "Die Wasserbilanz hängt von mehreren hydrologischen Größen ab.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-catchment-map-3",
+        "type": "choice",
+        "prompt": "Was unterscheidet Abtragung von Ablagerung?",
+        "options": [
+          "Abtragung entfernt Material, Ablagerung lagert es an einem Ort ab.",
+          "Beide Begriffe meinen grundsätzlich nur chemische Lösung.",
+          "Ablagerung ist immer schneller als Abtragung."
+        ],
+        "answers": [
+          "Abtragung entfernt Material, Ablagerung lagert es an einem Ort ab."
+        ],
+        "feedback": "Die Prozesse beschreiben verschiedene Phasen des Materialtransports.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-point-polygons",
+    "subject": 215,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Stadtteilbibliotheken",
+    "objectives": [
+      "Räumliche Prädikate auswählen",
+      "Mehrfachtreffer und Grenzfälle behandeln"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-point-polygons-1",
+        "type": "choice",
+        "prompt": "Was ist für die Zuordnung des Grenzpunkts vorab festzulegen?",
+        "options": [
+          "Die alphabetische Reihenfolge der Standortnamen.",
+          "Die Farbe des Symbols als einziger Zuordnungsmaßstab.",
+          "Ein geeignetes räumliches Prädikat und eine dokumentierte Grenzregel."
+        ],
+        "answers": [
+          "Ein geeignetes räumliches Prädikat und eine dokumentierte Grenzregel."
+        ],
+        "feedback": "Unterschiedliche Prädikate behandeln Grenzlagen unterschiedlich.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-point-polygons-2",
+        "type": "choice",
+        "prompt": "Wie vermeidest du Doppelzählungen des Punkts in der Überlappungsfläche?",
+        "options": [
+          "Alle Punkte in der Stadt grundsätzlich löschen.",
+          "Eine transparente eindeutige Zuordnungsregel vor der Aggregation anwenden.",
+          "Den Punkt automatisch in jeder Fläche voll zählen."
+        ],
+        "answers": [
+          "Eine transparente eindeutige Zuordnungsregel vor der Aggregation anwenden."
+        ],
+        "feedback": "Die Aggregation muss Mehrfachtreffer bewusst behandeln.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine fiktive GIS-Auswertung verbindet Bibliotheksstandorte als Punkte mit Stadtteilflächen. Ein Punkt liegt genau auf einer gemeinsamen Grenze, ein anderer liegt in einer Überlappungsfläche.",
+    "evidence": [
+      "Punktdaten und Polygonflächen besitzen dieselbe Koordinatenreferenz.",
+      "Eine eindeutige Zuordnung ist für die geplante Gesamtzählung erforderlich."
+    ]
+  },
+  {
+    "id": "test-depth14-point-polygons",
+    "subject": 215,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Räumliche Prädikate auswählen und Mehrfachtreffer und Grenzfälle behandeln",
+    "objectives": [
+      "Räumliche Prädikate auswählen",
+      "Mehrfachtreffer und Grenzfälle behandeln"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-point-polygons-1",
+        "type": "choice",
+        "prompt": "Was verbindet ein Spatial Join?",
+        "options": [
+          "Attribute anhand einer räumlichen Beziehung zwischen Geometrien.",
+          "Dateien ausschließlich anhand ihres Erstellungsdatums.",
+          "Nur Datensätze mit identischer Zeilennummer."
+        ],
+        "answers": [
+          "Attribute anhand einer räumlichen Beziehung zwischen Geometrien."
+        ],
+        "feedback": "Geometrische Prädikate ersetzen oder ergänzen den klassischen Tabellenschlüssel.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-point-polygons-2",
+        "type": "choice",
+        "prompt": "Warum müssen Koordinatenreferenzsysteme vor einer räumlichen Analyse geprüft werden?",
+        "options": [
+          "Alle Koordinatenwerte sind automatisch Meter.",
+          "Koordinatensysteme sind ausschließlich visuelle Farben.",
+          "Koordinaten benötigen eine gemeinsame räumliche Interpretation."
+        ],
+        "answers": [
+          "Koordinaten benötigen eine gemeinsame räumliche Interpretation."
+        ],
+        "feedback": "Unterschiedliche Referenzsysteme können gleiche Zahlen räumlich unterschiedlich interpretieren.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-point-polygons-3",
+        "type": "choice",
+        "prompt": "Wie unterscheidet sich Raster- von Vektordarstellung?",
+        "options": [
+          "Raster kennt grundsätzlich keine räumliche Lage.",
+          "Raster speichert Zellwerte, Vektor geometrische Objekte.",
+          "Vektor besteht immer nur aus Tonaufnahmen."
+        ],
+        "answers": [
+          "Raster speichert Zellwerte, Vektor geometrische Objekte."
+        ],
+        "feedback": "Die Repräsentationen besitzen unterschiedliche geometrische Strukturen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-cadence-phrases",
+    "subject": 218,
+    "kind": "case",
+    "version": 1,
+    "title": "Der zweiteilige musikalische Entwurf",
+    "objectives": [
+      "Halbschluss und Tonikaauflösung erkennen",
+      "Harmonie im Phrasenkontext interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-cadence-phrases-1",
+        "type": "choice",
+        "prompt": "Wie bezeichnet die klassische Harmonielehre den Abschluss der ersten Phrase auf V?",
+        "options": [
+          "Halbschluss",
+          "Authentischer Ganzschluss auf I",
+          "Zwingend eine Modulation"
+        ],
+        "answers": [
+          "Halbschluss"
+        ],
+        "feedback": "Ein Halbschluss endet auf der Dominante und kann Fortsetzung erwarten lassen.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-cadence-phrases-2",
+        "type": "choice",
+        "prompt": "Welche Schlusswirkung ist für die zweite Phrase im beschriebenen Kontext naheliegend?",
+        "options": [
+          "Ein vollständiger Verlust jeder Tonart.",
+          "Eine notwendige Verdopplung des Tempos.",
+          "Eine stärkere tonikale Auflösung."
+        ],
+        "answers": [
+          "Eine stärkere tonikale Auflösung."
+        ],
+        "feedback": "Die Dominante-Tonika-Wendung kann die Phrase auf dem tonalen Zentrum abschließen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine kurze fiktive Melodie steht in C-Dur. Die erste Phrase endet auf G-Dur, die zweite auf einer G-Dur–C-Dur-Wendung. Rhythmus und melodische Gestaltung lassen beide Phrasen als Abschlüsse erkennen.",
+    "evidence": [
+      "Erste Phrase: Abschluss auf der Dominante V.",
+      "Zweite Phrase: Schlusswendung V–I."
+    ]
+  },
+  {
+    "id": "test-depth14-cadence-phrases",
+    "subject": 218,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Halbschluss und Tonikaauflösung erkennen und Harmonie im Phrasenkontext interpretieren",
+    "objectives": [
+      "Halbschluss und Tonikaauflösung erkennen",
+      "Harmonie im Phrasenkontext interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-cadence-phrases-1",
+        "type": "choice",
+        "prompt": "Welche harmonische Funktion erfüllt in C-Dur der G-Dur-Dreiklang gewöhnlich?",
+        "options": [
+          "Subdominante IV",
+          "Dominante V",
+          "Tonika I"
+        ],
+        "answers": [
+          "Dominante V"
+        ],
+        "feedback": "G ist die fünfte Stufe von C-Dur.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-cadence-phrases-2",
+        "type": "choice",
+        "prompt": "Warum ist nicht jede V–I-Wendung automatisch ein Phrasenschluss?",
+        "options": [
+          "Rhythmus, Melodie und formaler Kontext beeinflussen die Schlusswirkung.",
+          "Akkorde besitzen niemals eine harmonische Funktion.",
+          "V und I dürfen in derselben Phrase nicht vorkommen."
+        ],
+        "answers": [
+          "Rhythmus, Melodie und formaler Kontext beeinflussen die Schlusswirkung."
+        ],
+        "feedback": "Die Kadenzwirkung hängt von ihrer musikalischen Platzierung ab.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-cadence-phrases-3",
+        "type": "choice",
+        "prompt": "Was beschreibt eine motivische Transformation?",
+        "options": [
+          "Die vollständige Entfernung sämtlicher Rhythmen.",
+          "Nur die Umbenennung der Tonart im Titel.",
+          "Eine erkennbare Abwandlung eines musikalischen Ausgangsmotivs."
+        ],
+        "answers": [
+          "Eine erkennbare Abwandlung eines musikalischen Ausgangsmotivs."
+        ],
+        "feedback": "Motive können etwa durch Sequenz, Variation oder rhythmische Veränderung weiterentwickelt werden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-process-signals",
+    "subject": 221,
+    "kind": "case",
+    "version": 1,
+    "title": "Die fiktive Werkstattkennzahl",
+    "objectives": [
+      "Eingriffs- und Spezifikationsgrenzen trennen",
+      "Prozessfähigkeit nicht mit Stabilität verwechseln"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-process-signals-1",
+        "type": "choice",
+        "prompt": "Wie ist der beobachtete Wert 12 Minuten bezüglich der angegebenen Grenzen einzuordnen?",
+        "options": [
+          "Innerhalb der Kundenspezifikation.",
+          "Unter der oberen Eingriffsgrenze, aber außerhalb der Kundenspezifikation.",
+          "Oberhalb beider Grenzen."
+        ],
+        "answers": [
+          "Unter der oberen Eingriffsgrenze, aber außerhalb der Kundenspezifikation."
+        ],
+        "feedback": "12 ist kleiner als 14, überschreitet jedoch die geforderten 11 Minuten.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-process-signals-2",
+        "type": "choice",
+        "prompt": "Was zeigt der Fall über statistische Stabilität?",
+        "options": [
+          "Sie allein garantiert keine Einhaltung der Spezifikation.",
+          "Sie garantiert automatisch alle Kundenanforderungen.",
+          "Sie schließt jede Schwankung aus."
+        ],
+        "answers": [
+          "Sie allein garantiert keine Einhaltung der Spezifikation."
+        ],
+        "feedback": "Ein stabiler Prozess kann ungünstige Lage oder Streuung besitzen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine Werkstatt betrachtet eine statistisch stabile Bearbeitungsdauer. Die Prozesswerte schwanken um eine Mittellinie, während der Kunde unabhängig davon eine maximale Bearbeitungsdauer verlangt.",
+    "evidence": [
+      "Mittellinie 10 Minuten; obere statistische Eingriffsgrenze 14 Minuten.",
+      "Kundenspezifikation: höchstens 11 Minuten; ein beobachteter Wert beträgt 12 Minuten."
+    ]
+  },
+  {
+    "id": "test-depth14-process-signals",
+    "subject": 221,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Eingriffs- und Spezifikationsgrenzen trennen und Prozessfähigkeit nicht mit Stabilität verwechseln",
+    "objectives": [
+      "Eingriffs- und Spezifikationsgrenzen trennen",
+      "Prozessfähigkeit nicht mit Stabilität verwechseln"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-process-signals-1",
+        "type": "choice",
+        "prompt": "Welche Reihenfolge ist bei einer Regelkarte wesentlich?",
+        "options": [
+          "Die alphabetische Reihenfolge der Produktnamen.",
+          "Eine Sortierung aller Werte von groß nach klein.",
+          "Die tatsächliche zeitliche Messreihenfolge."
+        ],
+        "answers": [
+          "Die tatsächliche zeitliche Messreihenfolge."
+        ],
+        "feedback": "Zeitliche Muster gehen durch Umsortierung verloren.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-process-signals-2",
+        "type": "choice",
+        "prompt": "Was folgt im PDCA-Zyklus nach der Durchführung eines geplanten Verbesserungsversuchs?",
+        "options": [
+          "Die Maßnahme unabhängig vom Ergebnis unbegrenzt wiederholen.",
+          "Ergebnisse prüfen und mit dem Ziel vergleichen.",
+          "Sämtliche Daten verwerfen."
+        ],
+        "answers": [
+          "Ergebnisse prüfen und mit dem Ziel vergleichen."
+        ],
+        "feedback": "Check wertet die beobachteten Ergebnisse aus; Act leitet Konsequenzen ab.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-process-signals-3",
+        "type": "choice",
+        "prompt": "Welchen Zweck erfüllt ein Pareto-Diagramm von Fehlerkategorien?",
+        "options": [
+          "Häufige Fehlerkategorien und kumulierte Anteile sichtbar machen.",
+          "Für jede Kategorie eine Ursache garantieren.",
+          "Alle Kategorien mit gleicher Häufigkeit darstellen."
+        ],
+        "answers": [
+          "Häufige Fehlerkategorien und kumulierte Anteile sichtbar machen."
+        ],
+        "feedback": "Die Darstellung unterstützt Priorisierung, ersetzt jedoch keine Ursachenanalyse.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-language-evidence",
+    "subject": 222,
+    "kind": "case",
+    "version": 1,
+    "title": "Die differenzierte Sprachdiagnostik",
+    "objectives": [
+      "Reliabilität und Validität unterscheiden",
+      "Bewertungskriterien gezielt verbessern"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-language-evidence-1",
+        "type": "choice",
+        "prompt": "Welche Schlussfolgerung ist aus der konsistenten Worterkennung allein vertretbar?",
+        "options": [
+          "Sie beweist sämtliche Sprachkompetenzen vollständig.",
+          "Sie schließt weitere Lernziele aus.",
+          "Sie stützt die Zuverlässigkeit dieser Messung, nicht automatisch jede Aussage zur Sprechfähigkeit."
+        ],
+        "answers": [
+          "Sie stützt die Zuverlässigkeit dieser Messung, nicht automatisch jede Aussage zur Sprechfähigkeit."
+        ],
+        "feedback": "Reliabilität einer Messung belegt nicht automatisch die Validität weiterreichender Interpretationen.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-language-evidence-2",
+        "type": "choice",
+        "prompt": "Welche Maßnahme adressiert die Abweichung zwischen den mündlichen Bewertungen unmittelbar?",
+        "options": [
+          "Die Bewertungen ohne Prüfung zufällig verändern.",
+          "Gemeinsame Kriterien und kalibrierte Beispielbewertungen.",
+          "Die Gesprächsaufgaben vollständig durch Worterkennung ersetzen."
+        ],
+        "answers": [
+          "Gemeinsame Kriterien und kalibrierte Beispielbewertungen."
+        ],
+        "feedback": "Nachvollziehbare Kriterien und Kalibrierung können Übereinstimmung verbessern.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine fiktive Sprachschule vergleicht Ergebnisse eines schriftlichen Worterkennungstests mit zwei mündlichen Gesprächsaufgaben. Beide Verfahren sollen ihrem jeweiligen Zweck entsprechend interpretiert werden.",
+    "evidence": [
+      "Der Worterkennungstest liefert unter vergleichbaren Bedingungen konsistente Ergebnisse.",
+      "Die mündlichen Bewertungen unterscheiden sich deutlich zwischen zwei Beurteilenden."
+    ]
+  },
+  {
+    "id": "test-depth14-language-evidence",
+    "subject": 222,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Reliabilität und Validität unterscheiden und Bewertungskriterien gezielt verbessern",
+    "objectives": [
+      "Reliabilität und Validität unterscheiden",
+      "Bewertungskriterien gezielt verbessern"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-language-evidence-1",
+        "type": "choice",
+        "prompt": "Was beschreibt Validität in der pädagogischen Diagnostik?",
+        "options": [
+          "Die begründete Interpretation und Verwendung eines Testergebnisses.",
+          "Die Zahl der Fragen unabhängig vom Lernziel.",
+          "Die unveränderliche Gesamtfähigkeit einer Person."
+        ],
+        "answers": [
+          "Die begründete Interpretation und Verwendung eines Testergebnisses."
+        ],
+        "feedback": "Validität bezieht sich auf beabsichtigte Aussagen und deren Evidenz.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-language-evidence-2",
+        "type": "choice",
+        "prompt": "Welche Funktion hat eine formative Lernstandsdiagnostik?",
+        "options": [
+          "Immer eine endgültige Abschlussnote festlegen.",
+          "Lerngelegenheiten nach dem Test grundsätzlich ausschließen.",
+          "Nächste Lernschritte anhand von Rückmeldung unterstützen."
+        ],
+        "answers": [
+          "Nächste Lernschritte anhand von Rückmeldung unterstützen."
+        ],
+        "feedback": "Formative Verfahren dienen der weiteren Lernentwicklung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-language-evidence-3",
+        "type": "choice",
+        "prompt": "Was unterscheidet kriterienorientierte von normorientierter Bewertung?",
+        "options": [
+          "Kriterienorientierung verzichtet grundsätzlich auf Lernziele.",
+          "Erstere vergleicht mit definierten Kriterien, letztere mit einer Bezugsgruppe.",
+          "Beide vergleichen ausschließlich mit Zufallswerten."
+        ],
+        "answers": [
+          "Erstere vergleicht mit definierten Kriterien, letztere mit einer Bezugsgruppe."
+        ],
+        "feedback": "Der Bezugsmaßstab bestimmt die Art der Interpretation.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
   }
 ];
 if(typeof module!=='undefined')module.exports=NOVA_ASSESSMENTS;
