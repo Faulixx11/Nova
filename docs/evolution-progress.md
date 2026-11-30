@@ -74,3 +74,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 08
 8 weitere Lernmodule in Physik, Chemie, Biologie, Astronomie, Geowissenschaften, Meteorologie, Klimawissenschaft und Neurowissenschaften. 32 zusätzliche gespeicherte Aufgaben und 8 Selbstchecks. Inhalte sind redaktionelle Entwürfe. CI offen.
+
+## Evolution-Batch 09
+20 neue Module in den zehn niedrigsten Abdeckungsfächern der Audit-Auswertung; 60 gespeicherte Aufgaben und 20 Selbstchecks. Inhalte sind Entwürfe; keine unabhängige Freigabe. CI offen.
