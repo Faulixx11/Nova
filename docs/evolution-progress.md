@@ -132,3 +132,6 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 
 ## NOVA 2× – Katalogausbau 04a
 28 zusätzliche Wissensgebiete mit jeweils einer bearbeitbaren ersten Lektion (28 neue Knoten/Hauptthemen, 84 Aufgaben, 28 eigenständige Selbstchecks). Keine leeren Fächer; fachliche Freigabe und Quellenprüfung bleiben offen.
+
+## NOVA 2× – Katalogausbau 04b
+28 weitere Wissensgebiete mit jeweils einer Einstiegslektion (28 Knoten/Hauptthemen, 84 Aufgaben, 28 eigenständige Selbstchecks). Gemeinsam mit 04a werden 200 Wissensgebiete erreicht, aber keine fachliche Vollständigkeit einzelner Curricula behauptet. Alle neuen Module sind Lernentwürfe; Quellenprüfung und Fachfreigabe offen.
