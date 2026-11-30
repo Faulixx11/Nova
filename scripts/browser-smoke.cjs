@@ -30,6 +30,21 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
    else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
   };
+  await nav('entdecken');
+  await page.locator('#search').waitFor();
+  assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
+  await page.locator('#search').fill('Portugiesisch');
+  const newSubject=page.locator('#results [data-action="subject"][data-id="101"]').first();
+  await newSubject.click();
+  assert.match(await page.locator('#app h1').textContent(),/Portugiesisch/);
+  assert.equal(await page.evaluate(()=>bySubject(101).length),2);
+  await page.evaluate(()=>start('s101-2x01-ser-estar','practice','s101-2x01-ser-estar-q1'));
+  await page.locator('#answer').fill('estar');
+  await page.locator('[data-action="submit"]').click();
+  await page.waitForFunction(()=>session.stage==='feedback');
+  assert.equal(await page.evaluate(()=>session.result),1);
+  // Restore the clean fixture state before the existing learning-flow checks.
+  await page.evaluate(()=>{state.attempts=[];state.reviews={};persist()});
   await nav('analyse');
   const metrics=await page.evaluate(()=>Engine.auditMetrics(CAT,DATA).quality);
   const auditCard=page.locator('[data-audit-counted-tasks]');

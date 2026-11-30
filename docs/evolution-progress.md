@@ -117,3 +117,6 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ## Evolution-Batch 16
 29 eigenständige Module, 87 Aufgaben, 29 unterschiedliche Selbstchecks, fachbezogene Voraussetzungen und expliziter Quellenprüfstatus. Auf aktuellem Rechtsgrundlagen-Stand integriert; fachliche Freigabe offen.
+
+## NOVA 2× – verbindliche Zielrevision (30.11.2026)
+Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernknoten, 14.400 exakt dublettenbereinigte Aufgaben, 3.800 Hauptthemen, 500.000 Lehrwörter ohne exakte Textblockwiederholungen. Ausgangsbasis (CI 46459546109): 100 Fächer, 1.949 Knoten, 6.636 gezählte Aufgaben, 1.718 Themen, 230.843 Lehrwörter. Neue Wissensgebiete nur mit tatsächlichen Lerninhalten. Erste 2×-Erweiterung: 12 neue Fächer mit je zwei eigenständigen Modulen (24 Knoten und Hauptthemen, 72 Aufgaben, 24 Transfer-Selbstchecks); Entwürfe, externe Quellenprüfung offen. Keine vollständige Fachcurriculumabdeckung behauptet. CI erforderlich.

@@ -37,3 +37,6 @@ Vier neue Lernmodule mit insgesamt 20 Aufgaben; bestehende Module bleiben erhalt
 ## Web- und Offline-Nutzung
 
 Die auf GitHub Pages veröffentlichte modulare Website enthält ein Web-App-Manifest und einen Service Worker. Nach einem erfolgreichen vollständigen Online-Aufruf kann der Browser die statischen Lerninhalte auch offline laden. Installation als App hängt vom Browser und Betriebssystem ab. Persönliche Lernfortschritte bleiben lokal; weiterhin regelmäßig die Backup-Funktion nutzen. Die einzelne `NOVA.html` benötigt keinen Service Worker.
+
+## Aktuelles Ausbauziel: NOVA 2×
+200 eigenständige Wissensgebiete, 4.500 Lernknoten, 14.400 exakt dublettenbereinigte Aufgaben, 3.800 Hauptthemen und 500.000 Lehrwörter. Der gemeinsame Browser-/CLI-Audit ist maßgeblich; die historischen Ausgangszahlen oben bleiben unverändert. Inhalte sind bis zur dokumentierten Fachfreigabe Lernentwürfe.
