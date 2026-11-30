@@ -98,6 +98,9 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('#searchBtn').click();
   await page.locator('#globalSearch').fill('verschlußzeit');
   assert.ok(await page.locator('#commandResults [data-action="searchTask"]').count()>0);
+  await page.locator('#globalSearch').fill('verschluszeit');
+  assert.ok(await page.locator('#commandResults [data-action="searchTask"]').count()>0);
+  assert.match(await page.locator('#commandResults').textContent(),/Ähnliche Suchbegriffe/);
   await page.locator('#closeSearch').click();
   await nav('entdecken');
   const koreanSubject=page.locator('[data-action="subject"][data-id="113"]');
