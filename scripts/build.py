@@ -64,7 +64,7 @@ offline = template.replace("/*STYLE*/",read("app/style.css")).replace("/*DATA*/"
 write("NOVA.html",offline)
 paths = ["atlas/catalog.js","atlas/init.js"]+["atlas/"+p.name for p in sorted(atlas.glob("data-*.js"), key=lambda p: int(p.stem.split("-")[-1]))]+["atlas/load.js"]
 # All generated entry-point assets use the same content-derived cache key.
-asset_paths = paths + ["app/style.css", "engine/core.js", "engine/infinity.js", "app/runtime.js", "app/index.html"]
+asset_paths = paths + ["app/style.css", "engine/core.js", "engine/infinity.js", "app/runtime.js", "app/index.html", "sw.js", "manifest.webmanifest", "app/nova-icon.svg"]
 asset_hash = hashlib.sha256()
 for p in asset_paths:
     asset_hash.update(p.encode("utf-8"))
@@ -74,6 +74,9 @@ for p in asset_paths:
 cache_key = asset_hash.hexdigest()[:16]
 tags = "\n".join(f'<script src="{p}?v={cache_key}"></script>' for p in paths)
 index = template.replace("<style>/*STYLE*/</style>",f'<link rel="stylesheet" href="app/style.css?v={cache_key}">').replace("<script>/*DATA*/</script>",tags).replace("<script>/*ENGINE*/</script>",f'<script src="engine/core.js?v={cache_key}"></script>').replace("<script>/*INFINITYENGINE*/</script>",f'<script src="engine/infinity.js?v={cache_key}"></script>').replace("<script>/*APP*/</script>",f'<script src="app/runtime.js?v={cache_key}"></script>')
+# Only the served modular entry registers offline caching; the single offline HTML remains standalone.
+registration = "<script>if(location.protocol!=='file:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=" + cache_key + "').catch(e=>console.warn('NOVA offline registration:',e)));}</script>"
+index = index.replace("</head>", '<link rel="manifest" href="manifest.webmanifest"></head>').replace("</body>", registration+"</body>")
 write("index.html",index)
 print("Nodes:",len(data["nodes"]))
 print("Offline HTML SHA256:",hashlib.sha256((root/"NOVA.html").read_bytes()).hexdigest())

@@ -8,7 +8,7 @@ const server=http.createServer(async(req,res)=>{
   let pathname=new URL(req.url,'http://127.0.0.1').pathname;
   const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':decodeURIComponent(pathname)));
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
-  const data=await fs.readFile(file);const ext=path.extname(file);res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json'}[ext]||'application/octet-stream'});res.end(data);
+  const data=await fs.readFile(file);const ext=path.extname(file);res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'}[ext]||'application/octet-stream'});res.end(data);
  }catch{res.writeHead(404);res.end('Not found')}
 });
 (async()=>{
@@ -104,6 +104,20 @@ const server=http.createServer(async(req,res)=>{
   assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),before);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile selfcheck overflows');
   assert.deepEqual(errors,[]);
+  const offlineContext=await browser.newContext();
+  try{
+   const offline=await offlineContext.newPage();
+   await offline.goto(url,{waitUntil:'load'});
+   await offline.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:30000});
+   await offlineContext.setOffline(true);
+   await offline.reload({waitUntil:'load'});
+   await offline.locator('#app h1').waitFor({timeout:30000});
+   assert.match(await offline.locator('#app h1').textContent(),/Wissen, das bleibt/);
+   assert.equal(await offline.evaluate(()=>Engine.validate(CAT,DATA).length),0);
+   await offline.locator('nav [data-id="entdecken"]').click();
+   await offline.locator('#app h1').waitFor();
+   assert.match(await offline.locator('#app h1').textContent(),/Entdecken/);
+  }finally{await offlineContext.close()}
   console.log('Desktop/mobile NOVA browser smoke test passed');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(err=>{console.error(err);process.exitCode=1});
