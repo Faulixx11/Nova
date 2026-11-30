@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "id": "10x-cross11",
+  "baseCommit": "8293a7c4bf358aa7308e89542314c385da31c8cc",
+  "nodes": [
+    {
+      "id": "s116-10x-cross11-bipartite",
+      "subject": 116,
+      "topic": "s116-10x-cross11-bipartite-t",
+      "title": "Bipartite Graphen und Zweifärbung",
+      "goal": "Eine Zweifärbung konstruieren und anhand eines ungeraden Kreises nachweisen, wann sie unmöglich ist.",
+      "explanation": "Ein ungerichteter Graph ist bipartit, wenn seine Knoten in zwei disjunkte Mengen zerlegt werden können, sodass jede Kante zwischen diesen Mengen verläuft. Innerhalb einer Menge darf es keine Kante geben. Dasselbe Problem lässt sich als Färbung mit zwei Farben formulieren: Benachbarte Knoten müssen unterschiedliche Farben erhalten.",
+      "example": "Ein Verein ordnet drei Helferinnen und Helfer A, B, C den Aufgaben X und Y zu. Kanten beschreiben jeweils eine mögliche Zuordnung. Selbst wenn alle fünf Knoten verschieden viele Nachbarn haben, bleibt der Graph bipartit, weil die Kanten nur zwischen Personen und Aufgaben liegen.",
+      "trap": "Ein Dreieck lässt sich nicht mit zwei Farben korrekt färben. Wählt man für den ersten Knoten Blau, erzwingt die erste Kante Rot und die zweite wieder Blau. Die letzte Kante verbindet dann zwei blaue Knoten. Ein ungerader Kreis ist deshalb ein Hindernis; ein gerader Kreis allein ist dagegen kein Hindernis.",
+      "method": "Beginne in jeder Zusammenhangskomponente an einem beliebigen Knoten. Färbe ihn blau und seine noch ungefärbten Nachbarn rot. Durchlaufe alle erreichbaren Knoten, indem du jede neue Nachbarschaft mit der Gegenfarbe belegst. Trifft eine Kante zwei bereits gleich gefärbte Knoten, scheitert die Zweifärbung. Starte anschließend bei einem noch ungefärbten Knoten.",
+      "deepening": "Bipartite Graphen eignen sich zur Modellierung von Zuordnungsproblemen, etwa Personen und Terminen. Eine Zweifärbung zeigt nur die Gruppenstruktur; sie beweist nicht, dass sich jede Person einem eigenen Termin zuordnen lässt. Dafür sind zusätzliche Bedingungen an die Nachbarschaften erforderlich.",
+      "studySections": [
+        {
+          "title": "Prinzip",
+          "kind": "understand",
+          "text": "Ein ungerichteter Graph ist bipartit, wenn seine Knoten in zwei disjunkte Mengen zerlegt werden können, sodass jede Kante zwischen diesen Mengen verläuft. Innerhalb einer Menge darf es keine Kante geben. Dasselbe Problem lässt sich als Färbung mit zwei Farben formulieren: Benachbarte Knoten müssen unterschiedliche Farben erhalten."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Ein Verein ordnet drei Helferinnen und Helfer A, B, C den Aufgaben X und Y zu. Kanten beschreiben jeweils eine mögliche Zuordnung. Selbst wenn alle fünf Knoten verschieden viele Nachbarn haben, bleibt der Graph bipartit, weil die Kanten nur zwischen Personen und Aufgaben liegen."
+        },
+        {
+          "title": "Fehleranalyse",
+          "kind": "understand",
+          "text": "Ein Dreieck lässt sich nicht mit zwei Farben korrekt färben. Wählt man für den ersten Knoten Blau, erzwingt die erste Kante Rot und die zweite wieder Blau. Die letzte Kante verbindet dann zwei blaue Knoten. Ein ungerader Kreis ist deshalb ein Hindernis; ein gerader Kreis allein ist dagegen kein Hindernis."
+        },
+        {
+          "title": "Methode",
+          "kind": "method",
+          "text": "Beginne in jeder Zusammenhangskomponente an einem beliebigen Knoten. Färbe ihn blau und seine noch ungefärbten Nachbarn rot. Durchlaufe alle erreichbaren Knoten, indem du jede neue Nachbarschaft mit der Gegenfarbe belegst. Trifft eine Kante zwei bereits gleich gefärbte Knoten, scheitert die Zweifärbung. Starte anschließend bei einem noch ungefärbten Knoten.",
+          "check": [
+            "Kann ein isolierter Knoten einer beliebigen der beiden Mengen zugeordnet werden?",
+            "Ja, keine Kante erzwingt seine Farbe."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Bipartite Graphen eignen sich zur Modellierung von Zuordnungsproblemen, etwa Personen und Terminen. Eine Zweifärbung zeigt nur die Gruppenstruktur; sie beweist nicht, dass sich jede Person einem eigenen Termin zuordnen lässt. Dafür sind zusätzliche Bedingungen an die Nachbarschaften erforderlich.",
+          "check": [
+            "Warum genügt ein einziger ungerader Kreis als Gegenbeweis?",
+            "Seine Kanten können beim Umlaufen nicht abwechselnd zwischen zwei Farben wechseln."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s116-10x-cross11-bipartite-card1",
+          "front": "Was bedeutet bipartit?",
+          "back": "Die Knoten lassen sich in zwei Mengen aufteilen, jede Kante verbindet unterschiedliche Mengen."
+        },
+        {
+          "id": "s116-10x-cross11-bipartite-card2",
+          "front": "Welcher Kreistyp verhindert eine Zweifärbung?",
+          "back": "Ein Kreis ungerader Länge."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_%28Guichard%29/05%3A_Graph_Theory/5.04%3A_Bipartite_Graphs",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s116-2x06-connected-components"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s116-10x-cross11-bipartite-q1",
+          "family": "s116-10x-cross11-bipartite-f1",
+          "points": 1,
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt ein ungerichteter Graph, dessen Kanten nur zwischen zwei disjunkten Knotenmengen verlaufen?",
+          "answers": [
+            "bipartit",
+            "bipartiter Graph",
+            "zweigeteilter Graph"
+          ],
+          "hint": "Gesucht ist die Eigenschaft des Graphen.",
+          "feedback": "Bipartit bedeutet, dass jede Kante die beiden Teile verbindet."
+        },
+        {
+          "id": "s116-10x-cross11-bipartite-q2",
+          "family": "s116-10x-cross11-bipartite-f2",
+          "points": 1,
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Beobachtungen widerlegen eine mögliche Zweifärbung eines ungerichteten Graphen?",
+          "options": [
+            "Ein isolierter Knoten",
+            "Ein Dreieck",
+            "Ein Kreis mit fünf Kanten",
+            "Ein Pfad mit vier Kanten"
+          ],
+          "solution": [
+            1,
+            2
+          ],
+          "answers": [
+            "Ein Dreieck",
+            "Ein Kreis mit fünf Kanten"
+          ],
+          "hint": "Achte auf ungerade Kreislängen.",
+          "feedback": "Dreieck und Fünferkreis sind ungerade; beim alternierenden Färben entsteht ein Konflikt."
+        },
+        {
+          "id": "s116-10x-cross11-bipartite-q3",
+          "family": "s116-10x-cross11-bipartite-f3",
+          "points": 1,
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Untersuchung einer noch ungefärbten Zusammenhangskomponente.",
+          "options": [
+            "Kanten auf Farbkonflikte prüfen",
+            "Einen Startknoten färben",
+            "Nachbarn mit Gegenfarbe durchlaufen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "answers": [
+            "Einen Startknoten färben",
+            "Nachbarn mit Gegenfarbe durchlaufen",
+            "Kanten auf Farbkonflikte prüfen"
+          ],
+          "hint": "Beginne mit einem Knoten.",
+          "feedback": "Startfarbe wählen, Nachbarn gegenfärben, Kanten auf Widersprüche prüfen."
+        },
+        {
+          "id": "s116-10x-cross11-bipartite-q4",
+          "family": "s116-10x-cross11-bipartite-f4",
+          "points": 1,
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Zwei Personen können ausschließlich denselben Termin wahrnehmen. Weshalb garantiert die bipartite Struktur noch keine konfliktfreie Terminvergabe?",
+          "answers": [
+            "Beide Personen besitzen nur einen gemeinsamen Nachbarn. Es fehlen zwei verschiedene Termine; die Zweiteilung sagt nichts über eine vollständige Zuordnung aus."
+          ],
+          "hint": "Unterscheide Gruppenstruktur und tatsächlich verfügbare Zuordnungen.",
+          "feedback": "Beide Personen besitzen nur einen gemeinsamen Nachbarn. Es fehlen zwei verschiedene Termine; die Zweiteilung sagt nichts über eine vollständige Zuordnung aus."
+        }
+      ]
+    },
+    {
+      "id": "s120-10x-cross11-keyboard-focus",
+      "subject": 120,
+      "topic": "s120-10x-cross11-keyboard-focus-t",
+      "title": "Tastaturbedienung und sichtbarer Fokus",
+      "goal": "Eine Benutzeroberfläche aus der Perspektive der Tastaturbedienung prüfen und typische Hindernisse erklären.",
+      "explanation": "Die Bedienung mit einer Tastatur erfordert nicht nur sichtbare Bedienelemente, sondern erreichbare und auslösbare Funktionen. Der Fokus kennzeichnet, welches Element als Nächstes auf eine Tastatureingabe reagiert. Native HTML-Schaltflächen und Links bringen passende Tastatureigenschaften bereits mit. Eine bloß wie ein Button aussehende Fläche besitzt diese Eigenschaften nicht automatisch.",
+      "example": "Auf einer Lernseite folgt auf die Aufgabenstellung ein Eingabefeld und dann die Schaltfläche Prüfen. Mit Tab gelangt der Fokus in das Feld und danach auf Prüfen; Enter oder Leertaste aktiviert den fokussierten nativen Button. Ein erkennbarer Fokusring zeigt auch dann die Position, wenn keine Maus bewegt wird.",
+      "trap": "Ein Entwickler entfernt alle Fokusmarkierungen, damit der Bildschirm ruhiger aussieht. Tastaturnutzer verlieren dadurch ihre Orientierung. Auch eine Schaltfläche, die nur bei einem Mausklick reagiert, kann trotz optisch verständlicher Gestaltung eine Barriere erzeugen. Automatische Prüfwerkzeuge allein erfassen nicht alle Probleme in interaktiven Abläufen.",
+      "method": "Lege die Maus beiseite. Gehe mit Tab durch die Oberfläche, beobachte die Reihenfolge und achte darauf, ob der Fokus immer erkennbar ist. Löse jede zentrale Funktion mit ihrer vorgesehenen Tastaturaktion aus. Prüfe auch das Rückwärtsnavigieren und ob ein geöffnetes Dialogfenster wieder verlassen werden kann. Notiere konkrete Schritte und erwartetes Verhalten.",
+      "deepening": "Die WCAG behandeln Tastaturzugang, Fokusreihenfolge und sichtbaren Fokus als verschiedene Anforderungen. Ein erreichbares Element kann trotzdem eine unlogische Reihenfolge haben oder keinen erkennbaren Fokus anzeigen. Eine gute Prüfung betrachtet daher den ganzen Arbeitsablauf und nicht bloß eine Liste einzelner HTML-Elemente.",
+      "studySections": [
+        {
+          "title": "Prinzip",
+          "kind": "understand",
+          "text": "Die Bedienung mit einer Tastatur erfordert nicht nur sichtbare Bedienelemente, sondern erreichbare und auslösbare Funktionen. Der Fokus kennzeichnet, welches Element als Nächstes auf eine Tastatureingabe reagiert. Native HTML-Schaltflächen und Links bringen passende Tastatureigenschaften bereits mit. Eine bloß wie ein Button aussehende Fläche besitzt diese Eigenschaften nicht automatisch."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Auf einer Lernseite folgt auf die Aufgabenstellung ein Eingabefeld und dann die Schaltfläche Prüfen. Mit Tab gelangt der Fokus in das Feld und danach auf Prüfen; Enter oder Leertaste aktiviert den fokussierten nativen Button. Ein erkennbarer Fokusring zeigt auch dann die Position, wenn keine Maus bewegt wird."
+        },
+        {
+          "title": "Fehleranalyse",
+          "kind": "understand",
+          "text": "Ein Entwickler entfernt alle Fokusmarkierungen, damit der Bildschirm ruhiger aussieht. Tastaturnutzer verlieren dadurch ihre Orientierung. Auch eine Schaltfläche, die nur bei einem Mausklick reagiert, kann trotz optisch verständlicher Gestaltung eine Barriere erzeugen. Automatische Prüfwerkzeuge allein erfassen nicht alle Probleme in interaktiven Abläufen."
+        },
+        {
+          "title": "Methode",
+          "kind": "method",
+          "text": "Lege die Maus beiseite. Gehe mit Tab durch die Oberfläche, beobachte die Reihenfolge und achte darauf, ob der Fokus immer erkennbar ist. Löse jede zentrale Funktion mit ihrer vorgesehenen Tastaturaktion aus. Prüfe auch das Rückwärtsnavigieren und ob ein geöffnetes Dialogfenster wieder verlassen werden kann. Notiere konkrete Schritte und erwartetes Verhalten.",
+          "check": [
+            "Warum ist ein sichtbarer Button noch kein Nachweis für Tastaturbedienbarkeit?",
+            "Er muss erreichbar sein und sich über eine passende Tastaturaktion auslösen lassen."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die WCAG behandeln Tastaturzugang, Fokusreihenfolge und sichtbaren Fokus als verschiedene Anforderungen. Ein erreichbares Element kann trotzdem eine unlogische Reihenfolge haben oder keinen erkennbaren Fokus anzeigen. Eine gute Prüfung betrachtet daher den ganzen Arbeitsablauf und nicht bloß eine Liste einzelner HTML-Elemente.",
+          "check": [
+            "Was unterscheidet Fokus und Auswahl?",
+            "Der Fokus bezeichnet das aktuelle Eingabeziel; Auswahl ist ein Zustand, der davon unabhängig sein kann."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s120-10x-cross11-keyboard-focus-card1",
+          "front": "Was kennzeichnet der Tastaturfokus?",
+          "back": "Das Element, das aktuell Tastatureingaben erhält."
+        },
+        {
+          "id": "s120-10x-cross11-keyboard-focus-card2",
+          "front": "Welche drei Aspekte sollte eine Tastaturprüfung getrennt beobachten?",
+          "back": "Erreichbarkeit und Bedienung, sinnvolle Fokusreihenfolge und sichtbaren Fokus."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s120-2x06-signifiers"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s120-10x-cross11-keyboard-focus-q1",
+          "family": "s120-10x-cross11-keyboard-focus-f1",
+          "points": 1,
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt das aktuelle Ziel einer Tastatureingabe in einer grafischen Benutzeroberfläche?",
+          "answers": [
+            "Fokus",
+            "Tastaturfokus"
+          ],
+          "hint": "Nicht dasselbe wie die Auswahl eines Eintrags.",
+          "feedback": "Der Fokus legt das aktuelle Eingabeziel fest."
+        },
+        {
+          "id": "s120-10x-cross11-keyboard-focus-q2",
+          "family": "s120-10x-cross11-keyboard-focus-f2",
+          "points": 1,
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Beobachtungen sind konkrete Barrieren in einer tastaturbedienten Lernseite?",
+          "options": [
+            "Ein Button ist per Tab erreichbar",
+            "Das Dialogfenster lässt sich mit der Tastatur nicht verlassen",
+            "Der Fokusindikator fehlt überall",
+            "Eine Schaltfläche hat einen verständlichen Text"
+          ],
+          "solution": [
+            1,
+            2
+          ],
+          "answers": [
+            "Das Dialogfenster lässt sich mit der Tastatur nicht verlassen",
+            "Der Fokusindikator fehlt überall"
+          ],
+          "hint": "Denke an Orientierung und Verlassen des Dialogs.",
+          "feedback": "Eine Fokusfalle und fehlende Fokusmarkierungen beeinträchtigen die Bedienbarkeit."
+        },
+        {
+          "id": "s120-10x-cross11-keyboard-focus-q3",
+          "family": "s120-10x-cross11-keyboard-focus-f3",
+          "points": 1,
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne den manuellen Test einer interaktiven Aufgabe.",
+          "options": [
+            "Erwartetes und beobachtetes Verhalten dokumentieren",
+            "Aufgabe ohne Maus öffnen",
+            "Bedienelemente per Tastatur erreichen und auslösen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "answers": [
+            "Aufgabe ohne Maus öffnen",
+            "Bedienelemente per Tastatur erreichen und auslösen",
+            "Erwartetes und beobachtetes Verhalten dokumentieren"
+          ],
+          "hint": "Erst öffnen, dann bedienen, dann dokumentieren.",
+          "feedback": "Der Test folgt dem tatsächlichen Nutzerablauf."
+        },
+        {
+          "id": "s120-10x-cross11-keyboard-focus-q4",
+          "family": "s120-10x-cross11-keyboard-focus-f4",
+          "points": 1,
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Ein Prüfprogramm meldet keine Fehler, aber der Nutzer erreicht nach dem Schließen eines Lern-Dialogs den ursprünglichen Button nicht wieder sinnvoll. Was würdest du prüfen?",
+          "answers": [
+            "Den Fokus vor dem Öffnen und nach dem Schließen beobachten, die tatsächliche Tab-Reihenfolge prüfen und gegebenenfalls den Fokus zum auslösenden Element zurückführen. Automatische Fehlerfreiheit beweist keinen barrierefreien Ablauf."
+          ],
+          "hint": "Betrachte den Übergang zwischen Dialog und Lernseite.",
+          "feedback": "Den Fokus vor dem Öffnen und nach dem Schließen beobachten, die tatsächliche Tab-Reihenfolge prüfen und gegebenenfalls den Fokus zum auslösenden Element zurückführen. Automatische Fehlerfreiheit beweist keinen barrierefreien Ablauf."
+        }
+      ]
+    },
+    {
+      "id": "s124-10x-cross11-inverted-index",
+      "subject": 124,
+      "topic": "s124-10x-cross11-inverted-index-t",
+      "title": "Invertierter Index und Dokumentlisten",
+      "goal": "Einen kleinen invertierten Index erstellen und boolesche Suchanfragen anhand von Dokumentlisten auswerten.",
+      "explanation": "Ein invertierter Index ordnet einem Suchbegriff die Dokumente zu, in denen er vorkommt. Statt bei jeder Anfrage alle Dokumenttexte zu durchsuchen, liest das Suchsystem die zugehörigen Listen. Ein einfacher Index enthält pro Begriff eine Liste eindeutiger Dokumentkennungen; positionsbasierte Varianten speichern zusätzlich die Fundstellen innerhalb der Texte.",
+      "example": "Drei Dokumente enthalten: D1 Wald Wasser, D2 Wald Boden, D3 Wasser Boden. Die Liste für Wald enthält D1 und D2; Wasser verweist auf D1 und D3; Boden auf D2 und D3. Eine Anfrage Wald AND Wasser liefert die gemeinsame Kennung D1. Wald OR Wasser liefert alle drei Dokumente.",
+      "trap": "Ein Index kann nur Begriffe finden, die bei der Indexierung und bei der Anfrage kompatibel verarbeitet werden. Werden Großbuchstaben nur in Dokumenten vereinheitlicht, können Suchanfragen mit abweichender Schreibung scheitern. Außerdem beweist das gemeinsame Auftreten zweier Wörter noch nicht, dass sie direkt nebeneinander oder in einer bestimmten Reihenfolge vorkommen.",
+      "method": "Vergib zuerst stabile Dokumentkennungen. Zerlege dann Texte in Suchbegriffe und normalisiere diese nach einer festgelegten Regel. Sammle für jeden Begriff die eindeutigen Kennungen und sortiere sie. Bei einer AND-Anfrage vergleiche zwei sortierte Listen und behalte nur Übereinstimmungen. Die Regeln müssen beim Indexbau und bei der Suche zusammenpassen.",
+      "deepening": "Sortierte Dokumentlisten lassen sich mit zwei Zeigern zusammenführen, ohne jedes Paar von Kennungen zu vergleichen. Bei Listen der Länge m und n braucht ein einfacher Schnitt höchstens eine lineare Zahl von Zeigerschritten in m+n. Für genaue Phrasensuche muss der Index zusätzlich geeignete Positionsinformationen enthalten.",
+      "studySections": [
+        {
+          "title": "Prinzip",
+          "kind": "understand",
+          "text": "Ein invertierter Index ordnet einem Suchbegriff die Dokumente zu, in denen er vorkommt. Statt bei jeder Anfrage alle Dokumenttexte zu durchsuchen, liest das Suchsystem die zugehörigen Listen. Ein einfacher Index enthält pro Begriff eine Liste eindeutiger Dokumentkennungen; positionsbasierte Varianten speichern zusätzlich die Fundstellen innerhalb der Texte."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Drei Dokumente enthalten: D1 Wald Wasser, D2 Wald Boden, D3 Wasser Boden. Die Liste für Wald enthält D1 und D2; Wasser verweist auf D1 und D3; Boden auf D2 und D3. Eine Anfrage Wald AND Wasser liefert die gemeinsame Kennung D1. Wald OR Wasser liefert alle drei Dokumente."
+        },
+        {
+          "title": "Fehleranalyse",
+          "kind": "understand",
+          "text": "Ein Index kann nur Begriffe finden, die bei der Indexierung und bei der Anfrage kompatibel verarbeitet werden. Werden Großbuchstaben nur in Dokumenten vereinheitlicht, können Suchanfragen mit abweichender Schreibung scheitern. Außerdem beweist das gemeinsame Auftreten zweier Wörter noch nicht, dass sie direkt nebeneinander oder in einer bestimmten Reihenfolge vorkommen."
+        },
+        {
+          "title": "Methode",
+          "kind": "method",
+          "text": "Vergib zuerst stabile Dokumentkennungen. Zerlege dann Texte in Suchbegriffe und normalisiere diese nach einer festgelegten Regel. Sammle für jeden Begriff die eindeutigen Kennungen und sortiere sie. Bei einer AND-Anfrage vergleiche zwei sortierte Listen und behalte nur Übereinstimmungen. Die Regeln müssen beim Indexbau und bei der Suche zusammenpassen.",
+          "check": [
+            "Welche Dokumente enthalten Boden AND Wasser im Beispiel?",
+            "D3."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Sortierte Dokumentlisten lassen sich mit zwei Zeigern zusammenführen, ohne jedes Paar von Kennungen zu vergleichen. Bei Listen der Länge m und n braucht ein einfacher Schnitt höchstens eine lineare Zahl von Zeigerschritten in m+n. Für genaue Phrasensuche muss der Index zusätzlich geeignete Positionsinformationen enthalten.",
+          "check": [
+            "Warum reichen reine Dokumentkennungen für eine genaue Wortfolge nicht?",
+            "Sie geben nicht an, an welcher Position die Begriffe im Dokument stehen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s124-10x-cross11-inverted-index-card1",
+          "front": "Was ordnet ein invertierter Index einander zu?",
+          "back": "Suchbegriffe und die Listen der passenden Dokumentkennungen."
+        },
+        {
+          "id": "s124-10x-cross11-inverted-index-card2",
+          "front": "Wie wird AND mit Dokumentlisten ausgewertet?",
+          "back": "Durch die Schnittmenge der beteiligten Listen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://nlp.stanford.edu/IR-book/html/htmledition/a-first-take-at-building-an-inverted-index-1.html",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s124-2x06-boolean-search"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s124-10x-cross11-inverted-index-q1",
+          "family": "s124-10x-cross11-inverted-index-f1",
+          "points": 1,
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Datenstruktur, die für jeden Suchterm dessen Dokumentliste speichert?",
+          "answers": [
+            "invertierter Index",
+            "inverted index"
+          ],
+          "hint": "Sie kehrt die Zuordnung Dokument zu Begriff um.",
+          "feedback": "Der invertierte Index ermöglicht den Zugriff vom Begriff auf seine Dokumente."
+        },
+        {
+          "id": "s124-10x-cross11-inverted-index-q2",
+          "family": "s124-10x-cross11-inverted-index-f2",
+          "points": 1,
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Aussagen stimmen für einen einfachen invertierten Index ohne Positionen?",
+          "options": [
+            "Er kann Schnittmengen von Dokumentlisten bilden",
+            "Er beweist jede exakte Wortfolge",
+            "Er ordnet Begriffe Dokumentkennungen zu",
+            "Er bewertet automatisch den Wahrheitsgehalt eines Dokuments"
+          ],
+          "solution": [
+            0,
+            2
+          ],
+          "answers": [
+            "Er kann Schnittmengen von Dokumentlisten bilden",
+            "Er ordnet Begriffe Dokumentkennungen zu"
+          ],
+          "hint": "Unterscheide Suche und Inhaltsverständnis.",
+          "feedback": "Dokumentlisten ermöglichen Mengensuche, nicht automatisch Phrasen- oder Wahrheitsprüfung."
+        },
+        {
+          "id": "s124-10x-cross11-inverted-index-q3",
+          "family": "s124-10x-cross11-inverted-index-f3",
+          "points": 1,
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne den Aufbau eines einfachen Dokumentindexes.",
+          "options": [
+            "Dokumentlisten je Begriff sammeln",
+            "Dokumente mit Kennungen versehen",
+            "Begriffe durch Tokenisierung und Normalisierung bestimmen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "answers": [
+            "Dokumente mit Kennungen versehen",
+            "Begriffe durch Tokenisierung und Normalisierung bestimmen",
+            "Dokumentlisten je Begriff sammeln"
+          ],
+          "hint": "Beginne mit den zu indexierenden Dokumenten.",
+          "feedback": "Kennungen vergeben, Texte verarbeiten, Dokumentlisten bilden."
+        },
+        {
+          "id": "s124-10x-cross11-inverted-index-q4",
+          "family": "s124-10x-cross11-inverted-index-f4",
+          "points": 1,
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine Lernsuche findet bei der Anfrage natürliche Selektion beide Wörter in einem langen Kapitel, obwohl sie dort weit auseinanderstehen. Welche Erweiterung erlaubt eine genaue Phrasensuche?",
+          "answers": [
+            "Positionsinformationen pro Begriff und Dokument speichern und bei der Anfrage prüfen, ob die Positionen unmittelbar aufeinanderfolgen."
+          ],
+          "hint": "Überlege, welche Information einer bloßen Dokumentkennung fehlt.",
+          "feedback": "Positionsinformationen pro Begriff und Dokument speichern und bei der Anfrage prüfen, ob die Positionen unmittelbar aufeinanderfolgen."
+        }
+      ]
+    },
+    {
+      "id": "s125-10x-cross11-cosine-rule",
+      "subject": 125,
+      "topic": "s125-10x-cross11-cosine-rule-t",
+      "title": "Kosinussatz für beliebige Dreiecke",
+      "goal": "Aus zwei Seiten und ihrem eingeschlossenen Winkel die dritte Seite berechnen und aus drei Seiten einen Winkel bestimmen.",
+      "explanation": "Im Dreieck bezeichnen a, b und c die Seiten gegenüber den Winkeln α, β und γ. Der Kosinussatz lautet c² = a² + b² − 2ab cos γ. Die Seiten a und b schließen γ ein. Ist γ ein rechter Winkel, verschwindet das Produkt mit dem Kosinus und der Satz geht in den Satz des Pythagoras über.",
+      "example": "Zwei Wege von einem Startpunkt sind 5 und 8 Kilometer lang und bilden einen Winkel von 60 Grad. Der direkte Abstand der Endpunkte ergibt sich aus c² = 25 + 64 − 80 · 0,5 = 49. Die positive Wurzel ist 7 Kilometer. Damit wird ein schiefwinkliges Dreieck ohne Hilfswinkel gelöst.",
+      "trap": "Der eingeschlossene Winkel ist wesentlich. Wird bei den Seiten a und b stattdessen α eingesetzt, stimmt die Gleichung im Allgemeinen nicht. Eine weitere Fehlerquelle ist der Taschenrechner: Bei Winkeln in Grad muss die Grad-Einstellung verwendet werden. Bei der Seitenberechnung darf die abschließende Wurzel nicht fehlen.",
+      "method": "Sind alle Seiten bekannt, formst du die Gleichung nach cos γ um: cos γ = (a² + b² − c²)/(2ab). Prüfe zuerst, ob die Seiten ein echtes Dreieck bilden, und berechne dann den Winkel mit der Umkehrfunktion arccos. Runde erst am Ende. Die längste Seite muss dem größten Winkel gegenüberliegen.",
+      "deepening": "Der Term −2ab cos γ verändert die Länge gegenüber dem rechtwinkligen Fall. Bei einem stumpfen eingeschlossenen Winkel ist der Kosinus negativ, wodurch c² größer als a²+b² wird. Bei einem spitzen Winkel ist er positiv. Dieses Vorzeichen bietet eine einfache Plausibilitätskontrolle für Berechnungen.",
+      "studySections": [
+        {
+          "title": "Prinzip",
+          "kind": "understand",
+          "text": "Im Dreieck bezeichnen a, b und c die Seiten gegenüber den Winkeln α, β und γ. Der Kosinussatz lautet c² = a² + b² − 2ab cos γ. Die Seiten a und b schließen γ ein. Ist γ ein rechter Winkel, verschwindet das Produkt mit dem Kosinus und der Satz geht in den Satz des Pythagoras über."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Zwei Wege von einem Startpunkt sind 5 und 8 Kilometer lang und bilden einen Winkel von 60 Grad. Der direkte Abstand der Endpunkte ergibt sich aus c² = 25 + 64 − 80 · 0,5 = 49. Die positive Wurzel ist 7 Kilometer. Damit wird ein schiefwinkliges Dreieck ohne Hilfswinkel gelöst."
+        },
+        {
+          "title": "Fehleranalyse",
+          "kind": "understand",
+          "text": "Der eingeschlossene Winkel ist wesentlich. Wird bei den Seiten a und b stattdessen α eingesetzt, stimmt die Gleichung im Allgemeinen nicht. Eine weitere Fehlerquelle ist der Taschenrechner: Bei Winkeln in Grad muss die Grad-Einstellung verwendet werden. Bei der Seitenberechnung darf die abschließende Wurzel nicht fehlen."
+        },
+        {
+          "title": "Methode",
+          "kind": "method",
+          "text": "Sind alle Seiten bekannt, formst du die Gleichung nach cos γ um: cos γ = (a² + b² − c²)/(2ab). Prüfe zuerst, ob die Seiten ein echtes Dreieck bilden, und berechne dann den Winkel mit der Umkehrfunktion arccos. Runde erst am Ende. Die längste Seite muss dem größten Winkel gegenüberliegen.",
+          "check": [
+            "Welche Gleichung ergibt sich bei γ = 90 Grad?",
+            "c² = a² + b²."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Der Term −2ab cos γ verändert die Länge gegenüber dem rechtwinkligen Fall. Bei einem stumpfen eingeschlossenen Winkel ist der Kosinus negativ, wodurch c² größer als a²+b² wird. Bei einem spitzen Winkel ist er positiv. Dieses Vorzeichen bietet eine einfache Plausibilitätskontrolle für Berechnungen.",
+          "check": [
+            "Ist c² bei einem stumpfen γ größer oder kleiner als a²+b²?",
+            "Größer, weil cos γ negativ ist."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s125-10x-cross11-cosine-rule-card1",
+          "front": "Wie lautet der Kosinussatz für Seite c?",
+          "back": "c² = a² + b² − 2ab cos γ."
+        },
+        {
+          "id": "s125-10x-cross11-cosine-rule-card2",
+          "front": "Wie bestimmst du γ aus drei Seiten?",
+          "back": "γ = arccos((a²+b²−c²)/(2ab))."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/precalculus-2e/pages/8-2-non-right-triangles-law-of-cosines",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s125-2x03-unit-circle"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s125-10x-cross11-cosine-rule-q1",
+          "family": "s125-10x-cross11-cosine-rule-f1",
+          "points": 1,
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche trigonometrische Funktion wird im Kosinussatz zur Berechnung der Gegenseite verwendet?",
+          "answers": [
+            "Kosinus",
+            "cos",
+            "cosinus"
+          ],
+          "hint": "Gesucht ist die Funktion des eingeschlossenen Winkels.",
+          "feedback": "Der Kosinus des eingeschlossenen Winkels korrigiert die Quadratsumme."
+        },
+        {
+          "id": "s125-10x-cross11-cosine-rule-q2",
+          "family": "s125-10x-cross11-cosine-rule-f2",
+          "points": 1,
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen über den Kosinussatz treffen zu?",
+          "options": [
+            "Bei γ = 90 Grad entsteht der Satz des Pythagoras",
+            "Die Seiten a und b schließen α ein",
+            "Bei stumpfem γ gilt c² > a² + b²",
+            "Die Wurzel bei der Seitenbestimmung ist stets überflüssig"
+          ],
+          "solution": [
+            0,
+            2
+          ],
+          "answers": [
+            "Bei γ = 90 Grad entsteht der Satz des Pythagoras",
+            "Bei stumpfem γ gilt c² > a² + b²"
+          ],
+          "hint": "Prüfe das Vorzeichen von cos γ.",
+          "feedback": "Bei 90 Grad ist cos γ null, bei stumpfem γ ist er negativ."
+        },
+        {
+          "id": "s125-10x-cross11-cosine-rule-q3",
+          "family": "s125-10x-cross11-cosine-rule-f3",
+          "points": 1,
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Ein Dreieck hat a=8 cm, b=15 cm und γ=90°. Berechne c in cm mit dem Kosinussatz.",
+          "answers": [
+            "17"
+          ],
+          "hint": "cos 90° = 0. Ziehe die positive Wurzel.",
+          "feedback": "c²=64+225=289, also c=17 cm."
+        },
+        {
+          "id": "s125-10x-cross11-cosine-rule-q4",
+          "family": "s125-10x-cross11-cosine-rule-f4",
+          "points": 1,
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Bei drei bekannten Seiten berechnest du für einen Winkel den Kosinuswert 1,4. Welche Schlussfolgerung ist angemessen?",
+          "answers": [
+            "Für einen reellen Winkel ist ein Kosinuswert außerhalb von −1 bis 1 unmöglich. Prüfe die Seiten auf Dreiecksungleichung und kontrolliere das Umstellen und Einsetzen."
+          ],
+          "hint": "Kontrolliere den Wertebereich der Kosinusfunktion.",
+          "feedback": "Für einen reellen Winkel ist ein Kosinuswert außerhalb von −1 bis 1 unmöglich. Prüfe die Seiten auf Dreiecksungleichung und kontrolliere das Umstellen und Einsetzen."
+        }
+      ]
+    }
+  ]
+}
