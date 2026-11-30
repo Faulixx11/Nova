@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "id": "depthlab11",
+  "baseCommit": "8293a7c4bf358aa7308e89542314c385da31c8cc",
+  "nodes": [
+    {
+      "id": "s112-depthlab11-format-migration",
+      "subject": 112,
+      "topic": "s112-depthlab11-format-migration-t",
+      "title": "Digitale Formatmigration und Erhaltungsmerkmale",
+      "goal": "Eine verlustbewusste Migration planen und vom bloßen Kopieren unterscheiden.",
+      "explanation": "Eine digitale Datei kann unverändert erhalten sein und trotzdem nicht mehr nutzbar werden, wenn die passende Software fehlt. Eine Migration verändert ihre technische Darstellung, damit der Inhalt in einer anderen Umgebung zugänglich bleibt. Die ursprüngliche Bitfolge und die nutzbare Darstellung sind daher zwei verschiedene Erhaltungsziele.",
+      "example": "Ein Archiv besitzt alte Textdateien mit Tabellen, Fußnoten und eingebetteten Bildern. Vor der Konvertierung legt es fest, welche Eigenschaften erhalten bleiben müssen. Eine lesbare PDF-Ausgabe kann als Zugangskopie dienen, während die Originaldatei zusätzliche Bearbeitungsmöglichkeiten und technische Merkmale bewahrt.",
+      "trap": "Eine Prüfsumme kann zeigen, ob sich die Bitfolge einer Datei geändert hat. Bei einer geplanten Migration ist eine neue Prüfsumme erwartbar. Sie allein zeigt weder, ob die Tabellen stimmen, noch ob Fußnoten verloren gegangen sind. Dafür sind zusätzliche Inhalts- und Darstellungskontrollen erforderlich.",
+      "method": "Erstelle eine Liste mit drei prüfbaren Merkmalen, etwa Seitenzahl, Tabellenwerte und Bildbeschriftungen. Vergleiche diese vor und nach der Umwandlung. Dokumentiere Werkzeug, Datum, Format, Prüfsummen und festgestellte Abweichungen. Bewahre das Original getrennt von der neuen Version auf.",
+      "deepening": "Bei interaktiven Dokumenten kann eine statische Ansicht wichtige Funktionen verlieren. Die Entscheidung zwischen Migration, Emulation und mehreren parallelen Repräsentationen hängt deshalb vom Nutzungsziel ab. Eine gute Erhaltungsstrategie dokumentiert auch, welche Eigenschaften nicht übertragbar waren.",
+      "studySections": [
+        {
+          "title": "Warum migrieren?",
+          "kind": "understand",
+          "text": "Eine digitale Datei kann unverändert erhalten sein und trotzdem nicht mehr nutzbar werden, wenn die passende Software fehlt. Eine Migration verändert ihre technische Darstellung, damit der Inhalt in einer anderen Umgebung zugänglich bleibt. Die ursprüngliche Bitfolge und die nutzbare Darstellung sind daher zwei verschiedene Erhaltungsziele."
+        },
+        {
+          "title": "Fallakte: Stadtarchiv",
+          "kind": "example",
+          "text": "Ein Archiv besitzt alte Textdateien mit Tabellen, Fußnoten und eingebetteten Bildern. Vor der Konvertierung legt es fest, welche Eigenschaften erhalten bleiben müssen. Eine lesbare PDF-Ausgabe kann als Zugangskopie dienen, während die Originaldatei zusätzliche Bearbeitungsmöglichkeiten und technische Merkmale bewahrt."
+        },
+        {
+          "title": "Fehlerdiagnose",
+          "kind": "understand",
+          "text": "Eine Prüfsumme kann zeigen, ob sich die Bitfolge einer Datei geändert hat. Bei einer geplanten Migration ist eine neue Prüfsumme erwartbar. Sie allein zeigt weder, ob die Tabellen stimmen, noch ob Fußnoten verloren gegangen sind. Dafür sind zusätzliche Inhalts- und Darstellungskontrollen erforderlich."
+        },
+        {
+          "title": "Deine Entscheidung",
+          "kind": "method",
+          "text": "Erstelle eine Liste mit drei prüfbaren Merkmalen, etwa Seitenzahl, Tabellenwerte und Bildbeschriftungen. Vergleiche diese vor und nach der Umwandlung. Dokumentiere Werkzeug, Datum, Format, Prüfsummen und festgestellte Abweichungen. Bewahre das Original getrennt von der neuen Version auf.",
+          "check": [
+            "Warum wird eine neue Prüfsumme nicht automatisch als Fehler gewertet?",
+            "Die Migration erzeugt absichtlich eine andere Bitfolge."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Bei interaktiven Dokumenten kann eine statische Ansicht wichtige Funktionen verlieren. Die Entscheidung zwischen Migration, Emulation und mehreren parallelen Repräsentationen hängt deshalb vom Nutzungsziel ab. Eine gute Erhaltungsstrategie dokumentiert auch, welche Eigenschaften nicht übertragbar waren.",
+          "check": [
+            "Was muss außer der Lesbarkeit überprüft werden?",
+            "Die zuvor festgelegten wesentlichen Eigenschaften."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s112-depthlab11-format-migration-card1",
+          "front": "Was ist Formatmigration im digitalen Archiv?",
+          "back": "Übertragung digitaler Inhalte in eine andere technische Repräsentation zur langfristigen Nutzbarkeit."
+        },
+        {
+          "id": "s112-depthlab11-format-migration-card2",
+          "front": "Warum genügt eine Prüfsumme nicht zur Prüfung einer Migration?",
+          "back": "Sie prüft die Bitfolge, nicht die inhaltliche oder funktionale Gleichwertigkeit."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.loc.gov/programs/digital-collections-management/glossary/",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s112-2x01-fixity"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s112-depthlab11-format-migration-q1",
+          "family": "s112-depthlab11-format-migration-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die gezielte Übertragung eines Archivobjekts in ein anderes Dateiformat zur Erhaltung seiner Nutzbarkeit?",
+          "answers": [
+            "Formatmigration",
+            "Migration"
+          ],
+          "hint": "Denke an einen Wechsel des technischen Formats.",
+          "feedback": "Formatmigration bezeichnet den gezielten Formatwechsel, nicht bloß eine identische Kopie.",
+          "points": 1
+        },
+        {
+          "id": "s112-depthlab11-format-migration-q2",
+          "family": "s112-depthlab11-format-migration-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Kontrollen sind bei einer migrierten Tabellenakte sinnvoll?",
+          "answers": [
+            "Die Originaldatei aufbewahren",
+            "Tabellenwerte vor und nach der Migration vergleichen"
+          ],
+          "hint": "Bitidentität und Inhalt sind verschiedene Ziele.",
+          "feedback": "Originalaufbewahrung und Inhaltsvergleich ergänzen sich.",
+          "points": 1,
+          "options": [
+            "Nur das Änderungsdatum ansehen",
+            "Die Originaldatei aufbewahren",
+            "Alle Originale löschen",
+            "Tabellenwerte vor und nach der Migration vergleichen"
+          ],
+          "solution": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "s112-depthlab11-format-migration-q3",
+          "family": "s112-depthlab11-format-migration-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte einer geplanten Archivmigration.",
+          "answers": [
+            "Erhaltungsmerkmale definieren",
+            "Konvertieren",
+            "Ergebnis mit Merkmalen vergleichen",
+            "Abweichungen protokollieren"
+          ],
+          "hint": "Die Prüfkriterien stehen vor der Konvertierung fest.",
+          "feedback": "Erst Kriterien, dann Umwandlung, Vergleich und Dokumentation.",
+          "points": 1,
+          "options": [
+            "Ergebnis mit Merkmalen vergleichen",
+            "Erhaltungsmerkmale definieren",
+            "Abweichungen protokollieren",
+            "Konvertieren"
+          ],
+          "solution": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s112-depthlab11-format-migration-q4",
+          "family": "s112-depthlab11-format-migration-f4",
+          "type": "match",
+          "dimension": "Transfer",
+          "prompt": "Ordne den Archivproblemen die passenden Prüfungen zu.",
+          "answers": [
+            "Prüfsumme",
+            "Visueller Vergleich",
+            "Funktionsprüfung"
+          ],
+          "hint": "Wähle die Prüfung passend zum Risiko.",
+          "feedback": "Bitfehler, Darstellung und Interaktion benötigen unterschiedliche Tests.",
+          "points": 1,
+          "options": [
+            "Prüfsumme",
+            "Visueller Vergleich",
+            "Funktionsprüfung"
+          ],
+          "solution": [
+            0,
+            1,
+            2
+          ],
+          "left": [
+            "Unbemerkte Bitänderung",
+            "Verschobene Diagrammbeschriftung",
+            "Nicht mehr reagierende Navigation"
+          ]
+        },
+        {
+          "id": "s112-depthlab11-format-migration-q5",
+          "family": "s112-depthlab11-format-migration-f5",
+          "type": "free",
+          "dimension": "Transfer",
+          "prompt": "Ein statisches Abbild einer interaktiven Karte bewahrt die Ansicht, aber nicht ihre Bedienbarkeit. Welches Merkmal ging verloren?",
+          "answers": [
+            "Interaktivität",
+            "Funktionalität",
+            "Bedienbarkeit"
+          ],
+          "hint": "Welche Möglichkeit hatte der Nutzer zuvor?",
+          "feedback": "Die Bedienbarkeit ist ein funktionales Erhaltungsmerkmal.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s116-depthlab11-bfs",
+      "subject": 116,
+      "topic": "s116-depthlab11-bfs-t",
+      "title": "Breitensuche und kürzeste ungewichtete Wege",
+      "goal": "Kürzeste Wege in ungewichteten Graphen mit einer Warteschlange bestimmen.",
+      "explanation": "Ein Graph kann viele verschiedene Verbindungen zwischen Start und Ziel enthalten. Die Breitensuche besucht zuerst alle Nachbarn des Starts, dann die noch unbekannten Nachbarn dieser Nachbarn. So entstehen Entfernungsschichten. Bei gleichen Kantenkosten entspricht die erste erreichte Schicht der kleinsten Kantenzahl vom Start.",
+      "example": "Die Räume A, B, C, D und E sind durch A–B, A–C, B–D, C–E und E–D verbunden. Von A aus sind B und C in einer Bewegung erreichbar. D und E folgen in zwei Bewegungen. Die Alternative A–C–E–D benötigt drei und ist nicht kürzest.",
+      "trap": "Eine FIFO-Warteschlange verarbeitet den zuerst eingefügten Eintrag zuerst. Beim Entdecken eines Knotens wird er markiert und genau einmal eingereiht. Ein gespeicherter Vorgänger ermöglicht später die Rekonstruktion des gefundenen Pfades. Die Reihenfolge gleich weit entfernter Knoten kann sich unterscheiden, ohne die Distanzen zu verändern.",
+      "method": "Die Breitensuche minimiert die Kantenzahl, nicht beliebige Reisezeiten oder Preise. Wenn ein direkter Weg neun Minuten und zwei andere Wege je eine Minute dauern, kann der längere Pfad nach Kantenzahl schneller sein. Für nichtnegative unterschiedliche Gewichte eignen sich andere Verfahren, etwa Dijkstras Algorithmus.",
+      "deepening": "Zeichne ein Netz mit sechs Knoten und einem isolierten Knoten. Notiere für jede Runde die Warteschlange und die neu gefundenen Entfernungen. Ein unerreichbarer Knoten bekommt keine endliche Distanz. Vergleiche am Ende deine Tabelle mit einem von Hand nachvollzogenen kürzesten Weg.",
+      "studySections": [
+        {
+          "title": "Schichten statt Zufall",
+          "kind": "understand",
+          "text": "Ein Graph kann viele verschiedene Verbindungen zwischen Start und Ziel enthalten. Die Breitensuche besucht zuerst alle Nachbarn des Starts, dann die noch unbekannten Nachbarn dieser Nachbarn. So entstehen Entfernungsschichten. Bei gleichen Kantenkosten entspricht die erste erreichte Schicht der kleinsten Kantenzahl vom Start."
+        },
+        {
+          "title": "Mission: Bibliotheksnetz",
+          "kind": "example",
+          "text": "Die Räume A, B, C, D und E sind durch A–B, A–C, B–D, C–E und E–D verbunden. Von A aus sind B und C in einer Bewegung erreichbar. D und E folgen in zwei Bewegungen. Die Alternative A–C–E–D benötigt drei und ist nicht kürzest."
+        },
+        {
+          "title": "Warteschlange und Markierung",
+          "kind": "understand",
+          "text": "Eine FIFO-Warteschlange verarbeitet den zuerst eingefügten Eintrag zuerst. Beim Entdecken eines Knotens wird er markiert und genau einmal eingereiht. Ein gespeicherter Vorgänger ermöglicht später die Rekonstruktion des gefundenen Pfades. Die Reihenfolge gleich weit entfernter Knoten kann sich unterscheiden, ohne die Distanzen zu verändern."
+        },
+        {
+          "title": "Grenzen",
+          "kind": "method",
+          "text": "Die Breitensuche minimiert die Kantenzahl, nicht beliebige Reisezeiten oder Preise. Wenn ein direkter Weg neun Minuten und zwei andere Wege je eine Minute dauern, kann der längere Pfad nach Kantenzahl schneller sein. Für nichtnegative unterschiedliche Gewichte eignen sich andere Verfahren, etwa Dijkstras Algorithmus.",
+          "check": [
+            "Wann liefert Breitensuche einen kürzesten Weg nach Kosten?",
+            "Wenn jede Kante denselben positiven Kostenwert hat."
+          ]
+        },
+        {
+          "title": "Selbstversuch",
+          "kind": "understand",
+          "text": "Zeichne ein Netz mit sechs Knoten und einem isolierten Knoten. Notiere für jede Runde die Warteschlange und die neu gefundenen Entfernungen. Ein unerreichbarer Knoten bekommt keine endliche Distanz. Vergleiche am Ende deine Tabelle mit einem von Hand nachvollzogenen kürzesten Weg.",
+          "check": [
+            "Wozu wird ein Vorgänger gespeichert?",
+            "Um den gefundenen Pfad zurückzuverfolgen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s116-depthlab11-bfs-card1",
+          "front": "Welche Datenstruktur nutzt Breitensuche üblicherweise?",
+          "back": "Eine FIFO-Warteschlange."
+        },
+        {
+          "id": "s116-depthlab11-bfs-card2",
+          "front": "Was garantiert BFS im ungewichteten Graphen?",
+          "back": "Minimale Kantenzahl für jeden erreichbaren Knoten vom Start."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://cp-algorithms.com/graph/breadth-first-search.html",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s116-2x06-connected-components"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s116-depthlab11-bfs-q1",
+          "family": "s116-depthlab11-bfs-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt das Graphensuchverfahren, das Entfernungsschichten mit einer FIFO-Warteschlange durchläuft?",
+          "answers": [
+            "Breitensuche",
+            "BFS"
+          ],
+          "hint": "Der Name beschreibt die Ausdehnung auf alle Nachbarn.",
+          "feedback": "Breitensuche (BFS) untersucht zuerst die nächstgelegenen Knoten.",
+          "points": 1
+        },
+        {
+          "id": "s116-depthlab11-bfs-q2",
+          "family": "s116-depthlab11-bfs-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Kanten A–B, B–C, A–D, D–E, E–C: Wie viele Kanten hat ein kürzester Pfad A nach C?",
+          "answers": [
+            "2"
+          ],
+          "hint": "Vergleiche A–B–C und A–D–E–C.",
+          "feedback": "A–B–C hat zwei Kanten; die Alternative drei.",
+          "points": 1
+        },
+        {
+          "id": "s116-depthlab11-bfs-q3",
+          "family": "s116-depthlab11-bfs-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Bei Kanten P–Q, Q–R, R–S: Ordne die erstmalige Entdeckung bei BFS ab P.",
+          "answers": [
+            "P",
+            "Q",
+            "R",
+            "S"
+          ],
+          "hint": "Beginne am Start und folge den Entfernungsschichten.",
+          "feedback": "Die eindeutige Kette hat die Distanzen 0, 1, 2, 3.",
+          "points": 1,
+          "options": [
+            "R",
+            "P",
+            "S",
+            "Q"
+          ],
+          "solution": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s116-depthlab11-bfs-q4",
+          "family": "s116-depthlab11-bfs-f4",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen über BFS treffen für ungewichtete Graphen zu?",
+          "answers": [
+            "Sie bestimmt kürzeste Kantendistanzen",
+            "Ein isolierter Knoten kann unerreichbar bleiben"
+          ],
+          "hint": "Berücksichtige auch getrennte Komponenten.",
+          "feedback": "BFS erreicht nur die Startkomponente und liefert dort kürzeste Kantendistanzen.",
+          "points": 1,
+          "options": [
+            "Sie bestimmt kürzeste Kantendistanzen",
+            "Sie minimiert beliebige Kantengewichte",
+            "Ein isolierter Knoten kann unerreichbar bleiben",
+            "Sie braucht zwingend einen Baum"
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s116-depthlab11-bfs-q5",
+          "family": "s116-depthlab11-bfs-f5",
+          "type": "number",
+          "dimension": "Transfer",
+          "prompt": "Eine direkte Verbindung kostet 12 Minuten, eine Alternative aus drei Verbindungen jeweils 2 Minuten. Wie viele Minuten kostet der tatsächlich schnellere Weg?",
+          "answers": [
+            "6"
+          ],
+          "hint": "Hier zählt Zeit, nicht Kantenzahl.",
+          "feedback": "Drei mal zwei sind sechs Minuten; BFS allein optimiert diese Gewichte nicht.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s118-depthlab11-linkage",
+      "subject": 118,
+      "topic": "s118-depthlab11-linkage-t",
+      "title": "Genkopplung und Rekombinationshäufigkeit",
+      "goal": "Aus Nachkommenhäufigkeiten Hinweise auf genetische Kopplung ableiten.",
+      "explanation": "Gene befinden sich an bestimmten Orten auf Chromosomen. Zwei nahe beieinander liegende Gene desselben Chromosoms werden häufig gemeinsam vererbt. Die Kombinationen der elterlichen Allele sind deshalb in geeigneten Testkreuzungen oft häufiger als neue Kombinationen. Das ergänzt die Mendelschen Regeln, statt sie pauschal außer Kraft zu setzen.",
+      "example": "In einer hypothetischen Testkreuzung werden 90 Nachkommen der Kombination AB und 90 der Kombination ab beobachtet. Weitere zehn gehören zu Ab und zehn zu aB. Unter den vereinfachten Annahmen des Experiments entsprechen die beiden seltenen Klassen rekombinanten Kombinationen. Ihr Anteil beträgt zwanzig von zweihundert, also zehn Prozent.",
+      "trap": "Während der Meiose können homologe Chromosomen Abschnitte zwischen Nichtschwesterchromatiden austauschen. Liegt ein solcher Austausch zwischen zwei untersuchten Genorten, können neue Allelkombinationen entstehen. Die genaue beobachtete Rekombinationshäufigkeit hängt unter anderem von ihrer Lage und vom Organismus ab.",
+      "method": "Bei kurzen Abständen entspricht ein Prozent Rekombinationshäufigkeit näherungsweise einer genetischen Karteneinheit, einem Centimorgan. Bei größeren Abständen können mehrere Austausche das beobachtete Muster verändern. Eine Rekombinationshäufigkeit von ungefähr fünfzig Prozent beweist daher nicht, dass die beiden Gene auf verschiedenen Chromosomen liegen.",
+      "deepening": "Vergleiche zwei hypothetische Datensätze mit jeweils 200 Nachkommen und 8 beziehungsweise 40 rekombinanten Nachkommen. Erkläre zunächst die beiden beobachteten Anteile. Ziehe dann eine vorsichtige Aussage über die genetische Kopplung, ohne aus der Karteneinheit direkt eine bestimmte Zahl von DNA-Basen abzuleiten.",
+      "studySections": [
+        {
+          "title": "Vom Chromosom zum Muster",
+          "kind": "understand",
+          "text": "Gene befinden sich an bestimmten Orten auf Chromosomen. Zwei nahe beieinander liegende Gene desselben Chromosoms werden häufig gemeinsam vererbt. Die Kombinationen der elterlichen Allele sind deshalb in geeigneten Testkreuzungen oft häufiger als neue Kombinationen. Das ergänzt die Mendelschen Regeln, statt sie pauschal außer Kraft zu setzen."
+        },
+        {
+          "title": "Beispiel mit Modellorganismen",
+          "kind": "example",
+          "text": "In einer hypothetischen Testkreuzung werden 90 Nachkommen der Kombination AB und 90 der Kombination ab beobachtet. Weitere zehn gehören zu Ab und zehn zu aB. Unter den vereinfachten Annahmen des Experiments entsprechen die beiden seltenen Klassen rekombinanten Kombinationen. Ihr Anteil beträgt zwanzig von zweihundert, also zehn Prozent."
+        },
+        {
+          "title": "Wie entstehen neue Kombinationen?",
+          "kind": "understand",
+          "text": "Während der Meiose können homologe Chromosomen Abschnitte zwischen Nichtschwesterchromatiden austauschen. Liegt ein solcher Austausch zwischen zwei untersuchten Genorten, können neue Allelkombinationen entstehen. Die genaue beobachtete Rekombinationshäufigkeit hängt unter anderem von ihrer Lage und vom Organismus ab."
+        },
+        {
+          "title": "Genetische Karte",
+          "kind": "method",
+          "text": "Bei kurzen Abständen entspricht ein Prozent Rekombinationshäufigkeit näherungsweise einer genetischen Karteneinheit, einem Centimorgan. Bei größeren Abständen können mehrere Austausche das beobachtete Muster verändern. Eine Rekombinationshäufigkeit von ungefähr fünfzig Prozent beweist daher nicht, dass die beiden Gene auf verschiedenen Chromosomen liegen.",
+          "check": [
+            "Wie viel Prozent sind 12 rekombinante von 100 Nachkommen?",
+            "12 Prozent."
+          ]
+        },
+        {
+          "title": "Forschungsauftrag",
+          "kind": "understand",
+          "text": "Vergleiche zwei hypothetische Datensätze mit jeweils 200 Nachkommen und 8 beziehungsweise 40 rekombinanten Nachkommen. Erkläre zunächst die beiden beobachteten Anteile. Ziehe dann eine vorsichtige Aussage über die genetische Kopplung, ohne aus der Karteneinheit direkt eine bestimmte Zahl von DNA-Basen abzuleiten.",
+          "check": [
+            "Was lässt sich bei kleinen Abständen näherungsweise schätzen?",
+            "Die genetische Distanz in Centimorgan."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s118-depthlab11-linkage-card1",
+          "front": "Was ist genetische Kopplung?",
+          "back": "Tendenz nahe gelegener Gene desselben Chromosoms, gemeinsam vererbt zu werden."
+        },
+        {
+          "id": "s118-depthlab11-linkage-card2",
+          "front": "Warum kann Rekombinationshäufigkeit bei großen Distanzen irreführen?",
+          "back": "Mehrfache Austausche können beobachtbare Allelkombinationen wiederherstellen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s118-2x01-segregation"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s118-depthlab11-linkage-q1",
+          "family": "s118-depthlab11-linkage-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie nennt man den Austausch von Chromosomenabschnitten zwischen Nichtschwesterchromatiden während der Meiose?",
+          "answers": [
+            "Crossing-over",
+            "Crossing over",
+            "Crossingover"
+          ],
+          "hint": "Gesucht ist der englische Fachbegriff.",
+          "feedback": "Crossing-over kann rekombinante Allelkombinationen erzeugen.",
+          "points": 1
+        },
+        {
+          "id": "s118-depthlab11-linkage-q2",
+          "family": "s118-depthlab11-linkage-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Eine Testkreuzung ergibt 24 rekombinante von 160 Nachkommen. Wie groß ist der Anteil in Prozent?",
+          "answers": [
+            "15"
+          ],
+          "hint": "Teile 24 durch 160 und multipliziere mit 100.",
+          "feedback": "24/160 × 100 = 15 Prozent.",
+          "points": 1
+        },
+        {
+          "id": "s118-depthlab11-linkage-q3",
+          "family": "s118-depthlab11-linkage-f3",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen zur genetischen Kartierung sind richtig?",
+          "answers": [
+            "Nahe Genorte sind häufig gekoppelt",
+            "Mehrfache Austausche erschweren Distanzschätzungen"
+          ],
+          "hint": "Unterscheide physische von genetischer Entfernung.",
+          "feedback": "Nahe Genorte zeigen oft Kopplung; mehrfache Austausche verzerren einfache Distanzschätzungen.",
+          "points": 1,
+          "options": [
+            "Nahe Genorte sind häufig gekoppelt",
+            "Ein cM entspricht immer gleich vielen Basen",
+            "Mehrfache Austausche erschweren Distanzschätzungen",
+            "50 Prozent beweisen verschiedene Chromosomen"
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s118-depthlab11-linkage-q4",
+          "family": "s118-depthlab11-linkage-f4",
+          "type": "match",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die hypothetischen Rekombinationsanteile der passenden Rechnung zu.",
+          "answers": [
+            "5 Prozent",
+            "20 Prozent",
+            "50 Prozent"
+          ],
+          "hint": "Berechne jeweils den Bruch mal 100.",
+          "feedback": "10/200 = 5 %, 30/150 = 20 %, 60/120 = 50 %.",
+          "points": 1,
+          "options": [
+            "20 Prozent",
+            "50 Prozent",
+            "5 Prozent"
+          ],
+          "solution": [
+            2,
+            0,
+            1
+          ],
+          "left": [
+            "10 von 200",
+            "30 von 150",
+            "60 von 120"
+          ]
+        },
+        {
+          "id": "s118-depthlab11-linkage-q5",
+          "family": "s118-depthlab11-linkage-f5",
+          "type": "free",
+          "dimension": "Transfer",
+          "prompt": "Zwei kurze Genabstände zeigen 3 und 12 Prozent Rekombination. Welches Genpaar ist nach dem vereinfachten Modell stärker gekoppelt?",
+          "answers": [
+            "Das erste",
+            "3 Prozent",
+            "Das Paar mit 3 Prozent",
+            "3 %"
+          ],
+          "hint": "Weniger neue Kombinationen bedeuten häufigeres gemeinsames Auftreten.",
+          "feedback": "Das Paar mit 3 Prozent ist nach dem Modell stärker gekoppelt.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s119-depthlab11-return-period",
+      "subject": 119,
+      "topic": "s119-depthlab11-return-period-t",
+      "title": "Hochwasserstatistik: jährliche Überschreitungswahrscheinlichkeit",
+      "goal": "Wiederkehrintervalle als Wahrscheinlichkeiten interpretieren und Mehrjahresrisiken berechnen.",
+      "explanation": "Hochwasserstatistik ordnet einem Abflusswert eine geschätzte jährliche Wahrscheinlichkeit zu, mit der dieser Wert erreicht oder überschritten wird. Bei einer Wahrscheinlichkeit von einem Prozent beträgt das rechnerische mittlere Wiederkehrintervall hundert Jahre. Daraus folgt nicht, dass nach einem Hochwasser neunundneunzig sichere Jahre beginnen.",
+      "example": "Wenn die jährliche Wahrscheinlichkeit konstant bei zwei Prozent liegt, beträgt die Wahrscheinlichkeit eines Jahres ohne Überschreitung achtundneunzig Prozent. Unter der zusätzlichen Annahme unabhängiger Jahre multipliziert man diese Nichtüberschreitungswahrscheinlichkeiten. Für drei Jahre ergibt sich 0,98 hoch drei. Das Gegenereignis liefert die Wahrscheinlichkeit mindestens einer Überschreitung.",
+      "trap": "Ein fiktiver Gemeinderat plant ein öffentliches Gebäude mit langer Nutzungsdauer. Statt nur die Bezeichnung eines seltenen Hochwassers zu betrachten, vergleicht er Risiken über den gesamten Zeitraum. Dabei benötigt er sowohl ein hydrologisches Modell als auch Informationen über Schadenspotenzial, Gelände und mögliche Schutzmaßnahmen.",
+      "method": "Die Rechnung mit einem konstanten Jahreswert ist ein vereinfachtes Modell. Veränderte Landnutzung, Messunsicherheit und langfristige klimatische Veränderungen können die angenommene Verteilung beeinflussen. Eine kurze Messreihe liefert zudem unsichere Schätzungen für sehr seltene Ereignisse. Eine konkrete Bauentscheidung benötigt deshalb lokale Fachdaten.",
+      "deepening": "Zwei Prozent pro Jahr ergeben über fünfzig Jahre nicht automatisch hundert Prozent. Mehrere Ereignisse können auftreten oder ganz ausbleiben. Die Gegenereignisrechnung vermeidet die falsche Addition, die bei langen Zeiträumen sogar über hundert Prozent führen könnte.",
+      "studySections": [
+        {
+          "title": "Ein Intervall ist kein Termin",
+          "kind": "understand",
+          "text": "Hochwasserstatistik ordnet einem Abflusswert eine geschätzte jährliche Wahrscheinlichkeit zu, mit der dieser Wert erreicht oder überschritten wird. Bei einer Wahrscheinlichkeit von einem Prozent beträgt das rechnerische mittlere Wiederkehrintervall hundert Jahre. Daraus folgt nicht, dass nach einem Hochwasser neunundneunzig sichere Jahre beginnen."
+        },
+        {
+          "title": "Rechenwerkstatt",
+          "kind": "example",
+          "text": "Wenn die jährliche Wahrscheinlichkeit konstant bei zwei Prozent liegt, beträgt die Wahrscheinlichkeit eines Jahres ohne Überschreitung achtundneunzig Prozent. Unter der zusätzlichen Annahme unabhängiger Jahre multipliziert man diese Nichtüberschreitungswahrscheinlichkeiten. Für drei Jahre ergibt sich 0,98 hoch drei. Das Gegenereignis liefert die Wahrscheinlichkeit mindestens einer Überschreitung."
+        },
+        {
+          "title": "Stadtmodell",
+          "kind": "understand",
+          "text": "Ein fiktiver Gemeinderat plant ein öffentliches Gebäude mit langer Nutzungsdauer. Statt nur die Bezeichnung eines seltenen Hochwassers zu betrachten, vergleicht er Risiken über den gesamten Zeitraum. Dabei benötigt er sowohl ein hydrologisches Modell als auch Informationen über Schadenspotenzial, Gelände und mögliche Schutzmaßnahmen."
+        },
+        {
+          "title": "Modellgrenzen",
+          "kind": "method",
+          "text": "Die Rechnung mit einem konstanten Jahreswert ist ein vereinfachtes Modell. Veränderte Landnutzung, Messunsicherheit und langfristige klimatische Veränderungen können die angenommene Verteilung beeinflussen. Eine kurze Messreihe liefert zudem unsichere Schätzungen für sehr seltene Ereignisse. Eine konkrete Bauentscheidung benötigt deshalb lokale Fachdaten.",
+          "check": [
+            "Wie lautet die jährliche Wahrscheinlichkeit bei einem 50-jährlichen Ereignis im Modell?",
+            "2 Prozent."
+          ]
+        },
+        {
+          "title": "Fehlerfalle",
+          "kind": "understand",
+          "text": "Zwei Prozent pro Jahr ergeben über fünfzig Jahre nicht automatisch hundert Prozent. Mehrere Ereignisse können auftreten oder ganz ausbleiben. Die Gegenereignisrechnung vermeidet die falsche Addition, die bei langen Zeiträumen sogar über hundert Prozent führen könnte.",
+          "check": [
+            "Welche Rechnung liefert die Chance mindestens einer Überschreitung in n unabhängigen Jahren?",
+            "1 − (1 − p) hoch n."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s119-depthlab11-return-period-card1",
+          "front": "Wie hängen Wiederkehrintervall T und jährliche Überschreitungswahrscheinlichkeit p zusammen?",
+          "back": "T = 1/p, sofern p als Dezimalzahl ausgedrückt ist."
+        },
+        {
+          "id": "s119-depthlab11-return-period-card2",
+          "front": "Welche Annahmen nutzt 1 − (1 − p)^n?",
+          "back": "Konstante jährliche Wahrscheinlichkeit und unabhängige Jahre."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.usgs.gov/water-science-school/science/floods-and-recurrence-intervals",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s119-2x01-hydrograph"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s119-depthlab11-return-period-q1",
+          "family": "s119-depthlab11-return-period-f1",
+          "type": "number",
+          "dimension": "Abruf",
+          "prompt": "Wie viel Prozent beträgt die jährliche Überschreitungswahrscheinlichkeit eines 25-jährlichen Abflusswertes?",
+          "answers": [
+            "4"
+          ],
+          "hint": "Berechne 100 geteilt durch 25.",
+          "feedback": "1/25 = 0,04 = 4 Prozent.",
+          "points": 1
+        },
+        {
+          "id": "s119-depthlab11-return-period-q2",
+          "family": "s119-depthlab11-return-period-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Bei p = 10 Prozent und zwei unabhängigen Jahren: Wie viel Prozent beträgt die Chance mindestens einer Überschreitung?",
+          "answers": [
+            "19"
+          ],
+          "hint": "Das Gegenereignis ist zweimal keine Überschreitung.",
+          "feedback": "1 − 0,9² = 0,19.",
+          "points": 1
+        },
+        {
+          "id": "s119-depthlab11-return-period-q3",
+          "family": "s119-depthlab11-return-period-f3",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen sind bei einem modellierten 100-jährlichen Hochwasser zutreffend?",
+          "answers": [
+            "Überschreitungen in aufeinanderfolgenden Jahren sind möglich",
+            "Die Schätzung kann sich bei veränderten Bedingungen ändern"
+          ],
+          "hint": "Es handelt sich um Wahrscheinlichkeit, nicht um einen Kalender.",
+          "feedback": "Beide Aussagen zeigen Grenzen der Intervallbezeichnung.",
+          "points": 1,
+          "options": [
+            "Es tritt zwingend einmal je Jahrhundert auf",
+            "Überschreitungen in aufeinanderfolgenden Jahren sind möglich",
+            "Danach ist das nächste Jahr risikofrei",
+            "Die Schätzung kann sich bei veränderten Bedingungen ändern"
+          ],
+          "solution": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "s119-depthlab11-return-period-q4",
+          "family": "s119-depthlab11-return-period-f4",
+          "type": "match",
+          "dimension": "Anwendung",
+          "prompt": "Ordne den mittleren Wiederkehrintervallen ihre Jahreswahrscheinlichkeit zu.",
+          "answers": [
+            "20 Prozent",
+            "2 Prozent",
+            "0,5 Prozent"
+          ],
+          "hint": "Verwende 100/T für Prozent.",
+          "feedback": "5 → 20 %, 50 → 2 %, 200 → 0,5 %.",
+          "points": 1,
+          "options": [
+            "0,5 Prozent",
+            "20 Prozent",
+            "2 Prozent"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "left": [
+            "5 Jahre",
+            "50 Jahre",
+            "200 Jahre"
+          ]
+        },
+        {
+          "id": "s119-depthlab11-return-period-q5",
+          "family": "s119-depthlab11-return-period-f5",
+          "type": "free",
+          "dimension": "Transfer",
+          "prompt": "Ein Modell verwendet über 30 Jahre hinweg denselben Jahreswert, obwohl sich die Landnutzung stark verändert. Welche Annahme muss besonders geprüft werden?",
+          "answers": [
+            "Konstante Wahrscheinlichkeit",
+            "Stationarität",
+            "Konstanz der Wahrscheinlichkeit"
+          ],
+          "hint": "Denke an die zeitliche Veränderung der Verteilung.",
+          "feedback": "Die Annahme einer zeitlich konstanten Überschreitungswahrscheinlichkeit ist zu hinterfragen.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s120-depthlab11-keyboard-focus",
+      "subject": 120,
+      "topic": "s120-depthlab11-keyboard-focus-t",
+      "title": "Sichtbarer Tastaturfokus und Bedienreihenfolge",
+      "goal": "Tastaturbedienung prüfen und sichtbare Fokusindikatoren von Auswahlzuständen unterscheiden.",
+      "explanation": "Wer eine Oberfläche mit der Tastatur nutzt, bewegt sich zwischen bedienbaren Elementen. Der Fokus kennzeichnet das Element, an das eine passende Tastatureingabe gerichtet ist. Ein sichtbarer Indikator zeigt diese Position. Das ist besonders wichtig, wenn keine Mausposition als Orientierungshilfe genutzt wird.",
+      "example": "Öffne eine Lernseite mit Suche, Themenliste und Antwortschaltflächen. Wechsle mit Tab zwischen den Bedienelementen und mit Umschalt plus Tab rückwärts. Prüfe, ob du jederzeit erkennen kannst, welches Element als Nächstes durch eine passende Taste aktiviert werden kann. Vergleiche die Reihenfolge mit der sichtbaren Anordnung.",
+      "trap": "Ein ausgewählter Menüpunkt kann dauerhaft hervorgehoben sein, während der Tastaturfokus inzwischen auf der Suche liegt. Diese beiden Zustände dürfen nicht verwechselt werden. Eine ausschließlich durch Mausüberfahrt sichtbare Markierung hilft Tastaturnutzern ebenfalls nicht. Bei unterschiedlichen Zuständen sollten die visuellen Hinweise unterscheidbar bleiben.",
+      "method": "Entferne einen vorhandenen Fokusrahmen nicht einfach aus Designgründen. Wenn ein eigener Stil eingesetzt wird, muss der Fokus weiterhin erkennbar sein. Berücksichtige helle und dunkle Hintergründe, überlagernde Elemente und kleine Bildschirme. Verwende möglichst native interaktive HTML-Elemente, deren Tastaturverhalten bereits definiert ist.",
+      "deepening": "Führe eine vollständige Lernaufgabe ohne Maus aus und notiere jedes unerreichbare Element, jede unlogische Fokusfolge und jede Stelle ohne erkennbaren Fokus. Ein sichtbarer Fokus ist nur ein Teil barrierearmer Bedienung; ergänzende Prüfungen untersuchen auch Beschriftungen, Dialoge und die tatsächliche Aktivierbarkeit.",
+      "studySections": [
+        {
+          "title": "Fokus als Orientierung",
+          "kind": "understand",
+          "text": "Wer eine Oberfläche mit der Tastatur nutzt, bewegt sich zwischen bedienbaren Elementen. Der Fokus kennzeichnet das Element, an das eine passende Tastatureingabe gerichtet ist. Ein sichtbarer Indikator zeigt diese Position. Das ist besonders wichtig, wenn keine Mausposition als Orientierungshilfe genutzt wird."
+        },
+        {
+          "title": "NOVA als Testlabor",
+          "kind": "example",
+          "text": "Öffne eine Lernseite mit Suche, Themenliste und Antwortschaltflächen. Wechsle mit Tab zwischen den Bedienelementen und mit Umschalt plus Tab rückwärts. Prüfe, ob du jederzeit erkennen kannst, welches Element als Nächstes durch eine passende Taste aktiviert werden kann. Vergleiche die Reihenfolge mit der sichtbaren Anordnung."
+        },
+        {
+          "title": "Unterschiedliche Zustände",
+          "kind": "understand",
+          "text": "Ein ausgewählter Menüpunkt kann dauerhaft hervorgehoben sein, während der Tastaturfokus inzwischen auf der Suche liegt. Diese beiden Zustände dürfen nicht verwechselt werden. Eine ausschließlich durch Mausüberfahrt sichtbare Markierung hilft Tastaturnutzern ebenfalls nicht. Bei unterschiedlichen Zuständen sollten die visuellen Hinweise unterscheidbar bleiben."
+        },
+        {
+          "title": "Fehler korrigieren",
+          "kind": "method",
+          "text": "Entferne einen vorhandenen Fokusrahmen nicht einfach aus Designgründen. Wenn ein eigener Stil eingesetzt wird, muss der Fokus weiterhin erkennbar sein. Berücksichtige helle und dunkle Hintergründe, überlagernde Elemente und kleine Bildschirme. Verwende möglichst native interaktive HTML-Elemente, deren Tastaturverhalten bereits definiert ist.",
+          "check": [
+            "Warum reicht ein Hover-Effekt nicht?",
+            "Er reagiert auf die Zeigerposition und zeigt nicht zuverlässig den Tastaturfokus."
+          ]
+        },
+        {
+          "title": "Prüfprotokoll",
+          "kind": "understand",
+          "text": "Führe eine vollständige Lernaufgabe ohne Maus aus und notiere jedes unerreichbare Element, jede unlogische Fokusfolge und jede Stelle ohne erkennbaren Fokus. Ein sichtbarer Fokus ist nur ein Teil barrierearmer Bedienung; ergänzende Prüfungen untersuchen auch Beschriftungen, Dialoge und die tatsächliche Aktivierbarkeit.",
+          "check": [
+            "Was unterscheidet den Fokus von einer aktiven Navigation?",
+            "Der Fokus bestimmt das aktuelle Tastaturziel; die Navigation zeigt die aktuelle Seite."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s120-depthlab11-keyboard-focus-card1",
+          "front": "Was bezeichnet Tastaturfokus?",
+          "back": "Das aktuell für passende Tastatureingaben vorgesehene Element."
+        },
+        {
+          "id": "s120-depthlab11-keyboard-focus-card2",
+          "front": "Warum ist ein sichtbarer Fokusindikator wichtig?",
+          "back": "Er zeigt die aktuelle Bedienposition auch ohne Zeigegerät."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s120-2x06-signifiers"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s120-depthlab11-keyboard-focus-q1",
+          "family": "s120-depthlab11-keyboard-focus-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt das aktuelle Ziel einer passenden Tastatureingabe in einer Benutzeroberfläche?",
+          "answers": [
+            "Fokus",
+            "Tastaturfokus"
+          ],
+          "hint": "Nicht mit dem aktiven Menüpunkt verwechseln.",
+          "feedback": "Der Tastaturfokus bezeichnet die aktuelle Eingabeposition.",
+          "points": 1
+        },
+        {
+          "id": "s120-depthlab11-keyboard-focus-q2",
+          "family": "s120-depthlab11-keyboard-focus-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Maßnahmen helfen bei der Prüfung einer Lernseite ohne Maus?",
+          "answers": [
+            "Alle interaktiven Elemente mit der Tastatur durchlaufen",
+            "Die Sichtbarkeit des Fokus auf verschiedenen Hintergründen prüfen"
+          ],
+          "hint": "Teste die tatsächliche Bedienung und deren visuelle Rückmeldung.",
+          "feedback": "Erreichbarkeit und Sichtbarkeit sind getrennte Prüfaspekte.",
+          "points": 1,
+          "options": [
+            "Nur Screenshots mit Mauszeiger beurteilen",
+            "Alle interaktiven Elemente mit der Tastatur durchlaufen",
+            "Fokusrahmen überall abschalten",
+            "Die Sichtbarkeit des Fokus auf verschiedenen Hintergründen prüfen"
+          ],
+          "solution": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "s120-depthlab11-keyboard-focus-q3",
+          "family": "s120-depthlab11-keyboard-focus-f3",
+          "type": "match",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die beobachteten UI-Zustände ihren Bedeutungen zu.",
+          "answers": [
+            "Tastaturfokus",
+            "Aktuelle Seite",
+            "Hover"
+          ],
+          "hint": "Überlege, welcher Zustand durch Tastatur, Navigation oder Zeiger entsteht.",
+          "feedback": "Fokus, Navigation und Zeigerposition sind unterschiedliche Zustände.",
+          "points": 1,
+          "options": [
+            "Hover",
+            "Tastaturfokus",
+            "Aktuelle Seite"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "left": [
+            "Nächste Tastaturaktivierung gilt der Suche",
+            "Heute ist als Navigationspunkt ausgewählt",
+            "Mauszeiger steht über einer Karte"
+          ]
+        },
+        {
+          "id": "s120-depthlab11-keyboard-focus-q4",
+          "family": "s120-depthlab11-keyboard-focus-f4",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte einer reproduzierbaren Prüfung des Fokusstils.",
+          "answers": [
+            "Seite ohne Maus öffnen",
+            "Mit Tab zu einem Steuerelement wechseln",
+            "Fokusindikator und Erreichbarkeit beurteilen",
+            "Befund mit Position dokumentieren"
+          ],
+          "hint": "Beginne vor der eigentlichen Beobachtung.",
+          "feedback": "Die Prüfung benötigt eine reproduzierbare Bedienung und nachvollziehbare Dokumentation.",
+          "points": 1,
+          "options": [
+            "Befund mit Position dokumentieren",
+            "Mit Tab zu einem Steuerelement wechseln",
+            "Seite ohne Maus öffnen",
+            "Fokusindikator und Erreichbarkeit beurteilen"
+          ],
+          "solution": [
+            2,
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s120-depthlab11-keyboard-focus-q5",
+          "family": "s120-depthlab11-keyboard-focus-f5",
+          "type": "free",
+          "dimension": "Transfer",
+          "prompt": "In einem Dialog liegt der Fokus auf dem Schließen-Button, aber nur der Menüpunkt im Hintergrund ist hervorgehoben. Welches visuelle Merkmal fehlt?",
+          "answers": [
+            "Sichtbarer Tastaturfokus",
+            "Fokusindikator",
+            "Sichtbarer Fokus",
+            "Fokusrahmen"
+          ],
+          "hint": "Der markierte Menüpunkt ist nicht das aktuelle Eingabeziel.",
+          "feedback": "Der Schließen-Button benötigt einen erkennbaren Fokusindikator.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s129-depthlab11-doppler",
+      "subject": 129,
+      "topic": "s129-depthlab11-doppler-t",
+      "title": "Akustischer Dopplereffekt und relative Bewegung",
+      "goal": "Frequenzänderungen bei bewegten Schallquellen erklären und im Modell berechnen.",
+      "explanation": "Eine ruhende Schallquelle erzeugt in einem ruhenden Medium Wellenfronten, deren Abstand von Frequenz und Schallgeschwindigkeit abhängt. Bewegt sich die Quelle auf einen ruhenden Beobachter zu, legt sie zwischen aufeinanderfolgenden Aussendungen einen Teil des bisherigen Abstands zurück. Vor der Quelle liegen die Wellenfronten dadurch enger zusammen.",
+      "example": "Ein kleiner Lautsprecher erzeugt gleichmäßig 400 Schwingungen pro Sekunde. Eine Beobachterin steht unbewegt in einem idealisierten Medium mit Schallgeschwindigkeit 340 Meter pro Sekunde. Bewegt sich die Quelle mit 20 Metern pro Sekunde direkt auf sie zu, verkürzt sich die Wellenlänge vor ihr. Die empfangene Frequenz ist dann höher als 400 Hertz.",
+      "trap": "Bei ruhendem Beobachter und einer direkt näher kommenden Quelle mit Geschwindigkeit u ergibt sich die beobachtete Frequenz aus f mal v geteilt durch v minus u. Für eine sich direkt entfernende Quelle steht im Nenner v plus u. Dabei bezeichnet v die Schallgeschwindigkeit relativ zum Medium.",
+      "method": "Der Dopplereffekt verändert in diesem Modell nicht die Eigenfrequenz des Lautsprechers. Beobachtet wird vielmehr eine andere Zahl eintreffender Wellenfronten pro Sekunde. Eine bewegte Beobachterin beeinflusst die Empfangsrate auf andere Weise; deshalb dürfen Quellgeschwindigkeit und Beobachtergeschwindigkeit bei Schall nicht beliebig vertauscht werden.",
+      "deepening": "Stelle dir eine aufgezeichnete Tonquelle auf einem bewegten Modell vor. Vergleiche die Tonhöhe während Annäherung, Vorbeibewegung und Entfernung. Überlege, warum ein seitlicher Abstand den Verlauf glättet. Für das einfache Zahlenmodell wird nur eine Bewegung direkt entlang der Verbindungslinie betrachtet.",
+      "studySections": [
+        {
+          "title": "Wellenfronten verstehen",
+          "kind": "understand",
+          "text": "Eine ruhende Schallquelle erzeugt in einem ruhenden Medium Wellenfronten, deren Abstand von Frequenz und Schallgeschwindigkeit abhängt. Bewegt sich die Quelle auf einen ruhenden Beobachter zu, legt sie zwischen aufeinanderfolgenden Aussendungen einen Teil des bisherigen Abstands zurück. Vor der Quelle liegen die Wellenfronten dadurch enger zusammen."
+        },
+        {
+          "title": "Gedankenexperiment",
+          "kind": "example",
+          "text": "Ein kleiner Lautsprecher erzeugt gleichmäßig 400 Schwingungen pro Sekunde. Eine Beobachterin steht unbewegt in einem idealisierten Medium mit Schallgeschwindigkeit 340 Meter pro Sekunde. Bewegt sich die Quelle mit 20 Metern pro Sekunde direkt auf sie zu, verkürzt sich die Wellenlänge vor ihr. Die empfangene Frequenz ist dann höher als 400 Hertz."
+        },
+        {
+          "title": "Rechenregel",
+          "kind": "understand",
+          "text": "Bei ruhendem Beobachter und einer direkt näher kommenden Quelle mit Geschwindigkeit u ergibt sich die beobachtete Frequenz aus f mal v geteilt durch v minus u. Für eine sich direkt entfernende Quelle steht im Nenner v plus u. Dabei bezeichnet v die Schallgeschwindigkeit relativ zum Medium."
+        },
+        {
+          "title": "Wichtige Unterscheidung",
+          "kind": "method",
+          "text": "Der Dopplereffekt verändert in diesem Modell nicht die Eigenfrequenz des Lautsprechers. Beobachtet wird vielmehr eine andere Zahl eintreffender Wellenfronten pro Sekunde. Eine bewegte Beobachterin beeinflusst die Empfangsrate auf andere Weise; deshalb dürfen Quellgeschwindigkeit und Beobachtergeschwindigkeit bei Schall nicht beliebig vertauscht werden.",
+          "check": [
+            "Wie verändert sich die gehörte Frequenz einer näher kommenden Quelle?",
+            "Sie steigt."
+          ]
+        },
+        {
+          "title": "Transfer in die Musik",
+          "kind": "understand",
+          "text": "Stelle dir eine aufgezeichnete Tonquelle auf einem bewegten Modell vor. Vergleiche die Tonhöhe während Annäherung, Vorbeibewegung und Entfernung. Überlege, warum ein seitlicher Abstand den Verlauf glättet. Für das einfache Zahlenmodell wird nur eine Bewegung direkt entlang der Verbindungslinie betrachtet.",
+          "check": [
+            "Welche Geschwindigkeit ist im Nenner bei ruhendem Beobachter maßgeblich?",
+            "Die Schallgeschwindigkeit relativ zum Medium, korrigiert um die radiale Quellgeschwindigkeit."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s129-depthlab11-doppler-card1",
+          "front": "Was ist der akustische Dopplereffekt?",
+          "back": "Änderung der empfangenen Frequenz durch Bewegung von Quelle oder Beobachter relativ zum Medium."
+        },
+        {
+          "id": "s129-depthlab11-doppler-card2",
+          "front": "Was geschieht mit der Wellenlänge vor einer näher kommenden Schallquelle?",
+          "back": "Sie wird kürzer."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/physics/pages/14-3-doppler-effect-and-sonic-booms",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s129-2x03-frequency-wavelength"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s129-depthlab11-doppler-q1",
+          "family": "s129-depthlab11-doppler-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die beobachtete Frequenzverschiebung einer bewegten Schallquelle?",
+          "answers": [
+            "Dopplereffekt",
+            "Doppler-Effekt"
+          ],
+          "hint": "Gesucht ist der Name des physikalischen Effekts.",
+          "feedback": "Der Dopplereffekt beschreibt die Frequenzänderung durch Bewegung.",
+          "points": 1
+        },
+        {
+          "id": "s129-depthlab11-doppler-q2",
+          "family": "s129-depthlab11-doppler-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Ruhender Beobachter, f = 320 Hz, v = 340 m/s, Quelle nähert sich mit 20 m/s. Welche Frequenz in Hz wird im Modell empfangen?",
+          "answers": [
+            "340"
+          ],
+          "hint": "Nutze 320 × 340/(340 − 20).",
+          "feedback": "320 × 340/320 = 340 Hz.",
+          "points": 1
+        },
+        {
+          "id": "s129-depthlab11-doppler-q3",
+          "family": "s129-depthlab11-doppler-f3",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen über eine näher kommende Schallquelle sind im Modell korrekt?",
+          "answers": [
+            "Die empfangene Frequenz steigt",
+            "Die Wellenfronten vor der Quelle liegen enger"
+          ],
+          "hint": "Unterscheide empfangene Frequenz und Eigenfrequenz.",
+          "feedback": "Engere Wellenfronten führen zu mehr Ankünften pro Sekunde.",
+          "points": 1,
+          "options": [
+            "Die Eigenfrequenz muss sich ändern",
+            "Die empfangene Frequenz steigt",
+            "Die Wellenfronten vor der Quelle liegen enger",
+            "Die Schallgeschwindigkeit verdoppelt sich"
+          ],
+          "solution": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "s129-depthlab11-doppler-q4",
+          "family": "s129-depthlab11-doppler-f4",
+          "type": "match",
+          "dimension": "Anwendung",
+          "prompt": "Ordne der radialen Bewegung die empfangene Frequenz relativ zur Quellfrequenz zu.",
+          "answers": [
+            "Höher",
+            "Gleich",
+            "Niedriger"
+          ],
+          "hint": "Die Geschwindigkeit entlang der Verbindungslinie zählt.",
+          "feedback": "Annäherung erhöht, Entfernung senkt die Frequenz; bei Ruhe sind sie gleich.",
+          "points": 1,
+          "options": [
+            "Niedriger",
+            "Höher",
+            "Gleich"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "left": [
+            "Direkte Annäherung",
+            "Quelle und Beobachter ruhen im Medium",
+            "Direkte Entfernung"
+          ]
+        },
+        {
+          "id": "s129-depthlab11-doppler-q5",
+          "family": "s129-depthlab11-doppler-f5",
+          "type": "number",
+          "dimension": "Transfer",
+          "prompt": "Ein ruhender Beobachter empfängt eine Quelle mit f = 360 Hz, v = 340 m/s und direkter Entfernungsgeschwindigkeit 20 m/s. Wie viele Hz ergeben sich?",
+          "answers": [
+            "340"
+          ],
+          "hint": "Bei Entfernung steht 340 + 20 im Nenner.",
+          "feedback": "360 × 340/360 = 340 Hz.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
