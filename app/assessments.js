@@ -42,11 +42,11 @@ const AssessmentEngine=(()=>{
  return {validate,counts,grade,result,record};
 })();
 if(typeof module!=='undefined')module.exports=AssessmentEngine;
-let assessmentRun=null,assessmentKind='case',assessmentSubject='all';
+let assessmentRun=null,assessmentKind='case',assessmentSubject='all',assessmentLimit=12;
 function assessmentEntry(){
  const filtered=NOVA_ASSESSMENTS.filter(a=>a.kind===assessmentKind),ids=new Set(filtered.map(a=>a.subject));
  const visible=filtered.filter(a=>assessmentSubject==='all'||a.subject===Number(assessmentSubject));
- return '<section class="card"><div class="eyebrow">Aktives Lernen · Eigenständige Aufgaben</div><h2>Fallstudien &amp; Wissenstests</h2><p>Arbeite mit konkreten Situationen oder prüfe mehrere Lernziele unabhängig voneinander. Die Ergebnisse werden getrennt von deinen Lernkarten gespeichert.</p><div class="actions">'+[['case','Fallstudien'],['knowledge','Wissenstests']].map(([key,title])=>button(title+' ('+NOVA_ASSESSMENTS.filter(a=>a.kind===key).length+')','assessmentKind',assessmentKind===key?'primary':'ghost',key)).join('')+'</div><label for="assessmentSubject">Wissensgebiet auswählen</label><select id="assessmentSubject"><option value="all" '+(assessmentSubject==='all'?'selected':'')+'>Alle verfügbaren Wissensgebiete</option>'+subjects.filter(s=>ids.has(s.id)).map(s=>'<option value="'+s.id+'" '+(assessmentSubject===String(s.id)?'selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select><div class="grid two">'+visible.map(a=>{const r=state.assessmentResults?.[a.id];return '<article class="card"><small>'+esc(subject(a.subject).title)+' · '+a.questions.length+' Aufgaben</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.kind==='case'?a.context:a.objectives.join(' · '))+'</p>'+(r?.version===a.version?'<small>Letztes Ergebnis: '+r.score+' / '+r.total+' · '+r.attempts+' Versuche</small>':'')+button('Öffnen','assessmentOpen','primary',a.id)+'</article>'}).join('')+'</div><small>Redaktionelle Entwürfe. Fallbeispiele sind fiktiv; Ergebnisse sind keine zertifizierten Kompetenznachweise.</small></section>';
+ return '<section class="card"><div class="eyebrow">Aktives Lernen · Eigenständige Aufgaben</div><h2>Fallstudien &amp; Wissenstests</h2><p>Arbeite mit konkreten Situationen oder prüfe mehrere Lernziele unabhängig voneinander. Die Ergebnisse werden getrennt von deinen Lernkarten gespeichert.</p><div class="actions">'+[['case','Fallstudien'],['knowledge','Wissenstests']].map(([key,title])=>button(title+' ('+NOVA_ASSESSMENTS.filter(a=>a.kind===key).length+')','assessmentKind',assessmentKind===key?'primary':'ghost',key)).join('')+'</div><label for="assessmentSubject">Wissensgebiet auswählen</label><select id="assessmentSubject"><option value="all" '+(assessmentSubject==='all'?'selected':'')+'>Alle verfügbaren Wissensgebiete</option>'+subjects.filter(s=>ids.has(s.id)).map(s=>'<option value="'+s.id+'" '+(assessmentSubject===String(s.id)?'selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select><div class="grid two">' +visible.slice(0,assessmentLimit).map(a=>{const r=state.assessmentResults?.[a.id];return '<article class="card"><small>'+esc(subject(a.subject).title)+' · '+a.questions.length+' Aufgaben</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.kind==='case'?a.context:a.objectives.join(' · '))+'</p>'+(r?.version===a.version?'<small>Letztes Ergebnis: '+r.score+' / '+r.total+' · '+r.attempts+' Versuche</small>':'')+button('Öffnen','assessmentOpen','primary',a.id)+'</article>'}).join('')+'</div><p>'+Math.min(visible.length,assessmentLimit)+' / '+visible.length+' Einheiten sichtbar.</p>'+(visible.length>assessmentLimit?button('Weitere Einheiten anzeigen','assessmentMore','ghost'):'')+'<small>Redaktionelle Entwürfe. Fallbeispiele sind fiktiv; Ergebnisse sind keine zertifizierten Kompetenznachweise.</small></section>';
 }
 function assessmentView(){
  const r=assessmentRun,a=r?.entry;if(!a)return assessmentEntry();
@@ -62,9 +62,10 @@ function assessmentView(){
 }
 function assessmentAction(action,id){
  if(!action.startsWith('assessment'))return false;
+ if(action==='assessmentMore'){assessmentLimit+=12;render();return true}
  if(action==='assessmentExit'){assessmentRun=null;msg('');render();return true}
- if(action==='assessmentKind'){if(['case','knowledge'].includes(id)){assessmentKind=id;assessmentSubject='all';assessmentRun=null;render()}return true}
- if(action==='assessmentSubject'){assessmentSubject=id==='all'||subjects.some(s=>String(s.id)===id)?id:'all';render();$('assessmentSubject')?.focus();return true}
+ if(action==='assessmentKind'){if(['case','knowledge'].includes(id)){assessmentKind=id;assessmentSubject='all';assessmentLimit=12;assessmentRun=null;render()}return true}
+ if(action==='assessmentSubject'){assessmentSubject=id==='all'||subjects.some(s=>String(s.id)===id)?id:'all';assessmentLimit=12;render();$('assessmentSubject')?.focus();return true}
  if(action==='assessmentOpen'){
   const a=NOVA_ASSESSMENTS.find(a=>a.id===id);if(!a)return true;
   assessmentRun={entry:a,answers:[],answer:'',stage:'question'};msg('');render();$('assessmentQuestion')?.scrollIntoView({block:'nearest'});return true;
