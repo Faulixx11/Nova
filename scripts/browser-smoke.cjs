@@ -31,6 +31,7 @@ const server=http.createServer(async(req,res)=>{
    else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
   };
   await nav('entdecken');
+  await page.locator('#search').waitFor();
   assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
   await page.locator('#search').fill('Portugiesisch');
   const newSubject=page.locator('#results [data-action="subject"][data-id="101"]').first();
