@@ -90,3 +90,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Next Generation 01
 Acht eigenständige redaktionelle Module in Musiktheorie, Design, Fotografie, Rhetorik, Kommunikation, Wissenschaftlichem Arbeiten, Kritischem Denken und Pädagogik; 24 Aufgaben und acht Selbstchecks. Inhalte bleiben Entwürfe. Neue Farb- und Typografiesprache (Waldgrün und Papier), bessere Lesebreiten, Fokusdarstellung, mobile Navigation und Atlas-Gruppierung. Bestehende Daten und Lernlogik unverändert. CI und visuelle Prüfung ausstehend; Ausbauziele weiterhin offen.
+
+## Next Generation 02
+Interaktiver Themenatlas mit Filter, echten Entdeckungszahlen und fälligen Wiederholungen, beschrifteter Evidenz und zugänglicher Listenstruktur. Lokale Suche über Lerntexte, Aufgabentexte und private Notizen; akzentunabhängige Normalisierung und Treffergewichtung. Direkter Aufgabenstart und Notiznavigation. Browser-Fixtures ergänzt; CI ausstehend.
