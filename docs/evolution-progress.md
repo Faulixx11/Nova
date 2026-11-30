@@ -114,3 +114,6 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ### Rechtsvertiefung – Next Generation 06
 9 neue Knoten/Hauptthemen, 30 neue Aufgaben (27 in neuen Knoten und 3 in bestehenden Knoten) und 21 Selbstchecks. Drei fachliche Überschneidungen mit Evolution 15 wurden als Vertiefungen in bestehende Module integriert, nicht als neue Themen gezählt. Primärquellen sind dokumentiert, fachliche Freigabe steht aus.
+
+## Evolution-Batch 16
+29 eigenständige Module, 87 Aufgaben, 29 unterschiedliche Selbstchecks, fachbezogene Voraussetzungen und expliziter Quellenprüfstatus. Auf aktuellem Rechtsgrundlagen-Stand integriert; fachliche Freigabe offen.
