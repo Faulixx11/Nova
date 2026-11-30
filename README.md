@@ -40,3 +40,5 @@ Die auf GitHub Pages veröffentlichte modulare Website enthält ein Web-App-Mani
 
 ## Aktuelles Ausbauziel: NOVA 2×
 200 eigenständige Wissensgebiete, 4.500 Lernknoten, 14.400 exakt dublettenbereinigte Aufgaben, 3.800 Hauptthemen und 500.000 Lehrwörter. Der gemeinsame Browser-/CLI-Audit ist maßgeblich; die historischen Ausgangszahlen oben bleiben unverändert. Inhalte sind bis zur dokumentierten Fachfreigabe Lernentwürfe.
+
+Ergänzende 2×-Ziele auf derselben festen CI-Ausgangsbasis: 9.954 Lernabschnitte, 2.574 Selbstchecks und 40 Knoten mit interaktiven Modellen. Diese Ziele werden im gemeinsamen Audit und auf der Analyse-Seite berechnet.

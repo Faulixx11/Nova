@@ -120,3 +120,6 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ## NOVA 2× – verbindliche Zielrevision (30.11.2026)
 Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernknoten, 14.400 exakt dublettenbereinigte Aufgaben, 3.800 Hauptthemen, 500.000 Lehrwörter ohne exakte Textblockwiederholungen. Ausgangsbasis (CI 46459546109): 100 Fächer, 1.949 Knoten, 6.636 gezählte Aufgaben, 1.718 Themen, 230.843 Lehrwörter. Neue Wissensgebiete nur mit tatsächlichen Lerninhalten. Erste 2×-Erweiterung: 12 neue Fächer mit je zwei eigenständigen Modulen (24 Knoten und Hauptthemen, 72 Aufgaben, 24 Transfer-Selbstchecks); Entwürfe, externe Quellenprüfung offen. Keine vollständige Fachcurriculumabdeckung behauptet. CI erforderlich.
+
+## NOVA 2X – Inhaltspaket 02 (integriert)
+12 zusätzliche Wissensgebiete und 26 Lernmodule mit 78 Aufgaben, 104 Lernabschnitten und 26 Selbstchecks. Sechs thematisch überschneidende Module aus dem parallelen Paket wurden bewusst nicht doppelt hinzugefügt. Bestehende IDs und Inhalte erhalten; neue IDs oberhalb 112. Alle zusätzlichen Inhalte sind redaktionelle Entwürfe. Ergänzende Zielwerte: 9.954 Lernabschnitte, 2.574 Selbstchecks und 40 Knoten mit interaktiven Modellen. Audit und UI verwenden dieselben Ziele. CI erforderlich.

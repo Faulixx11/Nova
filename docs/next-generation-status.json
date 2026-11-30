@@ -23,7 +23,19 @@
       "actual": 230843,
       "target": 500000
     },
-    "reviewedNodes": 0
+    "reviewedNodes": 0,
+    "studySections": {
+      "actual": 4977,
+      "target": 9954
+    },
+    "selfChecks": {
+      "actual": 1287,
+      "target": 2574
+    },
+    "visualNodes": {
+      "actual": 20,
+      "target": 40
+    }
   },
   "areas": {
     "content": "partial",
@@ -39,12 +51,14 @@
     "play": "partial",
     "deployment": "baseline_verified"
   },
-  "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly.",
+  "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly. Supplementary actual values are the same fixed baseline, not live counts.",
   "nextBatch": {
     "subjects": 12,
-    "nodes": 24,
-    "tasks": 72,
-    "selfChecks": 24,
+    "nodes": 26,
+    "tasks": 78,
+    "selfChecks": 26,
+    "studySections": 104,
+    "overlappingModulesExcluded": 6,
     "status": "pending_ci"
   },
   "goalRevision": {
