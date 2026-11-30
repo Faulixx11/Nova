@@ -56,3 +56,15 @@ Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeeleme
 
 ## Evolution-Batch 04
 40 weitere eigenständige Lernmodule in Fächern 41–60, 120 Aufgaben und 120 Selbstchecks. Für ausgewählte juristische und völkerrechtliche Grundlagen wurden öffentliche Primärnormen verlinkt; auch diese Knoten bleiben redaktionelle Entwürfe. Keine fachliche Freigabe. Frühere CI-Ausführung 46300921988: fünf Node-Testgruppen, Strukturprüfung und Desktop-/Mobilbrowser einschließlich vier strukturierten Aufgabenformaten bestanden. Vor diesem Batch: 198161 einzigartige Lehrwörter, 1626 Knoten, 5658 Aufgaben, 1395 Hauptthemen, 798 Selbstchecks; Rest 51839 Wörter, 624 Knoten, 1542 Aufgaben, 505 Hauptthemen.
+
+## Evolution-Batch 05
+20 eigenständige Module in Fächern 61–80, 60 Aufgaben und 60 Selbstchecks. Anwendungsaufgaben erhalten fallbezogenes Feedback; offene Transferfragen sind Selbstbewertung. Alle Inhalte bleiben Entwürfe. Keine Varianten als neue Aufgaben gezählt. Quellenprüfung und CI ausstehend.
+
+## Evolution-Batch 06
+20 weitere Module in Fächern 81–100, 60 Aufgaben und 60 Selbstchecks. Damit sind alle 100 Fächer in dieser Evolution-Ausbaurunde berücksichtigt. Keine fachliche Freigabe und keine Erfüllung aller Ziele behauptet.
+
+## Aktive Selbstchecks
+Geführte Abschnitte erlauben freiwillige freie Antworten vor dem Musterlösungsvergleich, Rückkehr zum Abschnitt mit erhaltener Antwort und erneuten Versuch. Keine automatisierte Bewertung, kein XP, keine Änderung an FSRS oder Kompetenznachweisen. Browser-Smoke-Test für Eingabe, Lösung, Abschnittwechsel, Reset und unveränderte Lernstatistik ergänzt. CI noch ausstehend.
+
+### Selbstcheck-Integration
+CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhandenen Eingabefeld, weil die aktuelle infinityView weiterhin das alte Details-Element renderte. Aktive infinityView auf guideCheck umgestellt; Eingabe wird wie reguläre Antwort im Sitzungs-Backup gesichert. Erneute CI erforderlich.
