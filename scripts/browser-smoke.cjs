@@ -46,6 +46,28 @@ const server=http.createServer(async(req,res)=>{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Diagram overflow: '+d.id);
   }
   await page.setViewportSize({width:1280,height:850});
+  await nav('training');
+  await page.locator('#assessmentSubject').selectOption('11');
+  await page.locator('[data-action="assessmentOpen"][data-id="case-budget"]').click();
+  assert.match(await page.locator('#app h1').textContent(),/Klassenfahrt/);
+  const assessmentBefore=await page.evaluate(()=>JSON.stringify([state.attempts,state.reviews]));
+  await page.locator('#assessmentAnswer').fill('432');await page.locator('[data-action="assessmentSubmit"]').click();
+  await page.locator('#assessmentAnswer').fill('1,75');await page.locator('[data-action="assessmentSubmit"]').click();
+  assert.match(await page.locator('#assessmentScore').textContent(),/2 \/ 2 richtig/);
+  assert.equal(await page.evaluate(()=>state.assessmentResults['case-budget'].score),2);
+  assert.equal(await page.evaluate(()=>JSON.stringify([state.attempts,state.reviews])),assessmentBefore);
+  await page.locator('[data-action="assessmentExit"]').first().click();
+  await page.locator('[data-action="assessmentKind"][data-id="knowledge"]').click();
+  await page.locator('#assessmentSubject').selectOption('12');
+  await page.locator('[data-action="assessmentOpen"][data-id="test-tariff"]').click();
+  await page.locator('#assessmentAnswer').fill('5');await page.locator('[data-action="assessmentSubmit"]').click();
+  await page.locator('[data-action="assessmentPick"]').filter({hasText:'7x−12'}).click();await page.locator('[data-action="assessmentSubmit"]').click();
+  await page.locator('[data-action="assessmentSkip"]').click();
+  assert.match(await page.locator('#assessmentScore').textContent(),/2 \/ 3 richtig/);
+  assert.equal(await page.evaluate(()=>state.assessmentResults['test-tariff'].skipped),1);
+  await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
+  await page.waitForFunction(()=>state.assessmentResults?.['test-tariff']?.score===2);
+  assert.equal(await page.evaluate(()=>Engine.validBackup(state)),true);
   await nav('entdecken');
   await page.locator('#search').waitFor();
   assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
@@ -217,7 +239,8 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('[data-action="cardsRate"][data-id="good"]').click();
   assert.equal(await page.evaluate(()=>state.flashcardReviews['s101-vocab10-cidade-v01'].lastResult),'Good');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Vocabulary deck overflows');
-  assert.equal(await page.evaluate(()=>E.vocabularyMetrics(CAT,DATA).count),360);
+  assert.ok(await page.evaluate(()=>{const v=E.vocabularyMetrics(CAT,DATA);return v.count>=360&&v.invalid===0;}),'Vocabulary audit must retain the original 360 entries and reject invalid metadata');
+  assert.ok(await page.evaluate(()=>{const v=E.vocabularyMetrics(CAT,DATA);return ['Swahili','Hebräisch','Vietnamesisch','Persisch'].every(language=>(v.byLanguage[language]||0)>=8);}),'New language vocabulary must be reachable in the live audit');
   await nav('heute');
   for(const type of ['multi','order','match','cloze']){
    const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);

@@ -33,7 +33,9 @@ jobs:
           node scripts/test-batch08-replay.cjs
           node scripts/test-batch09-replay.cjs
           node scripts/test-vocab10-replay.cjs
+          node scripts/test-assessments.cjs
           node scripts/test-depthlab11-replay.cjs
+          node scripts/test-language-foundations-replay.cjs
           node scripts/audit-10x.cjs
           node scripts/audit-learning-experiences.cjs
           node scripts/audit-master.cjs

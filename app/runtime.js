@@ -5,7 +5,7 @@ let learnListLimit=80;const categories=CAT.categories, subjects=CAT.subjects, no
 for(const n of nodes)subjectNodes.get(n.subject)?.push(n);
 const button=(text,action,cls='',id='')=>`<button type="button" class="${cls}" data-action="${esc(action)}" data-id="${esc(id)}">${esc(text)}</button>`;const heading=(k,t,desc)=>`<div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(desc)}</p>`;const banner=()=>`<div class="banner">Entwicklungsstand: Lerninhalte sind lokale Entwürfe. Übungsergebnisse sind keine fachlich freigegebenen Kompetenznachweise.</div>`;
 const sourceLink=n=>/^https?:\/\//.test(n.source||'')?`<a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${n.sourceStatus==='general_research_pointer'?'Allgemeiner Rechercheeinstieg (kein Einzelbeleg)':'Quellenhinweis (ungeprüft)'}</a>`:'<span class="muted">Fachquelle noch nicht recherchiert.</span>';
-const fmt=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}), nav=(p)=>{courseSelection=null;page=p;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;selected=null;query='';location.hash=p;render();window.scrollTo(0,0)};
+const fmt=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}), nav=(p)=>{courseSelection=null;page=p;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;selected=null;query='';location.hash=p;render();window.scrollTo(0,0)};
 function msg(s){$('notice').hidden=!s;$('notice').textContent=s||''}
 function readLocal(){try{const d=JSON.parse(localStorage.getItem('nova-os-v1'));if(E.validBackup(d)){state=d;durable=true;return true}return false}catch{return false}}
 async function openDB(){try{db=await new Promise((ok,no)=>{const r=indexedDB.open('nova-knowledge-os',1);r.onupgradeneeded=()=>r.result.createObjectStore('user');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('blocked'))});const d=await new Promise((ok,no)=>{let r=db.transaction('user').objectStore('user').get('profile');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(E.validBackup(d)){state=d;durable=true}else{readLocal();await persist()}}catch{db=null;readLocal();if(!durable)msg('Lokale Speicherung ist nicht verfügbar. Bitte exportiere dein Profil.')}}
@@ -52,8 +52,8 @@ function knowledgeResults(){let q=query.toLowerCase();let hits=nodes.filter(n=>!
 function knowledge(){return heading('ATLAS · Bibliothek','Wissen','Schlage Kernprinzipien nach, unabhängig von deinem Lernpfad.')+`<div class="toolbar"><input id="knowledgeSearch" aria-label="Wissen suchen" type="search" placeholder="Wissensknoten oder Begriff …" value="${esc(query)}"></div><div id="knowledgeResults" class="searchResults">${knowledgeResults()}</div><h2>Gemerktes Wissen</h2><div class="card">${(state.favorites||[]).map(id=>node(id)?nodeLine(node(id)):'').join('')||'<p>Noch keine gespeicherten Lerninhalte.</p>'}</div><h2>Private Notizen</h2><div class="card"><label for="noteTitle">Titel</label><input id="noteTitle" type="text"><label for="noteText">Notiz</label><textarea id="noteText" rows="3"></textarea><div class="actions">${button('Notiz speichern','note','primary')}</div>${state.notes.map((n,i)=>`<div class="line" id="private-note-${i}"><strong>${esc(n.title)}</strong><p>${esc(n.text)}</p>${button('Entfernen','deleteNote','ghost',i)}</div>`).join('')}</div>`}
 function profile(){let active=nodes.filter(n=>state.seen[n.id]||state.attempts.some(a=>a.node===n.id));return heading('KNOWLEDGE PASSPORT','Dein Wissensprofil','Private Lernhistorie und vorläufige Evidenz. Unbekanntes Wissen wird nicht als falsch gewertet.')+`<div class="grid">${metric('Entdeckte Lernknoten',active.length,'Gesehen oder bearbeitet')}${metric('Bewertete Versuche',state.attempts.filter(a=>a.score!==null).length,'Lokale Übungsnachweise')}${metric('Freigegebene Kompetenzen',0,'Entwürfe zählen nicht als Nachweis')}</div><h2>Kompetenzdimensionen</h2>${active.map(n=>{let e=E.evidence(state,n);return `<div class="card" style="margin-bottom:12px"><div class="row between"><h3>${esc(n.title)}</h3><span class="pill">${esc(E.stateLabel(state,n))}</span></div>${E.DIM.map(d=>`<div class="line"><div class="row between"><span>${esc(d)}</span><small>${e[d].count?`${Math.round(e[d].value*100)} % Modellwert · ${e[d].count} Versuche · ${e[d].independent} unabhängige Erfolge`:'Unbekannt'}</small></div>${e[d].count?`<div class="bar"><span style="width:${e[d].value*100}%"></span></div>`:''}</div>`).join('')}</div>`}).join('')||'<div class="card empty">Bearbeite eine Aufgabe, um erste Übungsnachweise zu sehen.</div>'}<h2>Lernhistorie</h2><div class="card tablewrap"><table><thead><tr><th>Zeitpunkt</th><th>Thema</th><th>Ergebnis</th><th>Gewicht</th></tr></thead><tbody>${state.attempts.slice(-30).reverse().map(a=>`<tr><td>${esc(fmt(a.at))}</td><td>${esc(node(a.node)?.title||a.node)}</td><td>${a.score===1?'Richtig':a.score===0?'Falsch':'Offen'}</td><td>${a.weight.toFixed(2)}</td></tr>`).join('')}</tbody></table>${state.attempts.length?'':'<p>Noch keine Versuche.</p>'}</div><h2>Daten & Einstellungen</h2><div class="card"><p>Speicher: ${db?'IndexedDB':durable?'LocalStorage':'Nur Sitzung'}. Keine externe Übertragung.</p><div class="actions">${button('JSON-Backup exportieren','export','primary')}${button('Backup importieren','import')}${button('Lokale Daten löschen','reset','danger')}</div><input id="backup" type="file" accept="application/json,.json" hidden><div id="importPreview"></div><p class="muted">Import ersetzt erst nach Bestätigung das Profil. Die Backup-Datei bleibt bei dir.</p></div>`+banner()}
 function render(){let views={heute:enhancedHome,play:playView,lab:labView,entdecken:()=>selected?detail():discover(),lernen:learning,wiederholen:reviews,karten:flashcardView,wissen:knowledge,profil:profile,training:training,atlas:atlas,analyse:()=>analytics()+universeCoverage(),settings:settings};$('nav').innerHTML=navs.filter(n=>n[0]!=='lab'&&n[0]!=='karten'&&(n[0]!=='play'||playEnabled())).map(([id,label,ico])=>`<button class="${page===id?'active':''}" data-action="nav" data-id="${id}" ${page===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${ico}</span>${label}</button>`).join('');$('crumb').textContent='Lernraum / '+(navs.find(n=>n[0]===page)?.[1]||'Heute');$('app').innerHTML=views[page]();applyPreferences();if(session){state.resume=session.stage==='done'?null:structuredClone(session);persist();}}
-function change(action,id){if(activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':{let ns=bySubject(Number(id));let tasks=ns.flatMap(n=>n.items.map(q=>({node:n.id,item:q.id}))).slice(0,12);if(tasks.length)start(tasks[0].node,'diagnostic',null,tasks);break}case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg('Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){state=pending;pending=null;adventureOpenId=null;persist();msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state=E.initial();adventureOpenId=null;persist();render()}break;}}
-document.addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='cardsKind'){flashcardAction('cardsKind',e.target.value);return}if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;render()}});
+function change(action,id){if(assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':{let ns=bySubject(Number(id));let tasks=ns.flatMap(n=>n.items.map(q=>({node:n.id,item:q.id}))).slice(0,12);if(tasks.length)start(tasks[0].node,'diagnostic',null,tasks);break}case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg('Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){state=pending;pending=null;adventureOpenId=null;assessmentRun=null;persist();msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state=E.initial();adventureOpenId=null;assessmentRun=null;persist();render()}break;}}
+document.addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='assessmentSubject'){assessmentAction('assessmentSubject',e.target.value);return}if(e.target.id==='cardsKind'){flashcardAction('cardsKind',e.target.value);return}if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='assessmentAnswer'){change('assessmentSubmit','');return}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;render()}});
 /* Extended product surfaces; no network or private telemetry. */
 let libraryLimit=60, atlasSubject=1;
 function applyPreferences(){document.documentElement.dataset.theme=state.theme==='light'?'light':'dark';document.documentElement.dataset.motion=state.reduced?'reduced':'normal';}
@@ -104,7 +104,7 @@ function flashcardAction(action,id){
 }
 
 function enhancedHome(){let base=home();let r=state.resume;let resume=r&&node(r.nid)?`<div class="card resume row between"><div><div class="eyebrow">Dein Lernpfad</div><h3>${esc(node(r.nid).title)}</h3><small>${Math.min(r.index+1,r.tasks.length)} / ${r.tasks.length} Aufgaben</small></div>${button('Einheit fortsetzen','resume','primary')}</div>`:'';return base.replace('<section class="hero">',resume+'<section class="hero">')+flashcardEntry()+(playEnabled()?'<section class="card play-entry"><div class="eyebrow">NOVA PLAY · Freiwilliges Wissensabenteuer</div><h2>Eine neue Mission entdecken</h2><p>Rätsel, fachübergreifende Expeditionen und interaktive Modelle.</p>'+button('Mission auswählen','nav','primary','play')+'</section>':'')+`<h2>Deine Werkzeuge</h2><div class="grid">${[['training','Training','Gezielt an deinen Wissenslücken arbeiten.'],['atlas','Wissensatlas','Beziehungen und Voraussetzungen erkunden.'],['analyse','Lernanalyse','Deine tatsächlichen Antworten auswerten.']].map(([id,t,d])=>`<div class="card tool"><h3>${t}</h3><p>${d}</p>${button('Öffnen','nav','',id)}</div>`).join('')}</div>`}
-function training(){let wrong=state.attempts.filter(a=>a.score===0&&getItem(node(a.node),a.item));return heading('PRACTICE','Trainingszentrum','Wähle gezielt die nächste Herausforderung. Nicht bewertbare Antworten bleiben offen.')+`<div class="grid two"><div class="card"><span class="symbol">↻</span><h2>Fehlertraining</h2><p>Arbeite an Aufgaben, bei denen dein letzter bewerteter Versuch falsch war.</p>${button('Fehler trainieren','train','primary','errors')}<small>${new Set(wrong.map(a=>a.item)).size} historisch fehlerhafte Aufgaben</small></div><div class="card"><span class="symbol">◈</span><h2>Gemischtes Training</h2><p>Unterschiedliche Lerngebiete kombinieren. Umfang richtet sich nach deiner Wahl.</p>${button('Training starten','train','primary','mixed')}</div></div><h2>Fachtraining</h2><div class="card"><label for="trainSubject">Wissensgebiet</label><select id="trainSubject">${subjects.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select><label for="trainType">Aufgabenformat</label><select id="trainType"><option value="all">Alle</option><option value="free">Freier Abruf</option><option value="number">Rechnen</option><option value="choice">Wiedererkennung</option><option value="open">Offene Transferaufgaben</option><option value="multi">Mehrfachauswahl</option><option value="order">Reihenfolge</option><option value="match">Zuordnung</option><option value="cloze">Lückentext</option></select><label for="trainLevel">Niveau</label><select id="trainLevel"><option value="all">Alle / auch ältere Einheiten</option>${levelNames.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select><label for="trainSize">Umfang</label><select id="trainSize"><option value="5">5 Aufgaben</option><option value="10">10 Aufgaben</option><option value="20">20 Aufgaben</option></select><div class="actions">${button('Fachtraining starten','train','primary','subject')}${button('Diagnose starten','train','','diagnose')}${button('Prüfung starten','train','','exam')}</div><div class="actions">${button('Dynamisches Aufgabenlabor','trainGenerated','ghost')}</div><small>Prüfung: Lösungen erst am Ende. Offene Aufgaben werden selbst anhand der Musterlösung geprüft.</small></div>`+banner()}
+function training(){if(assessmentRun)return assessmentView();let wrong=state.attempts.filter(a=>a.score===0&&getItem(node(a.node),a.item));return heading('PRACTICE','Trainingszentrum','Wähle gezielt die nächste Herausforderung. Nicht bewertbare Antworten bleiben offen.')+assessmentEntry()+`<div class="grid two"><div class="card"><span class="symbol">↻</span><h2>Fehlertraining</h2><p>Arbeite an Aufgaben, bei denen dein letzter bewerteter Versuch falsch war.</p>${button('Fehler trainieren','train','primary','errors')}<small>${new Set(wrong.map(a=>a.item)).size} historisch fehlerhafte Aufgaben</small></div><div class="card"><span class="symbol">◈</span><h2>Gemischtes Training</h2><p>Unterschiedliche Lerngebiete kombinieren. Umfang richtet sich nach deiner Wahl.</p>${button('Training starten','train','primary','mixed')}</div></div><h2>Fachtraining</h2><div class="card"><label for="trainSubject">Wissensgebiet</label><select id="trainSubject">${subjects.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select><label for="trainType">Aufgabenformat</label><select id="trainType"><option value="all">Alle</option><option value="free">Freier Abruf</option><option value="number">Rechnen</option><option value="choice">Wiedererkennung</option><option value="open">Offene Transferaufgaben</option><option value="multi">Mehrfachauswahl</option><option value="order">Reihenfolge</option><option value="match">Zuordnung</option><option value="cloze">Lückentext</option></select><label for="trainLevel">Niveau</label><select id="trainLevel"><option value="all">Alle / auch ältere Einheiten</option>${levelNames.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select><label for="trainSize">Umfang</label><select id="trainSize"><option value="5">5 Aufgaben</option><option value="10">10 Aufgaben</option><option value="20">20 Aufgaben</option></select><div class="actions">${button('Fachtraining starten','train','primary','subject')}${button('Diagnose starten','train','','diagnose')}${button('Prüfung starten','train','','exam')}</div><div class="actions">${button('Dynamisches Aufgabenlabor','trainGenerated','ghost')}</div><small>Prüfung: Lösungen erst am Ende. Offene Aufgaben werden selbst anhand der Musterlösung geprüft.</small></div>`+banner()}
 function launchTraining(mode){let pool=nodes.flatMap(n=>n.items.map(i=>({node:n.id,item:i.id,family:i.family,type:i.type})));let count=Number($('trainSize')?.value||10);if(mode==='subject'||mode==='diagnose'||mode==='exam'){let id=Number($('trainSubject').value),type=$('trainType').value;let level=$('trainLevel')?.value||'all';pool=pool.filter(x=>node(x.node).subject===id&&(type==='all'||x.type===type)&&(level==='all'||node(x.node).level===Number(level)));}if(mode==='errors'){for(const a of state.attempts){const q=getItem(node(a.node),a.item);if(q?.generated&&!pool.some(x=>x.item===q.id))pool.push({node:a.node,item:q.id,family:q.family,type:q.type});}let last=new Map();for(let a of state.attempts)if(a.score!==null)last.set(a.item,a.score);pool=pool.filter(x=>last.get(x.item)===0)}pool=pool.filter(x=>!state.paused.includes(x.node));const last=new Map();for(let a of state.attempts)if(a.score!==null)last.set(a.item,a.score);pool=pool.map(x=>({...x,rank:last.get(x.item)===0?0:last.has(x.item)?2:1,shuffle:Math.random()})).sort((a,b)=>a.rank-b.rank||a.shuffle-b.shuffle);let families=new Set(),tasks=pool.filter(x=>!families.has(x.family)&&families.add(x.family)).slice(0,count);if(!tasks.length){msg('Keine passenden Aufgaben verfügbar. Wähle einen anderen Filter.');return}msg('');start(tasks[0].node,mode==='diagnose'?'diagnostic':mode==='exam'?'exam':'practice',null,tasks);}
 
 let atlasTopicFilter="";
@@ -325,9 +325,9 @@ function novaMetrics(c,d){return Engine.auditMetrics(c,d)}
 function currentCoverage(){return novaCoverageCache||(novaCoverageCache=novaMetrics(CAT,DATA))}
 function universeCoverage(){
  const report=currentCoverage(),s=report.stats,q=report.quality,t=report.targets;
- const fmt=v=>v.toLocaleString('de-DE'),vocab=E.vocabularyMetrics(CAT,DATA);
+ const fmt=v=>v.toLocaleString('de-DE'),vocab=E.vocabularyMetrics(CAT,DATA),assessments=AssessmentEngine.counts(NOVA_ASSESSMENTS,CAT);
  const goals=[['Lehrwörter (exakte Textwiederholungen abgezogen)',s.uniqueWords,t.uniqueWords],['Lernknoten',s.nodes,t.nodes],['Aufgaben (exakte Dubletten abgezogen)',q.countedTasks,t.tasks],['Hauptthemen (eindeutige Bezeichnungen)',q.countedTopics,t.mainTopics],['Wissensgebiete',s.subjects,t.subjects],['Lernabschnitte',s.studySections,t.studySections],['Selbstchecks',s.selfChecks,t.selfChecks],['Knoten mit interaktivem Modell',s.visualNodes,t.visualNodes],['Karteikarten (exakte Dubletten abgezogen)',s.flashcards,t.flashcards]];
- return '<section class="card" data-audit-counted-tasks="'+q.countedTasks+'" data-audit-counted-topics="'+q.countedTopics+'"><div class="eyebrow">Knowledge Universe · Live-Bestandsaufnahme</div><h2>NOVA 10X · Ausbauziele</h2>'+goals.map(([label,val,target])=>'<p>'+esc(label)+': '+fmt(val)+' / '+fmt(target)+'</p><div class="bar" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+Math.min(val,target)+'"><span style="width:'+Math.min(100,100*val/target)+'%"></span></div>').join('')+'<h3>Ergänzende Erlebnisziele</h3><p data-audit-vocabulary="'+vocab.count+'">Vokabeln: '+fmt(vocab.count)+' / 3.300 · '+Object.keys(vocab.byLanguage).length+' Sprachfächer mit eigenständigen Einträgen.</p><div class="bar" aria-hidden="true"><span style="width:'+Math.min(100,100*vocab.count/3300)+'%"></span></div><p class="muted">Vokabeln sind zugleich Karteikarten; beide Kategorien dürfen nicht zu einer Gesamtsumme addiert werden.</p><h3>Inhaltsqualität</h3><div class="grid"><div><strong>'+fmt(s.tasks)+'</strong><p>Gespeicherte Aufgaben · '+fmt(q.exactDuplicateTaskCount)+' nicht einzeln gezählt</p></div><div><strong>'+fmt(s.reviewedNodes)+'</strong><p>Als fachlich geprüft oder freigegeben gekennzeichnet</p></div><div><strong>'+fmt(s.missingSourceLinks)+'</strong><p>Knoten ohne URL-Quellenhinweis</p></div><div><strong>'+fmt(q.depth.under100Words)+'</strong><p>Knoten mit weniger als 100 Lehrwörtern</p></div></div><p class="muted">Die Zählung erkennt exakte normalisierte Dubletten; sinngleiche Inhalte und Quellenqualität benötigen redaktionelle Prüfung. Wortzahl allein ist kein Qualitätsnachweis. Der neue Karteikarten-Zielwert entspricht zwei Karten je angestrebtem Lernknoten; er ist kein 10-faches Nullziel.</p>'+button('Produktion je Fach ansehen','coverageDetail','ghost')+'</section>';
+ return '<section class="card" data-audit-counted-tasks="'+q.countedTasks+'" data-audit-counted-topics="'+q.countedTopics+'"><div class="eyebrow">Knowledge Universe · Live-Bestandsaufnahme</div><h2>NOVA 10X · Ausbauziele</h2>'+goals.map(([label,val,target])=>'<p>'+esc(label)+': '+fmt(val)+' / '+fmt(target)+'</p><div class="bar" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+Math.min(val,target)+'"><span style="width:'+Math.min(100,100*val/target)+'%"></span></div>').join('')+'<h3>Ergänzende Erlebnisziele</h3><p data-audit-vocabulary="'+vocab.count+'">Vokabeln: '+fmt(vocab.count)+' / 3.300 · '+Object.keys(vocab.byLanguage).length+' Sprachfächer mit eigenständigen Einträgen.</p><div class="bar" aria-hidden="true"><span style="width:'+Math.min(100,100*vocab.count/3300)+'%"></span></div><p>Fallstudien: '+fmt(assessments.caseStudies)+' / 222 · Eigenständige Wissenstests: '+fmt(assessments.standaloneKnowledgeTests)+' / 222 · '+fmt(assessments.assessmentQuestions)+' separate Fragen.</p><div class="actions">'+button('Im Training öffnen','nav','ghost','training')+'</div><p class="muted">Vokabeln sind zugleich Karteikarten; beide Kategorien dürfen nicht zu einer Gesamtsumme addiert werden.</p><h3>Inhaltsqualität</h3><div class="grid"><div><strong>'+fmt(s.tasks)+'</strong><p>Gespeicherte Aufgaben · '+fmt(q.exactDuplicateTaskCount)+' nicht einzeln gezählt</p></div><div><strong>'+fmt(s.reviewedNodes)+'</strong><p>Als fachlich geprüft oder freigegeben gekennzeichnet</p></div><div><strong>'+fmt(s.missingSourceLinks)+'</strong><p>Knoten ohne URL-Quellenhinweis</p></div><div><strong>'+fmt(q.depth.under100Words)+'</strong><p>Knoten mit weniger als 100 Lehrwörtern</p></div></div><p class="muted">Die Zählung erkennt exakte normalisierte Dubletten; sinngleiche Inhalte und Quellenqualität benötigen redaktionelle Prüfung. Wortzahl allein ist kein Qualitätsnachweis. Der neue Karteikarten-Zielwert entspricht zwei Karten je angestrebtem Lernknoten; er ist kein 10-faches Nullziel.</p>'+button('Produktion je Fach ansehen','coverageDetail','ghost')+'</section>';
 }
 function universeCoverageDetail(){
  const report=currentCoverage(),fmt=v=>v.toLocaleString('de-DE');
@@ -1805,4 +1805,3930 @@ function staticDiagramView(n){
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={NOVA_STATIC_DIAGRAMS,staticDiagramMetrics};
 
-(async()=>{try{const errors=E.validate(CAT,DATA);if(errors.length)throw Error('Inhaltsprüfung: '+errors.slice(0,5).join('; '));let p=location.hash.slice(1);if(navs.some(n=>n[0]===p))page=p;readLocal();render();await openDB();render()}catch(err){console.error('NOVA startup',err);$('app').textContent='NOVA konnte nicht vollständig starten: '+err.message;}})();
+'use strict';
+// Original synthetic cases and independent knowledge checks. Editorial drafts.
+const NOVA_ASSESSMENTS=[
+  {
+    "id": "case-budget",
+    "subject": 11,
+    "kind": "case",
+    "version": 1,
+    "title": "Klassenfahrt abrechnen",
+    "context": "Eine Klasse sammelt Geld. 24 Personen zahlen je 18 €. Die Fahrt kostet 390 €. Der Überschuss wird gleichmäßig zurückgegeben.",
+    "evidence": [
+      "24 Beiträge à 18 €",
+      "390 € Gesamtkosten",
+      "24 gleich große Rückzahlungen"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-budget-1",
+        "type": "number",
+        "prompt": "Wie viel Euro wurden eingesammelt?",
+        "answers": [
+          "432"
+        ],
+        "feedback": "24 · 18 = 432.",
+        "points": 1
+      },
+      {
+        "id": "case-budget-2",
+        "type": "number",
+        "prompt": "Wie viel Euro erhält jede Person zurück?",
+        "answers": [
+          "1.75"
+        ],
+        "feedback": "(432 − 390) / 24 = 1,75.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-budget",
+    "subject": 11,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Grundrechenarten und Anteile",
+    "objectives": [
+      "Multiplikation und Prozentrechnung"
+    ],
+    "questions": [
+      {
+        "id": "test-budget-1",
+        "type": "number",
+        "prompt": "48 · 7 = ?",
+        "answers": [
+          "336"
+        ],
+        "feedback": "280 + 56 = 336.",
+        "points": 1
+      },
+      {
+        "id": "test-budget-2",
+        "type": "number",
+        "prompt": "15 % von 240 = ?",
+        "answers": [
+          "36"
+        ],
+        "feedback": "0,15 · 240 = 36.",
+        "points": 1
+      },
+      {
+        "id": "test-budget-3",
+        "type": "choice",
+        "prompt": "80 € werden auf 60 € reduziert. Welcher prozentuale Anstieg führt zurück auf 80 €?",
+        "options": [
+          "25 %",
+          "33⅓ %",
+          "20 %"
+        ],
+        "answers": [
+          "33⅓ %"
+        ],
+        "feedback": "20 / 60 = 1/3; die Bezugsgröße ist der neue Preis.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-tariff",
+    "subject": 12,
+    "kind": "case",
+    "version": 1,
+    "title": "Welcher Tarif passt?",
+    "context": "Ein fiktiver Kulturverein vergleicht Raumtarife. A verlangt 20 € Grundgebühr und 6 €/h, B verlangt 8 € und 9 €/h.",
+    "evidence": [
+      "A(h)=20+6h",
+      "B(h)=8+9h",
+      "Keine weiteren Gebühren"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-tariff-1",
+        "type": "number",
+        "prompt": "Bei wie vielen Stunden sind die Kosten gleich?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "20 + 6h = 8 + 9h; h = 4.",
+        "points": 1
+      },
+      {
+        "id": "case-tariff-2",
+        "type": "choice",
+        "prompt": "Welcher Tarif ist bei sieben Stunden günstiger?",
+        "options": [
+          "A",
+          "B",
+          "Beide gleich"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "A kostet 62 €, B 71 €.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-tariff",
+    "subject": 12,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Lineare Gleichungen",
+    "objectives": [
+      "Äquivalenzumformungen und Terme"
+    ],
+    "questions": [
+      {
+        "id": "test-tariff-1",
+        "type": "number",
+        "prompt": "Löse 5x−7=18.",
+        "answers": [
+          "5"
+        ],
+        "feedback": "25/5=5.",
+        "points": 1
+      },
+      {
+        "id": "test-tariff-2",
+        "type": "choice",
+        "prompt": "Vereinfache 3(2x−4)+x.",
+        "options": [
+          "7x−12",
+          "6x−4",
+          "7x−4"
+        ],
+        "answers": [
+          "7x−12"
+        ],
+        "feedback": "Ausmultiplizieren und gleichartige Terme addieren.",
+        "points": 1
+      },
+      {
+        "id": "test-tariff-3",
+        "type": "number",
+        "prompt": "Löse 2(x+3)=3x.",
+        "answers": [
+          "6"
+        ],
+        "feedback": "2x+6=3x.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-garden",
+    "subject": 13,
+    "kind": "case",
+    "version": 1,
+    "title": "Schulgarten vermessen",
+    "context": "Der Garten besteht aus einem Rechteck mit 12 m × 8 m und einem außen anschließenden Dreieck mit Grundseite 8 m und senkrechter Höhe 5 m.",
+    "evidence": [
+      "Rechteck: 12 m × 8 m",
+      "Dreieck: g=8 m, h=5 m",
+      "Keine Überlappung"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-garden-1",
+        "type": "number",
+        "prompt": "Dreiecksfläche in m²?",
+        "answers": [
+          "20"
+        ],
+        "feedback": "8·5/2=20.",
+        "points": 1
+      },
+      {
+        "id": "case-garden-2",
+        "type": "number",
+        "prompt": "Gesamtfläche in m²?",
+        "answers": [
+          "116"
+        ],
+        "feedback": "96+20=116.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-garden",
+    "subject": 13,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Geometrische Größen",
+    "objectives": [
+      "Fläche, Ähnlichkeit und Satz des Pythagoras"
+    ],
+    "questions": [
+      {
+        "id": "test-garden-1",
+        "type": "number",
+        "prompt": "Rechtwinkliges Dreieck mit Katheten 6 und 8: Hypotenuse?",
+        "answers": [
+          "10"
+        ],
+        "feedback": "√(36+64)=10.",
+        "points": 1
+      },
+      {
+        "id": "test-garden-2",
+        "type": "number",
+        "prompt": "Längenfaktor 3: Flächenfaktor?",
+        "answers": [
+          "9"
+        ],
+        "feedback": "Flächen skalieren quadratisch.",
+        "points": 1
+      },
+      {
+        "id": "test-garden-3",
+        "type": "choice",
+        "prompt": "Welche Höhe gehört zur Dreiecksgrundseite?",
+        "options": [
+          "Eine beliebige schräge Seite.",
+          "Die senkrechte Entfernung zur Gegenecke.",
+          "Der Umfang."
+        ],
+        "answers": [
+          "Die senkrechte Entfernung zur Gegenecke."
+        ],
+        "feedback": "Die Höhe muss zur gewählten Grundseite senkrecht stehen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-water",
+    "subject": 14,
+    "kind": "case",
+    "version": 1,
+    "title": "Wasserstand im Modellbecken",
+    "context": "Der idealisierte Wasserstand folgt h(t)=2t²+3 in cm, t in Minuten. Der Zeitpunkt t=4 interessiert.",
+    "evidence": [
+      "h(t)=2t²+3",
+      "t=4 min",
+      "Momentane Rate = Ableitung"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-water-1",
+        "type": "number",
+        "prompt": "Wasserstand bei t=4 in cm?",
+        "answers": [
+          "35"
+        ],
+        "feedback": "2·16+3=35.",
+        "points": 1
+      },
+      {
+        "id": "case-water-2",
+        "type": "number",
+        "prompt": "Momentane Rate bei t=4 in cm/min?",
+        "answers": [
+          "16"
+        ],
+        "feedback": "h′(t)=4t.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-water",
+    "subject": 14,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Ableitungen",
+    "objectives": [
+      "Potenzregel, Tangente und Stammfunktion"
+    ],
+    "questions": [
+      {
+        "id": "test-water-1",
+        "type": "number",
+        "prompt": "f(x)=x³. Bestimme f′(2).",
+        "answers": [
+          "12"
+        ],
+        "feedback": "3·2²=12.",
+        "points": 1
+      },
+      {
+        "id": "test-water-2",
+        "type": "choice",
+        "prompt": "Was folgt aus f′(a)=0 allein?",
+        "options": [
+          "Ein globales Maximum.",
+          "f(a)=0.",
+          "Die Tangente ist waagerecht."
+        ],
+        "answers": [
+          "Die Tangente ist waagerecht."
+        ],
+        "feedback": "Eine stationäre Stelle ist nicht zwingend ein Extremum.",
+        "points": 1
+      },
+      {
+        "id": "test-water-3",
+        "type": "choice",
+        "prompt": "Welche Stammfunktion gehört zu 6x?",
+        "options": [
+          "3x²+C",
+          "6x²+C",
+          "6+C"
+        ],
+        "answers": [
+          "3x²+C"
+        ],
+        "feedback": "Ableitung von 3x² ist 6x.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-vectors",
+    "subject": 15,
+    "kind": "case",
+    "version": 1,
+    "title": "Punkt verschieben",
+    "context": "Ein Zeichenprogramm verschiebt P=(1,2) nacheinander um u=(3,−1) und v=(−2,4).",
+    "evidence": [
+      "Start P=(1,2)",
+      "u=(3,−1)",
+      "v=(−2,4)"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-vectors-1",
+        "type": "number",
+        "prompt": "Endgültige x-Koordinate?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "1+3−2=2.",
+        "points": 1
+      },
+      {
+        "id": "case-vectors-2",
+        "type": "number",
+        "prompt": "Endgültige y-Koordinate?",
+        "answers": [
+          "5"
+        ],
+        "feedback": "2−1+4=5.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-vectors",
+    "subject": 15,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Vektorrechnung",
+    "objectives": [
+      "Skalarprodukt, Norm und Abhängigkeit"
+    ],
+    "questions": [
+      {
+        "id": "test-vectors-1",
+        "type": "number",
+        "prompt": "Skalarprodukt (2,3)·(4,−1)?",
+        "answers": [
+          "5"
+        ],
+        "feedback": "8−3=5.",
+        "points": 1
+      },
+      {
+        "id": "test-vectors-2",
+        "type": "choice",
+        "prompt": "Welches Paar ist linear abhängig?",
+        "options": [
+          "(1,0) und (0,1)",
+          "(1,2) und (2,4)",
+          "(1,1) und (1,−1)"
+        ],
+        "answers": [
+          "(1,2) und (2,4)"
+        ],
+        "feedback": "Der zweite Vektor ist ein Vielfaches des ersten.",
+        "points": 1
+      },
+      {
+        "id": "test-vectors-3",
+        "type": "number",
+        "prompt": "Länge des Vektors (5,12)?",
+        "answers": [
+          "13"
+        ],
+        "feedback": "√169=13.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-median",
+    "subject": 16,
+    "kind": "case",
+    "version": 1,
+    "title": "Wartezeiten in der Mensa",
+    "context": "Eine Gruppe misst die Wartezeiten 3, 5, 6, 8 und 28 Minuten. Die letzte könnte durch eine kurzfristige Störung entstanden sein.",
+    "evidence": [
+      "Fünf Beobachtungen",
+      "Sortierte Werte 3,5,6,8,28",
+      "28 ist ein hoher Extremwert"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-median-1",
+        "type": "number",
+        "prompt": "Median in Minuten?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "Die dritte von fünf sortierten Beobachtungen.",
+        "points": 1
+      },
+      {
+        "id": "case-median-2",
+        "type": "choice",
+        "prompt": "Welches Lagemaß ist robuster gegen den Extremwert?",
+        "options": [
+          "Median",
+          "Arithmetisches Mittel",
+          "Beide immer gleich"
+        ],
+        "answers": [
+          "Median"
+        ],
+        "feedback": "Das Mittel ist 10; der Median bleibt bei 6.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-median",
+    "subject": 16,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Beschreibende Statistik",
+    "objectives": [
+      "Lagemaße, Spannweite, Stichproben"
+    ],
+    "questions": [
+      {
+        "id": "test-median-1",
+        "type": "number",
+        "prompt": "Arithmetisches Mittel von 2,4,9?",
+        "answers": [
+          "5"
+        ],
+        "feedback": "15/3=5.",
+        "points": 1
+      },
+      {
+        "id": "test-median-2",
+        "type": "choice",
+        "prompt": "Eine Zufallsstichprobe liefert…",
+        "options": [
+          "Eine Schätzung mit möglicher Zufallsschwankung.",
+          "Immer den exakten Populationswert.",
+          "Keine Information."
+        ],
+        "answers": [
+          "Eine Schätzung mit möglicher Zufallsschwankung."
+        ],
+        "feedback": "Zufallsauswahl beseitigt Stichprobenunsicherheit nicht.",
+        "points": 1
+      },
+      {
+        "id": "test-median-3",
+        "type": "number",
+        "prompt": "Spannweite von 7,11,12,19?",
+        "answers": [
+          "12"
+        ],
+        "feedback": "19−7=12.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-museum",
+    "subject": 17,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Karten ziehen",
+    "context": "Aus einem Beutel mit drei blauen und sieben weißen Karten werden zweimal Karten mit Zurücklegen gezogen.",
+    "evidence": [
+      "3 blaue, 7 weiße Karten",
+      "Ziehen mit Zurücklegen",
+      "Gleich wahrscheinliche Karten"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-museum-1",
+        "type": "number",
+        "prompt": "Wahrscheinlichkeit für zweimal blau in Prozent?",
+        "answers": [
+          "9"
+        ],
+        "feedback": "0,3²=0,09.",
+        "points": 1
+      },
+      {
+        "id": "case-museum-2",
+        "type": "number",
+        "prompt": "Wahrscheinlichkeit für mindestens einmal blau in Prozent?",
+        "answers": [
+          "51"
+        ],
+        "feedback": "1−0,7²=0,51.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-museum",
+    "subject": 17,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wahrscheinlichkeit",
+    "objectives": [
+      "Gegenereignis, Unabhängigkeit, Ergebnisse"
+    ],
+    "questions": [
+      {
+        "id": "test-museum-1",
+        "type": "number",
+        "prompt": "Wie viele Würfelergebnisse sind größer als 4?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "5 und 6.",
+        "points": 1
+      },
+      {
+        "id": "test-museum-2",
+        "type": "choice",
+        "prompt": "Unabhängige Ereignisse A und B bedeuten bei P(B)>0…",
+        "options": [
+          "P(A|B)=P(A).",
+          "A und B schließen einander aus.",
+          "P(A)=P(B) zwingend."
+        ],
+        "answers": [
+          "P(A|B)=P(A)."
+        ],
+        "feedback": "Die Information B ändert die Wahrscheinlichkeit A nicht.",
+        "points": 1
+      },
+      {
+        "id": "test-museum-3",
+        "type": "number",
+        "prompt": "P(A)=0,18. Gegenwahrscheinlichkeit in Prozent?",
+        "answers": [
+          "82"
+        ],
+        "feedback": "1−0,18=0,82.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-logic",
+    "subject": 18,
+    "kind": "case",
+    "version": 1,
+    "title": "Bibliotheksregel prüfen",
+    "context": "Ein Raum ist reservierbar, wenn Ausweis UND Mindestalter 16 erfüllt sind. A hat einen Ausweis und ist 15; B hat einen Ausweis und ist 18.",
+    "evidence": [
+      "Konjunktion beider Bedingungen",
+      "A: Ausweis, 15",
+      "B: Ausweis, 18"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-logic-1",
+        "type": "choice",
+        "prompt": "Wer darf reservieren?",
+        "options": [
+          "Nur A",
+          "Nur B",
+          "Beide"
+        ],
+        "answers": [
+          "Nur B"
+        ],
+        "feedback": "B erfüllt beide Bedingungen.",
+        "points": 1
+      },
+      {
+        "id": "case-logic-2",
+        "type": "choice",
+        "prompt": "Welche Änderung reicht für A?",
+        "options": [
+          "Zweiter Ausweis ohne Altersänderung",
+          "Ausweis abgeben",
+          "16 werden, Ausweis behalten"
+        ],
+        "answers": [
+          "16 werden, Ausweis behalten"
+        ],
+        "feedback": "Beide Teile der Konjunktion müssen wahr sein.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-logic",
+    "subject": 18,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Aussagenlogik",
+    "objectives": [
+      "Konnektoren und Implikation"
+    ],
+    "questions": [
+      {
+        "id": "test-logic-1",
+        "type": "choice",
+        "prompt": "Wann ist inklusives A ODER B falsch?",
+        "options": [
+          "Beide wahr",
+          "Beide falsch",
+          "Genau eine wahr"
+        ],
+        "answers": [
+          "Beide falsch"
+        ],
+        "feedback": "Eine wahre Teilaussage genügt.",
+        "points": 1
+      },
+      {
+        "id": "test-logic-2",
+        "type": "choice",
+        "prompt": "Negation von 'Alle Bücher sind rot'?",
+        "options": [
+          "Kein Buch ist rot.",
+          "Alle Bücher sind blau.",
+          "Mindestens ein Buch ist nicht rot."
+        ],
+        "answers": [
+          "Mindestens ein Buch ist nicht rot."
+        ],
+        "feedback": "Ein Gegenbeispiel negiert die Allaussage.",
+        "points": 1
+      },
+      {
+        "id": "test-logic-3",
+        "type": "choice",
+        "prompt": "Aus A ⇒ B und B folgt…",
+        "options": [
+          "Weder A noch ¬A zwingend.",
+          "A zwingend.",
+          "¬A zwingend."
+        ],
+        "answers": [
+          "Weder A noch ¬A zwingend."
+        ],
+        "feedback": "Die Umkehrung einer Implikation ist nicht automatisch gültig.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-motion",
+    "subject": 19,
+    "kind": "case",
+    "version": 1,
+    "title": "Wagen auf der Modellbahn",
+    "context": "Ein idealisierter Wagen mit Masse 2 kg startet aus Ruhe und beschleunigt 6 s lang mit 0,5 m/s².",
+    "evidence": [
+      "m=2 kg",
+      "a=0,5 m/s²",
+      "v₀=0; t=6 s"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-motion-1",
+        "type": "number",
+        "prompt": "Resultierende Kraft in Newton?",
+        "answers": [
+          "1"
+        ],
+        "feedback": "F=ma=1 N.",
+        "points": 1
+      },
+      {
+        "id": "case-motion-2",
+        "type": "number",
+        "prompt": "Endgeschwindigkeit in m/s?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "v=at=3.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-motion",
+    "subject": 19,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Kräfte und Bewegung",
+    "objectives": [
+      "Einheiten, Kinematik, Energie"
+    ],
+    "questions": [
+      {
+        "id": "test-motion-1",
+        "type": "number",
+        "prompt": "4 m/s gleichförmig für 12 s: Strecke in m?",
+        "answers": [
+          "48"
+        ],
+        "feedback": "s=vt.",
+        "points": 1
+      },
+      {
+        "id": "test-motion-2",
+        "type": "choice",
+        "prompt": "Kräftegleichgewicht bedeutet…",
+        "options": [
+          "Resultierende Kraft null.",
+          "Alle Einzelkräfte null.",
+          "Geschwindigkeit zwingend null."
+        ],
+        "answers": [
+          "Resultierende Kraft null."
+        ],
+        "feedback": "Keine Beschleunigung im Inertialsystem.",
+        "points": 1
+      },
+      {
+        "id": "test-motion-3",
+        "type": "number",
+        "prompt": "Kinetische Energie von 2 kg bei 3 m/s in J?",
+        "answers": [
+          "9"
+        ],
+        "feedback": "½·2·9=9.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-cell",
+    "subject": 21,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei pflanzliche Zellproben",
+    "context": "Pflanzenzellen kommen in zwei Lösungen. A enthält außen mehr osmotisch wirksame gelöste Stoffe als innen, B weniger. Wasser passiert die Membran leichter als diese Stoffe.",
+    "evidence": [
+      "A außen hypertonisch",
+      "B außen hypotonisch",
+      "Membran selektiv permeabel"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-cell-1",
+        "type": "choice",
+        "prompt": "Welche Probe verliert netto Wasser?",
+        "options": [
+          "A",
+          "B",
+          "Beide zwingend gleich"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "Wasser bewegt sich netto zur höheren wirksamen Konzentration.",
+        "points": 1
+      },
+      {
+        "id": "case-cell-2",
+        "type": "choice",
+        "prompt": "Was begrenzt das Aufquellen intakter Pflanzenzellen?",
+        "options": [
+          "Ribosom",
+          "Zellwand",
+          "Zellkern"
+        ],
+        "answers": [
+          "Zellwand"
+        ],
+        "feedback": "Die Zellwand ermöglicht Turgordruck.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-cell",
+    "subject": 21,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Zellen und Vererbung",
+    "objectives": [
+      "Zellorganellen und DNA"
+    ],
+    "questions": [
+      {
+        "id": "test-cell-1",
+        "type": "choice",
+        "prompt": "Ort oxidativer ATP-Bildung in Eukaryoten?",
+        "options": [
+          "Mitochondrien",
+          "Zellwand",
+          "Golgi-Apparat"
+        ],
+        "answers": [
+          "Mitochondrien"
+        ],
+        "feedback": "Die Atmungskette liegt an der inneren Mitochondrienmembran.",
+        "points": 1
+      },
+      {
+        "id": "test-cell-2",
+        "type": "choice",
+        "prompt": "Wo wird mRNA in eine Aminosäuresequenz übersetzt?",
+        "options": [
+          "Lysosom",
+          "Ribosom",
+          "Centriol"
+        ],
+        "answers": [
+          "Ribosom"
+        ],
+        "feedback": "Ribosomen vermitteln Translation.",
+        "points": 1
+      },
+      {
+        "id": "test-cell-3",
+        "type": "choice",
+        "prompt": "Wie wird DNA repliziert?",
+        "options": [
+          "Durch Ersatz aller Basen",
+          "Unmittelbar in Protein",
+          "Semikonservativ"
+        ],
+        "answers": [
+          "Semikonservativ"
+        ],
+        "feedback": "Je ein alter und ein neuer Strang pro Doppelhelix.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-orbit",
+    "subject": 22,
+    "kind": "case",
+    "version": 1,
+    "title": "Jahreszeiten eines Modellplaneten",
+    "context": "Ein Planet umkreist einen Stern auf annähernd kreisförmiger Bahn. Seine Achse ist um 25° gegen die Senkrechte der Bahnebene geneigt. Am Ort A ist Norden maximal zum Stern geneigt.",
+    "evidence": [
+      "Geneigte Rotationsachse",
+      "Näherungsweise Kreisbahn",
+      "Nordhalbkugel zum Stern"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-orbit-1",
+        "type": "choice",
+        "prompt": "Welche Jahreszeit beginnt dort ungefähr?",
+        "options": [
+          "Winter auf der Nordhalbkugel",
+          "Sommer auf der Nordhalbkugel",
+          "Keine Jahreszeit möglich"
+        ],
+        "answers": [
+          "Sommer auf der Nordhalbkugel"
+        ],
+        "feedback": "Um die Sommersonnenwende sind Tage lang und Einstrahlungswinkel groß.",
+        "points": 1
+      },
+      {
+        "id": "case-orbit-2",
+        "type": "choice",
+        "prompt": "Was erklärt gegenläufige Jahreszeiten?",
+        "options": [
+          "Tägliche Rotation allein",
+          "Starker Abstandswechsel zwingend",
+          "Achsneigung und wechselnde Einstrahlung"
+        ],
+        "answers": [
+          "Achsneigung und wechselnde Einstrahlung"
+        ],
+        "feedback": "Beleuchtung beider Hemisphären verändert sich gegenläufig.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-orbit",
+    "subject": 22,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Sonnensystem und Licht",
+    "objectives": [
+      "Lichtlaufzeit und geometrische Anordnungen"
+    ],
+    "questions": [
+      {
+        "id": "test-orbit-1",
+        "type": "choice",
+        "prompt": "Ein Lichtjahr ist eine Einheit für…",
+        "options": [
+          "Zeit",
+          "Entfernung",
+          "Masse"
+        ],
+        "answers": [
+          "Entfernung"
+        ],
+        "feedback": "Strecke des Lichts im Vakuum in einem Jahr.",
+        "points": 1
+      },
+      {
+        "id": "test-orbit-2",
+        "type": "choice",
+        "prompt": "Mondphasen entstehen gewöhnlich durch…",
+        "options": [
+          "Erdschatten bei jeder Phase.",
+          "Änderung des Mondradius.",
+          "Die wechselnde sichtbare beleuchtete Mondhälfte."
+        ],
+        "answers": [
+          "Die wechselnde sichtbare beleuchtete Mondhälfte."
+        ],
+        "feedback": "Die Anordnung von Sonne, Erde und Mond bestimmt die sichtbare beleuchtete Fläche.",
+        "points": 1
+      },
+      {
+        "id": "test-orbit-3",
+        "type": "choice",
+        "prompt": "Warum sehen wir entfernte Sterne in vergangenen Zuständen?",
+        "options": [
+          "Licht braucht Laufzeit.",
+          "Licht ist unbegrenzt schnell.",
+          "Alle Sterne entstehen gleichzeitig."
+        ],
+        "answers": [
+          "Licht braucht Laufzeit."
+        ],
+        "feedback": "Endliche Lichtgeschwindigkeit.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-rock",
+    "subject": 23,
+    "kind": "case",
+    "version": 1,
+    "title": "Gesteinsausstellung",
+    "context": "Drei Proben werden beschrieben: A aus erstarrtem Magma; B verfestigte Sandlagen; C gerichtete Mineralanordnung bei Druck und Wärme ohne vollständiges Schmelzen.",
+    "evidence": [
+      "A: Erstarrung",
+      "B: verfestigter Sand",
+      "C: Umwandlung im festen Zustand"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-rock-1",
+        "type": "choice",
+        "prompt": "Zu welcher Gesteinsgruppe gehört B?",
+        "options": [
+          "Sedimentgestein",
+          "Magmatit",
+          "Metamorphit"
+        ],
+        "answers": [
+          "Sedimentgestein"
+        ],
+        "feedback": "Ablagerung und Verfestigung von Sediment.",
+        "points": 1
+      },
+      {
+        "id": "case-rock-2",
+        "type": "choice",
+        "prompt": "Prozess bei C?",
+        "options": [
+          "Ausschließlich Verdunstung",
+          "Metamorphose",
+          "Vollständiges Schmelzen und Erstarren"
+        ],
+        "answers": [
+          "Metamorphose"
+        ],
+        "feedback": "Veränderung von Mineralbestand oder Gefüge im festen Zustand.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-rock",
+    "subject": 23,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Gesteinskreislauf und Tektonik",
+    "objectives": [
+      "Gesteinsbildung und Plattengrenzen"
+    ],
+    "questions": [
+      {
+        "id": "test-rock-1",
+        "type": "choice",
+        "prompt": "Divergierende Plattengrenze bedeutet…",
+        "options": [
+          "Platten entfernen sich voneinander.",
+          "Platten nähern sich ausschließlich.",
+          "Erdrotation stoppt."
+        ],
+        "answers": [
+          "Platten entfernen sich voneinander."
+        ],
+        "feedback": "Divergenz ist Auseinanderbewegung.",
+        "points": 1
+      },
+      {
+        "id": "test-rock-2",
+        "type": "choice",
+        "prompt": "Welche Verwitterung verändert die chemische Zusammensetzung?",
+        "options": [
+          "Reine Zerkleinerung",
+          "Chemische Verwitterung",
+          "Transport ohne Reaktion"
+        ],
+        "answers": [
+          "Chemische Verwitterung"
+        ],
+        "feedback": "Lösung und Oxidation können Minerale verändern.",
+        "points": 1
+      },
+      {
+        "id": "test-rock-3",
+        "type": "choice",
+        "prompt": "Verfestigung lockerer Sedimente heißt…",
+        "options": [
+          "Sonnenfinsternis",
+          "Kernfusion",
+          "Diagenese"
+        ],
+        "answers": [
+          "Diagenese"
+        ],
+        "feedback": "Verdichtung und Zementation gehören zur Diagenese.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-weather",
+    "subject": 24,
+    "kind": "case",
+    "version": 1,
+    "title": "Feuchte Luft vergleichen",
+    "context": "Zwei Stationen messen 15 °C bei vergleichbarem Luftdruck. A meldet 90 % relative Feuchte, B 40 %.",
+    "evidence": [
+      "A: 15 °C, 90 %",
+      "B: 15 °C, 40 %",
+      "Vergleichbarer Druck"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-weather-1",
+        "type": "choice",
+        "prompt": "Welche Luft ist näher an der Sättigung?",
+        "options": [
+          "A",
+          "B",
+          "Beide gleich"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "90 % ist näher an 100 %.",
+        "points": 1
+      },
+      {
+        "id": "case-weather-2",
+        "type": "choice",
+        "prompt": "Was kann bei ausreichender Abkühlung von A passieren?",
+        "options": [
+          "Zwingende Erwärmung",
+          "Kondensation",
+          "Luftdruck wird null"
+        ],
+        "answers": [
+          "Kondensation"
+        ],
+        "feedback": "Am Taupunkt kann Wasser kondensieren.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-weather",
+    "subject": 24,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Meteorologische Grundlagen",
+    "objectives": [
+      "Druck, Feuchte und Wolken"
+    ],
+    "questions": [
+      {
+        "id": "test-weather-1",
+        "type": "choice",
+        "prompt": "Ein Barometer misst…",
+        "options": [
+          "Luftdruck",
+          "Niederschlag",
+          "Windrichtung"
+        ],
+        "answers": [
+          "Luftdruck"
+        ],
+        "feedback": "Barometer messen atmosphärischen Druck.",
+        "points": 1
+      },
+      {
+        "id": "test-weather-2",
+        "type": "choice",
+        "prompt": "Was fördert Wolkenbildung beim Aufsteigen feuchter Luft?",
+        "options": [
+          "Unbegrenzte Erwärmung",
+          "Adiabatische Abkühlung",
+          "Stopp der Verdunstung unabhängig von Feuchte"
+        ],
+        "answers": [
+          "Adiabatische Abkühlung"
+        ],
+        "feedback": "Expansion kann zur Abkühlung bis zur Sättigung führen.",
+        "points": 1
+      },
+      {
+        "id": "test-weather-3",
+        "type": "choice",
+        "prompt": "Relative Feuchte bezeichnet…",
+        "options": [
+          "Masse des Luftvolumens.",
+          "Windgeschwindigkeit.",
+          "Verhältnis von vorhandenem zu Sättigungsdampfdruck."
+        ],
+        "answers": [
+          "Verhältnis von vorhandenem zu Sättigungsdampfdruck."
+        ],
+        "feedback": "Der Sättigungsdampfdruck hängt von der Temperatur ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-climate",
+    "subject": 25,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Klimaperioden vergleichen",
+    "context": "Ein synthetischer Messort hat 30 Jahre lang 9,0 °C im Mittel und in den nächsten 30 Jahren 10,2 °C. Ein Winter der zweiten Periode war kälter als das erste Periodenmittel.",
+    "evidence": [
+      "Periode 1: 9,0 °C",
+      "Periode 2: 10,2 °C",
+      "Ein einzelner kalter Winter"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-climate-1",
+        "type": "number",
+        "prompt": "Differenz der Mittelwerte in °C?",
+        "answers": [
+          "1.2"
+        ],
+        "feedback": "10,2−9,0=1,2.",
+        "points": 1
+      },
+      {
+        "id": "case-climate-2",
+        "type": "choice",
+        "prompt": "Widerlegt der kalte Winter die Differenz der Periodenmittel?",
+        "options": [
+          "Ja, jeder Winter muss wärmer sein.",
+          "Nein, einzelne Ereignisse können vom langfristigen Mittel abweichen.",
+          "Ja, Mittelwerte dürfen keine kalten Winter enthalten."
+        ],
+        "answers": [
+          "Nein, einzelne Ereignisse können vom langfristigen Mittel abweichen."
+        ],
+        "feedback": "Klima wird langfristig statistisch beschrieben.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-climate",
+    "subject": 25,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Klima und Rückkopplung",
+    "objectives": [
+      "Strahlung, Trends und Rückkopplung"
+    ],
+    "questions": [
+      {
+        "id": "test-climate-1",
+        "type": "choice",
+        "prompt": "Positive Rückkopplung bedeutet…",
+        "options": [
+          "Verstärkung einer anfänglichen Änderung.",
+          "Vollständige Beseitigung jeder Änderung.",
+          "Moralisch gute Folge."
+        ],
+        "answers": [
+          "Verstärkung einer anfänglichen Änderung."
+        ],
+        "feedback": "Positiv ist eine mathematische Wirkungsrichtung.",
+        "points": 1
+      },
+      {
+        "id": "test-climate-2",
+        "type": "choice",
+        "prompt": "Sinkende Albedo bei gleicher Einstrahlung bewirkt…",
+        "options": [
+          "Weniger Absorption.",
+          "Mehr Absorption.",
+          "Keine Absorption."
+        ],
+        "answers": [
+          "Mehr Absorption."
+        ],
+        "feedback": "Weniger reflektierter Anteil bedeutet mehr absorbierten Anteil.",
+        "points": 1
+      },
+      {
+        "id": "test-climate-3",
+        "type": "choice",
+        "prompt": "Was stützt eine Trendanalyse am besten?",
+        "options": [
+          "Ein ausgewählter Tag.",
+          "Unbeschriftete Grafik.",
+          "Konsistente lange Messreihe mit Unsicherheitsanalyse."
+        ],
+        "answers": [
+          "Konsistente lange Messreihe mit Unsicherheitsanalyse."
+        ],
+        "feedback": "Vergleichbare Beobachtungen und Unsicherheiten sind erforderlich.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-plants",
+    "subject": 29,
+    "kind": "case",
+    "version": 1,
+    "title": "Bohnen im Lichtversuch",
+    "context": "Zwei Gruppen gleicher Bohnensorte wachsen bei gleicher Erde, Wassermenge und Temperatur. A erhält mehr Licht. Der Zuwachs wird zwei Wochen lang gemessen.",
+    "evidence": [
+      "A: mehr Licht",
+      "B: weniger Licht",
+      "Sonstige genannte Bedingungen gleich"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-plants-1",
+        "type": "choice",
+        "prompt": "Welche Variable wird manipuliert?",
+        "options": [
+          "Sorte",
+          "Wassermenge",
+          "Lichtangebot"
+        ],
+        "answers": [
+          "Lichtangebot"
+        ],
+        "feedback": "Nur das Lichtangebot wird gezielt verändert.",
+        "points": 1
+      },
+      {
+        "id": "case-plants-2",
+        "type": "choice",
+        "prompt": "Wie lässt sich die Aussagekraft erhöhen?",
+        "options": [
+          "Mehrere Pflanzen zufällig pro Gruppe zuordnen.",
+          "Nur größte Pflanze auswählen.",
+          "A gleichzeitig stärker düngen."
+        ],
+        "answers": [
+          "Mehrere Pflanzen zufällig pro Gruppe zuordnen."
+        ],
+        "feedback": "Replikation und zufällige Zuordnung reduzieren alternative Erklärungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-plants",
+    "subject": 29,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Pflanzenfunktion",
+    "objectives": [
+      "Photosynthese, Leitgewebe, Gasaustausch"
+    ],
+    "questions": [
+      {
+        "id": "test-plants-1",
+        "type": "choice",
+        "prompt": "Kohlenstoffquelle der Photosynthese?",
+        "options": [
+          "Stickstoffgas",
+          "Helium",
+          "Kohlenstoffdioxid"
+        ],
+        "answers": [
+          "Kohlenstoffdioxid"
+        ],
+        "feedback": "CO₂ liefert den Kohlenstoff für organische Stoffe.",
+        "points": 1
+      },
+      {
+        "id": "test-plants-2",
+        "type": "choice",
+        "prompt": "Wassertransport von der Wurzel nach oben hauptsächlich durch…",
+        "options": [
+          "Xylem",
+          "Phloem",
+          "Epidermis allein"
+        ],
+        "answers": [
+          "Xylem"
+        ],
+        "feedback": "Xylem transportiert Wasser und Mineralstoffe.",
+        "points": 1
+      },
+      {
+        "id": "test-plants-3",
+        "type": "choice",
+        "prompt": "Spaltöffnungen regulieren…",
+        "options": [
+          "Chromosomenzahl.",
+          "Gasaustausch und Wasserverlust.",
+          "Erdanziehung."
+        ],
+        "answers": [
+          "Gasaustausch und Wasserverlust."
+        ],
+        "feedback": "Stomata beeinflussen CO₂-Aufnahme und Transpiration.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-search",
+    "subject": 31,
+    "kind": "case",
+    "version": 1,
+    "title": "Sortierte Titelliste durchsuchen",
+    "context": "Eine Bibliothek führt eine alphabetische Liste mit 1024 unterschiedlichen Titeln. Ein Vergleich kann die Suche auf eine Hälfte einschränken.",
+    "evidence": [
+      "1024 sortierte Titel",
+      "Vergleich mit der Mitte",
+      "Gesuchte Position unbekannt"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-search-1",
+        "type": "choice",
+        "prompt": "Welches Verfahren nutzt die Sortierung?",
+        "options": [
+          "Zufälliges Durchmischen",
+          "Liste vollständig kopieren",
+          "Binäre Suche"
+        ],
+        "answers": [
+          "Binäre Suche"
+        ],
+        "feedback": "Binäre Suche verwirft jeweils eine Hälfte.",
+        "points": 1
+      },
+      {
+        "id": "case-search-2",
+        "type": "number",
+        "prompt": "Wie oft muss man 1024 Positionen halbieren, bis eine übrig ist?",
+        "answers": [
+          "10"
+        ],
+        "feedback": "1024=2¹⁰; tatsächliche Vergleichszahl hängt von der Implementierung ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-search",
+    "subject": 31,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Algorithmen und Datenstrukturen",
+    "objectives": [
+      "Warteschlange, Suche und Wachstum"
+    ],
+    "questions": [
+      {
+        "id": "test-search-1",
+        "type": "choice",
+        "prompt": "FIFO bedeutet…",
+        "options": [
+          "Zuletzt eingefügt, zuerst entnommen.",
+          "Immer sortiert.",
+          "Zuerst eingefügt, zuerst entnommen."
+        ],
+        "answers": [
+          "Zuerst eingefügt, zuerst entnommen."
+        ],
+        "feedback": "First in, first out.",
+        "points": 1
+      },
+      {
+        "id": "test-search-2",
+        "type": "choice",
+        "prompt": "Suche in unsortierter Liste ohne Zusatzindex?",
+        "options": [
+          "Lineares Durchsuchen",
+          "Binärsuche ohne Vorbedingung",
+          "Nur Halbierung nach Wert"
+        ],
+        "answers": [
+          "Lineares Durchsuchen"
+        ],
+        "feedback": "Lineare Suche setzt keine Sortierung voraus.",
+        "points": 1
+      },
+      {
+        "id": "test-search-3",
+        "type": "choice",
+        "prompt": "Was wächst asymptotisch am langsamsten?",
+        "options": [
+          "n",
+          "log₂(n)",
+          "n²"
+        ],
+        "answers": [
+          "log₂(n)"
+        ],
+        "feedback": "Logarithmisches Wachstum ist langsamer als lineares und quadratisches.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-debug",
+    "subject": 32,
+    "kind": "case",
+    "version": 1,
+    "title": "Summenprogramm reparieren",
+    "context": "Pseudocode: summe=0; für jeden wert in [2,5,7]: summe=wert; gib summe zurück. Erwartet ist die Summe aller Werte.",
+    "evidence": [
+      "Liste [2,5,7]",
+      "Zuweisung überschreibt Summe",
+      "Erwartete Ausgabe 14"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-debug-1",
+        "type": "number",
+        "prompt": "Tatsächliche Ausgabe?",
+        "answers": [
+          "7"
+        ],
+        "feedback": "Die letzte Zuweisung überschreibt vorherige Werte.",
+        "points": 1
+      },
+      {
+        "id": "case-debug-2",
+        "type": "choice",
+        "prompt": "Welche Änderung behebt den Fehler?",
+        "options": [
+          "summe=0 je Durchlauf",
+          "Liste umkehren ohne Zuweisungsänderung",
+          "summe=summe+wert"
+        ],
+        "answers": [
+          "summe=summe+wert"
+        ],
+        "feedback": "Der bisherige Summenwert muss erhalten bleiben.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-debug",
+    "subject": 32,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Programmieren und Testen",
+    "objectives": [
+      "Variablen, Schleifen und Randfälle"
+    ],
+    "questions": [
+      {
+        "id": "test-debug-1",
+        "type": "number",
+        "prompt": "Start x=3; viermal je 2 addieren. Endwert?",
+        "answers": [
+          "11"
+        ],
+        "feedback": "3+4·2=11.",
+        "points": 1
+      },
+      {
+        "id": "test-debug-2",
+        "type": "choice",
+        "prompt": "Guter Randfall für Summenfunktion?",
+        "options": [
+          "Nur eine bereits bekannte lange Liste",
+          "Ausschließlich die Ausgabe selbst",
+          "Leere Liste"
+        ],
+        "answers": [
+          "Leere Liste"
+        ],
+        "feedback": "Prüft Initialwert und Verhalten ohne Iteration.",
+        "points": 1
+      },
+      {
+        "id": "test-debug-3",
+        "type": "choice",
+        "prompt": "Warum klare Funktionsschnittstellen?",
+        "options": [
+          "Separate Tests und Wiederverwendung werden leichter.",
+          "Fehler sind logisch unmöglich.",
+          "Immer globale Variablen nötig."
+        ],
+        "answers": [
+          "Separate Tests und Wiederverwendung werden leichter."
+        ],
+        "feedback": "Klare Eingaben und Ausgaben erleichtern lokales Verständnis.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-access",
+    "subject": 33,
+    "kind": "case",
+    "version": 1,
+    "title": "Kursseite zugänglich machen",
+    "context": "Eine Kursseite hat ein klickbares div ohne Tastaturfokus, ein Eingabefeld nur mit Platzhalter und eine informative Grafik ohne Alternativtext.",
+    "evidence": [
+      "Nicht fokussierbares div",
+      "Kein label am Eingabefeld",
+      "Informative Grafik ohne Alt-Text"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-access-1",
+        "type": "choice",
+        "prompt": "Wie das klickbare Symbol verbessern?",
+        "options": [
+          "Nur div vergrößern.",
+          "Hintergrundbild hinzufügen.",
+          "Semantisches button mit verständlichem Namen."
+        ],
+        "answers": [
+          "Semantisches button mit verständlichem Namen."
+        ],
+        "feedback": "Native Schaltflächen bieten passende Semantik und Tastaturbedienung.",
+        "points": 1
+      },
+      {
+        "id": "case-access-2",
+        "type": "choice",
+        "prompt": "Wie Eingabefeld zuverlässig benennen?",
+        "options": [
+          "Zugeordnetes sichtbares label.",
+          "Nur Farbe.",
+          "Nur verschwindender Platzhalter."
+        ],
+        "answers": [
+          "Zugeordnetes sichtbares label."
+        ],
+        "feedback": "Ein label bleibt auch nach Eingabe verständlich.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-access",
+    "subject": 33,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "HTML und CSS",
+    "objectives": [
+      "Semantik, Darstellung, Alt-Text"
+    ],
+    "questions": [
+      {
+        "id": "test-access-1",
+        "type": "choice",
+        "prompt": "Zentrale Hauptüberschrift typischerweise?",
+        "options": [
+          "span",
+          "br",
+          "h1"
+        ],
+        "answers": [
+          "h1"
+        ],
+        "feedback": "h1 markiert eine Überschrift erster Ebene.",
+        "points": 1
+      },
+      {
+        "id": "test-access-2",
+        "type": "choice",
+        "prompt": "CSS dient vor allem…",
+        "options": [
+          "Darstellung und Layout.",
+          "HTTP-Verschlüsselung.",
+          "Datenbanktransaktionen."
+        ],
+        "answers": [
+          "Darstellung und Layout."
+        ],
+        "feedback": "CSS beschreibt Präsentation.",
+        "points": 1
+      },
+      {
+        "id": "test-access-3",
+        "type": "choice",
+        "prompt": "Rein dekoratives Bild: was ist häufig angemessen?",
+        "options": [
+          "Erfundener langer Text",
+          "alt=\"\"",
+          "Dateisystem als Beschreibung"
+        ],
+        "answers": [
+          "alt=\"\""
+        ],
+        "feedback": "Assistive Technik kann dekorative Bilder mit leerem Alt-Text überspringen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-classifier",
+    "subject": 35,
+    "kind": "case",
+    "version": 1,
+    "title": "Pflanzenfotos klassifizieren",
+    "context": "Von 100 Testbildern zeigen 40 Art A und 60 Art B. Das Modell erkennt 30 A korrekt, stuft 15 B fälschlich als A ein. Alle anderen gelten als B.",
+    "evidence": [
+      "40 A, 60 B",
+      "30 korrekt erkannte A",
+      "15 falsch als A erkannte B"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-classifier-1",
+        "type": "number",
+        "prompt": "Anzahl korrekter Klassifikationen?",
+        "answers": [
+          "75"
+        ],
+        "feedback": "30+45=75.",
+        "points": 1
+      },
+      {
+        "id": "case-classifier-2",
+        "type": "number",
+        "prompt": "Recall für A in Prozent?",
+        "answers": [
+          "75"
+        ],
+        "feedback": "30/40=0,75.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-classifier",
+    "subject": 35,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Modellbewertung",
+    "objectives": [
+      "Generalisierung, Datenaufteilung, Accuracy"
+    ],
+    "questions": [
+      {
+        "id": "test-classifier-1",
+        "type": "choice",
+        "prompt": "Warum Testdaten nicht für Training nutzen?",
+        "options": [
+          "Unverzerrtere Bewertung neuer Daten.",
+          "Modell soll nichts vorhersagen.",
+          "Trainingsfehler werden null."
+        ],
+        "answers": [
+          "Unverzerrtere Bewertung neuer Daten."
+        ],
+        "feedback": "Die Testmenge soll Generalisierung messen.",
+        "points": 1
+      },
+      {
+        "id": "test-classifier-2",
+        "type": "choice",
+        "prompt": "Overfitting bedeutet…",
+        "options": [
+          "Immer zu geringe Modellkomplexität.",
+          "Gute Trainingsanpassung bei schlechterer Generalisierung.",
+          "Garantiert perfekte Vorhersage."
+        ],
+        "answers": [
+          "Gute Trainingsanpassung bei schlechterer Generalisierung."
+        ],
+        "feedback": "Das Modell lernt trainingsspezifische Strukturen oder Rauschen.",
+        "points": 1
+      },
+      {
+        "id": "test-classifier-3",
+        "type": "number",
+        "prompt": "80 von 100 korrekt: Accuracy in Prozent?",
+        "answers": [
+          "80"
+        ],
+        "feedback": "Korrekte geteilt durch alle Vorhersagen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-missing",
+    "subject": 36,
+    "kind": "case",
+    "version": 1,
+    "title": "Fehlende Umfragedaten",
+    "context": "100 fiktive Rückmeldungen liegen vor. Bei 20 fehlt die Bewertung. Unter 80 vorhandenen Bewertungen sind 60 positiv.",
+    "evidence": [
+      "100 Rückmeldungen",
+      "20 fehlend",
+      "60 von 80 vorhandenen positiv"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-missing-1",
+        "type": "number",
+        "prompt": "Positive Bewertungen unter vorhandenen in Prozent?",
+        "answers": [
+          "75"
+        ],
+        "feedback": "60/80=0,75.",
+        "points": 1
+      },
+      {
+        "id": "case-missing-2",
+        "type": "choice",
+        "prompt": "Wie viele der 100 könnten positiv sein?",
+        "options": [
+          "Genau 75.",
+          "Mindestens 60, höchstens 80.",
+          "Genau 60 ohne Ausnahme."
+        ],
+        "answers": [
+          "Mindestens 60, höchstens 80."
+        ],
+        "feedback": "Die 20 fehlenden können zwischen 0 und 20 weitere positive sein.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-missing",
+    "subject": 36,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Datenanalyse und Fehlerquellen",
+    "objectives": [
+      "Leakage, Visualisierung und Korrelation"
+    ],
+    "questions": [
+      {
+        "id": "test-missing-1",
+        "type": "choice",
+        "prompt": "Was ist Datenleck bei Modellbewertung?",
+        "options": [
+          "Ziel- oder Testinformation gelangt unzulässig ins Training.",
+          "Tippfehler in Farbe.",
+          "Nur numerische Daten."
+        ],
+        "answers": [
+          "Ziel- oder Testinformation gelangt unzulässig ins Training."
+        ],
+        "feedback": "Leakage kann Leistung künstlich erhöhen.",
+        "points": 1
+      },
+      {
+        "id": "test-missing-2",
+        "type": "choice",
+        "prompt": "Grafik für zwei metrische Variablen?",
+        "options": [
+          "Kreisdiagramm ohne beide Variablen",
+          "Streudiagramm",
+          "Ein einziges Symbol"
+        ],
+        "answers": [
+          "Streudiagramm"
+        ],
+        "feedback": "Ein Streudiagramm stellt Beobachtungspaare dar.",
+        "points": 1
+      },
+      {
+        "id": "test-missing-3",
+        "type": "choice",
+        "prompt": "Korrelation allein zeigt…",
+        "options": [
+          "Immer direkte Ursache.",
+          "Identische Variablen.",
+          "Keine gesicherte Kausalrichtung."
+        ],
+        "answers": [
+          "Keine gesicherte Kausalrichtung."
+        ],
+        "feedback": "Drittvariablen oder umgekehrte Kausalität sind möglich.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-library-db",
+    "subject": 38,
+    "kind": "case",
+    "version": 1,
+    "title": "Bücher und Ausleihen verknüpfen",
+    "context": "Buch enthält buch_id und titel. Ausleihe enthält ausleihe_id, buch_id und datum. Ein Buch kann mehrere historische Ausleihen haben.",
+    "evidence": [
+      "Buch(buch_id,titel)",
+      "Ausleihe(ausleihe_id,buch_id,datum)",
+      "1:n-Beziehung"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-library-db-1",
+        "type": "choice",
+        "prompt": "Primärschlüssel der Ausleihe?",
+        "options": [
+          "ausleihe_id",
+          "datum",
+          "titel"
+        ],
+        "answers": [
+          "ausleihe_id"
+        ],
+        "feedback": "Eine eindeutige ID unterscheidet jede Ausleihe.",
+        "points": 1
+      },
+      {
+        "id": "case-library-db-2",
+        "type": "choice",
+        "prompt": "Fremdschlüssel zum Buch?",
+        "options": [
+          "datum",
+          "buch_id",
+          "ausleihe_id"
+        ],
+        "answers": [
+          "buch_id"
+        ],
+        "feedback": "buch_id verweist auf den Schlüssel der Buchtabelle.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-library-db",
+    "subject": 38,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Relationale Daten",
+    "objectives": [
+      "JOIN, Aggregation und Schlüssel"
+    ],
+    "questions": [
+      {
+        "id": "test-library-db-1",
+        "type": "choice",
+        "prompt": "SQL-Operator zur Tabellenverknüpfung?",
+        "options": [
+          "JOIN",
+          "DROP",
+          "ORDER BY allein"
+        ],
+        "answers": [
+          "JOIN"
+        ],
+        "feedback": "JOIN verknüpft passende Zeilen.",
+        "points": 1
+      },
+      {
+        "id": "test-library-db-2",
+        "type": "choice",
+        "prompt": "COUNT(*) in einer Gruppe zählt…",
+        "options": [
+          "Den Durchschnitt von Text.",
+          "Ihre Zeilen.",
+          "Die maximale Spaltenzahl."
+        ],
+        "answers": [
+          "Ihre Zeilen."
+        ],
+        "feedback": "COUNT(*) zählt alle Zeilen.",
+        "points": 1
+      },
+      {
+        "id": "test-library-db-3",
+        "type": "choice",
+        "prompt": "Welcher Schlüssel muss eindeutig sein?",
+        "options": [
+          "Jeder beliebige Fremdschlüssel",
+          "Jeder Textwert",
+          "Primärschlüssel"
+        ],
+        "answers": [
+          "Primärschlüssel"
+        ],
+        "feedback": "Primärschlüssel identifizieren Datensätze eindeutig.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-release",
+    "subject": 39,
+    "kind": "case",
+    "version": 1,
+    "title": "Suchfilter ausliefern",
+    "context": "Ein Team entwickelt einen Suchfilter auf einem Branch. Alte Lernprofile sollen weiterhin funktionieren; automatisierte Tests und Rollback sind vorhanden.",
+    "evidence": [
+      "Separater Branch",
+      "Bestehende Lernprofile",
+      "Rollback möglich"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-release-1",
+        "type": "choice",
+        "prompt": "Welche Vorgehensweise ist sinnvoll?",
+        "options": [
+          "Review, Tests, Integration und Verifikation.",
+          "Lernprofile löschen und danach testen.",
+          "Hauptbranch ohne Prüfung ersetzen."
+        ],
+        "answers": [
+          "Review, Tests, Integration und Verifikation."
+        ],
+        "feedback": "Kontrollierte Integration reduziert Risiken.",
+        "points": 1
+      },
+      {
+        "id": "case-release-2",
+        "type": "choice",
+        "prompt": "Welcher Test prüft den Profilerhalt direkt?",
+        "options": [
+          "Nur Schriftfarbe.",
+          "Regressionstest mit altem Profil.",
+          "Wetterfunktion."
+        ],
+        "answers": [
+          "Regressionstest mit altem Profil."
+        ],
+        "feedback": "Ein vorhandenes Profil prüft Rückwärtskompatibilität.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-release",
+    "subject": 39,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Softwarequalität",
+    "objectives": [
+      "Unit-Tests, Regression und Review"
+    ],
+    "questions": [
+      {
+        "id": "test-release-1",
+        "type": "choice",
+        "prompt": "Unit-Test prüft typischerweise…",
+        "options": [
+          "Eine abgegrenzte Funktion.",
+          "Nur das gesamte Produktionsnetz.",
+          "Alle möglichen Systeme."
+        ],
+        "answers": [
+          "Eine abgegrenzte Funktion."
+        ],
+        "feedback": "Kleine Einheiten möglichst isoliert.",
+        "points": 1
+      },
+      {
+        "id": "test-release-2",
+        "type": "choice",
+        "prompt": "Regression ist…",
+        "options": [
+          "Garantierter Geschwindigkeitsgewinn.",
+          "Verschlechterung zuvor funktionierenden Verhaltens.",
+          "Dokumentation ohne Code."
+        ],
+        "answers": [
+          "Verschlechterung zuvor funktionierenden Verhaltens."
+        ],
+        "feedback": "Eine Änderung kann vorhandene Funktionalität beschädigen.",
+        "points": 1
+      },
+      {
+        "id": "test-release-3",
+        "type": "choice",
+        "prompt": "Pull Request dient…",
+        "options": [
+          "Verbergen aller Commits.",
+          "Abschalten von Tests.",
+          "Prüfung und nachvollziehbarer Integration."
+        ],
+        "answers": [
+          "Prüfung und nachvollziehbarer Integration."
+        ],
+        "feedback": "Er bündelt Änderungen und Diskussion.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-representation",
+    "subject": 43,
+    "kind": "case",
+    "version": 1,
+    "title": "Sitze im Jugendparlament",
+    "context": "Ein fiktives Parlament hat 100 Stimmen und 10 Sitze. A erhält 50, B 30 und C 20. Je 10 Stimmen ergeben im idealisierten Verfahren einen Sitz.",
+    "evidence": [
+      "A:50 B:30 C:20",
+      "10 Sitze",
+      "Keine Sperrklausel im Modell"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-representation-1",
+        "type": "number",
+        "prompt": "Sitze für B?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "30/10=3.",
+        "points": 1
+      },
+      {
+        "id": "case-representation-2",
+        "type": "choice",
+        "prompt": "Was zeigt das Verhältnisprinzip hier?",
+        "options": [
+          "Größte Liste erhält alle Sitze.",
+          "Alle Listen gleich viele Sitze.",
+          "Sitzanteile folgen den Stimmenanteilen."
+        ],
+        "answers": [
+          "Sitzanteile folgen den Stimmenanteilen."
+        ],
+        "feedback": "Die Sitzverteilung ist proportional.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-representation",
+    "subject": 43,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Politische Institutionen",
+    "objectives": [
+      "Institution, Machtbegrenzung und Aussagen"
+    ],
+    "questions": [
+      {
+        "id": "test-representation-1",
+        "type": "choice",
+        "prompt": "Politische Institution ist…",
+        "options": [
+          "Beliebige private Vorliebe.",
+          "Stabiles Regel- oder Organisationsgefüge politischer Entscheidungen.",
+          "Ausschließlich Wahlstimme."
+        ],
+        "answers": [
+          "Stabiles Regel- oder Organisationsgefüge politischer Entscheidungen."
+        ],
+        "feedback": "Institutionen strukturieren Entscheidungen.",
+        "points": 1
+      },
+      {
+        "id": "test-representation-2",
+        "type": "choice",
+        "prompt": "Gewaltenteilung dient…",
+        "options": [
+          "Abschaffung jeder Kontrolle.",
+          "Vereinheitlichung von Meinungen.",
+          "Machtbegrenzung und Kontrolle."
+        ],
+        "answers": [
+          "Machtbegrenzung und Kontrolle."
+        ],
+        "feedback": "Aufteilung kann Machtkonzentration begrenzen.",
+        "points": 1
+      },
+      {
+        "id": "test-representation-3",
+        "type": "choice",
+        "prompt": "Normative vs. empirische Aussagen?",
+        "options": [
+          "Normative bewerten, empirische sind an Beobachtungen prüfbar.",
+          "Immer identisch.",
+          "Empirische dürfen keine Daten nutzen."
+        ],
+        "answers": [
+          "Normative bewerten, empirische sind an Beobachtungen prüfbar."
+        ],
+        "feedback": "Es handelt sich um unterschiedliche Begründungsarten.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-levels",
+    "subject": 46,
+    "kind": "case",
+    "version": 1,
+    "title": "Handeln auf mehreren Ebenen",
+    "context": "Ein Workshop diskutiert eine Fragestellung mit grenzüberschreitenden Wirkungen und die Öffnungszeit einer lokalen Bibliothek. Thema ist Subsidiarität bei nicht ausschließlichen EU-Zuständigkeiten.",
+    "evidence": [
+      "Grenzüberschreitendes Problem",
+      "Lokale Öffnungszeit",
+      "Zuständigkeit muss geprüft werden"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-levels-1",
+        "type": "choice",
+        "prompt": "Welche Frage liefert eher einen Grund für gemeinsames Handeln?",
+        "options": [
+          "Einzelne Bibliotheksöffnungszeit.",
+          "Keine Frage betrifft mehrere Ebenen.",
+          "Grenzüberschreitende Fragestellung."
+        ],
+        "answers": [
+          "Grenzüberschreitende Fragestellung."
+        ],
+        "feedback": "Gemeinsames Handeln kann bei grenzüberschreitenden Wirkungen Mehrwert haben.",
+        "points": 1
+      },
+      {
+        "id": "case-levels-2",
+        "type": "choice",
+        "prompt": "Was ist zusätzlich zu prüfen?",
+        "options": [
+          "Zuständigkeit, Subsidiarität und Verhältnismäßigkeit.",
+          "Anzahl der Bibliotheken allein.",
+          "Ob alle Entscheidungen zentralisiert werden."
+        ],
+        "answers": [
+          "Zuständigkeit, Subsidiarität und Verhältnismäßigkeit."
+        ],
+        "feedback": "EU-Handeln setzt übertragene Zuständigkeit voraus.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-levels",
+    "subject": 46,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "EU-Institutionen",
+    "objectives": [
+      "Institutionelle Aufgaben und Rechtsakte"
+    ],
+    "questions": [
+      {
+        "id": "test-levels-1",
+        "type": "choice",
+        "prompt": "Wer vertritt Regierungen im ordentlichen Gesetzgebungsverfahren?",
+        "options": [
+          "Europäischer Gerichtshof",
+          "Europäische Zentralbank",
+          "Rat der Europäischen Union"
+        ],
+        "answers": [
+          "Rat der Europäischen Union"
+        ],
+        "feedback": "Rat und Parlament wirken an Gesetzgebung mit.",
+        "points": 1
+      },
+      {
+        "id": "test-levels-2",
+        "type": "choice",
+        "prompt": "Typische Rolle der Kommission?",
+        "options": [
+          "Initiativrecht in vielen Bereichen.",
+          "Ersetzt nationale Parlamente.",
+          "Entscheidet allein jede Wahl."
+        ],
+        "answers": [
+          "Initiativrecht in vielen Bereichen."
+        ],
+        "feedback": "Sie legt typischerweise Legislativvorschläge vor.",
+        "points": 1
+      },
+      {
+        "id": "test-levels-3",
+        "type": "choice",
+        "prompt": "Verordnung gegenüber Richtlinie?",
+        "options": [
+          "Beide immer freiwillig.",
+          "Verordnung gilt unmittelbar; Richtlinie bindet hinsichtlich des Ziels und erfordert regelmäßig Umsetzung.",
+          "Richtlinie nie verbindlich."
+        ],
+        "answers": [
+          "Verordnung gilt unmittelbar; Richtlinie bindet hinsichtlich des Ziels und erfordert regelmäßig Umsetzung."
+        ],
+        "feedback": "Art. 288 AEUV unterscheidet Rechtswirkungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-survey",
+    "subject": 53,
+    "kind": "case",
+    "version": 1,
+    "title": "Vereinsbeteiligung erfragen",
+    "context": "Ein Fragebogen für alle Jugendlichen im Stadtteil wird ausschließlich in einer aktiven Vereinsgruppe geteilt. 80 % der 50 Antwortenden nehmen regelmäßig teil.",
+    "evidence": [
+      "Nur aktive Gruppe erreicht",
+      "50 Antworten",
+      "80 % regelmäßig aktiv"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-survey-1",
+        "type": "choice",
+        "prompt": "Naheliegende Verzerrung?",
+        "options": [
+          "Die Zahl 80 % ist verboten.",
+          "Befragung unmöglich.",
+          "Auswahlverzerrung."
+        ],
+        "answers": [
+          "Auswahlverzerrung."
+        ],
+        "feedback": "Teilnahmebereitschaft hängt möglicherweise mit Aktivität zusammen.",
+        "points": 1
+      },
+      {
+        "id": "case-survey-2",
+        "type": "choice",
+        "prompt": "Unmittelbar gestützte Aussage?",
+        "options": [
+          "80 % der Antwortenden nehmen regelmäßig teil.",
+          "80 % aller Jugendlichen nehmen teil.",
+          "Alle Nichtantwortenden sind Vereinsmitglieder."
+        ],
+        "answers": [
+          "80 % der Antwortenden nehmen regelmäßig teil."
+        ],
+        "feedback": "Die Daten beschreiben zunächst die tatsächlich Befragten.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-survey",
+    "subject": 53,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Soziologische Forschung",
+    "objectives": [
+      "Normen, Operationalisierung und Methoden"
+    ],
+    "questions": [
+      {
+        "id": "test-survey-1",
+        "type": "choice",
+        "prompt": "Soziale Norm bedeutet…",
+        "options": [
+          "Physikalischer Messwert.",
+          "Unveränderliche biologische Eigenschaft.",
+          "Geteilte Verhaltenserwartung."
+        ],
+        "answers": [
+          "Geteilte Verhaltenserwartung."
+        ],
+        "feedback": "Normen koordinieren Erwartungen.",
+        "points": 1
+      },
+      {
+        "id": "test-survey-2",
+        "type": "choice",
+        "prompt": "Operationalisierung dient…",
+        "options": [
+          "Übersetzen abstrakter Konzepte in beobachtbare Indikatoren.",
+          "Erfinden von Daten.",
+          "Abschaffen theoretischer Fragen."
+        ],
+        "answers": [
+          "Übersetzen abstrakter Konzepte in beobachtbare Indikatoren."
+        ],
+        "feedback": "Verbindet Begriffe mit Messverfahren.",
+        "points": 1
+      },
+      {
+        "id": "test-survey-3",
+        "type": "choice",
+        "prompt": "Methode für individuelle Deutungen?",
+        "options": [
+          "Nur anonyme Summenzahl",
+          "Qualitatives leitfadengestütztes Interview",
+          "Würfelwurf"
+        ],
+        "answers": [
+          "Qualitatives leitfadengestütztes Interview"
+        ],
+        "feedback": "Interviews vertiefen Bedeutungen und Perspektiven.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-river",
+    "subject": 60,
+    "kind": "case",
+    "version": 1,
+    "title": "Abfluss nach Regen",
+    "context": "Zwei Einzugsgebiete gleicher Größe erhalten gleichen Niederschlag. A ist weitgehend versiegelt, B durchlässig und bewachsen. Alle übrigen Modellbedingungen sind gleich.",
+    "evidence": [
+      "A versiegelt",
+      "B durchlässig und bewachsen",
+      "Gleicher Niederschlag"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-river-1",
+        "type": "choice",
+        "prompt": "Wo ist rascher Oberflächenabfluss wahrscheinlicher?",
+        "options": [
+          "B",
+          "A",
+          "Zwingend gleich"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "Versiegelung hemmt Versickerung.",
+        "points": 1
+      },
+      {
+        "id": "case-river-2",
+        "type": "choice",
+        "prompt": "Geeignete Messreihe?",
+        "options": [
+          "Farbe der Legende.",
+          "Buchstaben im Ortsnamen.",
+          "Abflussganglinie am Auslass nach Regen."
+        ],
+        "answers": [
+          "Abflussganglinie am Auslass nach Regen."
+        ],
+        "feedback": "Die Ganglinie zeigt zeitliche Abflussreaktion.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-river",
+    "subject": 60,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wasser und Landschaft",
+    "objectives": [
+      "Wasserscheide, Ablagerung und Infiltration"
+    ],
+    "questions": [
+      {
+        "id": "test-river-1",
+        "type": "choice",
+        "prompt": "Wasserscheide ist…",
+        "options": [
+          "Horizontale Linie jeder Karte.",
+          "Grenze zwischen Einzugsgebieten.",
+          "Ein Regentropfen."
+        ],
+        "answers": [
+          "Grenze zwischen Einzugsgebieten."
+        ],
+        "feedback": "Sie trennt Abflussgebiete.",
+        "points": 1
+      },
+      {
+        "id": "test-river-2",
+        "type": "choice",
+        "prompt": "Sedimente lagern sich häufig ab, wenn…",
+        "options": [
+          "Strömung zwingend schneller wird.",
+          "Kein Material vorhanden ist.",
+          "Transportkapazität abnimmt."
+        ],
+        "answers": [
+          "Transportkapazität abnimmt."
+        ],
+        "feedback": "Sinkende Transportkapazität kann Ablagerung auslösen.",
+        "points": 1
+      },
+      {
+        "id": "test-river-3",
+        "type": "choice",
+        "prompt": "Infiltration bezeichnet…",
+        "options": [
+          "Eindringen von Wasser in Boden.",
+          "Verdunstung aus Wolken.",
+          "Plattenbewegung."
+        ],
+        "answers": [
+          "Eindringen von Wasser in Boden."
+        ],
+        "feedback": "Wasser tritt in den Boden ein.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-commute",
+    "subject": 61,
+    "kind": "case",
+    "version": 1,
+    "title": "Wohnstandorte vergleichen",
+    "context": "A hat Supermarkt in 400 m, Haltestelle in 250 m und Schule in 800 m. B hat dieselben Ziele in 2 km, 1,5 km und 2,5 km. Angaben zu Mietkosten und Barrieren fehlen.",
+    "evidence": [
+      "A:400/250/800 m",
+      "B:2000/1500/2500 m",
+      "Keine weiteren Qualitätsdaten"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-commute-1",
+        "type": "choice",
+        "prompt": "Welcher Ort hat nach Entfernungen bessere Naherreichbarkeit?",
+        "options": [
+          "A",
+          "B",
+          "Beide identisch"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "A liegt näher an allen drei Zielen.",
+        "points": 1
+      },
+      {
+        "id": "case-commute-2",
+        "type": "choice",
+        "prompt": "Welche Aussage wäre unzulässig?",
+        "options": [
+          "A liegt näher an den genannten Einrichtungen.",
+          "A ist für jede Person in jeder Hinsicht besser.",
+          "Für Gesamtbewertung fehlen Daten."
+        ],
+        "answers": [
+          "A ist für jede Person in jeder Hinsicht besser."
+        ],
+        "feedback": "Wohnqualität hängt von weiteren Faktoren ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-commute",
+    "subject": 61,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Siedlung und Mobilität",
+    "objectives": [
+      "Suburbanisierung, Erreichbarkeit, Segregation"
+    ],
+    "questions": [
+      {
+        "id": "test-commute-1",
+        "type": "choice",
+        "prompt": "Suburbanisierung ist…",
+        "options": [
+          "Verlagerung von Bevölkerung oder Funktionen ins Umland.",
+          "Verschwinden jeder Stadt.",
+          "Gebirgsentstehung."
+        ],
+        "answers": [
+          "Verlagerung von Bevölkerung oder Funktionen ins Umland."
+        ],
+        "feedback": "Wachstum und Verlagerung im Umland.",
+        "points": 1
+      },
+      {
+        "id": "test-commute-2",
+        "type": "choice",
+        "prompt": "Was kann Erreichbarkeit trotz kurzer Luftlinie senken?",
+        "options": [
+          "Kürzere Distanz allein.",
+          "Barriere ohne Übergang.",
+          "Zusätzlicher direkter Weg."
+        ],
+        "answers": [
+          "Barriere ohne Übergang."
+        ],
+        "feedback": "Wege und Zugänglichkeit bestimmen tatsächlichen Zugang.",
+        "points": 1
+      },
+      {
+        "id": "test-commute-3",
+        "type": "choice",
+        "prompt": "Räumliche Segregation meint…",
+        "options": [
+          "Zwingend gleiche Verteilung.",
+          "Globale Temperaturänderung.",
+          "Ungleichmäßige räumliche Verteilung sozialer Gruppen."
+        ],
+        "answers": [
+          "Ungleichmäßige räumliche Verteilung sozialer Gruppen."
+        ],
+        "feedback": "Segregation beschreibt räumliche Trennung und Konzentration.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-scale",
+    "subject": 62,
+    "kind": "case",
+    "version": 1,
+    "title": "Strecke auf einer Karte",
+    "context": "Eine Papierkarte hat Maßstab 1:25.000. Eine gerade Strecke misst 8 cm. Ein tatsächlicher Weg ist 2,6 km lang.",
+    "evidence": [
+      "1:25.000",
+      "8 cm gerade Strecke",
+      "2,6 km Weg"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-scale-1",
+        "type": "number",
+        "prompt": "Gerade Strecke in Kilometern?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "8·25.000 cm = 2 km.",
+        "points": 1
+      },
+      {
+        "id": "case-scale-2",
+        "type": "choice",
+        "prompt": "Warum ist der Weg länger?",
+        "options": [
+          "Maßstab gilt nur für Farben.",
+          "Eine Route kann nie länger sein.",
+          "Wegenetz kann Umwege enthalten."
+        ],
+        "answers": [
+          "Wegenetz kann Umwege enthalten."
+        ],
+        "feedback": "Luftlinie und Weglänge sind verschieden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-scale",
+    "subject": 62,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Maßstab und Karten",
+    "objectives": [
+      "Umrechnung, Legenden, Projektionen"
+    ],
+    "questions": [
+      {
+        "id": "test-scale-1",
+        "type": "number",
+        "prompt": "1 cm bei 1:100.000 entspricht wie vielen km?",
+        "answers": [
+          "1"
+        ],
+        "feedback": "100.000 cm = 1 km.",
+        "points": 1
+      },
+      {
+        "id": "test-scale-2",
+        "type": "choice",
+        "prompt": "Eine Legende erklärt…",
+        "options": [
+          "Zukunft aller Orte.",
+          "Alter der Leser.",
+          "Symbole und Farben."
+        ],
+        "answers": [
+          "Symbole und Farben."
+        ],
+        "feedback": "Grafische Zeichen werden Bedeutungen zugeordnet.",
+        "points": 1
+      },
+      {
+        "id": "test-scale-3",
+        "type": "choice",
+        "prompt": "Warum verzerrt eine ebene Weltkarte Eigenschaften?",
+        "options": [
+          "Gekrümmte Oberfläche lässt sich nicht verzerrungsfrei ebnen.",
+          "Jeder Maßstab ist falsch.",
+          "Nur Beschriftungen verzerren."
+        ],
+        "answers": [
+          "Gekrümmte Oberfläche lässt sich nicht verzerrungsfrei ebnen."
+        ],
+        "feedback": "Projektionen bewahren manche Eigenschaften zulasten anderer.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-attention",
+    "subject": 64,
+    "kind": "case",
+    "version": 1,
+    "title": "Lernen mit Unterbrechungen",
+    "context": "In einem Modellversuch werden Personen zufällig zwei Gruppen zugeordnet. A arbeitet ohne Unterbrechung, B erhält regelmäßige neutrale Hinweise. Aufgaben und Zeit sind gleich.",
+    "evidence": [
+      "Zufällige Zuweisung",
+      "A ohne, B mit Unterbrechung",
+      "Gleiche Aufgaben und Zeit"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-attention-1",
+        "type": "choice",
+        "prompt": "Manipulierte Variable?",
+        "options": [
+          "Aufgabeninhalt",
+          "Bearbeitungszeit",
+          "Unterbrechungsbedingung"
+        ],
+        "answers": [
+          "Unterbrechungsbedingung"
+        ],
+        "feedback": "Die Unterbrechung ist die unabhängige Variable.",
+        "points": 1
+      },
+      {
+        "id": "case-attention-2",
+        "type": "choice",
+        "prompt": "Welche Messung passt?",
+        "options": [
+          "Fehlerzahl nach gleicher Regel.",
+          "Lieblingsfarbe.",
+          "Nur Namen."
+        ],
+        "answers": [
+          "Fehlerzahl nach gleicher Regel."
+        ],
+        "feedback": "Eine einheitliche Operationalisierung ermöglicht Vergleich.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-attention",
+    "subject": 64,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Aufmerksamkeit und Gedächtnis",
+    "objectives": [
+      "Arbeitsgedächtnis, Abrufhinweise, Störvariablen"
+    ],
+    "questions": [
+      {
+        "id": "test-attention-1",
+        "type": "choice",
+        "prompt": "Arbeitsgedächtnis dient…",
+        "options": [
+          "Unbegrenzter dauerhafter Speicherung.",
+          "Nur Muskelbewegungen.",
+          "Vorübergehendem Aufrechterhalten und Verarbeiten von Information."
+        ],
+        "answers": [
+          "Vorübergehendem Aufrechterhalten und Verarbeiten von Information."
+        ],
+        "feedback": "Es unterstützt aktuelle Verarbeitung bei begrenzter Kapazität.",
+        "points": 1
+      },
+      {
+        "id": "test-attention-2",
+        "type": "choice",
+        "prompt": "Beispiel für Abrufhinweis?",
+        "options": [
+          "Stichwort hilft beim Erinnern einer Definition.",
+          "Nur Lösung erneut lesen.",
+          "Beliebige Zahl löscht Wissen."
+        ],
+        "answers": [
+          "Stichwort hilft beim Erinnern einer Definition."
+        ],
+        "feedback": "Hinweise können Zugang zu gespeichertem Wissen erleichtern.",
+        "points": 1
+      },
+      {
+        "id": "test-attention-3",
+        "type": "choice",
+        "prompt": "Was verbessert experimentelle Gruppenvergleiche?",
+        "options": [
+          "Nur gewünschtes Ergebnis berichten.",
+          "Störvariablen kontrollieren.",
+          "Bedingungen nach Ergebnis ändern."
+        ],
+        "answers": [
+          "Störvariablen kontrollieren."
+        ],
+        "feedback": "Kontrolle reduziert alternative Erklärungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-recall",
+    "subject": 68,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Lernpläne vergleichen",
+    "context": "Plan A: dreimal lesen am selben Tag. Plan B: verstehen, an drei Tagen abrufen, Feedback nutzen. Ein gemeinsamer Test erfolgt nach einer Woche.",
+    "evidence": [
+      "A geballtes Lesen",
+      "B verteilter Abruf mit Feedback",
+      "Verzögerter Test"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-recall-1",
+        "type": "choice",
+        "prompt": "Welche Prinzipien kombiniert B?",
+        "options": [
+          "Nur passives Markieren.",
+          "Nur längere Bildschirmzeit.",
+          "Verteiltes Lernen und aktiven Abruf."
+        ],
+        "answers": [
+          "Verteiltes Lernen und aktiven Abruf."
+        ],
+        "feedback": "B verteilt selbstständige Abrufgelegenheiten.",
+        "points": 1
+      },
+      {
+        "id": "case-recall-2",
+        "type": "choice",
+        "prompt": "Warum nach einer Woche testen?",
+        "options": [
+          "Längerfristigen Abruf besser erfassen.",
+          "Identische Ergebnisse garantieren.",
+          "Strategien bedeutungslos machen."
+        ],
+        "answers": [
+          "Längerfristigen Abruf besser erfassen."
+        ],
+        "feedback": "Verzögerung trennt kurzfristige Vertrautheit eher von nachhaltigem Abruf.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-recall",
+    "subject": 68,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Lernstrategien",
+    "objectives": [
+      "Abruf, Feedback und Verteilung"
+    ],
+    "questions": [
+      {
+        "id": "test-recall-1",
+        "type": "choice",
+        "prompt": "Aktiver Abruf ist…",
+        "options": [
+          "Absatz erneut markieren.",
+          "Lösung zuerst vollständig lesen.",
+          "Frage ohne Blick auf die Lösung beantworten."
+        ],
+        "answers": [
+          "Frage ohne Blick auf die Lösung beantworten."
+        ],
+        "feedback": "Wissen aus dem Gedächtnis rekonstruieren.",
+        "points": 1
+      },
+      {
+        "id": "test-recall-2",
+        "type": "choice",
+        "prompt": "Warum Feedback nach Fehlversuch?",
+        "options": [
+          "Falsche Antwort korrigieren und weiteren Abruf unterstützen.",
+          "Person kann nie lernen.",
+          "Jede Übung ersetzen."
+        ],
+        "answers": [
+          "Falsche Antwort korrigieren und weiteren Abruf unterstützen."
+        ],
+        "feedback": "Feedback hilft korrigieren, garantiert aber kein Behalten.",
+        "points": 1
+      },
+      {
+        "id": "test-recall-3",
+        "type": "choice",
+        "prompt": "Verteiltes Lernen bedeutet…",
+        "options": [
+          "Alle Wiederholungen in einer Sitzung.",
+          "Mehrere kürzere Sitzungen mit Abständen.",
+          "Nie wiederholen."
+        ],
+        "answers": [
+          "Mehrere kürzere Sitzungen mit Abständen."
+        ],
+        "feedback": "Übungsgelegenheiten werden zeitlich verteilt.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-argument",
+    "subject": 69,
+    "kind": "case",
+    "version": 1,
+    "title": "Ein Argument über Bücher",
+    "context": "Prämisse 1: Alle Bücher in Regal X sind katalogisiert. Prämisse 2: Band B steht in X. Schlussfolgerung: B ist katalogisiert.",
+    "evidence": [
+      "Allaussage",
+      "Einzelfall erfüllt Bedingung",
+      "Schlussfolgerung über B"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-argument-1",
+        "type": "choice",
+        "prompt": "Wie ist die Schlussform zu beurteilen?",
+        "options": [
+          "Nur zufällige Assoziation.",
+          "Deduktiv gültig.",
+          "Ungültig, weil Bücher keine Prämissen sind."
+        ],
+        "answers": [
+          "Deduktiv gültig."
+        ],
+        "feedback": "Die Allaussage wird korrekt angewendet.",
+        "points": 1
+      },
+      {
+        "id": "case-argument-2",
+        "type": "choice",
+        "prompt": "Was ist separat zu prüfen?",
+        "options": [
+          "Länge des Satzes.",
+          "Beliebtheit der Schlussfolgerung.",
+          "Ob die Prämissen zutreffen."
+        ],
+        "answers": [
+          "Ob die Prämissen zutreffen."
+        ],
+        "feedback": "Gültigkeit und Wahrheit der Prämissen unterscheiden sich.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-argument",
+    "subject": 69,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Erkenntnis und Argumentation",
+    "objectives": [
+      "Gegenbeispiele, Wissen und normative Fragen"
+    ],
+    "questions": [
+      {
+        "id": "test-argument-1",
+        "type": "choice",
+        "prompt": "Gegenbeispiel zu Allaussage?",
+        "options": [
+          "Beliebige Zustimmung.",
+          "Ein Fall ohne die behauptete Eigenschaft.",
+          "Wiederholung der Behauptung."
+        ],
+        "answers": [
+          "Ein Fall ohne die behauptete Eigenschaft."
+        ],
+        "feedback": "Ein Gegenbeispiel widerlegt die Allaussage.",
+        "points": 1
+      },
+      {
+        "id": "test-argument-2",
+        "type": "choice",
+        "prompt": "Erkenntnistheorie untersucht…",
+        "options": [
+          "Nur Schriftgrößen.",
+          "Nur Planetenmasse.",
+          "Bedingungen und Grenzen von Wissen."
+        ],
+        "answers": [
+          "Bedingungen und Grenzen von Wissen."
+        ],
+        "feedback": "Sie fragt nach Wissen und Rechtfertigung.",
+        "points": 1
+      },
+      {
+        "id": "test-argument-3",
+        "type": "choice",
+        "prompt": "Welche Frage ist normativ?",
+        "options": [
+          "Was sollte gerechterweise getan werden?",
+          "Wie viele Stühle sind da?",
+          "Wann wurde der Brief geschrieben?"
+        ],
+        "answers": [
+          "Was sollte gerechterweise getan werden?"
+        ],
+        "feedback": "Normative Fragen betreffen Sollensmaßstäbe.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-sharing",
+    "subject": 70,
+    "kind": "case",
+    "version": 1,
+    "title": "Gemeinsamen Lernrechner verteilen",
+    "context": "Vier Personen brauchen einen Rechner für unterschiedliche Aufgaben. Zwei haben zu Hause keinen eigenen Rechner. Alle benötigen mindestens kurze Bearbeitungszeit.",
+    "evidence": [
+      "Begrenzte Ressource",
+      "Unterschiedlicher Bedarf",
+      "Mindestzugang für alle erforderlich"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-sharing-1",
+        "type": "choice",
+        "prompt": "Welche Lösung berücksichtigt bedarfsorientierte Gerechtigkeit?",
+        "options": [
+          "Grundzeit für alle und nachvollziehbare Zusatzzeit nach Bedarf.",
+          "Alle Zeit der ersten Person.",
+          "Dauerhafter Ausschluss nach Zufall."
+        ],
+        "answers": [
+          "Grundzeit für alle und nachvollziehbare Zusatzzeit nach Bedarf."
+        ],
+        "feedback": "Mindestzugang und bedarfsbezogene Zusatzzeit berücksichtigen Chancen.",
+        "points": 1
+      },
+      {
+        "id": "case-sharing-2",
+        "type": "choice",
+        "prompt": "Welche Frage bleibt für die Abwägung wichtig?",
+        "options": [
+          "Wie lässt sich jede Begründung vermeiden?",
+          "Wie werden Bedarf und Gleichbehandlung begründet?",
+          "Wer hat den längsten Namen?"
+        ],
+        "answers": [
+          "Wie werden Bedarf und Gleichbehandlung begründet?"
+        ],
+        "feedback": "Ethische Urteile brauchen offengelegte Kriterien.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-sharing",
+    "subject": 70,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Ethische Perspektiven",
+    "objectives": [
+      "Konsequenz, Pflicht und Konflikt"
+    ],
+    "questions": [
+      {
+        "id": "test-sharing-1",
+        "type": "choice",
+        "prompt": "Konsequentialistische Frage?",
+        "options": [
+          "Welche Folgen haben Alternativen?",
+          "Welche Schriftart?",
+          "Wie viele Buchstaben?"
+        ],
+        "answers": [
+          "Welche Folgen haben Alternativen?"
+        ],
+        "feedback": "Folgen sind der zentrale Beurteilungsmaßstab.",
+        "points": 1
+      },
+      {
+        "id": "test-sharing-2",
+        "type": "choice",
+        "prompt": "Pflichtenethische Frage?",
+        "options": [
+          "Welche Handlung ist zufällig kürzer?",
+          "Welche moralischen Pflichten gelten?",
+          "Wie warm ist die Luft?"
+        ],
+        "answers": [
+          "Welche moralischen Pflichten gelten?"
+        ],
+        "feedback": "Deontologische Ansätze fokussieren Pflichten und Regeln.",
+        "points": 1
+      },
+      {
+        "id": "test-sharing-3",
+        "type": "choice",
+        "prompt": "Ethischer Konflikt ist…",
+        "options": [
+          "Jede Multiplikation.",
+          "Frage ohne Werte.",
+          "Spannung zwischen begründbaren moralischen Ansprüchen."
+        ],
+        "answers": [
+          "Spannung zwischen begründbaren moralischen Ansprüchen."
+        ],
+        "feedback": "Werte oder Pflichten können unterschiedliche Handlungen nahelegen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-capacity",
+    "subject": 71,
+    "kind": "case",
+    "version": 1,
+    "title": "Fiktiver Markt für Schulhefte",
+    "context": "Bei 2 € werden 80 Hefte nachgefragt und 40 angeboten. Bei 4 € werden 40 nachgefragt und 80 angeboten. Andere Bedingungen bleiben gleich.",
+    "evidence": [
+      "Preis 2 €: N80/A40",
+      "Preis 4 €: N40/A80",
+      "Sonstige Modellbedingungen konstant"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-capacity-1",
+        "type": "choice",
+        "prompt": "Zustand bei 2 €?",
+        "options": [
+          "Angebotsüberschuss von 40.",
+          "Nachfrageüberschuss von 40.",
+          "Gleichgewicht."
+        ],
+        "answers": [
+          "Nachfrageüberschuss von 40."
+        ],
+        "feedback": "80−40=40.",
+        "points": 1
+      },
+      {
+        "id": "case-capacity-2",
+        "type": "choice",
+        "prompt": "Was zeigt der Wechsel zu 4 €?",
+        "options": [
+          "Beide sinken.",
+          "Beide bleiben gleich.",
+          "Nachfrage sinkt, Angebot steigt."
+        ],
+        "answers": [
+          "Nachfrage sinkt, Angebot steigt."
+        ],
+        "feedback": "Die beiden Datenpaare zeigen gegenläufige Mengenänderungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-capacity",
+    "subject": 71,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Knappheit und Märkte",
+    "objectives": [
+      "Opportunitätskosten und Nachfrage"
+    ],
+    "questions": [
+      {
+        "id": "test-capacity-1",
+        "type": "choice",
+        "prompt": "Opportunitätskosten sind…",
+        "options": [
+          "Nur gezahlte Euro.",
+          "Entgangener Nutzen der besten nicht gewählten Alternative.",
+          "Alle denkbaren Kosten unabhängig von Wahl."
+        ],
+        "answers": [
+          "Entgangener Nutzen der besten nicht gewählten Alternative."
+        ],
+        "feedback": "Sie beziehen sich auf die beste aufgegebene Alternative.",
+        "points": 1
+      },
+      {
+        "id": "test-capacity-2",
+        "type": "choice",
+        "prompt": "Nachfragefunktion verbindet…",
+        "options": [
+          "Nur Lagerbestand.",
+          "Nur Unternehmenszahl.",
+          "Preis und nachgefragte Menge ceteris paribus."
+        ],
+        "answers": [
+          "Preis und nachgefragte Menge ceteris paribus."
+        ],
+        "feedback": "Sie zeigt nachgefragte Mengen bei Preisen.",
+        "points": 1
+      },
+      {
+        "id": "test-capacity-3",
+        "type": "number",
+        "prompt": "Nachfrage 120, Angebot 90: Überschuss der Nachfrage?",
+        "answers": [
+          "30"
+        ],
+        "feedback": "120−90=30.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-rhythm",
+    "subject": 85,
+    "kind": "case",
+    "version": 1,
+    "title": "Takt in einer Ensembleprobe",
+    "context": "Ein 4/4-Takt enthält zwei Viertelnoten und eine punktierte Viertelnote. Ein restlicher Notenwert fehlt.",
+    "evidence": [
+      "Vier Viertelzählzeiten",
+      "Zwei Viertelnoten",
+      "Punktierte Viertelnote"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-rhythm-1",
+        "type": "number",
+        "prompt": "Belegte Viertelzählzeiten?",
+        "answers": [
+          "3.5"
+        ],
+        "feedback": "2+1,5=3,5.",
+        "points": 1
+      },
+      {
+        "id": "case-rhythm-2",
+        "type": "choice",
+        "prompt": "Welche einzelne Note füllt den Rest?",
+        "options": [
+          "Achtelnote",
+          "Halbe Note",
+          "Ganze Note"
+        ],
+        "answers": [
+          "Achtelnote"
+        ],
+        "feedback": "Eine Achtel entspricht einer halben Viertelzählzeit.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-rhythm",
+    "subject": 85,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Rhythmus und Harmonie",
+    "objectives": [
+      "Notenwerte, Intervalle, Dreiklänge"
+    ],
+    "questions": [
+      {
+        "id": "test-rhythm-1",
+        "type": "number",
+        "prompt": "Halbtonschritte einer reinen Quinte?",
+        "answers": [
+          "7"
+        ],
+        "feedback": "Die gleichstufige Quinte hat sieben Halbtöne.",
+        "points": 1
+      },
+      {
+        "id": "test-rhythm-2",
+        "type": "choice",
+        "prompt": "C-Dur-Dreiklang?",
+        "options": [
+          "C–E–G",
+          "C–Es–G",
+          "C–F–A"
+        ],
+        "answers": [
+          "C–E–G"
+        ],
+        "feedback": "Grundton, große Terz und reine Quinte.",
+        "points": 1
+      },
+      {
+        "id": "test-rhythm-3",
+        "type": "number",
+        "prompt": "Wie viele Achtel entsprechen einer halben Note?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "Zwei Viertel sind vier Achtel.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-sources",
+    "subject": 95,
+    "kind": "case",
+    "version": 1,
+    "title": "Bericht zu einem Modellversuch",
+    "context": "Eine Gruppe hat einen Fachaufsatz mit dokumentiertem Verfahren, ein anonymes Forum ohne Daten und drei eigene dokumentierte Messungen.",
+    "evidence": [
+      "A: Aufsatz mit Methode",
+      "B: anonymes Forum ohne Daten",
+      "Eigene Stichprobe n=3"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-sources-1",
+        "type": "choice",
+        "prompt": "Welcher methodische Bezug ist zunächst besser?",
+        "options": [
+          "A",
+          "B allein",
+          "Keine dokumentierte Quelle jemals"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "Dokumentation ermöglicht Überprüfung, garantiert aber keine Fehlerfreiheit.",
+        "points": 1
+      },
+      {
+        "id": "case-sources-2",
+        "type": "choice",
+        "prompt": "Wie die drei Messungen berichten?",
+        "options": [
+          "Endgültiger Beweis für alle Fälle.",
+          "Transparent mit kleiner Stichprobe und begrenzter Aussagekraft.",
+          "Nur wenn sie die These bestätigen."
+        ],
+        "answers": [
+          "Transparent mit kleiner Stichprobe und begrenzter Aussagekraft."
+        ],
+        "feedback": "Kleine Stichprobe begrenzt Schlussfolgerungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-sources",
+    "subject": 95,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenschaftliches Arbeiten",
+    "objectives": [
+      "Hypothese, Methode, Zitation"
+    ],
+    "questions": [
+      {
+        "id": "test-sources-1",
+        "type": "choice",
+        "prompt": "Hypothese ist…",
+        "options": [
+          "Begründete prinzipiell prüfbare Annahme.",
+          "Nie überprüfbares Ergebnis.",
+          "Beliebiger Dateiname."
+        ],
+        "answers": [
+          "Begründete prinzipiell prüfbare Annahme."
+        ],
+        "feedback": "Beobachtungen können sie stützen oder infrage stellen.",
+        "points": 1
+      },
+      {
+        "id": "test-sources-2",
+        "type": "choice",
+        "prompt": "Nachvollziehbarer Methodenabschnitt ermöglicht…",
+        "options": [
+          "Glauben ohne Daten.",
+          "Prüfung und gegebenenfalls Replikation.",
+          "Quellen verbergen."
+        ],
+        "answers": [
+          "Prüfung und gegebenenfalls Replikation."
+        ],
+        "feedback": "Transparenz ermöglicht kritische Prüfung.",
+        "points": 1
+      },
+      {
+        "id": "test-sources-3",
+        "type": "choice",
+        "prompt": "Übernommene Aussage sollte…",
+        "options": [
+          "Als eigene Entdeckung gelten.",
+          "Ohne Quelle erscheinen.",
+          "Mit passender Quelle belegt werden; direkte Zitate kennzeichnen."
+        ],
+        "answers": [
+          "Mit passender Quelle belegt werden; direkte Zitate kennzeichnen."
+        ],
+        "feedback": "Zitation macht Herkunft und Beleglage nachvollziehbar.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-claims",
+    "subject": 96,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine auffällige Grafik prüfen",
+    "context": "Eine Grafik zeigt A=49 und B=51. Die y-Achse beginnt bei 48. Ein Text behauptet, B sei mehr als dreimal so groß wie A.",
+    "evidence": [
+      "A=49",
+      "B=51",
+      "Achsenbeginn 48"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-claims-1",
+        "type": "number",
+        "prompt": "Absolute Differenz?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "51−49=2.",
+        "points": 1
+      },
+      {
+        "id": "case-claims-2",
+        "type": "choice",
+        "prompt": "Was ist problematisch?",
+        "options": [
+          "Balkenhöhen überzeichnen den Unterschied; 51 ist nicht dreimal 49.",
+          "Zahlen sind nicht vergleichbar.",
+          "Abgeschnittene Achsen beweisen immer Fälschung."
+        ],
+        "answers": [
+          "Balkenhöhen überzeichnen den Unterschied; 51 ist nicht dreimal 49."
+        ],
+        "feedback": "Die Zahlen müssen unabhängig von optischer Darstellung geprüft werden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-claims",
+    "subject": 96,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Kritisches Denken",
+    "objectives": [
+      "Fehlschlüsse, Kausalität, Unsicherheit"
+    ],
+    "questions": [
+      {
+        "id": "test-claims-1",
+        "type": "choice",
+        "prompt": "Welches ersetzt ein Argument durch einen persönlichen Angriff?",
+        "options": [
+          "Rechnung enthält konkreten Fehler.",
+          "Daten stützen Aussage nicht.",
+          "Person unsympathisch, also These falsch."
+        ],
+        "answers": [
+          "Person unsympathisch, also These falsch."
+        ],
+        "feedback": "Ad hominem ersetzt sachliche Prüfung.",
+        "points": 1
+      },
+      {
+        "id": "test-claims-2",
+        "type": "choice",
+        "prompt": "Sinnvolle Frage zu Kausalbehauptung?",
+        "options": [
+          "Welche alternative Erklärung könnte dieselbe Beobachtung verursachen?",
+          "Ist die Behauptung beliebt?",
+          "Ist der Satz kurz?"
+        ],
+        "answers": [
+          "Welche alternative Erklärung könnte dieselbe Beobachtung verursachen?"
+        ],
+        "feedback": "Alternative Erklärungen sind zentral.",
+        "points": 1
+      },
+      {
+        "id": "test-claims-3",
+        "type": "choice",
+        "prompt": "Gute, nicht abschließende Evidenz verlangt…",
+        "options": [
+          "Absolute Sicherheit.",
+          "Vorläufige Schlussfolgerung mit Unsicherheit.",
+          "Evidenz ignorieren."
+        ],
+        "answers": [
+          "Vorläufige Schlussfolgerung mit Unsicherheit."
+        ],
+        "feedback": "Schlussfolgerung der Belegstärke anpassen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-teaching",
+    "subject": 98,
+    "kind": "case",
+    "version": 1,
+    "title": "Unterricht über Diagramme",
+    "context": "Ziel: Lernende erkennen verzerrende Skalierung und begründen sie. Entwurf A lässt Definitionen abschreiben; B lässt Diagramme vergleichen, begründen und Feedback nutzen.",
+    "evidence": [
+      "Beobachtbares Transferziel",
+      "A: Abschreiben",
+      "B: Vergleichen und Begründen"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-teaching-1",
+        "type": "choice",
+        "prompt": "Welcher Entwurf passt unmittelbar besser?",
+        "options": [
+          "A allein",
+          "B",
+          "Beide ohne Bezug gleichwertig"
+        ],
+        "answers": [
+          "B"
+        ],
+        "feedback": "B übt die Handlungen des Lernziels.",
+        "points": 1
+      },
+      {
+        "id": "case-teaching-2",
+        "type": "choice",
+        "prompt": "Welcher Transfercheck ist geeigneter?",
+        "options": [
+          "Musterlösung abschreiben.",
+          "Nur Überschrift wiederholen.",
+          "Neues Diagramm ohne bekannte Lösung beurteilen."
+        ],
+        "answers": [
+          "Neues Diagramm ohne bekannte Lösung beurteilen."
+        ],
+        "feedback": "Neues Beispiel prüft Übertragung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-teaching",
+    "subject": 98,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Didaktische Planung",
+    "objectives": [
+      "Formative Beurteilung, Lernziele, Scaffolding"
+    ],
+    "questions": [
+      {
+        "id": "test-teaching-1",
+        "type": "choice",
+        "prompt": "Formative Beurteilung dient…",
+        "options": [
+          "Ausschließlich Zeugnisnote.",
+          "Steuerung des laufenden Lernprozesses.",
+          "Unveränderlicher Einstufung."
+        ],
+        "answers": [
+          "Steuerung des laufenden Lernprozesses."
+        ],
+        "feedback": "Sie unterstützt nächste Lernschritte.",
+        "points": 1
+      },
+      {
+        "id": "test-teaching-2",
+        "type": "choice",
+        "prompt": "Welches Ziel ist beobachtbar?",
+        "options": [
+          "Mathe irgendwie verstehen.",
+          "Alles perfekt wissen.",
+          "Lineare Gleichung lösen und Schritte begründen."
+        ],
+        "answers": [
+          "Lineare Gleichung lösen und Schritte begründen."
+        ],
+        "feedback": "Beobachtbare Handlungen machen Kriterien planbar.",
+        "points": 1
+      },
+      {
+        "id": "test-teaching-3",
+        "type": "choice",
+        "prompt": "Scaffolding bedeutet…",
+        "options": [
+          "Vorübergehende passende, schrittweise reduzierte Unterstützung.",
+          "Dauerhaft jede Antwort vorgeben.",
+          "Unterstützung verweigern."
+        ],
+        "answers": [
+          "Vorübergehende passende, schrittweise reduzierte Unterstützung."
+        ],
+        "feedback": "Fördert zunehmende Selbstständigkeit.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-water-quality",
+    "subject": 99,
+    "kind": "case",
+    "version": 1,
+    "title": "Teich im Umweltmonitoring",
+    "context": "Ein synthetischer Nährstoffindikator steigt von 2 mg/l auf 6 mg/l nach Regen. Andere mögliche Einträge wurden nicht untersucht.",
+    "evidence": [
+      "Vorher 2 mg/l",
+      "Nachher 6 mg/l",
+      "Regen, andere Ursachen ununtersucht"
+    ],
+    "objectives": [
+      "Die dargestellten Angaben auf konkrete Fragen anwenden und die fachliche Begründung nachvollziehen."
+    ],
+    "questions": [
+      {
+        "id": "case-water-quality-1",
+        "type": "number",
+        "prompt": "Um welchen Faktor steigt der Messwert?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "6/2=3.",
+        "points": 1
+      },
+      {
+        "id": "case-water-quality-2",
+        "type": "choice",
+        "prompt": "Was ist allein gestützt?",
+        "options": [
+          "Einzige Ursache sicher bekannt.",
+          "Wert ist nach Regen höher; genaue Ursache unsicher.",
+          "Teich enthält keine Lebewesen."
+        ],
+        "answers": [
+          "Wert ist nach Regen höher; genaue Ursache unsicher."
+        ],
+        "feedback": "Zeitliche Folge ist noch kein eindeutiger Kausalnachweis.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-water-quality",
+    "subject": 99,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Ökosysteme und Monitoring",
+    "objectives": [
+      "Eutrophierung, Indikatoren, Messdesign"
+    ],
+    "questions": [
+      {
+        "id": "test-water-quality-1",
+        "type": "choice",
+        "prompt": "Eutrophierung ist…",
+        "options": [
+          "Nährstoffanreicherung, die Organismenwachstum verändern kann.",
+          "Gefrieren von Wasser.",
+          "Vollständiger Nährstoffverzicht."
+        ],
+        "answers": [
+          "Nährstoffanreicherung, die Organismenwachstum verändern kann."
+        ],
+        "feedback": "Übermäßige Einträge können Algenwachstum und Sauerstoffhaushalt beeinflussen.",
+        "points": 1
+      },
+      {
+        "id": "test-water-quality-2",
+        "type": "choice",
+        "prompt": "Warum wiederholt an mehreren Orten messen?",
+        "options": [
+          "Garantiert fehlerfreie Geräte.",
+          "Zeitliche und räumliche Schwankungen besser erfassen.",
+          "Kalibrierung unnötig machen."
+        ],
+        "answers": [
+          "Zeitliche und räumliche Schwankungen besser erfassen."
+        ],
+        "feedback": "Replikation und Abdeckung verbessern Beschreibung.",
+        "points": 1
+      },
+      {
+        "id": "test-water-quality-3",
+        "type": "choice",
+        "prompt": "Umweltindikator ist…",
+        "options": [
+          "Vollständige Erklärung aller Ursachen.",
+          "Nur Name eines Geräts.",
+          "Messbare Größe mit Hinweisen auf einen Umweltzustand."
+        ],
+        "answers": [
+          "Messbare Größe mit Hinweisen auf einen Umweltzustand."
+        ],
+        "feedback": "Indikatoren haben begrenzte Aussagekraft.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  }
+];
+if(typeof module!=='undefined')module.exports=NOVA_ASSESSMENTS;
+
+'use strict';
+// A separate assessment record is not an atlas task, a memory review or a mastery claim.
+const AssessmentEngine=(()=>{
+ const clean=x=>typeof x==='string'?x.normalize('NFKC').trim().replace(/\s+/g,' '):'';
+ const norm=x=>clean(x).toLocaleLowerCase('de');
+ function validate(entries,catalog){
+  const errors=[],ids=new Set(),prompts=new Set(),titles=new Set(),subjects=new Set(catalog.subjects.map(s=>s.id));
+  const check=(ok,message)=>{if(!ok)errors.push(message)};
+  for(const a of entries){
+   check(/^(?:case|test)-[a-z0-9-]+$/.test(a.id)&&!ids.has(a.id),'Assessment ID '+a.id);ids.add(a.id);
+   check(subjects.has(a.subject)&&['case','knowledge'].includes(a.kind)&&a.version===1&&a.status==='draft','Assessment metadata '+a.id);
+   const title=a.kind+'|'+a.subject+'|'+norm(a.title);
+   check(!!norm(a.title)&&!titles.has(title)&&Array.isArray(a.objectives)&&a.objectives.length&&a.objectives.every(clean),'Objectives/title '+a.id);titles.add(title);
+   if(a.kind==='case')check(clean(a.context).length>=50&&Array.isArray(a.evidence)&&a.evidence.length>=2&&a.evidence.every(clean),'Case evidence '+a.id);
+   check(Array.isArray(a.questions)&&a.questions.length>=(a.kind==='case'?2:3),'Independent question count '+a.id);
+   for(const q of a.questions||[]){
+    check(typeof q.id==='string'&&q.id.startsWith(a.id+'-')&&!ids.has(q.id),'Question ID '+q.id);ids.add(q.id);
+    const signature=norm(q.prompt);check(signature&&!prompts.has(signature)&&!!clean(q.feedback)&&q.points===1&&Array.isArray(q.answers)&&q.answers.length===1&&!!clean(q.answers[0]),'Question content '+q.id);prompts.add(signature);
+    check(q.type==='number'?/^[+-]?\d+(?:[.,]\d+)?$/.test(q.answers?.[0]):q.type==='choice'&&Array.isArray(q.options)&&q.options.length>=3&&q.options.every(clean)&&new Set(q.options.map(norm)).size===q.options.length&&q.options.includes(q.answers?.[0]),'Question format '+q.id);
+   }
+  }
+  return errors;
+ }
+ function counts(entries,catalog){const errors=validate(entries,catalog);if(errors.length)throw Error(errors.slice(0,10).join('; '));return {caseStudies:entries.filter(a=>a.kind==='case').length,standaloneKnowledgeTests:entries.filter(a=>a.kind==='knowledge').length,assessmentQuestions:entries.reduce((n,a)=>n+a.questions.length,0)}}
+ function grade(q,answer){
+  if(q.type==='number'){
+   const v=clean(answer).replace(',','.');if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v)||!Number.isFinite(Number(v)))return null;
+   return Math.abs(Number(v)-Number(q.answers[0].replace(',','.')))<1e-8?1:0;
+  }
+  if(q.type==='choice'&&q.options.includes(answer))return answer===q.answers[0]?1:0;
+  return null;
+ }
+ function result(entry,answers){
+  if(!Array.isArray(answers)||answers.length!==entry.questions.length)throw Error('Incomplete assessment');
+  const scores=entry.questions.map((q,i)=>answers[i]===null?null:grade(q,answers[i]));
+  return {score:scores.filter(x=>x===1).length,total:entry.questions.length,skipped:scores.filter(x=>x===null).length,scores};
+ }
+ function record(profile,entry,answers,now=Date.now()){
+  const r=result(entry,answers),previous=profile.assessmentResults?.[entry.id],attempts=previous?.version===entry.version?Math.min(100000,previous.attempts+1):1;
+  return {...profile,assessmentResults:{...profile.assessmentResults,[entry.id]:{version:entry.version,score:r.score,total:r.total,skipped:r.skipped,attempts,at:new Date(now).toISOString()}}};
+ }
+ return {validate,counts,grade,result,record};
+})();
+if(typeof module!=='undefined')module.exports=AssessmentEngine;
+let assessmentRun=null,assessmentKind='case',assessmentSubject='all',assessmentLimit=12;
+function assessmentEntry(){
+ const filtered=NOVA_ASSESSMENTS.filter(a=>a.kind===assessmentKind),ids=new Set(filtered.map(a=>a.subject));
+ const visible=filtered.filter(a=>assessmentSubject==='all'||a.subject===Number(assessmentSubject));
+ return '<section class="card"><div class="eyebrow">Aktives Lernen · Eigenständige Aufgaben</div><h2>Fallstudien &amp; Wissenstests</h2><p>Arbeite mit konkreten Situationen oder prüfe mehrere Lernziele unabhängig voneinander. Die Ergebnisse werden getrennt von deinen Lernkarten gespeichert.</p><div class="actions">'+[['case','Fallstudien'],['knowledge','Wissenstests']].map(([key,title])=>button(title+' ('+NOVA_ASSESSMENTS.filter(a=>a.kind===key).length+')','assessmentKind',assessmentKind===key?'primary':'ghost',key)).join('')+'</div><label for="assessmentSubject">Wissensgebiet auswählen</label><select id="assessmentSubject"><option value="all" '+(assessmentSubject==='all'?'selected':'')+'>Alle verfügbaren Wissensgebiete</option>'+subjects.filter(s=>ids.has(s.id)).map(s=>'<option value="'+s.id+'" '+(assessmentSubject===String(s.id)?'selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select><div class="grid two">' +visible.slice(0,assessmentLimit).map(a=>{const r=state.assessmentResults?.[a.id];return '<article class="card"><small>'+esc(subject(a.subject).title)+' · '+a.questions.length+' Aufgaben</small><h3>'+esc(a.title)+'</h3><p>'+esc(a.kind==='case'?a.context:a.objectives.join(' · '))+'</p>'+(r?.version===a.version?'<small>Letztes Ergebnis: '+r.score+' / '+r.total+' · '+r.attempts+' Versuche</small>':'')+button('Öffnen','assessmentOpen','primary',a.id)+'</article>'}).join('')+'</div><p>'+Math.min(visible.length,assessmentLimit)+' / '+visible.length+' Einheiten sichtbar.</p>'+(visible.length>assessmentLimit?button('Weitere Einheiten anzeigen','assessmentMore','ghost'):'')+'<small>Redaktionelle Entwürfe. Fallbeispiele sind fiktiv; Ergebnisse sind keine zertifizierten Kompetenznachweise.</small></section>';
+}
+function assessmentView(){
+ const r=assessmentRun,a=r?.entry;if(!a)return assessmentEntry();
+ const title=heading(a.kind==='case'?'FALLSTUDIE':'WISSENSTEST',a.title,subject(a.subject).title+' · '+a.questions.length+' unabhängige Aufgaben');
+ const back=button('‹ Zur Auswahl','assessmentExit','ghost');
+ if(r.stage==='done'){
+  const result=AssessmentEngine.result(a,r.answers);
+  return title+back+'<section class="card"><div class="eyebrow">Auswertung</div><h2 id="assessmentScore">'+result.score+' / '+result.total+' richtig</h2><p>'+result.skipped+' übersprungen oder nicht bewertet. Jede Aufgabe zählt einen Punkt.</p>'+a.questions.map((q,i)=>'<details><summary>'+esc(q.prompt)+' · '+(result.scores[i]===1?'Richtig':result.scores[i]===0?'Nicht richtig':'Übersprungen')+'</summary><p>Deine Antwort: '+esc(r.answers[i]??'Übersprungen')+'</p><p><strong>Musterlösung:</strong> '+esc(q.answers[0])+'</p><p>'+esc(q.feedback)+'</p></details>').join('')+'<div class="actions">'+button('Erneut versuchen','assessmentOpen','primary',a.id)+button('Weitere Einheiten','assessmentExit','ghost')+'</div></section>';
+ }
+ const i=r.answers.length,q=a.questions[i],progress='<div class="bar" role="progressbar" aria-label="Aufgabenfortschritt" aria-valuenow="'+i+'" aria-valuemax="'+a.questions.length+'" aria-valuemin="0"><span style="width:'+100*i/a.questions.length+'%"></span></div>';
+ const context=a.kind==='case'?'<section class="card"><h2>Situation</h2><p>'+esc(a.context)+'</p><h3>Vorliegende Informationen</h3><ul>'+a.evidence.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></section>':'<section class="card"><h2>Lernziele</h2><ul>'+a.objectives.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul><small>Die Lösungen erscheinen erst nach Abschluss.</small></section>';
+ return title+back+context+'<section class="card"><div class="row between"><small>Aufgabe '+(i+1)+' / '+a.questions.length+'</small><small>1 Punkt</small></div>'+progress+'<h2 id="assessmentQuestion">'+esc(q.prompt)+'</h2>'+(q.type==='choice'?'<div class="actions" role="group" aria-labelledby="assessmentQuestion">'+q.options.map((o,j)=>'<button type="button" class="'+(r.answer===o?'primary':'ghost')+'" data-action="assessmentPick" data-id="'+j+'" aria-pressed="'+(r.answer===o)+'">'+esc(o)+'</button>').join('')+'</div>':'<label for="assessmentAnswer">Numerische Antwort (ohne Einheit)</label><input id="assessmentAnswer" inputmode="decimal" autocomplete="off" value="'+esc(r.answer)+'">')+'<div class="actions">'+button('Antwort abgeben','assessmentSubmit','primary')+button('Überspringen','assessmentSkip','ghost')+'</div></section>';
+}
+function assessmentAction(action,id){
+ if(!action.startsWith('assessment'))return false;
+ if(action==='assessmentMore'){assessmentLimit+=12;render();return true}
+ if(action==='assessmentExit'){assessmentRun=null;msg('');render();return true}
+ if(action==='assessmentKind'){if(['case','knowledge'].includes(id)){assessmentKind=id;assessmentSubject='all';assessmentLimit=12;assessmentRun=null;render()}return true}
+ if(action==='assessmentSubject'){assessmentSubject=id==='all'||subjects.some(s=>String(s.id)===id)?id:'all';assessmentLimit=12;render();$('assessmentSubject')?.focus();return true}
+ if(action==='assessmentOpen'){
+  const a=NOVA_ASSESSMENTS.find(a=>a.id===id);if(!a)return true;
+  assessmentRun={entry:a,answers:[],answer:'',stage:'question'};msg('');render();$('assessmentQuestion')?.scrollIntoView({block:'nearest'});return true;
+ }
+ const r=assessmentRun;if(!r||r.stage!=='question')return true;const q=r.entry.questions[r.answers.length];
+ if(action==='assessmentPick'&&q.type==='choice'){if(q.options[Number(id)]!==undefined)r.answer=q.options[Number(id)];render();document.querySelector('[data-action="assessmentPick"][data-id="'+Number(id)+'"]')?.focus();return true}
+ if(action==='assessmentSubmit'||action==='assessmentSkip'){
+  const answer=action==='assessmentSkip'?null:q.type==='number'?$('assessmentAnswer')?.value??'':r.answer;
+  if(action==='assessmentSubmit'&&AssessmentEngine.grade(q,answer)===null){msg('Bitte eine gültige Antwort eingeben oder die Aufgabe überspringen.');return true}
+  r.answers.push(answer);r.answer='';msg('');
+  if(r.answers.length===r.entry.questions.length){r.stage='done';state=AssessmentEngine.record(state,r.entry,r.answers);persist()}
+  render();return true;
+ }
+ return true;
+}
+
+(async()=>{try{const errors=[...E.validate(CAT,DATA),...AssessmentEngine.validate(NOVA_ASSESSMENTS,CAT)];if(errors.length)throw Error('Inhaltsprüfung: '+errors.slice(0,5).join('; '));let p=location.hash.slice(1);if(navs.some(n=>n[0]===p))page=p;readLocal();render();await openDB();render()}catch(err){console.error('NOVA startup',err);$('app').textContent='NOVA konnte nicht vollständig starten: '+err.message;}})();

@@ -16,3 +16,5 @@ Ten newly authored static educational diagrams linked to existing course nodes; 
 Full audit, build and browser CI required before merge.
 
 Integration update: PR #57 was merged concurrently; its RNA splicing diagram is retained rather than duplicated. This branch adds nine distinct diagrams on top of the existing 16. The combined count is 25. Previous isolated test suite passed; combined suite required before merge.
+
+Reconciled with e7d400b5078d304fabbf458e5bae0b959bdf1e46: preserved the new assessment system and all atlas content, merged the nine distinct diagrams and retained the full mobile diagram test. Prior combined diagram CI succeeded; new combined CI required.
