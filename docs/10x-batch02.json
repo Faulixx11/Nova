@@ -91,5 +91,6 @@
     "s203-10x02-authority",
     "s205-10x02-counterexample"
   ],
-  "status": "draft; flashcard interface and CI pending"
+  "status": "39 authored draft nodes and 78 reachable cards; automated checks pending; independent content review not performed",
+  "flashcardMemory": "FSRS-6 shared equations, separate self-assessment schedule, stored in the local profile; no mastery evidence"
 }

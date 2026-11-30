@@ -20,7 +20,8 @@
     "uniqueWords": 2549370,
     "studySections": 57330,
     "selfChecks": 14820,
-    "visualNodes": 400
+    "visualNodes": 400,
+    "flashcards": 42880
   },
   "measurement": "Fixed verified audit counts; tasks and main topics exclude exact normalized duplicates, words exclude identical teaching blocks. Existing 205 domains must all be expanded; domain count is not artificially multiplied. Unmeasured categories are deliberately not assigned fabricated counts.",
   "qualityAtBaseline": {
@@ -32,7 +33,7 @@
   },
   "additionalCategories": {
     "subtopics": null,
-    "flashcards": null,
+    "flashcards": 0,
     "practiceExamples": null,
     "explanations": null,
     "applicationTasks": null,
@@ -45,5 +46,9 @@
     "authoredDecisions": 20,
     "independentReview": false
   },
-  "status": "partial"
+  "status": "partial",
+  "zeroTargets": {
+    "flashcards": 42880
+  },
+  "zeroTargetRationale": "Dedicated flashcards did not exist in the fixed atlas baseline. Two distinct cards per target learning node is an explicit new production goal, not 10 times zero."
 }

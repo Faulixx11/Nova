@@ -14,3 +14,11 @@ The immutable baseline is commit `8af2caa0ad01c92746071344371228b0e88ea745`; see
 - Every existing domain: genuine expansion of breadth and depth, qualified source review, semantic deduplication, reference validation, all required additional learning formats and accessible flashcards.
 - Lazy content loading and virtualization at target scale; expanded adaptive feedback, additional adventures, optional milestones, mobile/browser and offline regression; verified deployment.
 - No complete 10× release until all numeric and qualitative requirements are fulfilled.
+
+## Batch 02 — 39 previously single-node subjects and dedicated flashcards
+- 39 individually written learning nodes / new main topics across all formerly one-node subjects, 156 exercises, 234 study sections, 39 self-checks, 78 authored flashcards. All added to existing courses and topic trees; the 222-domain catalog is retained.
+- Real flashcard frontend (home and review page), subject filter, session length, explicit reveal and self-assessment, persistent schedule based on the existing FSRS-6 equations, separate from automatically graded exercises and XP. Incorrect self-assessment becomes due in ten minutes. Existing profiles remain valid.
+- Dedicated flashcard baseline was zero, so a separate positive target of 42,880 (two cards per 21,440 target nodes) is explicitly adopted. Exact normalized question/answer pairs count once.
+- CI now runs the supplemental audit against the pinned historical commit and current tree, rather than redefining targets. Structural counts and draft content are not independent review.
+- Tests cover queue, scheduling, retention settings, backup validation, deduplication, desktop/mobile browser flow and persistence. Results must be verified before merge.
+- Outstanding: independently verify the new text and previous corpus; reach the 10X numerical goals and all formats; further scalability, broader content batches and pedagogical quality. No completion claimed.
