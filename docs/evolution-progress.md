@@ -110,3 +110,7 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ## Evolution-Batch 15
 22 Module in Politik, Verfassungs-, Verwaltungs-, Zivil- und Strafrecht sowie Menschenrechten. 66 Aufgaben und 22 Selbstchecks; amtliche Gesetzestexte als Primärquellen konsultiert. Redaktionelle Entwürfe, keine unabhängige fachliche Freigabe. Mit dem aktuellen Qualitätsdashboard integriert.
+
+
+### Rechtsvertiefung – Next Generation 06
+9 neue Knoten/Hauptthemen, 30 neue Aufgaben (27 in neuen Knoten und 3 in bestehenden Knoten) und 21 Selbstchecks. Drei fachliche Überschneidungen mit Evolution 15 wurden als Vertiefungen in bestehende Module integriert, nicht als neue Themen gezählt. Primärquellen sind dokumentiert, fachliche Freigabe steht aus.
