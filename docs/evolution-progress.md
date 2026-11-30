@@ -150,3 +150,7 @@ Das Paket wurde nach der parallelen NOVA-10X-Foundation-Änderung integriert; ak
 
 ## NOVA 10X – Tiefenausbau 07
 Zwölf eigenständige Lektionen in Trigonometrie, Differentialgleichungen, Messtechnik, Akustik, Optik, Thermodynamik, Strömungsmechanik, Elektrotechnik, Energietechnik, Verkehrswissenschaft, Operations Research und Finanzmathematik. 48 gespeicherte Aufgaben, 48 Lernabschnitte, 24 getrennte Selbstchecks; fachbezogene Voraussetzungen und Kursintegration. Entwürfe ohne unabhängige Quellenprüfung. 10X-Ziele unverändert; CI erforderlich.
+
+
+## NOVA 10X – Tiefenausbau 08
+27 eigenständige Lektionen in allen zuvor nur mit einer Lektion vertretenen Fächern des Standes 7c4b48c. 108 gespeicherte Aufgaben (darunter 27 Mehrfachauswahl-Aufgaben), 108 Lernabschnitte und 27 separate Selbstchecks. Fachbezogene Voraussetzungen und Kursintegration, jeweils mindestens 100 unterschiedliche Lehrwörter in den Abschnitten. Sechs thematisch passende Referenzlinks, die im Rahmen der Bearbeitung recherchiert wurden; keine unabhängige Fachprüfung. Entwürfe. Der parallel entwickelte Batch-Importer und die redaktionelle Warteschlange bleiben unverändert. CI erforderlich.
