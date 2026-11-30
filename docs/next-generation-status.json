@@ -58,7 +58,8 @@
     "tasks": 96,
     "selfChecks": 48,
     "studySections": 96,
-    "status": "pending_ci"
+    "status": "pending_ci",
+    "parallelMerge": "308537dfbfa91edb09b4dbe1cbd194250f90be61"
   },
   "goalRevision": {
     "date": "2026-11-30",
@@ -67,12 +68,12 @@
     "quality": "No duplicate or placeholder subjects, nodes, topics or tasks count as intentional expansion."
   },
   "previousBatch": {
-    "subjects": 39,
-    "nodes": 56,
-    "tasks": 168,
-    "selfChecks": 56,
-    "studySections": 224,
+    "subjects": 17,
+    "nodes": 55,
+    "tasks": 165,
+    "selfChecks": 55,
+    "studySections": 220,
     "status": "merged_after_ci",
-    "pullRequest": 28
+    "pullRequest": 29
   }
 }

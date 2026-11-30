@@ -136,5 +136,8 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 ## NOVA 2× – Katalogausbau 05 (integriert)
 56 eigenständige Lernmodule mit 168 Aufgaben, 56 Selbstchecks und 224 Lernabschnitten. 39 weitere Wissensgebiete, 17 bereits parallel aufgenommene Fächer erhalten eine zusätzliche Lektion. Elf inhaltliche Überschneidungen wurden durch fachlich neue Themen ersetzt; alle veröffentlichten IDs und Inhalte bleiben unverändert. Zielbestand: 205 Fächer mit tatsächlichen Lerninhalten. Keine vollständigen Fachcurricula behauptet. Redaktionelle Entwürfe; fachliche Quellenprüfung offen; CI erforderlich.
 
-## NOVA 2× – Tiefenausbau 06
-24 bereits vorhandene, relativ kurze Kurse (Fächer 101–124) erhalten je eine zusätzliche fachlich spezialisierte Lektion. 24 Lernknoten und Hauptthemen, 96 Aufgaben aus vier Aufgabenfamilien je Knoten, 48 separate Selbstchecks und 96 Lernabschnitte mit fachbezogenen Voraussetzungen. Keine neuen Fächer angelegt; Priorität liegt auf Tiefe. Redaktionelle Entwürfe; Einzelquellenprüfung offen.
+## NOVA 2X – Inhaltspaket 05 (integriert)
+17 weitere Wissensgebiete, 55 Lernknoten und Hauptthemen, 165 gespeicherte Aufgaben, 220 Lernabschnitte und 55 Selbstchecks. 17 Fächer mit parallel entwickelten Fächern zusammengeführt; 13 inhaltlich überschneidende Module nicht erneut angelegt. Alle 39 parallel veröffentlichten Fächer und ihre Inhalte bleiben erhalten. Kombinierter Katalog umfasst 222 belegte Wissensgebiete. Browser-Test für Fach 222 ergänzt. Umfangsziele sind keine fachliche Freigabe; neue Module bleiben Entwürfe. CI erforderlich.
+
+## NOVA 2× – Tiefenausbau 06 (integriert)
+24 bereits vorhandene kurze Kurse (Fächer 101–124) erhalten je eine zusätzliche fachlich spezialisierte Lektion. 24 Lernknoten und Hauptthemen, 96 Aufgaben aus vier Aufgabenfamilien je Knoten, 48 separate Selbstchecks und 96 Lernabschnitte mit fachbezogenen Voraussetzungen. Keine neuen Fächer angelegt; Priorität liegt auf Tiefe. Alle parallel veröffentlichten Daten unverändert erhalten. Redaktionelle Entwürfe; Einzelquellenprüfung offen.
