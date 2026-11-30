@@ -89,3 +89,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 13
 25 Module in Wirtschafts-, Gesundheits-, Musik-, Medien- und weiteren angewandten Wissensgebieten; 75 Aufgaben, 25 Selbstchecks, fachbezogene Voraussetzungen. Redaktionelle Entwürfe. CI offen.
+
+## Evolution-Batch 14
+24 zusätzliche Französisch- und Englischmodule mit Grammatik, Satzbildung, Vergleich, Register und Kontext; 72 Aufgaben, 24 Selbstchecks, fachbezogene Voraussetzungen und explizite Antwortalternativen. Redaktionelle Entwürfe. CI offen.
