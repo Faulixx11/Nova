@@ -2,10 +2,10 @@
 const assert=require('node:assert/strict'),A=require('../app/assessments.js'),entries=require('../app/assessment-data.js'),E=require('../engine/core.js'),{readAtlas}=require('./import-batch.cjs');
 const {catalog}=readAtlas();
 const errors=A.validate(entries,catalog);assert.deepEqual(errors,[]);
-const counts=A.counts(entries,catalog);assert.ok(counts.caseStudies>=38);assert.ok(counts.standaloneKnowledgeTests>=38);
-assert.equal(new Set(entries.map(a=>a.subject)).size,58);
-assert.equal(counts.assessmentQuestions,290);
-assert.equal(counts.caseStudies,58);assert.equal(counts.standaloneKnowledgeTests,58);
+const counts=A.counts(entries,catalog);
+assert.equal(new Set(entries.map(a=>a.subject)).size,67);
+assert.equal(counts.assessmentQuestions,370);
+assert.equal(counts.caseStudies,74);assert.equal(counts.standaloneKnowledgeTests,74);
 for(const a of entries){
  const all=a.questions.map(q=>q.answers[0]),r=A.result(a,all);
  assert.equal(r.score,a.questions.length);assert.equal(r.skipped,0);
