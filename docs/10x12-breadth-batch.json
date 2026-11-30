@@ -1,0 +1,1119 @@
+{
+  "schemaVersion": 1,
+  "id": "10x12-breadth",
+  "nodes": [
+    {
+      "id": "s164-10x12-breadth-stage-blocking",
+      "subject": 164,
+      "topic": "s164-10x12-breadth-stage-blocking-t",
+      "title": "Bühnenraum und Blocking",
+      "goal": "Inszenierte Bewegungen als Teil einer Aufführungsanalyse beschreiben.",
+      "explanation": "Die Positionen und Bewegungen der Darstellenden gehören zur sichtbaren Gestaltung einer Szene. Blocking bezeichnet die geplante räumliche Anordnung und die Bewegungswege. Dieselbe Textpassage kann durch verschiedene Abstände und Blickrichtungen eine andere Wirkung entfalten.",
+      "example": "Zwei Figuren besprechen eine Entscheidung. In einer Inszenierung stehen beide nebeneinander und blicken nach vorne, in einer zweiten wenden sie sich voneinander ab. Der Wortlaut bleibt gleich. Die räumliche Anordnung kann Nähe oder Distanz nahelegen, beweist aber keine eindeutige Gefühlslage.",
+      "trap": "Skizziere einen Bühnenplan und markiere Anfangspositionen, Bewegungswege und Endpositionen. Notiere, bei welchen Worten sich die Anordnung verändert. Trenne die beobachtbare Bewegung von deiner Interpretation. Vergleiche anschließend, wie die Positionen von einem anderen Zuschauerplatz wirken könnten.",
+      "method": "Skizziere einen Bühnenplan und markiere Anfangspositionen, Bewegungswege und Endpositionen. Notiere, bei welchen Worten sich die Anordnung verändert. Trenne die beobachtbare Bewegung von deiner Interpretation. Vergleiche anschließend, wie die Positionen von einem anderen Zuschauerplatz wirken könnten.",
+      "deepening": "Bei einer traditionellen Guckkastenbühne bezeichnet stage left die linke Seite aus Sicht einer dem Publikum zugewandten spielenden Person. Aus der Zuschauerperspektive liegt diese Seite rechts. Bei anderen Bühnenformen müssen die Bezugspunkte ausdrücklich vereinbart werden.",
+      "studySections": [
+        {
+          "title": "Raum als Ausdrucksmittel",
+          "kind": "understand",
+          "text": "Die Positionen und Bewegungen der Darstellenden gehören zur sichtbaren Gestaltung einer Szene. Blocking bezeichnet die geplante räumliche Anordnung und die Bewegungswege. Dieselbe Textpassage kann durch verschiedene Abstände und Blickrichtungen eine andere Wirkung entfalten."
+        },
+        {
+          "title": "Perspektive",
+          "kind": "understand",
+          "text": "Bei einer traditionellen Guckkastenbühne bezeichnet stage left die linke Seite aus Sicht einer dem Publikum zugewandten spielenden Person. Aus der Zuschauerperspektive liegt diese Seite rechts. Bei anderen Bühnenformen müssen die Bezugspunkte ausdrücklich vereinbart werden."
+        },
+        {
+          "title": "Szenenvergleich",
+          "kind": "example",
+          "text": "Zwei Figuren besprechen eine Entscheidung. In einer Inszenierung stehen beide nebeneinander und blicken nach vorne, in einer zweiten wenden sie sich voneinander ab. Der Wortlaut bleibt gleich. Die räumliche Anordnung kann Nähe oder Distanz nahelegen, beweist aber keine eindeutige Gefühlslage."
+        },
+        {
+          "title": "Analyse",
+          "kind": "method",
+          "text": "Skizziere einen Bühnenplan und markiere Anfangspositionen, Bewegungswege und Endpositionen. Notiere, bei welchen Worten sich die Anordnung verändert. Trenne die beobachtbare Bewegung von deiner Interpretation. Vergleiche anschließend, wie die Positionen von einem anderen Zuschauerplatz wirken könnten.",
+          "check": [
+            "Aus wessen Perspektive wird stage left üblicherweise bestimmt?",
+            "Aus Sicht einer dem Publikum zugewandten spielenden Person."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s164-10x12-breadth-stage-blocking-card1",
+          "front": "Was wird in einem Blocking-Plan festgehalten?",
+          "back": "Positionen und Bewegungswege auf der Bühne."
+        },
+        {
+          "id": "s164-10x12-breadth-stage-blocking-card2",
+          "front": "Warum sind Beobachtung und Deutung zu trennen?",
+          "back": "Dieselbe Bewegung kann mehrere begründbare Bedeutungen besitzen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://tedb-old.byu.edu/?page_id=5148",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s164-2x04-text-performance"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s164-10x12-breadth-stage-blocking-q1",
+          "family": "s164-10x12-breadth-stage-blocking-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die geplante Anordnung der Bewegungen von Darstellenden auf der Bühne?",
+          "answers": [
+            "Blocking"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: Blocking",
+          "points": 1
+        },
+        {
+          "id": "s164-10x12-breadth-stage-blocking-q2",
+          "family": "s164-10x12-breadth-stage-blocking-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welche Seite sieht das Publikum bei stage left auf einer Guckkastenbühne?",
+          "answers": [
+            "rechts"
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: rechts",
+          "points": 1,
+          "options": [
+            "rechts",
+            "links",
+            "immer mittig"
+          ]
+        },
+        {
+          "id": "s164-10x12-breadth-stage-blocking-q3",
+          "family": "s164-10x12-breadth-stage-blocking-f3",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Eine Figur tritt bei einer Schlüsselaussage näher an eine zweite heran. Was notierst du zunächst?",
+          "answers": [
+            "Die beobachtbare Veränderung der Distanz."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Die beobachtbare Veränderung der Distanz.",
+          "points": 1,
+          "options": [
+            "Eine sichere Aussage über ihre Gefühle.",
+            "Die vermutete Absicht der Autorin.",
+            "Die beobachtbare Veränderung der Distanz."
+          ]
+        },
+        {
+          "id": "s164-10x12-breadth-stage-blocking-q4",
+          "family": "s164-10x12-breadth-stage-blocking-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Weshalb kann identischer Bühnentext durch unterschiedliche Bewegungswege anders wirken?",
+          "answers": [
+            "Die räumliche Gestaltung verändert wahrnehmbare Beziehungen und Aufmerksamkeit, ohne den Wortlaut zu ändern."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Die räumliche Gestaltung verändert wahrnehmbare Beziehungen und Aufmerksamkeit, ohne den Wortlaut zu ändern.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s191-10x12-breadth-ner-evaluation",
+      "subject": 191,
+      "topic": "s191-10x12-breadth-ner-evaluation-t",
+      "title": "Eigennamenerkennung und F1-Bewertung",
+      "goal": "Benannte Entitäten markieren und die Güte der Erkennung berechnen.",
+      "explanation": "Named Entity Recognition, kurz NER, identifiziert Textbereiche und ordnet sie vorgegebenen Kategorien zu. In einem fiktiven Nachrichtensatz können Berlin als Ort und Lea Weber als Person markiert werden. Welche Kategorien vorgesehen sind, hängt von den Annotationsrichtlinien ab.",
+      "example": "Ein Modell meldet acht Entitäten, von denen sechs exakt korrekt sind. Die Referenz enthält zehn Entitäten. Die Precision ist sechs geteilt durch acht, also 75 Prozent. Der Recall beträgt sechs geteilt durch zehn, also 60 Prozent.",
+      "trap": "F1 kombiniert Precision und Recall als harmonisches Mittel: zweimal das Produkt beider Werte geteilt durch ihre Summe. Im Beispiel ergibt sich ungefähr 0,667. Vergleiche Modelle nur auf denselben Referenztexten mit denselben Regeln; sonst können Unterschiede im Bewertungsverfahren die Ergebnisse verzerren.",
+      "method": "F1 kombiniert Precision und Recall als harmonisches Mittel: zweimal das Produkt beider Werte geteilt durch ihre Summe. Im Beispiel ergibt sich ungefähr 0,667. Vergleiche Modelle nur auf denselben Referenztexten mit denselben Regeln; sonst können Unterschiede im Bewertungsverfahren die Ergebnisse verzerren.",
+      "deepening": "Eine Entität kann mehrere Wörter umfassen. Wer nur Weber markiert, obwohl Lea Weber als vollständiger Name in der Referenz steht, hat bei strikter Bewertung einen Grenzfehler gemacht. Eine korrekte Textgrenze mit falscher Kategorie zählt ebenfalls nicht als vollständiger Treffer.",
+      "studySections": [
+        {
+          "title": "Aufgabe",
+          "kind": "understand",
+          "text": "Named Entity Recognition, kurz NER, identifiziert Textbereiche und ordnet sie vorgegebenen Kategorien zu. In einem fiktiven Nachrichtensatz können Berlin als Ort und Lea Weber als Person markiert werden. Welche Kategorien vorgesehen sind, hängt von den Annotationsrichtlinien ab."
+        },
+        {
+          "title": "Grenzen",
+          "kind": "understand",
+          "text": "Eine Entität kann mehrere Wörter umfassen. Wer nur Weber markiert, obwohl Lea Weber als vollständiger Name in der Referenz steht, hat bei strikter Bewertung einen Grenzfehler gemacht. Eine korrekte Textgrenze mit falscher Kategorie zählt ebenfalls nicht als vollständiger Treffer."
+        },
+        {
+          "title": "Rechenbeispiel",
+          "kind": "example",
+          "text": "Ein Modell meldet acht Entitäten, von denen sechs exakt korrekt sind. Die Referenz enthält zehn Entitäten. Die Precision ist sechs geteilt durch acht, also 75 Prozent. Der Recall beträgt sechs geteilt durch zehn, also 60 Prozent."
+        },
+        {
+          "title": "Bewertung",
+          "kind": "method",
+          "text": "F1 kombiniert Precision und Recall als harmonisches Mittel: zweimal das Produkt beider Werte geteilt durch ihre Summe. Im Beispiel ergibt sich ungefähr 0,667. Vergleiche Modelle nur auf denselben Referenztexten mit denselben Regeln; sonst können Unterschiede im Bewertungsverfahren die Ergebnisse verzerren.",
+          "check": [
+            "Was misst Recall bei einer Entitätenerkennung?",
+            "Den Anteil der Referenzentitäten, die korrekt erkannt wurden."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s191-10x12-breadth-ner-evaluation-card1",
+          "front": "Wie berechnet sich Precision bei NER?",
+          "back": "Korrekte Vorhersagen geteilt durch alle vorhergesagten Entitäten."
+        },
+        {
+          "id": "s191-10x12-breadth-ner-evaluation-card2",
+          "front": "Welche Fehler erkennt eine strikte Span-Bewertung?",
+          "back": "Falsche Textgrenzen und falsche Entitätskategorien."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://huggingface.co/docs/transformers/tasks/token_classification",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s191-10x02-tokenization"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s191-10x12-breadth-ner-evaluation-q1",
+          "family": "s191-10x12-breadth-ner-evaluation-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie lautet die Abkürzung für automatische Eigennamenerkennung?",
+          "answers": [
+            "NER"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: NER",
+          "points": 1
+        },
+        {
+          "id": "s191-10x12-breadth-ner-evaluation-q2",
+          "family": "s191-10x12-breadth-ner-evaluation-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Ein Modell meldet einen korrekten Namen, aber mit falscher Entitätsklasse. Wie gilt dies unter exakter Bewertung?",
+          "answers": [
+            "Nicht als vollständiger Treffer."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Nicht als vollständiger Treffer.",
+          "points": 1,
+          "options": [
+            "Nicht als vollständiger Treffer.",
+            "Immer als vollständiger Treffer.",
+            "Nur als korrekter Recall-Treffer."
+          ]
+        },
+        {
+          "id": "s191-10x12-breadth-ner-evaluation-q3",
+          "family": "s191-10x12-breadth-ner-evaluation-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Ein NER-System meldet 20 Entitäten, davon 15 korrekt. Wie hoch ist seine Precision in Prozent?",
+          "answers": [
+            "75"
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: 75",
+          "points": 1
+        },
+        {
+          "id": "s191-10x12-breadth-ner-evaluation-q4",
+          "family": "s191-10x12-breadth-ner-evaluation-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann ein sehr zurückhaltendes NER-System hohe Precision und niedrigen Recall erreichen?",
+          "answers": [
+            "Es meldet nur sichere Treffer, übersieht dabei aber viele Referenzentitäten."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Es meldet nur sichere Treffer, übersieht dabei aber viele Referenzentitäten.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s196-10x12-breadth-law-in-practice",
+      "subject": 196,
+      "topic": "s196-10x12-breadth-law-in-practice-t",
+      "title": "Normtext und historische Rechtspraxis",
+      "goal": "Zwischen schriftlicher Rechtsnorm und nachweisbarer Anwendung unterscheiden.",
+      "explanation": "Ein historischer Normtext informiert darüber, was eine zuständige Institution festlegte oder festlegen wollte. Er belegt nicht automatisch, dass Menschen die Regeln durchgehend einhielten. Gerichtsakten, Verwaltungsberichte und Beschwerden können Hinweise auf die praktische Anwendung liefern.",
+      "example": "Suche für eine bestimmte Vorschrift zeitlich und räumlich passende Belege. Ermittele, wer sie angefertigt hat, an wen sie gerichtet waren und aus welchem Anlass sie entstanden. Ein Strafregister erfasst beispielsweise vor allem registrierte Verstöße, nicht alle tatsächlich begangenen.",
+      "trap": "Fehlende Gerichtsakten beweisen weder die allgemeine Einhaltung noch die allgemeine Missachtung einer Norm. Überlieferungsverluste, informelle Konfliktlösungen und institutionelle Auswahl können die Quellenlage beeinflussen. Formuliere deshalb ausdrücklich, was die Dokumente belegen und was nur eine mögliche Erklärung ist.",
+      "method": "Fehlende Gerichtsakten beweisen weder die allgemeine Einhaltung noch die allgemeine Missachtung einer Norm. Überlieferungsverluste, informelle Konfliktlösungen und institutionelle Auswahl können die Quellenlage beeinflussen. Formuliere deshalb ausdrücklich, was die Dokumente belegen und was nur eine mögliche Erklärung ist.",
+      "deepening": "Eine Stadtordnung aus dem Jahr 1750 verlangt, dass Marktstände nach Sonnenuntergang geschlossen werden. Ein späterer Bericht erwähnt mehrfach geöffnete Stände. Daraus folgt zunächst ein Unterschied zwischen Vorgabe und beobachteter Praxis. Es bleibt offen, wie repräsentativ der Bericht ist.",
+      "studySections": [
+        {
+          "title": "Quellengattungen",
+          "kind": "understand",
+          "text": "Ein historischer Normtext informiert darüber, was eine zuständige Institution festlegte oder festlegen wollte. Er belegt nicht automatisch, dass Menschen die Regeln durchgehend einhielten. Gerichtsakten, Verwaltungsberichte und Beschwerden können Hinweise auf die praktische Anwendung liefern."
+        },
+        {
+          "title": "Fiktiver Fall",
+          "kind": "understand",
+          "text": "Eine Stadtordnung aus dem Jahr 1750 verlangt, dass Marktstände nach Sonnenuntergang geschlossen werden. Ein späterer Bericht erwähnt mehrfach geöffnete Stände. Daraus folgt zunächst ein Unterschied zwischen Vorgabe und beobachteter Praxis. Es bleibt offen, wie repräsentativ der Bericht ist."
+        },
+        {
+          "title": "Quellenvergleich",
+          "kind": "example",
+          "text": "Suche für eine bestimmte Vorschrift zeitlich und räumlich passende Belege. Ermittele, wer sie angefertigt hat, an wen sie gerichtet waren und aus welchem Anlass sie entstanden. Ein Strafregister erfasst beispielsweise vor allem registrierte Verstöße, nicht alle tatsächlich begangenen."
+        },
+        {
+          "title": "Grenzen",
+          "kind": "method",
+          "text": "Fehlende Gerichtsakten beweisen weder die allgemeine Einhaltung noch die allgemeine Missachtung einer Norm. Überlieferungsverluste, informelle Konfliktlösungen und institutionelle Auswahl können die Quellenlage beeinflussen. Formuliere deshalb ausdrücklich, was die Dokumente belegen und was nur eine mögliche Erklärung ist.",
+          "check": [
+            "Warum ist ein historisches Gesetz allein kein Beweis für tatsächliche Befolgung?",
+            "Es dokumentiert die Norm, nicht alle konkreten Handlungen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s196-10x12-breadth-law-in-practice-card1",
+          "front": "Was belegt ein Normtext zunächst?",
+          "back": "Eine formulierte rechtliche Vorgabe im jeweiligen Entstehungskontext."
+        },
+        {
+          "id": "s196-10x12-breadth-law-in-practice-card2",
+          "front": "Warum ist ein Strafregister keine vollständige Verhaltensstatistik?",
+          "back": "Es enthält nur erfasste und überlieferte Fälle."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.archives.gov/education/lessons/worksheets/analyze-a-written-document-novice",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s196-2x05-historical-context"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s196-10x12-breadth-law-in-practice-q1",
+          "family": "s196-10x12-breadth-law-in-practice-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie nennt man die tatsächlich beobachtbare Anwendung rechtlicher Regeln im historischen Alltag?",
+          "answers": [
+            "Rechtspraxis"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: Rechtspraxis",
+          "points": 1
+        },
+        {
+          "id": "s196-10x12-breadth-law-in-practice-q2",
+          "family": "s196-10x12-breadth-law-in-practice-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welches Dokument könnte konkrete Abweichungen von einer Marktordnung belegen?",
+          "answers": [
+            "Zeitgenössisches Protokoll eines dokumentierten Verstoßes."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Zeitgenössisches Protokoll eines dokumentierten Verstoßes.",
+          "points": 1,
+          "options": [
+            "Ein modernes Wörterbuch ohne historischen Bezug.",
+            "Zeitgenössisches Protokoll eines dokumentierten Verstoßes.",
+            "Ausschließlich die Überschrift der Ordnung."
+          ]
+        },
+        {
+          "id": "s196-10x12-breadth-law-in-practice-q3",
+          "family": "s196-10x12-breadth-law-in-practice-f3",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Ein Register enthält drei Verstöße. Welche Folgerung ist unmittelbar gestützt?",
+          "answers": [
+            "Mindestens drei Verstöße wurden im Register festgehalten."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Mindestens drei Verstöße wurden im Register festgehalten.",
+          "points": 1,
+          "options": [
+            "Mindestens drei Verstöße wurden im Register festgehalten.",
+            "Es gab exakt drei tatsächliche Verstöße.",
+            "Alle übrigen Bürger befolgten die Ordnung."
+          ]
+        },
+        {
+          "id": "s196-10x12-breadth-law-in-practice-q4",
+          "family": "s196-10x12-breadth-law-in-practice-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Wie würdest du prüfen, ob eine Vorschrift in verschiedenen Stadtvierteln unterschiedlich angewandt wurde?",
+          "answers": [
+            "Zeitlich vergleichbare Akten mehrerer Viertel nach Anwendung, Auswahl und Überlieferung untersuchen."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Zeitlich vergleichbare Akten mehrerer Viertel nach Anwendung, Auswahl und Überlieferung untersuchen.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s199-10x12-breadth-cultural-lenses",
+      "subject": 199,
+      "topic": "s199-10x12-breadth-cultural-lenses-t",
+      "title": "Ethnozentrismus und kulturrelativistische Analyse",
+      "goal": "Eigene Bewertungsmaßstäbe erkennen und kulturelle Praktiken kontextbezogen untersuchen.",
+      "explanation": "Menschen interpretieren Verhaltensweisen häufig anhand vertrauter Regeln und Erwartungen. Ethnozentrismus liegt vor, wenn die eigenen kulturellen Maßstäbe zum selbstverständlichen Maß aller anderen werden. Dies kann Unterschiede vorschnell als Defizite erscheinen lassen.",
+      "example": "Eine Besucherin empfindet Schweigen am Esstisch als unangenehm. Andere Beteiligte beschreiben es als Ausdruck von Ruhe und Aufmerksamkeit. Die beiden Beschreibungen zeigen, dass dieselbe beobachtbare Handlung unterschiedliche Deutungen erhalten kann. Keine einzelne Person steht dabei für eine gesamte Kultur.",
+      "trap": "Kontextbezogenes Verstehen verlangt keine moralische Zustimmung zu jeder Handlung. Eine wissenschaftliche Analyse kann Bedeutungen erklären und zugleich Auswirkungen auf Betroffene, Machtverhältnisse und Rechte kritisch prüfen. Die Ebenen Beschreibung, Erklärung und Bewertung sollten dabei erkennbar auseinandergehalten werden.",
+      "method": "Kontextbezogenes Verstehen verlangt keine moralische Zustimmung zu jeder Handlung. Eine wissenschaftliche Analyse kann Bedeutungen erklären und zugleich Auswirkungen auf Betroffene, Machtverhältnisse und Rechte kritisch prüfen. Die Ebenen Beschreibung, Erklärung und Bewertung sollten dabei erkennbar auseinandergehalten werden.",
+      "deepening": "Kulturrelativistische Analyse versucht zunächst zu verstehen, welche Bedeutungen und Funktionen eine Praxis in ihrem konkreten sozialen Zusammenhang besitzt. Sie erfordert Aufmerksamkeit für interne Unterschiede, historische Veränderungen und die Perspektiven der Beteiligten.",
+      "studySections": [
+        {
+          "title": "Bezugssysteme",
+          "kind": "understand",
+          "text": "Menschen interpretieren Verhaltensweisen häufig anhand vertrauter Regeln und Erwartungen. Ethnozentrismus liegt vor, wenn die eigenen kulturellen Maßstäbe zum selbstverständlichen Maß aller anderen werden. Dies kann Unterschiede vorschnell als Defizite erscheinen lassen."
+        },
+        {
+          "title": "Kontext",
+          "kind": "understand",
+          "text": "Kulturrelativistische Analyse versucht zunächst zu verstehen, welche Bedeutungen und Funktionen eine Praxis in ihrem konkreten sozialen Zusammenhang besitzt. Sie erfordert Aufmerksamkeit für interne Unterschiede, historische Veränderungen und die Perspektiven der Beteiligten."
+        },
+        {
+          "title": "Alltagsbeispiel",
+          "kind": "example",
+          "text": "Eine Besucherin empfindet Schweigen am Esstisch als unangenehm. Andere Beteiligte beschreiben es als Ausdruck von Ruhe und Aufmerksamkeit. Die beiden Beschreibungen zeigen, dass dieselbe beobachtbare Handlung unterschiedliche Deutungen erhalten kann. Keine einzelne Person steht dabei für eine gesamte Kultur."
+        },
+        {
+          "title": "Kritische Grenze",
+          "kind": "method",
+          "text": "Kontextbezogenes Verstehen verlangt keine moralische Zustimmung zu jeder Handlung. Eine wissenschaftliche Analyse kann Bedeutungen erklären und zugleich Auswirkungen auf Betroffene, Machtverhältnisse und Rechte kritisch prüfen. Die Ebenen Beschreibung, Erklärung und Bewertung sollten dabei erkennbar auseinandergehalten werden.",
+          "check": [
+            "Muss eine kulturrelativistische Analyse jede Handlung moralisch gutheißen?",
+            "Nein, Verstehen und moralische Bewertung sind verschiedene Ebenen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s199-10x12-breadth-cultural-lenses-card1",
+          "front": "Was bedeutet kulturrelativistische Analyse?",
+          "back": "Eine Praxis anhand ihres sozialen und kulturellen Zusammenhangs verstehen."
+        },
+        {
+          "id": "s199-10x12-breadth-cultural-lenses-card2",
+          "front": "Was ist an pauschalen Kulturzuschreibungen problematisch?",
+          "back": "Sie verdecken Unterschiede, Wandel und individuelle Perspektiven."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/introduction-sociology-3e/pages/3-1-what-is-culture",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s199-2x05-cultural-meaning"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s199-10x12-breadth-cultural-lenses-q1",
+          "family": "s199-10x12-breadth-cultural-lenses-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welcher Begriff bezeichnet die Beurteilung anderer Kulturen allein aus eigenen kulturellen Maßstäben?",
+          "answers": [
+            "Ethnozentrismus"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: Ethnozentrismus",
+          "points": 1
+        },
+        {
+          "id": "s199-10x12-breadth-cultural-lenses-q2",
+          "family": "s199-10x12-breadth-cultural-lenses-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Was ist ein erster Schritt einer kontextbezogenen Untersuchung?",
+          "answers": [
+            "Beteiligte nach unterschiedlichen Bedeutungen fragen."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Beteiligte nach unterschiedlichen Bedeutungen fragen.",
+          "points": 1,
+          "options": [
+            "Eine ganze Gruppe aufgrund einer Beobachtung beschreiben.",
+            "Beteiligte nach unterschiedlichen Bedeutungen fragen.",
+            "Die eigene Gewohnheit zur universellen Regel erklären."
+          ]
+        },
+        {
+          "id": "s199-10x12-breadth-cultural-lenses-q3",
+          "family": "s199-10x12-breadth-cultural-lenses-f3",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Zwei Menschen interpretieren dieselbe Begrüßung unterschiedlich. Was ist fachlich sinnvoll?",
+          "answers": [
+            "Ihre jeweiligen Bezugssysteme und Situationen untersuchen."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Ihre jeweiligen Bezugssysteme und Situationen untersuchen.",
+          "points": 1,
+          "options": [
+            "Ihre jeweiligen Bezugssysteme und Situationen untersuchen.",
+            "Sofort eine der Kulturen als minderwertig bewerten.",
+            "Unterstellen, alle Mitglieder ihrer Gruppen denken identisch."
+          ]
+        },
+        {
+          "id": "s199-10x12-breadth-cultural-lenses-q4",
+          "family": "s199-10x12-breadth-cultural-lenses-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum darf das Erklären einer kulturellen Praxis nicht mit ihrer Rechtfertigung verwechselt werden?",
+          "answers": [
+            "Eine Erklärung beschreibt Entstehung und Bedeutung; eine Rechtfertigung bewertet ihre Legitimität."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Eine Erklärung beschreibt Entstehung und Bedeutung; eine Rechtfertigung bewertet ihre Legitimität.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s204-10x12-breadth-loan-condition",
+      "subject": 204,
+      "topic": "s204-10x12-breadth-loan-condition-t",
+      "title": "Leihverkehr und Zustandsübergabe im Museum",
+      "goal": "Den Unterschied zwischen einer temporären Leihgabe und einer dauerhaften Aufnahme erklären und Übergaben nachvollziehbar dokumentieren.",
+      "explanation": "Bei einer Leihgabe übernimmt ein Museum für einen vereinbarten Zeitraum Verantwortung für ein Objekt, ohne es allein dadurch in sein Eigentum oder seine Dauersammlung zu übernehmen. Leihgeber und entleihende Institution müssen Umfang und Bedingungen ihrer jeweiligen Verantwortung nachvollziehbar festhalten.",
+      "example": "Ein Stadtmuseum erhält eine Keramikschale für eine dreimonatige Ausstellung. Der Leihvertrag beschreibt Zeitraum, Ausstellungskontext und Rückgabe. Bei Ankunft hält ein Zustandsbericht bereits vorhandene Absplitterungen fest. Dieser Bericht schafft eine Vergleichsgrundlage für die spätere Rückgabe.",
+      "trap": "Ein dokumentierter Schaden zum Zeitpunkt der Rückgabe belegt nicht automatisch, wann er entstanden ist. Ohne Ausgangsbefund kann eine zeitliche Zuordnung schwierig sein. Leihbedingungen können Anforderungen an Aufbewahrung, Präsentation, Transport und Versicherung festlegen. Verfahren hängen von Objektart und Institution ab.",
+      "method": "Beim vereinbarten Übergabezeitpunkt wird die Identität des Gegenstandes anhand der Unterlagen abgeglichen. Der Zustand wird mit geeigneten Beschreibungen und gegebenenfalls Fotografien dokumentiert. Bei der Rückgabe wird der aktuelle Befund mit dem Ausgangszustand verglichen.",
+      "deepening": "Ein dokumentierter Schaden zum Zeitpunkt der Rückgabe belegt nicht automatisch, wann er entstanden ist. Ohne Ausgangsbefund kann eine zeitliche Zuordnung schwierig sein. Leihbedingungen können Anforderungen an Aufbewahrung, Präsentation, Transport und Versicherung festlegen. Verfahren hängen von Objektart und Institution ab.",
+      "studySections": [
+        {
+          "title": "Leihgabe als befristete Verantwortung",
+          "kind": "understand",
+          "text": "Bei einer Leihgabe übernimmt ein Museum für einen vereinbarten Zeitraum Verantwortung für ein Objekt, ohne es allein dadurch in sein Eigentum oder seine Dauersammlung zu übernehmen. Leihgeber und entleihende Institution müssen Umfang und Bedingungen ihrer jeweiligen Verantwortung nachvollziehbar festhalten."
+        },
+        {
+          "title": "Fiktive Ausstellung",
+          "kind": "example",
+          "text": "Ein Stadtmuseum erhält eine Keramikschale für eine dreimonatige Ausstellung. Der Leihvertrag beschreibt Zeitraum, Ausstellungskontext und Rückgabe. Bei Ankunft hält ein Zustandsbericht bereits vorhandene Absplitterungen fest. Dieser Bericht schafft eine Vergleichsgrundlage für die spätere Rückgabe."
+        },
+        {
+          "title": "Dokumentation der Übergabe",
+          "kind": "method",
+          "text": "Beim vereinbarten Übergabezeitpunkt wird die Identität des Gegenstandes anhand der Unterlagen abgeglichen. Der Zustand wird mit geeigneten Beschreibungen und gegebenenfalls Fotografien dokumentiert. Bei der Rückgabe wird der aktuelle Befund mit dem Ausgangszustand verglichen."
+        },
+        {
+          "title": "Grenzen und Verantwortung",
+          "kind": "understand",
+          "text": "Ein dokumentierter Schaden zum Zeitpunkt der Rückgabe belegt nicht automatisch, wann er entstanden ist. Ohne Ausgangsbefund kann eine zeitliche Zuordnung schwierig sein. Leihbedingungen können Anforderungen an Aufbewahrung, Präsentation, Transport und Versicherung festlegen. Verfahren hängen von Objektart und Institution ab.",
+          "check": [
+            "Wozu dient der Vergleich eines Zustandsberichts bei Ankunft mit dem Bericht bei Rückgabe?",
+            "Er hilft, dokumentierte Zustandsänderungen während des Leihzeitraums zu erkennen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s204-10x12-breadth-loan-condition-card1",
+          "front": "Warum ist eine Leihgabe nicht automatisch Teil der Dauersammlung?",
+          "back": "Die befristete Überlassung begründet für sich keine dauerhafte Aufnahme oder Eigentumsübertragung."
+        },
+        {
+          "id": "s204-10x12-breadth-loan-condition-card2",
+          "front": "Warum werden Zustandsberichte zu unterschiedlichen Übergabezeitpunkten erstellt?",
+          "back": "Damit dokumentierte Veränderungen anhand vergleichbarer Befunde nachvollzogen werden können."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://collectionstrust.org.uk/spectrum/",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s204-2x05-provenance"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s204-10x12-breadth-loan-condition-q1",
+          "family": "s204-10x12-breadth-loan-condition-f1",
+          "points": 1,
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welches Dokument beschreibt den beobachteten physischen Zustand einer Leihgabe zum Übergabezeitpunkt?",
+          "answers": [
+            "Zustandsbericht"
+          ],
+          "hint": "Gesucht ist eine objektbezogene Bestandsaufnahme.",
+          "feedback": "Ein Zustandsbericht hält den beobachteten Erhaltungszustand fest."
+        },
+        {
+          "id": "s204-10x12-breadth-loan-condition-q2",
+          "family": "s204-10x12-breadth-loan-condition-f2",
+          "points": 1,
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Eine Schale bleibt Eigentum der verleihenden Sammlung und soll nach drei Monaten zurückgegeben werden. Wie wird die zeitweilige Bereitstellung bezeichnet?",
+          "answers": [
+            "Leihgabe"
+          ],
+          "options": [
+            "Dauerhafte Aufnahme",
+            "Leihgabe",
+            "Eigentumsübertragung"
+          ],
+          "hint": "Es liegt keine dauerhafte Aufnahme vor.",
+          "feedback": "Eine Leihgabe ist eine zeitlich befristete Überlassung."
+        },
+        {
+          "id": "s204-10x12-breadth-loan-condition-q3",
+          "family": "s204-10x12-breadth-loan-condition-f3",
+          "points": 1,
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne drei Schritte der dokumentierten Objektübergabe bei einer Museumsleihgabe.",
+          "options": [
+            "Rückgabezustand mit dem Ausgangsbefund vergleichen",
+            "Leihzeitraum und Bedingungen vereinbaren",
+            "Übernahmezustand festhalten"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "answers": [
+            "Leihzeitraum und Bedingungen vereinbaren",
+            "Übernahmezustand festhalten",
+            "Rückgabezustand mit dem Ausgangsbefund vergleichen"
+          ],
+          "hint": "Beginne mit der Vereinbarung vor der Übernahme.",
+          "feedback": "Vereinbarung, Ausgangsdokumentation und Rückgabevergleich bilden die logische Reihenfolge."
+        },
+        {
+          "id": "s204-10x12-breadth-loan-condition-q4",
+          "family": "s204-10x12-breadth-loan-condition-f4",
+          "points": 1,
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Bei Rückgabe eines Leihobjekts fällt eine Kerbe auf, für die kein Ankunftsbericht existiert. Warum ist eine sichere zeitliche Zuordnung schwierig?",
+          "answers": [
+            "Ohne dokumentierten Ausgangszustand lässt sich nicht zuverlässig feststellen, ob die Kerbe schon bei Übernahme vorhanden war."
+          ],
+          "hint": "Überlege, welche Vergleichsinformation fehlt.",
+          "feedback": "Ein fehlender Ausgangsbefund verhindert einen verlässlichen Vorher-Nachher-Vergleich."
+        }
+      ]
+    },
+    {
+      "id": "s210-10x12-breadth-secondary-aerosols",
+      "subject": 210,
+      "topic": "s210-10x12-breadth-secondary-aerosols-t",
+      "title": "Primäre und sekundäre atmosphärische Aerosole",
+      "goal": "Direkte Partikelemissionen von Partikelbildung in der Atmosphäre unterscheiden.",
+      "explanation": "Atmosphärische Aerosole enthalten kleine feste oder flüssige Teilchen, die in Luft verteilt sind. Primäre Partikel werden bereits als Teilchen in die Atmosphäre abgegeben. Sekundäre Partikel entstehen dagegen erst durch physikalische und chemische Prozesse in der Luft.",
+      "example": "An einer Messstation wird an einem Tag wenig direkt emittierter Staub beobachtet, dennoch steigt die Feinstaubkonzentration. Eine mögliche Erklärung ist sekundäre Partikelbildung oder der Transport von Partikeln aus einer anderen Region. Die Konzentration allein beweist keine bestimmte Entstehungsursache.",
+      "trap": "Für eine Quellenanalyse benötigt man zusätzliche Informationen, etwa chemische Zusammensetzung, Windrichtung und zeitlichen Verlauf. Die Größe PM2,5 beschreibt eine Partikelgrößenfraktion und nicht den Bildungsweg. Primäre und sekundäre Bestandteile können gleichzeitig in dieser Größenfraktion vorliegen.",
+      "method": "Für eine Quellenanalyse benötigt man zusätzliche Informationen, etwa chemische Zusammensetzung, Windrichtung und zeitlichen Verlauf. Die Größe PM2,5 beschreibt eine Partikelgrößenfraktion und nicht den Bildungsweg. Primäre und sekundäre Bestandteile können gleichzeitig in dieser Größenfraktion vorliegen.",
+      "deepening": "Gasförmige Stoffe können in der Atmosphäre umgewandelt werden. Manche Reaktionsprodukte tragen zur Bildung neuer Teilchen oder zum Wachstum vorhandener Partikel bei. Die resultierende Partikelmenge hängt von verschiedenen Vorläufern und den atmosphärischen Bedingungen ab.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Atmosphärische Aerosole enthalten kleine feste oder flüssige Teilchen, die in Luft verteilt sind. Primäre Partikel werden bereits als Teilchen in die Atmosphäre abgegeben. Sekundäre Partikel entstehen dagegen erst durch physikalische und chemische Prozesse in der Luft."
+        },
+        {
+          "title": "Vorläufer",
+          "kind": "understand",
+          "text": "Gasförmige Stoffe können in der Atmosphäre umgewandelt werden. Manche Reaktionsprodukte tragen zur Bildung neuer Teilchen oder zum Wachstum vorhandener Partikel bei. Die resultierende Partikelmenge hängt von verschiedenen Vorläufern und den atmosphärischen Bedingungen ab."
+        },
+        {
+          "title": "Fiktive Beobachtung",
+          "kind": "example",
+          "text": "An einer Messstation wird an einem Tag wenig direkt emittierter Staub beobachtet, dennoch steigt die Feinstaubkonzentration. Eine mögliche Erklärung ist sekundäre Partikelbildung oder der Transport von Partikeln aus einer anderen Region. Die Konzentration allein beweist keine bestimmte Entstehungsursache."
+        },
+        {
+          "title": "Interpretation",
+          "kind": "method",
+          "text": "Für eine Quellenanalyse benötigt man zusätzliche Informationen, etwa chemische Zusammensetzung, Windrichtung und zeitlichen Verlauf. Die Größe PM2,5 beschreibt eine Partikelgrößenfraktion und nicht den Bildungsweg. Primäre und sekundäre Bestandteile können gleichzeitig in dieser Größenfraktion vorliegen.",
+          "check": [
+            "Bestimmt die Bezeichnung PM2,5, ob Partikel primär oder sekundär entstanden sind?",
+            "Nein, sie bezeichnet eine Größenfraktion."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s210-10x12-breadth-secondary-aerosols-card1",
+          "front": "Was ist ein primäres Aerosolpartikel?",
+          "back": "Ein direkt als Teilchen in die Atmosphäre abgegebener Bestandteil."
+        },
+        {
+          "id": "s210-10x12-breadth-secondary-aerosols-card2",
+          "front": "Warum helfen chemische Zusammensetzungsdaten bei der Quellenanalyse?",
+          "back": "Sie liefern Hinweise auf mögliche Vorläufer und Entstehungsprozesse."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.epa.gov/pmcourse/what-particle-pollution",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s210-2x05-lifetimes"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s210-10x12-breadth-secondary-aerosols-q1",
+          "family": "s210-10x12-breadth-secondary-aerosols-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie nennt man Partikel, die erst durch Umwandlungsprozesse in der Atmosphäre entstehen?",
+          "answers": [
+            "sekundäre Partikel"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: sekundäre Partikel",
+          "points": 1
+        },
+        {
+          "id": "s210-10x12-breadth-secondary-aerosols-q2",
+          "family": "s210-10x12-breadth-secondary-aerosols-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussage trennt den primären vom sekundären Bildungsweg?",
+          "answers": [
+            "Primäre Partikel werden direkt als Teilchen emittiert."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Primäre Partikel werden direkt als Teilchen emittiert.",
+          "points": 1,
+          "options": [
+            "Sekundäre Partikel sind immer größer.",
+            "Primäre Partikel können nie transportiert werden.",
+            "Primäre Partikel werden direkt als Teilchen emittiert."
+          ]
+        },
+        {
+          "id": "s210-10x12-breadth-secondary-aerosols-q3",
+          "family": "s210-10x12-breadth-secondary-aerosols-f3",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Ein Messwert steigt ohne beobachteten lokalen Staubausstoß. Welche Erklärung bleibt möglich?",
+          "answers": [
+            "Transport oder sekundäre Partikelbildung."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Transport oder sekundäre Partikelbildung.",
+          "points": 1,
+          "options": [
+            "Partikel können nur aus lokalen Quellen kommen.",
+            "Transport oder sekundäre Partikelbildung.",
+            "Es muss ein Messfehler vorliegen."
+          ]
+        },
+        {
+          "id": "s210-10x12-breadth-secondary-aerosols-q4",
+          "family": "s210-10x12-breadth-secondary-aerosols-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann eine reine Größenmessung die Herkunft atmosphärischer Partikel nicht eindeutig bestimmen?",
+          "answers": [
+            "Unterschiedliche Bildungswege können Partikel derselben Größenklasse hervorbringen."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Unterschiedliche Bildungswege können Partikel derselben Größenklasse hervorbringen.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s211-10x12-breadth-proximate-ultimate",
+      "subject": 211,
+      "topic": "s211-10x12-breadth-proximate-ultimate-t",
+      "title": "Mechanismus und evolutionäre Funktion von Verhalten",
+      "goal": "Unmittelbare Verhaltensursachen von evolutionären Erklärungen unterscheiden.",
+      "explanation": "In der Verhaltensbiologie können verschiedene Fragen zu derselben Handlung gestellt werden. Proximale Fragen untersuchen den unmittelbaren Mechanismus und die Entwicklung eines Verhaltens im Leben eines Individuums. Ultimate Fragen betreffen seine mögliche evolutionäre Funktion sowie die stammesgeschichtliche Entwicklung.",
+      "example": "Die Erklärung über einen inneren Rhythmus widerspricht nicht automatisch einer Erklärung über eine mögliche evolutionäre Funktion. Beide behandeln andere Aspekte. Auch eine plausible Funktion muss empirisch untersucht werden; ein Verhalten ist nicht zwangsläufig eine optimale Anpassung.",
+      "trap": "Notiere zuerst eine präzise beobachtbare Verhaltensbeschreibung. Formuliere danach getrennte Hypothesen über Mechanismus und Funktion. Bei der Auswertung sollte eine Korrelation nicht unmittelbar als Ursache gelten. Beobachtungsbedingungen, Unterschiede zwischen Individuen und mögliche Alternativerklärungen sind zu berücksichtigen.",
+      "method": "Notiere zuerst eine präzise beobachtbare Verhaltensbeschreibung. Formuliere danach getrennte Hypothesen über Mechanismus und Funktion. Bei der Auswertung sollte eine Korrelation nicht unmittelbar als Ursache gelten. Beobachtungsbedingungen, Unterschiede zwischen Individuen und mögliche Alternativerklärungen sind zu berücksichtigen.",
+      "deepening": "Ein Singvogel singt häufiger zu bestimmten Tageszeiten. Eine mechanistische Untersuchung könnte prüfen, ob Lichtverhältnisse und innere Rhythmen mit dem Beginn des Gesangs zusammenhängen. Eine funktionale Untersuchung könnte betrachten, inwiefern der Gesang mit Revierverhalten und Fortpflanzungserfolg verbunden ist.",
+      "studySections": [
+        {
+          "title": "Erklärungsebenen",
+          "kind": "understand",
+          "text": "In der Verhaltensbiologie können verschiedene Fragen zu derselben Handlung gestellt werden. Proximale Fragen untersuchen den unmittelbaren Mechanismus und die Entwicklung eines Verhaltens im Leben eines Individuums. Ultimate Fragen betreffen seine mögliche evolutionäre Funktion sowie die stammesgeschichtliche Entwicklung."
+        },
+        {
+          "title": "Beobachtung",
+          "kind": "understand",
+          "text": "Ein Singvogel singt häufiger zu bestimmten Tageszeiten. Eine mechanistische Untersuchung könnte prüfen, ob Lichtverhältnisse und innere Rhythmen mit dem Beginn des Gesangs zusammenhängen. Eine funktionale Untersuchung könnte betrachten, inwiefern der Gesang mit Revierverhalten und Fortpflanzungserfolg verbunden ist."
+        },
+        {
+          "title": "Keine Konkurrenz",
+          "kind": "example",
+          "text": "Die Erklärung über einen inneren Rhythmus widerspricht nicht automatisch einer Erklärung über eine mögliche evolutionäre Funktion. Beide behandeln andere Aspekte. Auch eine plausible Funktion muss empirisch untersucht werden; ein Verhalten ist nicht zwangsläufig eine optimale Anpassung."
+        },
+        {
+          "title": "Forschungsplanung",
+          "kind": "method",
+          "text": "Notiere zuerst eine präzise beobachtbare Verhaltensbeschreibung. Formuliere danach getrennte Hypothesen über Mechanismus und Funktion. Bei der Auswertung sollte eine Korrelation nicht unmittelbar als Ursache gelten. Beobachtungsbedingungen, Unterschiede zwischen Individuen und mögliche Alternativerklärungen sind zu berücksichtigen.",
+          "check": [
+            "Welche Frageebene betrifft den unmittelbaren hormonellen oder neuronalen Mechanismus?",
+            "Die proximale Erklärungsebene."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s211-10x12-breadth-proximate-ultimate-card1",
+          "front": "Was ist eine ultimate Erklärung?",
+          "back": "Eine Erklärung über evolutionäre Funktion oder Stammesgeschichte."
+        },
+        {
+          "id": "s211-10x12-breadth-proximate-ultimate-card2",
+          "front": "Warum sollte eine mögliche Funktion empirisch geprüft werden?",
+          "back": "Plausible Anpassungsgeschichten sind nicht automatisch nachgewiesene Ursachen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s211-2x05-ethogram"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s211-10x12-breadth-proximate-ultimate-q1",
+          "family": "s211-10x12-breadth-proximate-ultimate-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Erklärungsebene, die unmittelbare Verhaltensmechanismen untersucht?",
+          "answers": [
+            "proximal"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: proximal",
+          "points": 1
+        },
+        {
+          "id": "s211-10x12-breadth-proximate-ultimate-q2",
+          "family": "s211-10x12-breadth-proximate-ultimate-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welche Frage untersucht eine mögliche evolutionäre Funktion?",
+          "answers": [
+            "Wie hängt die Verhaltensweise mit dem Fortpflanzungserfolg zusammen?"
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Wie hängt die Verhaltensweise mit dem Fortpflanzungserfolg zusammen?",
+          "points": 1,
+          "options": [
+            "Bei welcher Beleuchtung beginnt das Verhalten?",
+            "Wie hängt die Verhaltensweise mit dem Fortpflanzungserfolg zusammen?",
+            "Welche Nervenzellen werden unmittelbar aktiv?"
+          ]
+        },
+        {
+          "id": "s211-10x12-breadth-proximate-ultimate-q3",
+          "family": "s211-10x12-breadth-proximate-ultimate-f3",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Eine Untersuchung erfasst, wie Jungtiere durch Erfahrung eine Handlung erwerben. Welcher Bereich ist betroffen?",
+          "answers": [
+            "Individuelle Verhaltensentwicklung als proximale Erklärung."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Individuelle Verhaltensentwicklung als proximale Erklärung.",
+          "points": 1,
+          "options": [
+            "Individuelle Verhaltensentwicklung als proximale Erklärung.",
+            "Ausschließlich stammesgeschichtliche Entwicklung.",
+            "Ausschließlich die Klassifikation von Arten."
+          ]
+        },
+        {
+          "id": "s211-10x12-breadth-proximate-ultimate-q4",
+          "family": "s211-10x12-breadth-proximate-ultimate-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Weshalb können ein mechanistischer Befund und eine funktionale Hypothese beide sinnvoll sein?",
+          "answers": [
+            "Sie beantworten verschiedene Fragen über dieselbe beobachtete Handlung."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Sie beantworten verschiedene Fragen über dieselbe beobachtete Handlung.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s216-10x12-breadth-precedent-codes",
+      "subject": 216,
+      "topic": "s216-10x12-breadth-precedent-codes-t",
+      "title": "Kodifikation und Präzedenz in Rechtsordnungen",
+      "goal": "Die Bedeutung von Gesetzbüchern und gerichtlichen Entscheidungen rechtsvergleichend einordnen.",
+      "explanation": "Die Unterscheidung zwischen Civil Law und Common Law beschreibt historisch gewachsene Rechtstraditionen. Kodifizierte Gesetze spielen in Civil-Law-Systemen eine besonders zentrale Rolle; in Common-Law-Systemen besitzen frühere gerichtliche Entscheidungen eine wichtige strukturierende Bedeutung. Beide Traditionen kennen jedoch schriftliche Normen und Rechtsprechung.",
+      "example": "Zwei hypothetische Rechtsordnungen regeln einen Streit um einen Kaufvertrag. In der einen beginnt die Begründung mit einem kodifizierten Gesetzesartikel, in der anderen zusätzlich mit einschlägigen früheren Entscheidungen. Beide müssen feststellen, welche Regeln auf den konkreten Sachverhalt anwendbar sind.",
+      "trap": "Vergleiche nicht nur die äußere Form der Rechtsquelle. Frage auch, welche Institution eine Norm auslegt, welche Entscheidungen beachtlich sind und wie Regeln geändert werden können. Mischsysteme und Unterschiede innerhalb einer Rechtstradition verhindern eine starre Einteilung aller Staaten in zwei reine Gruppen.",
+      "method": "Vergleiche nicht nur die äußere Form der Rechtsquelle. Frage auch, welche Institution eine Norm auslegt, welche Entscheidungen beachtlich sind und wie Regeln geändert werden können. Mischsysteme und Unterschiede innerhalb einer Rechtstradition verhindern eine starre Einteilung aller Staaten in zwei reine Gruppen.",
+      "deepening": "Eine gerichtliche Entscheidung kann für spätere Fälle rechtlich bindend oder lediglich argumentativ bedeutsam sein. Welche Wirkung sie besitzt, hängt von der jeweiligen Rechtsordnung, Gerichtshierarchie und konkreten Frage ab. Nicht jeder Satz eines Urteils ist automatisch eine bindende Regel.",
+      "studySections": [
+        {
+          "title": "Rechtstraditionen",
+          "kind": "understand",
+          "text": "Die Unterscheidung zwischen Civil Law und Common Law beschreibt historisch gewachsene Rechtstraditionen. Kodifizierte Gesetze spielen in Civil-Law-Systemen eine besonders zentrale Rolle; in Common-Law-Systemen besitzen frühere gerichtliche Entscheidungen eine wichtige strukturierende Bedeutung. Beide Traditionen kennen jedoch schriftliche Normen und Rechtsprechung."
+        },
+        {
+          "title": "Präzedenz",
+          "kind": "understand",
+          "text": "Eine gerichtliche Entscheidung kann für spätere Fälle rechtlich bindend oder lediglich argumentativ bedeutsam sein. Welche Wirkung sie besitzt, hängt von der jeweiligen Rechtsordnung, Gerichtshierarchie und konkreten Frage ab. Nicht jeder Satz eines Urteils ist automatisch eine bindende Regel."
+        },
+        {
+          "title": "Vergleichsfall",
+          "kind": "example",
+          "text": "Zwei hypothetische Rechtsordnungen regeln einen Streit um einen Kaufvertrag. In der einen beginnt die Begründung mit einem kodifizierten Gesetzesartikel, in der anderen zusätzlich mit einschlägigen früheren Entscheidungen. Beide müssen feststellen, welche Regeln auf den konkreten Sachverhalt anwendbar sind."
+        },
+        {
+          "title": "Methodische Vorsicht",
+          "kind": "method",
+          "text": "Vergleiche nicht nur die äußere Form der Rechtsquelle. Frage auch, welche Institution eine Norm auslegt, welche Entscheidungen beachtlich sind und wie Regeln geändert werden können. Mischsysteme und Unterschiede innerhalb einer Rechtstradition verhindern eine starre Einteilung aller Staaten in zwei reine Gruppen.",
+          "check": [
+            "Können Common-Law-Systeme schriftliche Gesetze besitzen?",
+            "Ja, Gesetzgebung und Rechtsprechung können zusammenwirken."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s216-10x12-breadth-precedent-codes-card1",
+          "front": "Was bedeutet Kodifikation?",
+          "back": "Systematische Zusammenfassung rechtlicher Regeln in geschriebenen Regelwerken."
+        },
+        {
+          "id": "s216-10x12-breadth-precedent-codes-card2",
+          "front": "Wovon hängt die Bindungswirkung eines Präzedenzfalls ab?",
+          "back": "Unter anderem von Gerichtshierarchie, Rechtsordnung und tragender Rechtsfrage."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.law.cornell.edu/wex/legal_systems",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s216-2x05-functional"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s216-10x12-breadth-precedent-codes-q1",
+          "family": "s216-10x12-breadth-precedent-codes-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie nennt man eine frühere gerichtliche Entscheidung, die für spätere Fälle als rechtlicher Bezugspunkt dient?",
+          "answers": [
+            "Präzedenzfall"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: Präzedenzfall",
+          "points": 1
+        },
+        {
+          "id": "s216-10x12-breadth-precedent-codes-q2",
+          "family": "s216-10x12-breadth-precedent-codes-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussage ist rechtsvergleichend korrekt?",
+          "answers": [
+            "Beide Rechtstraditionen können Gesetze und Rechtsprechung kennen."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Beide Rechtstraditionen können Gesetze und Rechtsprechung kennen.",
+          "points": 1,
+          "options": [
+            "Nur Civil Law besitzt Gerichte.",
+            "Common Law kennt grundsätzlich keine geschriebenen Gesetze.",
+            "Beide Rechtstraditionen können Gesetze und Rechtsprechung kennen."
+          ]
+        },
+        {
+          "id": "s216-10x12-breadth-precedent-codes-q3",
+          "family": "s216-10x12-breadth-precedent-codes-f3",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Vor einer Übertragung eines Urteils auf einen anderen Staat sollte man was prüfen?",
+          "answers": [
+            "Rechtsquellenregeln und institutionellen Kontext beider Systeme."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Rechtsquellenregeln und institutionellen Kontext beider Systeme.",
+          "points": 1,
+          "options": [
+            "Ausschließlich das Jahr des Urteils.",
+            "Rechtsquellenregeln und institutionellen Kontext beider Systeme.",
+            "Nur die Übersetzung der Parteiennamen."
+          ]
+        },
+        {
+          "id": "s216-10x12-breadth-precedent-codes-q4",
+          "family": "s216-10x12-breadth-precedent-codes-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum reicht die Einordnung eines Landes als Civil Law oder Common Law für die Analyse einer konkreten Rechtsfrage nicht aus?",
+          "answers": [
+            "Rechtsgebiete, institutionelle Regeln und konkrete Quellen können sich innerhalb einer Tradition erheblich unterscheiden."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Rechtsgebiete, institutionelle Regeln und konkrete Quellen können sich innerhalb einer Tradition erheblich unterscheiden.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s217-10x12-breadth-automatic-stabilizers",
+      "subject": 217,
+      "topic": "s217-10x12-breadth-automatic-stabilizers-t",
+      "title": "Automatische Stabilisatoren im Staatshaushalt",
+      "goal": "Konjunkturelle Budgetreaktionen von neuen fiskalpolitischen Entscheidungen unterscheiden.",
+      "explanation": "Bei sinkender Wirtschaftsaktivität können Steuereinnahmen zurückgehen und bestimmte Sozialausgaben steigen. Wenn dies aufgrund bestehender Regeln geschieht, ist keine neue Entscheidung für jede Veränderung erforderlich. Solche Reaktionen können einen Teil des Einkommens- und Nachfragerückgangs abfedern.",
+      "example": "Ein neu beschlossenes befristetes Investitionsprogramm wäre eine diskretionäre Maßnahme. Dagegen sind rückläufige Steuerzahlungen aufgrund bereits geltender Steuersätze eine automatische Reaktion. Beide Arten von Maßnahmen können gleichzeitig wirken und ihre Wirkungen können sich gegenseitig verstärken oder abschwächen.",
+      "trap": "Ein sinkender Haushaltssaldo beweist nicht automatisch eine neue politische Ausgabenausweitung. Für die Beurteilung müssen konjunkturelle Einflüsse, Änderungen gesetzlicher Regeln und außergewöhnliche Ereignisse unterschieden werden. Umfang und Wirkung automatischer Stabilisatoren hängen unter anderem vom Steuer- und Transfersystem ab.",
+      "method": "Ein sinkender Haushaltssaldo beweist nicht automatisch eine neue politische Ausgabenausweitung. Für die Beurteilung müssen konjunkturelle Einflüsse, Änderungen gesetzlicher Regeln und außergewöhnliche Ereignisse unterschieden werden. Umfang und Wirkung automatischer Stabilisatoren hängen unter anderem vom Steuer- und Transfersystem ab.",
+      "deepening": "Ein vereinfachter Haushalt erzielt zunächst 100 Einheiten Einnahmen bei 95 Einheiten Ausgaben. Während eines Abschwungs sinken Einnahmen auf 90 und Ausgaben steigen auf 98. Der Haushaltssaldo verändert sich von plus fünf auf minus acht Einheiten.",
+      "studySections": [
+        {
+          "title": "Grundmechanismus",
+          "kind": "understand",
+          "text": "Bei sinkender Wirtschaftsaktivität können Steuereinnahmen zurückgehen und bestimmte Sozialausgaben steigen. Wenn dies aufgrund bestehender Regeln geschieht, ist keine neue Entscheidung für jede Veränderung erforderlich. Solche Reaktionen können einen Teil des Einkommens- und Nachfragerückgangs abfedern."
+        },
+        {
+          "title": "Modellrechnung",
+          "kind": "understand",
+          "text": "Ein vereinfachter Haushalt erzielt zunächst 100 Einheiten Einnahmen bei 95 Einheiten Ausgaben. Während eines Abschwungs sinken Einnahmen auf 90 und Ausgaben steigen auf 98. Der Haushaltssaldo verändert sich von plus fünf auf minus acht Einheiten."
+        },
+        {
+          "title": "Abgrenzung",
+          "kind": "example",
+          "text": "Ein neu beschlossenes befristetes Investitionsprogramm wäre eine diskretionäre Maßnahme. Dagegen sind rückläufige Steuerzahlungen aufgrund bereits geltender Steuersätze eine automatische Reaktion. Beide Arten von Maßnahmen können gleichzeitig wirken und ihre Wirkungen können sich gegenseitig verstärken oder abschwächen."
+        },
+        {
+          "title": "Interpretation",
+          "kind": "method",
+          "text": "Ein sinkender Haushaltssaldo beweist nicht automatisch eine neue politische Ausgabenausweitung. Für die Beurteilung müssen konjunkturelle Einflüsse, Änderungen gesetzlicher Regeln und außergewöhnliche Ereignisse unterschieden werden. Umfang und Wirkung automatischer Stabilisatoren hängen unter anderem vom Steuer- und Transfersystem ab.",
+          "check": [
+            "Wie verändert sich der Saldo von plus fünf auf minus acht?",
+            "Er sinkt um 13 Einheiten."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s217-10x12-breadth-automatic-stabilizers-card1",
+          "front": "Worin unterscheidet sich automatische von diskretionärer Fiskalpolitik?",
+          "back": "Automatische Reaktionen folgen bestehenden Regeln; diskretionäre Maßnahmen erfordern neue Entscheidungen."
+        },
+        {
+          "id": "s217-10x12-breadth-automatic-stabilizers-card2",
+          "front": "Wie berechnet man einen vereinfachten Haushaltssaldo?",
+          "back": "Einnahmen minus Ausgaben."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/fiscal-policy",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s217-2x05-public-budget"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s217-10x12-breadth-automatic-stabilizers-q1",
+          "family": "s217-10x12-breadth-automatic-stabilizers-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißen konjunkturabhängige Budgetreaktionen, die nach bestehenden Regeln ohne neue Einzelentscheidung eintreten?",
+          "answers": [
+            "automatische Stabilisatoren"
+          ],
+          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
+          "feedback": "Lösung: automatische Stabilisatoren",
+          "points": 1
+        },
+        {
+          "id": "s217-10x12-breadth-automatic-stabilizers-q2",
+          "family": "s217-10x12-breadth-automatic-stabilizers-f2",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welches Beispiel ist eine automatische Reaktion?",
+          "answers": [
+            "Sinkende Einkommensteuerzahlungen bei rückläufigem Erwerbseinkommen nach unveränderten Regeln."
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: Sinkende Einkommensteuerzahlungen bei rückläufigem Erwerbseinkommen nach unveränderten Regeln.",
+          "points": 1,
+          "options": [
+            "Eine einmalig neu verabschiedete Steuersenkung.",
+            "Sinkende Einkommensteuerzahlungen bei rückläufigem Erwerbseinkommen nach unveränderten Regeln.",
+            "Ein neu beschlossenes Konjunkturpaket."
+          ]
+        },
+        {
+          "id": "s217-10x12-breadth-automatic-stabilizers-q3",
+          "family": "s217-10x12-breadth-automatic-stabilizers-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Ein Haushalt hat 88 Einheiten Einnahmen und 102 Einheiten Ausgaben. Wie hoch ist sein Saldo?",
+          "answers": [
+            "-14"
+          ],
+          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
+          "feedback": "Lösung: -14",
+          "points": 1
+        },
+        {
+          "id": "s217-10x12-breadth-automatic-stabilizers-q4",
+          "family": "s217-10x12-breadth-automatic-stabilizers-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum bedeutet ein höheres Defizit während eines Abschwungs nicht zwingend eine neue Ausgabenpolitik?",
+          "answers": [
+            "Bestehende Steuer- und Transferregeln können Einnahmen und Ausgaben konjunkturbedingt automatisch verändern."
+          ],
+          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
+          "feedback": "Bestehende Steuer- und Transferregeln können Einnahmen und Ausgaben konjunkturbedingt automatisch verändern.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
