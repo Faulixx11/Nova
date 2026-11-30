@@ -129,3 +129,6 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 
 ## NOVA 2× – Interaktive Wissensgebiete 03
 20 weitere Wissensgebiete mit jeweils einer ausgearbeiteten ersten Lektion (20 Knoten und Hauptthemen, 60 Aufgaben, 20 Selbstchecks). 20 neue eigenständige interaktive Lehrmodelle mit Slider, Diagramm, dynamischer Ergebnisbeschreibung und expliziter Modellgrenze. Testet alle Parameterbereiche, Datenreferenzen und die bisherige Browserfunktion. Quellenprüfung und Fachfreigabe offen; keine vollständigen Fachcurricula behauptet. CI erforderlich.
+
+## NOVA 2× – Katalogausbau 04a
+28 zusätzliche Wissensgebiete mit jeweils einer bearbeitbaren ersten Lektion (28 neue Knoten/Hauptthemen, 84 Aufgaben, 28 eigenständige Selbstchecks). Keine leeren Fächer; fachliche Freigabe und Quellenprüfung bleiben offen.
