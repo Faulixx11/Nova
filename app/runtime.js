@@ -5643,6 +5643,1633 @@ const NOVA_ASSESSMENTS=[
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "case-fr-cafe",
+    "subject": 1,
+    "kind": "case",
+    "version": 1,
+    "title": "Au café: eine Bestellung verstehen",
+    "context": "Camille liest in einem fiktiven Café: « Un thé, 3 €. Un jus d'orange, 4 €. Je voudrais un thé, s'il vous plaît. »",
+    "evidence": [
+      "thé = Tee",
+      "jus d'orange = Orangensaft",
+      "Je voudrais leitet einen Wunsch ein"
+    ],
+    "objectives": [
+      "Höfliche Bestellungen und Preisangaben verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-fr-cafe-1",
+        "type": "choice",
+        "prompt": "Welches Getränk bestellt Camille im Café?",
+        "options": [
+          "Tee",
+          "Orangensaft",
+          "Kaffee"
+        ],
+        "answers": [
+          "Tee"
+        ],
+        "feedback": "Un thé ist ein Tee; je voudrais drückt einen Wunsch aus.",
+        "points": 1
+      },
+      {
+        "id": "case-fr-cafe-2",
+        "type": "number",
+        "prompt": "Wie viel Euro kosten in diesem Café ein Tee und ein Orangensaft zusammen?",
+        "answers": [
+          "7"
+        ],
+        "feedback": "3 + 4 = 7.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-fr-cafe",
+    "subject": 1,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Französische Alltagssätze",
+    "objectives": [
+      "Artikel, Fragewörter und höfliche Wünsche"
+    ],
+    "questions": [
+      {
+        "id": "test-fr-cafe-1",
+        "type": "choice",
+        "prompt": "Ergänze auf Französisch: ___ est la gare ? (Wo ist der Bahnhof?)",
+        "options": [
+          "Quand",
+          "Où",
+          "Combien"
+        ],
+        "answers": [
+          "Où"
+        ],
+        "feedback": "Où fragt nach einem Ort.",
+        "points": 1
+      },
+      {
+        "id": "test-fr-cafe-2",
+        "type": "choice",
+        "prompt": "Welche Formulierung ist eine höfliche französische Bitte?",
+        "options": [
+          "Je voudrais un verre d'eau.",
+          "Je suis un verre d'eau.",
+          "J'habite un verre d'eau."
+        ],
+        "answers": [
+          "Je voudrais un verre d'eau."
+        ],
+        "feedback": "Je voudrais + Nomen dient als höfliche Wunschformel.",
+        "points": 1
+      },
+      {
+        "id": "test-fr-cafe-3",
+        "type": "choice",
+        "prompt": "Welcher Artikel passt zu maison in einer unbestimmten Wortgruppe?",
+        "options": [
+          "un",
+          "une",
+          "des"
+        ],
+        "answers": [
+          "une"
+        ],
+        "feedback": "Maison ist feminin und Singular: une maison.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-en-library",
+    "subject": 2,
+    "kind": "case",
+    "version": 1,
+    "title": "An announcement at the library",
+    "context": "A fictional library notice says: The library closes at 4 p.m. on Friday. Return borrowed books at the desk before closing. The reading room is open until 3:30 p.m.",
+    "evidence": [
+      "Friday closing: 4 p.m.",
+      "Reading room closes: 3:30 p.m.",
+      "Return books at the desk"
+    ],
+    "objectives": [
+      "Extract key information from a short announcement"
+    ],
+    "questions": [
+      {
+        "id": "case-en-library-1",
+        "type": "choice",
+        "prompt": "Where should a visitor return borrowed books according to the notice?",
+        "options": [
+          "At the desk",
+          "In the reading room",
+          "Outside the building"
+        ],
+        "answers": [
+          "At the desk"
+        ],
+        "feedback": "The notice explicitly says at the desk.",
+        "points": 1
+      },
+      {
+        "id": "case-en-library-2",
+        "type": "number",
+        "prompt": "How many minutes earlier does the reading room close than the library?",
+        "answers": [
+          "30"
+        ],
+        "feedback": "From 3:30 to 4:00 is 30 minutes.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-en-library",
+    "subject": 2,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "English tenses and instructions",
+    "objectives": [
+      "Distinguish simple past, present perfect and polite requests"
+    ],
+    "questions": [
+      {
+        "id": "test-en-library-1",
+        "type": "choice",
+        "prompt": "Complete the sentence: I ___ my homework yesterday.",
+        "options": [
+          "have finished",
+          "finished",
+          "finish"
+        ],
+        "answers": [
+          "finished"
+        ],
+        "feedback": "Yesterday specifies a completed past time; use simple past.",
+        "points": 1
+      },
+      {
+        "id": "test-en-library-2",
+        "type": "choice",
+        "prompt": "Choose a polite request for opening a window.",
+        "options": [
+          "Open you the window?",
+          "You opened the window.",
+          "Could you open the window, please?"
+        ],
+        "answers": [
+          "Could you open the window, please?"
+        ],
+        "feedback": "Could you + base form is a polite request.",
+        "points": 1
+      },
+      {
+        "id": "test-en-library-3",
+        "type": "choice",
+        "prompt": "Which sentence uses the present perfect?",
+        "options": [
+          "She has lost her key.",
+          "She lost her key yesterday.",
+          "She will lose her key."
+        ],
+        "answers": [
+          "She has lost her key."
+        ],
+        "feedback": "Has + past participle forms the present perfect.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-es-market",
+    "subject": 3,
+    "kind": "case",
+    "version": 1,
+    "title": "En el mercado: Preise und Mengen",
+    "context": "Eine fiktive Marktanzeige nennt: « Una manzana cuesta dos euros. Un kilo de peras cuesta cuatro euros. Quiero dos manzanas. »",
+    "evidence": [
+      "manzana = Apfel",
+      "pera = Birne",
+      "cuesta = kostet"
+    ],
+    "objectives": [
+      "Einfache spanische Preis- und Mengenangaben verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-es-market-1",
+        "type": "choice",
+        "prompt": "Was möchte die Person laut Quiero dos manzanas kaufen?",
+        "options": [
+          "Zwei Äpfel",
+          "Zwei Birnen",
+          "Eine Banane"
+        ],
+        "answers": [
+          "Zwei Äpfel"
+        ],
+        "feedback": "Dos manzanas bedeutet zwei Äpfel.",
+        "points": 1
+      },
+      {
+        "id": "case-es-market-2",
+        "type": "number",
+        "prompt": "Wie viele Euro kosten die beiden Äpfel im fiktiven Markt?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "Zwei Äpfel zu je zwei Euro kosten vier Euro.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-es-market",
+    "subject": 3,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Spanisch: einfache Satzbildung",
+    "objectives": [
+      "Numerus, Gegenwartsform und Ortsfragen"
+    ],
+    "questions": [
+      {
+        "id": "test-es-market-1",
+        "type": "choice",
+        "prompt": "Welche Form ergänzt: Yo ___ español. (Ich spreche Spanisch.)",
+        "options": [
+          "hablas",
+          "hablo",
+          "hablan"
+        ],
+        "answers": [
+          "hablo"
+        ],
+        "feedback": "In der ersten Person Singular lautet hablar im Präsens hablo.",
+        "points": 1
+      },
+      {
+        "id": "test-es-market-2",
+        "type": "choice",
+        "prompt": "Was ist der Plural von la casa?",
+        "options": [
+          "las casas",
+          "los casa",
+          "la casas"
+        ],
+        "answers": [
+          "las casas"
+        ],
+        "feedback": "Artikel und Nomen erhalten den femininen Plural.",
+        "points": 1
+      },
+      {
+        "id": "test-es-market-3",
+        "type": "choice",
+        "prompt": "Welche Frage fragt nach einem Ort?",
+        "options": [
+          "¿Cuándo es?",
+          "¿Cuánto cuesta?",
+          "¿Dónde está?"
+        ],
+        "answers": [
+          "¿Dónde está?"
+        ],
+        "feedback": "Dónde bedeutet wo.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-it-station",
+    "subject": 4,
+    "kind": "case",
+    "version": 1,
+    "title": "Alla stazione: eine Fahrkarte lesen",
+    "context": "Eine fiktive Fahrkarte trägt die Angaben: « Partenza: 10:15. Arrivo: 11:00. Binario 2. » Eine Reisende sucht den richtigen Bahnsteig.",
+    "evidence": [
+      "partenza = Abfahrt",
+      "arrivo = Ankunft",
+      "binario = Gleis"
+    ],
+    "objectives": [
+      "Zeitangaben und zentrale Reisewörter auf Italienisch verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-it-station-1",
+        "type": "choice",
+        "prompt": "Welches Gleis steht auf der italienischen Fahrkarte?",
+        "options": [
+          "Gleis 1",
+          "Gleis 2",
+          "Gleis 10"
+        ],
+        "answers": [
+          "Gleis 2"
+        ],
+        "feedback": "Binario 2 bezeichnet Gleis 2.",
+        "points": 1
+      },
+      {
+        "id": "case-it-station-2",
+        "type": "number",
+        "prompt": "Wie viele Minuten liegen zwischen Abfahrt und Ankunft?",
+        "answers": [
+          "45"
+        ],
+        "feedback": "Von 10:15 bis 11:00 vergehen 45 Minuten.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-it-station",
+    "subject": 4,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Italienisch: Artikel und Präsens",
+    "objectives": [
+      "Genus, regelmäßige Verben und Fragewörter"
+    ],
+    "questions": [
+      {
+        "id": "test-it-station-1",
+        "type": "choice",
+        "prompt": "Welcher Artikel gehört zu libro in der bestimmten Einzahl?",
+        "options": [
+          "la",
+          "le",
+          "il"
+        ],
+        "answers": [
+          "il"
+        ],
+        "feedback": "Libro ist maskulin: il libro.",
+        "points": 1
+      },
+      {
+        "id": "test-it-station-2",
+        "type": "choice",
+        "prompt": "Ergänze: Io ___ italiano. (Ich spreche Italienisch.)",
+        "options": [
+          "parlo",
+          "parli",
+          "parlano"
+        ],
+        "answers": [
+          "parlo"
+        ],
+        "feedback": "Parlare hat in der ersten Person Singular die Form parlo.",
+        "points": 1
+      },
+      {
+        "id": "test-it-station-3",
+        "type": "choice",
+        "prompt": "Welche Frage bedeutet Wo ist das Hotel?",
+        "options": [
+          "Quanto costa l'hotel?",
+          "Dov'è l'hotel?",
+          "Quando parte il treno?"
+        ],
+        "answers": [
+          "Dov'è l'hotel?"
+        ],
+        "feedback": "Dove bedeutet wo; dov'è ist die verkürzte Form von dove è.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-de-argument",
+    "subject": 5,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Schulhofvorschlag",
+    "context": "Ein fiktiver Text argumentiert: « Der Schulhof braucht mehr Sitzplätze. In der Pause sind alle sechs Bänke häufig belegt. Zusätzliche Bänke könnten mehr Sitzmöglichkeiten schaffen. »",
+    "evidence": [
+      "These: mehr Sitzplätze nötig",
+      "Beobachtung: sechs Bänke häufig belegt",
+      "Vorschlag: zusätzliche Bänke"
+    ],
+    "objectives": [
+      "These, Begründung und Schlussfolgerung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-de-argument-1",
+        "type": "choice",
+        "prompt": "Welcher Satz formuliert im Schulhoftext die zentrale These?",
+        "options": [
+          "Der Schulhof braucht mehr Sitzplätze.",
+          "Alle Bänke bestehen aus Holz.",
+          "Die Pause beginnt um zehn Uhr."
+        ],
+        "answers": [
+          "Der Schulhof braucht mehr Sitzplätze."
+        ],
+        "feedback": "Die These ist die Behauptung, für die der Text argumentiert.",
+        "points": 1
+      },
+      {
+        "id": "case-de-argument-2",
+        "type": "choice",
+        "prompt": "Welche Ergänzung würde die Behauptung zur Bankbelegung am besten überprüfbar machen?",
+        "options": [
+          "Eine unbelegte Wiederholung",
+          "Beobachtungszahlen an mehreren Pausentagen",
+          "Eine andere Schriftgröße"
+        ],
+        "answers": [
+          "Beobachtungszahlen an mehreren Pausentagen"
+        ],
+        "feedback": "Systematische Beobachtungen stützen die Behauptung besser als eine Wiederholung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-de-argument",
+    "subject": 5,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Deutsch: Satzglieder und Argumente",
+    "objectives": [
+      "Haupt- und Nebensatz, Belege und Konnektoren erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-de-argument-1",
+        "type": "choice",
+        "prompt": "Welches Satzglied ist die Bibliothekarin in Die Bibliothekarin sortiert Bücher?",
+        "options": [
+          "Subjekt",
+          "Akkusativobjekt",
+          "Adverbialbestimmung"
+        ],
+        "answers": [
+          "Subjekt"
+        ],
+        "feedback": "Wer sortiert? Die Bibliothekarin; sie ist das Subjekt.",
+        "points": 1
+      },
+      {
+        "id": "test-de-argument-2",
+        "type": "choice",
+        "prompt": "Welche Konjunktion leitet in Ich bleibe zu Hause, ___ es regnet einen kausalen Nebensatz ein?",
+        "options": [
+          "obwohl",
+          "weil",
+          "damit"
+        ],
+        "answers": [
+          "weil"
+        ],
+        "feedback": "Weil drückt einen Grund aus.",
+        "points": 1
+      },
+      {
+        "id": "test-de-argument-3",
+        "type": "choice",
+        "prompt": "Was unterscheidet ein Beispiel von einer These?",
+        "options": [
+          "Beide müssen immer identisch formuliert sein.",
+          "Ein Beispiel ist grundsätzlich ein Gegenargument.",
+          "Ein Beispiel veranschaulicht eine Behauptung konkret."
+        ],
+        "answers": [
+          "Ein Beispiel veranschaulicht eine Behauptung konkret."
+        ],
+        "feedback": "Ein Beispiel kann eine These illustrieren, ist aber nicht die These selbst.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-latin-message",
+    "subject": 6,
+    "kind": "case",
+    "version": 1,
+    "title": "Eine lateinische Schulnotiz",
+    "context": "In einer fiktiven Leseübung stehen die Sätze: « Puella librum legit. Puer puellam videt. » Die Wortliste hilft bei der Übersetzung.",
+    "evidence": [
+      "puella = Mädchen",
+      "librum = Buch im Akkusativ",
+      "legit = liest; videt = sieht"
+    ],
+    "objectives": [
+      "Nominativ und Akkusativ bei einfachen Sätzen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-latin-message-1",
+        "type": "choice",
+        "prompt": "Wer liest im Satz Puella librum legit?",
+        "options": [
+          "Das Mädchen",
+          "Der Junge",
+          "Das Buch"
+        ],
+        "answers": [
+          "Das Mädchen"
+        ],
+        "feedback": "Puella ist hier Nominativ Singular und Subjekt.",
+        "points": 1
+      },
+      {
+        "id": "case-latin-message-2",
+        "type": "choice",
+        "prompt": "Wen sieht der Junge laut Puer puellam videt?",
+        "options": [
+          "Ein Buch",
+          "Das Mädchen",
+          "Den Jungen"
+        ],
+        "answers": [
+          "Das Mädchen"
+        ],
+        "feedback": "Puellam ist Akkusativ Singular und direktes Objekt.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-latin-message",
+    "subject": 6,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Latein: Kasus und Verben",
+    "objectives": [
+      "Formen der a-Deklination und Präsensformen erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-latin-message-1",
+        "type": "choice",
+        "prompt": "Welche Form ist Akkusativ Singular von puella?",
+        "options": [
+          "puellae",
+          "puellam",
+          "puellas"
+        ],
+        "answers": [
+          "puellam"
+        ],
+        "feedback": "Die Endung -am markiert hier den Akkusativ Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-latin-message-2",
+        "type": "choice",
+        "prompt": "Welche Übersetzung passt zu servus laborat?",
+        "options": [
+          "Der Sklave arbeitet.",
+          "Die Sklaven arbeiten.",
+          "Der Sklave arbeitete."
+        ],
+        "answers": [
+          "Der Sklave arbeitet."
+        ],
+        "feedback": "Laborat ist dritte Person Singular Präsens.",
+        "points": 1
+      },
+      {
+        "id": "test-latin-message-3",
+        "type": "choice",
+        "prompt": "Welche Form ist Nominativ Plural von amica?",
+        "options": [
+          "amicam",
+          "amicarum",
+          "amicae"
+        ],
+        "answers": [
+          "amicae"
+        ],
+        "feedback": "Die a-Deklination hat im Nominativ Plural die Endung -ae.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-zh-books",
+    "subject": 7,
+    "kind": "case",
+    "version": 1,
+    "title": "Mandarin: Bücher in der Bibliothek",
+    "context": "Eine fiktive Beschriftung lautet « 三本书 » (sān běn shū). Daneben steht « 图书馆 » (túshūguǎn). Die Wortliste erklärt die verwendeten Zeichen.",
+    "evidence": [
+      "三 sān = drei",
+      "本 běn = Zählwort für Bücher",
+      "书 shū = Buch; 图书馆 = Bibliothek"
+    ],
+    "objectives": [
+      "Zahlwortgruppen und einfache Ortswörter lesen"
+    ],
+    "questions": [
+      {
+        "id": "case-zh-books-1",
+        "type": "number",
+        "prompt": "Wie viele Bücher bezeichnet 三本书?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "三 bedeutet drei; 本 ist hier das Zählwort.",
+        "points": 1
+      },
+      {
+        "id": "case-zh-books-2",
+        "type": "choice",
+        "prompt": "Welcher Ort ist 图书馆 (túshūguǎn)?",
+        "options": [
+          "Bahnhof",
+          "Bibliothek",
+          "Restaurant"
+        ],
+        "answers": [
+          "Bibliothek"
+        ],
+        "feedback": "图书馆 bezeichnet eine Bibliothek.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-zh-books",
+    "subject": 7,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Mandarin: Zahlen und Grundwörter",
+    "objectives": [
+      "Zahlzeichen, Fragepartikel und Personenwörter"
+    ],
+    "questions": [
+      {
+        "id": "test-zh-books-1",
+        "type": "choice",
+        "prompt": "Welches Schriftzeichen steht für fünf?",
+        "options": [
+          "二",
+          "五",
+          "八"
+        ],
+        "answers": [
+          "五"
+        ],
+        "feedback": "五 (wǔ) bedeutet fünf.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-books-2",
+        "type": "choice",
+        "prompt": "Welche Partikel bildet häufig eine Ja-Nein-Frage am Satzende?",
+        "options": [
+          "吗 (ma)",
+          "的 (de)",
+          "和 (hé)"
+        ],
+        "answers": [
+          "吗 (ma)"
+        ],
+        "feedback": "吗 kann an einen Aussagesatz angefügt werden, um eine Ja-Nein-Frage zu bilden.",
+        "points": 1
+      },
+      {
+        "id": "test-zh-books-3",
+        "type": "choice",
+        "prompt": "Was bedeutet 我 (wǒ)?",
+        "options": [
+          "du",
+          "er",
+          "ich"
+        ],
+        "answers": [
+          "ich"
+        ],
+        "feedback": "我 ist das Personalpronomen der ersten Person Singular.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ja-classroom",
+    "subject": 8,
+    "kind": "case",
+    "version": 1,
+    "title": "Japanisch: eine kurze Klassenzimmernachricht",
+    "context": "Eine fiktive Nachricht lautet « これは本です。 » (kore wa hon desu). Auf dem nächsten Zettel steht « それはペンです。 » (sore wa pen desu).",
+    "evidence": [
+      "これ kore = dies hier",
+      "本 hon = Buch",
+      "ペン pen = Stift"
+    ],
+    "objectives": [
+      "Demonstrativa und einfache Nominalsätze verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-ja-classroom-1",
+        "type": "choice",
+        "prompt": "Was wird im ersten japanischen Satz bezeichnet?",
+        "options": [
+          "Ein Buch",
+          "Ein Tisch",
+          "Ein Stift"
+        ],
+        "answers": [
+          "Ein Buch"
+        ],
+        "feedback": "本 bedeutet Buch.",
+        "points": 1
+      },
+      {
+        "id": "case-ja-classroom-2",
+        "type": "choice",
+        "prompt": "Welcher Gegenstand steht im zweiten Satz?",
+        "options": [
+          "Ein Heft",
+          "Ein Stift",
+          "Eine Uhr"
+        ],
+        "answers": [
+          "Ein Stift"
+        ],
+        "feedback": "ペン ist das Lehnwort pen für einen Stift.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ja-classroom",
+    "subject": 8,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Japanisch: Kana und Satzstruktur",
+    "objectives": [
+      "Hiragana, Katakana und Themenpartikel unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-ja-classroom-1",
+        "type": "choice",
+        "prompt": "Welche Schreibweise ist Katakana?",
+        "options": [
+          "あ",
+          "ア",
+          "本"
+        ],
+        "answers": [
+          "ア"
+        ],
+        "feedback": "ア ist Katakana; あ ist Hiragana.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-2",
+        "type": "choice",
+        "prompt": "Welche Partikel kennzeichnet häufig das Satzthema und wird dann wa gelesen?",
+        "options": [
+          "は",
+          "を",
+          "に"
+        ],
+        "answers": [
+          "は"
+        ],
+        "feedback": "は wird als Themenpartikel wa ausgesprochen.",
+        "points": 1
+      },
+      {
+        "id": "test-ja-classroom-3",
+        "type": "choice",
+        "prompt": "Was bedeutet ありがとう (arigatō)?",
+        "options": [
+          "Guten Morgen",
+          "Auf Wiedersehen",
+          "Danke"
+        ],
+        "answers": [
+          "Danke"
+        ],
+        "feedback": "ありがとう ist eine Dankesformel.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ar-library",
+    "subject": 9,
+    "kind": "case",
+    "version": 1,
+    "title": "Arabisch: eine kurze Wegbeschriftung",
+    "context": "In einer fiktiven Einrichtung stehen die Schilder « مكتبة » (maktaba) und « باب » (bāb). Eine Wortliste erklärt beide Begriffe.",
+    "evidence": [
+      "مكتبة = Bibliothek oder Buchhandlung, hier Bibliothek",
+      "باب = Tür",
+      "Die Schrift verläuft grundsätzlich von rechts nach links"
+    ],
+    "objectives": [
+      "Einfache Beschriftungen mit Kontext deuten"
+    ],
+    "questions": [
+      {
+        "id": "case-ar-library-1",
+        "type": "choice",
+        "prompt": "Welches der beiden Schilder bezeichnet hier die Bibliothek?",
+        "options": [
+          "باب",
+          "مكتبة",
+          "كِتاب"
+        ],
+        "answers": [
+          "مكتبة"
+        ],
+        "feedback": "مكتبة kann Bibliothek oder Buchhandlung bedeuten; die Situation legt Bibliothek fest.",
+        "points": 1
+      },
+      {
+        "id": "case-ar-library-2",
+        "type": "choice",
+        "prompt": "Was bedeutet باب (bāb)?",
+        "options": [
+          "Tür",
+          "Buch",
+          "Schule"
+        ],
+        "answers": [
+          "Tür"
+        ],
+        "feedback": "باب bedeutet Tür.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ar-library",
+    "subject": 9,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Arabisch: Schrift und einfache Wörter",
+    "objectives": [
+      "Schreibrichtung, Begrüßung und Artikelpräfix"
+    ],
+    "questions": [
+      {
+        "id": "test-ar-library-1",
+        "type": "choice",
+        "prompt": "In welche Richtung läuft die arabische Buchstabenschrift gewöhnlich?",
+        "options": [
+          "Von links nach rechts",
+          "Von oben nach unten",
+          "Von rechts nach links"
+        ],
+        "answers": [
+          "Von rechts nach links"
+        ],
+        "feedback": "Arabische Buchstaben werden grundsätzlich von rechts nach links geschrieben.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-library-2",
+        "type": "choice",
+        "prompt": "Welche Form ist eine verbreitete Begrüßung?",
+        "options": [
+          "مرحبا (marḥaban)",
+          "كتاب (kitāb)",
+          "باب (bāb)"
+        ],
+        "answers": [
+          "مرحبا (marḥaban)"
+        ],
+        "feedback": "مرحبا ist eine gebräuchliche Begrüßung.",
+        "points": 1
+      },
+      {
+        "id": "test-ar-library-3",
+        "type": "choice",
+        "prompt": "Welches Präfix markiert im Standardarabischen den bestimmten Artikel?",
+        "options": [
+          "الـ (al-)",
+          "و (wa-)",
+          "بـ (bi-)"
+        ],
+        "answers": [
+          "الـ (al-)"
+        ],
+        "feedback": "الـ ist der bestimmte Artikel; die Aussprache kann sich vor Sonnenbuchstaben anpassen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-ru-classroom",
+    "subject": 10,
+    "kind": "case",
+    "version": 1,
+    "title": "Russisch: eine Nachricht über Schulsachen",
+    "context": "Eine fiktive Leseübung enthält « Это книга. Это тетрадь. » (Eto kniga. Eto tetrad'). Ein Glossar hilft beim Entschlüsseln.",
+    "evidence": [
+      "это = das ist",
+      "книга = Buch",
+      "тетрадь = Heft"
+    ],
+    "objectives": [
+      "Einfache russische Identifikationssätze verstehen"
+    ],
+    "questions": [
+      {
+        "id": "case-ru-classroom-1",
+        "type": "choice",
+        "prompt": "Was bezeichnet Это книга?",
+        "options": [
+          "Das ist ein Buch.",
+          "Das ist ein Heft.",
+          "Das ist ein Stift."
+        ],
+        "answers": [
+          "Das ist ein Buch."
+        ],
+        "feedback": "Книга bedeutet Buch.",
+        "points": 1
+      },
+      {
+        "id": "case-ru-classroom-2",
+        "type": "choice",
+        "prompt": "Welches Wort bezeichnet im zweiten Satz ein Heft?",
+        "options": [
+          "это",
+          "книга",
+          "тетрадь"
+        ],
+        "answers": [
+          "тетрадь"
+        ],
+        "feedback": "Тетрадь bedeutet Heft.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-ru-classroom",
+    "subject": 10,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Russisch: Schrift und Grundwörter",
+    "objectives": [
+      "Kyrillische Zeichen, Pronomen und Begrüßung"
+    ],
+    "questions": [
+      {
+        "id": "test-ru-classroom-1",
+        "type": "choice",
+        "prompt": "Welche lateinische Lautentsprechung hat das russische Zeichen М in мама?",
+        "options": [
+          "m",
+          "t",
+          "s"
+        ],
+        "answers": [
+          "m"
+        ],
+        "feedback": "Das kyrillische М entspricht hier dem Laut m.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-classroom-2",
+        "type": "choice",
+        "prompt": "Was bedeutet я (ja)?",
+        "options": [
+          "du",
+          "ich",
+          "wir"
+        ],
+        "answers": [
+          "ich"
+        ],
+        "feedback": "Я ist das Personalpronomen der ersten Person Singular.",
+        "points": 1
+      },
+      {
+        "id": "test-ru-classroom-3",
+        "type": "choice",
+        "prompt": "Welche Form ist eine informelle russische Begrüßung?",
+        "options": [
+          "Спасибо",
+          "Пожалуйста",
+          "Привет"
+        ],
+        "answers": [
+          "Привет"
+        ],
+        "feedback": "Привет bedeutet informell Hallo.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-chem-particles",
+    "subject": 20,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Teilchenmodell-Werkstatt",
+    "context": "Ein Papiermodell zeigt ein Gefäß mit Wasser und gelösten Zuckerteilchen sowie ein zweites mit ungelöstem Sand. Es geht nur um die Interpretation des Modells.",
+    "evidence": [
+      "Zucker ist im Modell gleichmäßig verteilt",
+      "Sandteilchen sind als separate feste Phase sichtbar",
+      "Keine chemische Reaktion wird dargestellt"
+    ],
+    "objectives": [
+      "Homogene und heterogene Gemische unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-chem-particles-1",
+        "type": "choice",
+        "prompt": "Wie wird die modellierte Zuckerlösung eingeordnet?",
+        "options": [
+          "Homogenes Gemisch",
+          "Reines Element",
+          "Heterogenes Gemisch mit sichtbaren Schichten"
+        ],
+        "answers": [
+          "Homogenes Gemisch"
+        ],
+        "feedback": "Die gelösten Teilchen sind gleichmäßig verteilt; es handelt sich um eine Lösung.",
+        "points": 1
+      },
+      {
+        "id": "case-chem-particles-2",
+        "type": "choice",
+        "prompt": "Welche Aussage trifft auf den dargestellten Sand im Wasser zu?",
+        "options": [
+          "Der Sand wurde zu Wasser.",
+          "Es liegt ein heterogenes Gemisch vor.",
+          "Die Mischung ist zwingend eine chemische Verbindung."
+        ],
+        "answers": [
+          "Es liegt ein heterogenes Gemisch vor."
+        ],
+        "feedback": "Nicht gelöste Sandteilchen bilden eine separate Phase.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-chem-particles",
+    "subject": 20,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Chemische Grundbegriffe",
+    "objectives": [
+      "Stoff, Teilchen und chemische Veränderung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-chem-particles-1",
+        "type": "choice",
+        "prompt": "Woraus besteht ein chemisches Element nach der atomaren Definition?",
+        "options": [
+          "Atomen gleicher Protonenzahl",
+          "Atomen mit stets gleicher Neutronenzahl",
+          "Ausschließlich Molekülen mit zwei Atomen"
+        ],
+        "answers": [
+          "Atomen gleicher Protonenzahl"
+        ],
+        "feedback": "Die Ordnungszahl, also die Protonenzahl, definiert das Element.",
+        "points": 1
+      },
+      {
+        "id": "test-chem-particles-2",
+        "type": "choice",
+        "prompt": "Welche Veränderung ist ein physikalischer Zustandswechsel?",
+        "options": [
+          "Rosten von Eisen",
+          "Schmelzen von Eis",
+          "Bildung eines neuen Stoffes aus zwei Reaktionspartnern"
+        ],
+        "answers": [
+          "Schmelzen von Eis"
+        ],
+        "feedback": "Beim Schmelzen bleibt Wasser chemisch Wasser.",
+        "points": 1
+      },
+      {
+        "id": "test-chem-particles-3",
+        "type": "choice",
+        "prompt": "Welche Aussage passt zu einer Suspension?",
+        "options": [
+          "Sie enthält nur ein einziges Atom.",
+          "Alle Bestandteile sind chemisch gebunden.",
+          "Feststoffteilchen sind in einer Flüssigkeit verteilt."
+        ],
+        "answers": [
+          "Feststoffteilchen sind in einer Flüssigkeit verteilt."
+        ],
+        "feedback": "Eine Suspension ist ein heterogenes Gemisch aus Feststoff und Flüssigkeit.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-number-theory",
+    "subject": 106,
+    "kind": "case",
+    "version": 1,
+    "title": "Die gemeinsamen Veranstaltungsrhythmen",
+    "context": "Ein fiktives Kulturhaus plant zwei regelmäßige Kursangebote. Kurs A findet alle 6 Tage statt, Kurs B alle 8 Tage. Beide starten am selben Tag.",
+    "evidence": [
+      "Rhythmus A: 6 Tage",
+      "Rhythmus B: 8 Tage",
+      "Gesucht: nächster gemeinsamer Termin"
+    ],
+    "objectives": [
+      "Kleinstes gemeinsames Vielfaches und Teilbarkeit anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-number-theory-1",
+        "type": "number",
+        "prompt": "Nach wie vielen Tagen finden die beiden Kurse erstmals wieder am selben Tag statt?",
+        "answers": [
+          "24"
+        ],
+        "feedback": "Das kleinste gemeinsame Vielfache von 6 und 8 ist 24.",
+        "points": 1
+      },
+      {
+        "id": "case-number-theory-2",
+        "type": "number",
+        "prompt": "Wie oft findet Kurs A innerhalb der folgenden 24 Tage statt, ohne den Starttag mitzuzählen?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "24 / 6 = 4 Termine.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-number-theory",
+    "subject": 106,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Zahlentheorie: Teiler und Vielfache",
+    "objectives": [
+      "Primzahlen, größten gemeinsamen Teiler und Rest berechnen"
+    ],
+    "questions": [
+      {
+        "id": "test-number-theory-1",
+        "type": "number",
+        "prompt": "Wie groß ist der größte gemeinsame Teiler von 18 und 30?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "18 = 2·3²; 30 = 2·3·5. Gemeinsame Faktoren: 2·3 = 6.",
+        "points": 1
+      },
+      {
+        "id": "test-number-theory-2",
+        "type": "choice",
+        "prompt": "Welche der folgenden Zahlen ist eine Primzahl?",
+        "options": [
+          "21",
+          "29",
+          "39"
+        ],
+        "answers": [
+          "29"
+        ],
+        "feedback": "29 hat außer 1 und 29 keine positiven Teiler; 21 und 39 sind durch 3 teilbar.",
+        "points": 1
+      },
+      {
+        "id": "test-number-theory-3",
+        "type": "number",
+        "prompt": "Welcher Rest bleibt bei 47 geteilt durch 6?",
+        "answers": [
+          "5"
+        ],
+        "feedback": "47 = 7·6 + 5.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-combinatorics",
+    "subject": 107,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Ausstellungskarten",
+    "context": "Eine fiktive Ausstellung entwirft Eintrittskarten mit einer von drei Hintergrundfarben und einem von vier Symbolen. Jede Farbe darf mit jedem Symbol kombiniert werden.",
+    "evidence": [
+      "3 Farben",
+      "4 Symbole",
+      "Jede Kombination ist erlaubt"
+    ],
+    "objectives": [
+      "Produktregel und eingeschränkte Auswahl anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-combinatorics-1",
+        "type": "number",
+        "prompt": "Wie viele verschiedene Farb-Symbol-Kombinationen sind möglich?",
+        "answers": [
+          "12"
+        ],
+        "feedback": "Für jede der drei Farben gibt es vier Symbole: 3·4 = 12.",
+        "points": 1
+      },
+      {
+        "id": "case-combinatorics-2",
+        "type": "number",
+        "prompt": "Wie viele Kombinationen bleiben, wenn eine Farbe vollständig entfällt?",
+        "answers": [
+          "8"
+        ],
+        "feedback": "Zwei verbleibende Farben mal vier Symbole ergeben acht Kombinationen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-combinatorics",
+    "subject": 107,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Kombinatorik: Anordnen und Auswählen",
+    "objectives": [
+      "Mit und ohne Reihenfolge zählen"
+    ],
+    "questions": [
+      {
+        "id": "test-combinatorics-1",
+        "type": "number",
+        "prompt": "Wie viele Reihenfolgen gibt es für vier verschiedene Bücher?",
+        "answers": [
+          "24"
+        ],
+        "feedback": "4! = 4·3·2·1 = 24.",
+        "points": 1
+      },
+      {
+        "id": "test-combinatorics-2",
+        "type": "number",
+        "prompt": "Wie viele ungeordnete Zweiergruppen lassen sich aus fünf verschiedenen Personen bilden?",
+        "answers": [
+          "10"
+        ],
+        "feedback": "5·4/2 = 10, weil jede Gruppe in zwei Reihenfolgen gezählt würde.",
+        "points": 1
+      },
+      {
+        "id": "test-combinatorics-3",
+        "type": "choice",
+        "prompt": "Wann ist die Reihenfolge bei einer Auswahl relevant?",
+        "options": [
+          "Bei einer unnummerierten Zweiergruppe",
+          "Bei der Vergabe von erstem und zweitem Platz",
+          "Bei einer Menge aus zwei Farben"
+        ],
+        "answers": [
+          "Bei der Vergabe von erstem und zweitem Platz"
+        ],
+        "feedback": "Erster und zweiter Platz sind unterschiedliche Rollen; ein Tausch ändert das Ergebnis.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-archive-origin",
+    "subject": 112,
+    "kind": "case",
+    "version": 1,
+    "title": "Das Archiv der Vereinsakten",
+    "context": "Ein fiktiver Verein übergibt zwei Aktenordner: Protokolle des Vorstands und die persönliche Korrespondenz eines Mitglieds. Ein Archiv möchte ihren Entstehungszusammenhang dokumentieren.",
+    "evidence": [
+      "Ordner A entstand beim Vereinsvorstand",
+      "Ordner B entstand bei einer Privatperson",
+      "Beide enthalten Dokumente zum selben Jahr"
+    ],
+    "objectives": [
+      "Provenienz von bloßer thematischer Ähnlichkeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-archive-origin-1",
+        "type": "choice",
+        "prompt": "Welche Erschließung bewahrt den Entstehungszusammenhang besser?",
+        "options": [
+          "Alle Dokumente allein nach Farbe mischen",
+          "Die Herkunft beider Bestände getrennt dokumentieren",
+          "Jedes Dokument ohne Herkunftsangabe ablegen"
+        ],
+        "answers": [
+          "Die Herkunft beider Bestände getrennt dokumentieren"
+        ],
+        "feedback": "Das Provenienzprinzip berücksichtigt die Herkunft und den Entstehungszusammenhang.",
+        "points": 1
+      },
+      {
+        "id": "case-archive-origin-2",
+        "type": "choice",
+        "prompt": "Was beweist das gemeinsame Entstehungsjahr allein?",
+        "options": [
+          "Dass beide Bestände denselben Urheber haben",
+          "Dass die Dokumente inhaltlich identisch sind",
+          "Nur eine zeitliche Gemeinsamkeit"
+        ],
+        "answers": [
+          "Nur eine zeitliche Gemeinsamkeit"
+        ],
+        "feedback": "Ein gemeinsames Jahr sagt nichts Zwingendes über Urheber oder Inhalt aus.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-archive-origin",
+    "subject": 112,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Archivwissenschaft: Bestandserhaltung",
+    "objectives": [
+      "Provenienz, Metadaten und Prüfsummen"
+    ],
+    "questions": [
+      {
+        "id": "test-archive-origin-1",
+        "type": "choice",
+        "prompt": "Was bezeichnet Provenienz bei Archivgut?",
+        "options": [
+          "Herkunft und Entstehungszusammenhang",
+          "Dateigröße in Bytes",
+          "Preis einer Archivbox"
+        ],
+        "answers": [
+          "Herkunft und Entstehungszusammenhang"
+        ],
+        "feedback": "Provenienz beschreibt, aus welchem Kontext Archivgut stammt.",
+        "points": 1
+      },
+      {
+        "id": "test-archive-origin-2",
+        "type": "choice",
+        "prompt": "Was kann ein Vergleich von Prüfsummen bei einer unveränderten digitalen Archivdatei prüfen?",
+        "options": [
+          "Ob alle Aussagen wahr sind",
+          "Ob die Bitfolge gleich geblieben ist, mit den Grenzen des Hashverfahrens",
+          "Ob der Text gut formuliert ist"
+        ],
+        "answers": [
+          "Ob die Bitfolge gleich geblieben ist, mit den Grenzen des Hashverfahrens"
+        ],
+        "feedback": "Eine Prüfsumme dient der Integritätskontrolle, nicht der inhaltlichen Beurteilung.",
+        "points": 1
+      },
+      {
+        "id": "test-archive-origin-3",
+        "type": "choice",
+        "prompt": "Welche Angabe ist ein Beispiel für beschreibende Metadaten?",
+        "options": [
+          "Die zufällige Bildschirmhelligkeit",
+          "Ein nicht dokumentierter Kopiervorgang",
+          "Titel und Erstellungsdatum eines Dokuments"
+        ],
+        "answers": [
+          "Titel und Erstellungsdatum eines Dokuments"
+        ],
+        "feedback": "Titel und Datum helfen, ein Dokument zu identifizieren und einzuordnen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-linguistic-ambiguity",
+    "subject": 115,
+    "kind": "case",
+    "version": 1,
+    "title": "Die doppeldeutige Meldung",
+    "context": "Ein fiktives Redaktionsteam liest den Satz « Die Reporterin sah den Mann mit dem Fernglas. » Unklar ist, wer das Fernglas verwendet oder besitzt.",
+    "evidence": [
+      "Lesart A: Reporterin verwendet das Fernglas",
+      "Lesart B: Mann besitzt das Fernglas",
+      "Der ursprüngliche Satz lässt beide Lesarten zu"
+    ],
+    "objectives": [
+      "Syntaktische Mehrdeutigkeit erkennen und auflösen"
+    ],
+    "questions": [
+      {
+        "id": "case-linguistic-ambiguity-1",
+        "type": "choice",
+        "prompt": "Wodurch entsteht die Mehrdeutigkeit der Meldung mit dem Fernglas?",
+        "options": [
+          "Durch die mögliche Zuordnung der Präpositionalgruppe zu verschiedenen Satzteilen",
+          "Durch eine unterschiedliche Schreibweise des Wortes Mann",
+          "Durch fehlende Großschreibung des Satzanfangs"
+        ],
+        "answers": [
+          "Durch die mögliche Zuordnung der Präpositionalgruppe zu verschiedenen Satzteilen"
+        ],
+        "feedback": "Die Präpositionalgruppe kann das Sehen oder den Mann näher bestimmen.",
+        "points": 1
+      },
+      {
+        "id": "case-linguistic-ambiguity-2",
+        "type": "choice",
+        "prompt": "Welche Umformulierung legt eindeutig fest, dass die Reporterin das Fernglas benutzt?",
+        "options": [
+          "Die Reporterin sah mit einem Fernglas den Mann.",
+          "Der Mann mit dem Fernglas wurde gesehen.",
+          "Die Reporterin sah den Mann, der ein Fernglas trug."
+        ],
+        "answers": [
+          "Die Reporterin sah mit einem Fernglas den Mann."
+        ],
+        "feedback": "Die vorangestellte Werkzeugangabe bezieht sich hier auf das Sehen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-linguistic-ambiguity",
+    "subject": 115,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Sprachwissenschaft: Laut, Wort und Satz",
+    "objectives": [
+      "Phoneme, Morpheme und syntaktische Funktionen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-linguistic-ambiguity-1",
+        "type": "choice",
+        "prompt": "Welche Wortpaarung unterscheidet im Deutschen die Phoneme /b/ und /p/ in sonst gleicher Umgebung?",
+        "options": [
+          "Bein – Pein",
+          "Haus – Häuser",
+          "laufen – gelaufen"
+        ],
+        "answers": [
+          "Bein – Pein"
+        ],
+        "feedback": "Bein und Pein unterscheiden sich am Wortanfang durch /b/ und /p/.",
+        "points": 1
+      },
+      {
+        "id": "test-linguistic-ambiguity-2",
+        "type": "choice",
+        "prompt": "Was ist ein Morphem?",
+        "options": [
+          "Eine beliebige Buchstabenfolge",
+          "Eine kleinste bedeutungs- oder funktionstragende sprachliche Einheit",
+          "Ein vollständiger Absatz"
+        ],
+        "answers": [
+          "Eine kleinste bedeutungs- oder funktionstragende sprachliche Einheit"
+        ],
+        "feedback": "Morpheme tragen lexikalische Bedeutung oder grammatische Funktion.",
+        "points": 1
+      },
+      {
+        "id": "test-linguistic-ambiguity-3",
+        "type": "choice",
+        "prompt": "Welche Untersuchung betrifft Syntax?",
+        "options": [
+          "Messung der Stimmlippenfrequenz",
+          "Bestimmung einer Druckfarbe",
+          "Untersuchung der Satzgliedstellung"
+        ],
+        "answers": [
+          "Untersuchung der Satzgliedstellung"
+        ],
+        "feedback": "Syntax untersucht unter anderem die Struktur und Anordnung von Satzgliedern.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-graph-route",
+    "subject": 116,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Bücherwagen im Modellnetz",
+    "context": "Eine Bibliothek modelliert vier Räume A, B, C und D als ungerichteten Graphen. Korridore verbinden A–B, B–C, C–D und A–D. Jede Kante kostet einen Schritt.",
+    "evidence": [
+      "Knoten A, B, C, D",
+      "Kanten A–B, B–C, C–D, A–D",
+      "Alle Kanten haben gleiche Kosten"
+    ],
+    "objectives": [
+      "Weg, Grad und minimale Kantenzahl bestimmen"
+    ],
+    "questions": [
+      {
+        "id": "case-graph-route-1",
+        "type": "number",
+        "prompt": "Wie viele Schritte benötigt ein kürzester Weg von A nach C im Modellnetz?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "A–B–C und A–D–C haben jeweils zwei Kanten; eine direkte Kante fehlt.",
+        "points": 1
+      },
+      {
+        "id": "case-graph-route-2",
+        "type": "number",
+        "prompt": "Wie groß ist der Grad des Knotens B in diesem Netz?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "B ist mit A und C verbunden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-graph-route",
+    "subject": 116,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Graphentheorie: grundlegende Strukturen",
+    "objectives": [
+      "Zusammenhang, Bäume und Knotengrade erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-graph-route-1",
+        "type": "choice",
+        "prompt": "Was bedeutet es, dass ein ungerichteter Graph zusammenhängend ist?",
+        "options": [
+          "Jeder Knoten ist von jedem anderen über einen Weg erreichbar.",
+          "Jeder Knoten muss mit jedem anderen direkt verbunden sein.",
+          "Der Graph darf keine Kanten enthalten."
+        ],
+        "answers": [
+          "Jeder Knoten ist von jedem anderen über einen Weg erreichbar."
+        ],
+        "feedback": "Zusammenhang verlangt Wege, nicht zwingend direkte Kanten.",
+        "points": 1
+      },
+      {
+        "id": "test-graph-route-2",
+        "type": "number",
+        "prompt": "Wie viele Kanten hat ein Baum mit sieben Knoten?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "Ein endlicher Baum mit n Knoten hat n−1 Kanten.",
+        "points": 1
+      },
+      {
+        "id": "test-graph-route-3",
+        "type": "number",
+        "prompt": "Ein einfacher ungerichteter Graph besitzt fünf Kanten. Wie groß ist die Summe aller Knotengrade?",
+        "answers": [
+          "10"
+        ],
+        "feedback": "Jede Kante trägt zwei zur Gradsumme bei.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
   }
 ];
 if(typeof module!=='undefined')module.exports=NOVA_ASSESSMENTS;
