@@ -34,6 +34,7 @@ jobs:
           node scripts/test-vocab10-replay.cjs
           node scripts/audit-10x.cjs
           node scripts/audit-learning-experiences.cjs
+          node scripts/audit-master.cjs
           node scripts/audit.cjs
       - name: Check generated build
         run: |
