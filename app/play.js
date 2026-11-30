@@ -31,13 +31,402 @@ const PLAY_MODES=[["quest","Knowledge Quest","Fachmission mit unterschiedlichen 
 let labKind='parabola',labValue=1,labPrediction='',labRevealed=false;
 const playEnabled=()=>state.playEnabled!==false;
 const playName=mode=>PLAY_MODES.find(m=>m[0]===String(mode).replace(/^play-/,''))?.[1]||'NOVA PLAY';
+
+/* Curated scenario learning: real authored decisions, not inferred mastery. */
+const LEARNING_ADVENTURES=[
+ {
+  "id": "paris",
+  "icon": "🇫🇷",
+  "field": "Französisch · A1",
+  "title": "Ein Tag in Paris",
+  "goal": "Höflich fragen, Fahrkarten verstehen und einfache Alltagssituationen bewältigen.",
+  "stages": [
+   [
+    "Am Bahnhof",
+    "Du möchtest eine Fahrkarte nach Lyon kaufen.",
+    "Welche Bitte passt am Schalter?",
+    [
+     "Je voudrais un billet pour Lyon, s’il vous plaît.",
+     "Je suis un billet pour Lyon.",
+     "Je voudrais Lyon une gare."
+    ],
+    0,
+    [
+     "Je voudrais ist eine höfliche Wunschformel; un billet pour Lyon nennt das Ziel.",
+     "Je suis bedeutet ich bin, nicht ich möchte.",
+     "Die Wortstellung ergibt keine passende Bitte."
+    ]
+   ],
+   [
+    "Die Abfahrtsanzeige",
+    "Auf der Anzeige steht: Départ 14 h 20, quai 3.",
+    "Was bedeutet quai 3?",
+    [
+     "Der Preis ist 3 Euro.",
+     "Der Zug fährt von Bahnsteig 3.",
+     "Die Fahrt dauert drei Stunden."
+    ],
+    1,
+    [
+     "Ein Preis würde typischerweise mit Euro angegeben.",
+     "Quai bedeutet im Bahnhofskontext Bahnsteig.",
+     "Für die Dauer wären Angaben wie trois heures üblich."
+    ]
+   ],
+   [
+    "Nach dem Weg fragen",
+    "Du suchst die Metrostation und sprichst eine fremde Person an.",
+    "Welche Frage passt?",
+    [
+     "Où est la station de métro, s’il vous plaît ?",
+     "Quel âge a la station ?",
+     "Je ne suis pas la station."
+    ],
+    0,
+    [
+     "Où est leitet eine Ortsfrage ein; s’il vous plaît macht sie höflich.",
+     "Quel âge fragt nach dem Alter.",
+     "Das ist eine Verneinung, keine Frage nach dem Weg."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du stehst nun in einem Café und möchtest ein Wasser bestellen.",
+    "Welche neue Bitte nutzt dasselbe sprachliche Muster?",
+    [
+     "Je voudrais une eau, s’il vous plaît.",
+     "Où est une eau ?",
+     "Je suis une eau."
+    ],
+    0,
+    [
+     "Die höfliche Wunschformel funktioniert auch beim Bestellen.",
+     "Das fragt nach einem Ort statt nach einer Bestellung.",
+     "Je suis bedeutet ich bin."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "forest",
+  "icon": "🌿",
+  "field": "Biologie · Ökologie",
+  "title": "Das Waldlabor",
+  "goal": "Nahrungsketten, limitierende Faktoren und ökologische Zusammenhänge untersuchen.",
+  "stages": [
+   [
+    "Die Energiequelle",
+    "Du beobachtest Gras, einen Pflanzenfresser und einen Fuchs.",
+    "Welche Rolle hat das Gras in dieser Nahrungskette?",
+    [
+     "Produzent",
+     "Konsument zweiter Ordnung",
+     "Destruent"
+    ],
+    0,
+    [
+     "Pflanzen bauen durch Fotosynthese organische Stoffe aus anorganischen Ausgangsstoffen auf.",
+     "Ein Konsument zweiter Ordnung frisst andere Konsumenten.",
+     "Destruenten zersetzen organisches Material."
+    ]
+   ],
+   [
+    "Eine Veränderung",
+    "Über längere Zeit nimmt das Nahrungsangebot für die Pflanzenfresser ab.",
+    "Welche Aussage ist unter sonst ähnlichen Bedingungen am besten begründet?",
+    [
+     "Die Population wächst automatisch unbegrenzt.",
+     "Weniger Nahrung kann das Populationswachstum begrenzen.",
+     "Die Nahrung hat grundsätzlich keinen Einfluss."
+    ],
+    1,
+    [
+     "Ressourcen begrenzen Wachstum; unbegrenztes Wachstum ist nicht zu erwarten.",
+     "Nahrung ist eine Ressource und kann Überleben und Fortpflanzung begrenzen.",
+     "Das Nahrungsangebot kann einen wichtigen limitierenden Faktor darstellen."
+    ]
+   ],
+   [
+    "Ein zweiter Faktor",
+    "Neben der Nahrung verändert sich auch die Temperatur.",
+    "Wie untersuchst du den Einfluss der Nahrung möglichst sauber?",
+    [
+     "Alle Bedingungen gleichzeitig verändern.",
+     "Nur einen einzelnen zufälligen Tag betrachten.",
+     "Nahrungsangebot variieren und vergleichbare übrige Bedingungen anstreben."
+    ],
+    2,
+    [
+     "Gleichzeitige Veränderungen erschweren eine eindeutige Zuordnung.",
+     "Eine einzelne Beobachtung kann zufällig oder untypisch sein.",
+     "Ein kontrollierter Vergleich hilft, den Einfluss der untersuchten Variable zu trennen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "In einem Modell sinkt die Zahl einer Beuteart. Ein Räuber kann aber auch andere Beutearten nutzen.",
+    "Welche Schlussfolgerung ist angemessen?",
+    [
+     "Die Räuberpopulation muss sofort verschwinden.",
+     "Die Folgen hängen unter anderem von alternativer Nahrung ab.",
+     "Beute und Räuber sind niemals miteinander verbunden."
+    ],
+    1,
+    [
+     "Die Annahme ignoriert alternative Nahrung und zeitverzögerte Reaktionen.",
+     "Nahrungsnetze enthalten alternative Verbindungen; daraus folgt keine eindeutige Sofortprognose.",
+     "Räuber-Beute-Beziehungen sind ökologische Wechselwirkungen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "city",
+  "icon": "🌧️",
+  "field": "Geographie · Stadtplanung",
+  "title": "Eine Stadt für Regen",
+  "goal": "Oberflächenabfluss, Nutzungskonflikte und begründete Planungsentscheidungen verstehen.",
+  "stages": [
+   [
+    "Das Quartier",
+    "Nach starkem Regen sammelt sich Wasser auf versiegelten Flächen.",
+    "Welche Maßnahme kann die Versickerung vor Ort verbessern?",
+    [
+     "Weitere undurchlässige Parkplätze bauen.",
+     "Geeignete unversiegelte Grünflächen schaffen.",
+     "Alle Grünflächen betonieren."
+    ],
+    1,
+    [
+     "Undurchlässige Beläge fördern gewöhnlich den direkten Abfluss.",
+     "Geeignete Böden und Grünflächen können Wasser aufnehmen; die Wirkung hängt vom Standort ab.",
+     "Betonierung reduziert in der Regel die Versickerungsmöglichkeit."
+    ]
+   ],
+   [
+    "Die Karte",
+    "Zwei Flächen haben je 1.000 m². Auf jede fallen 10 mm Regen.",
+    "Wie viel Regen fällt insgesamt auf beide Flächen?",
+    [
+     "2 m³",
+     "20 m³",
+     "200 m³"
+    ],
+    1,
+    [
+     "0,01 m mal 2.000 m² sind nicht 2 m³.",
+     "2.000 m² mal 0,01 m ergeben 20 m³.",
+     "200 m³ entsprächen bei 2.000 m² einer Regenhöhe von 100 mm."
+    ]
+   ],
+   [
+    "Interessen abwägen",
+    "Ein Platz soll Aufenthaltsqualität bieten und zugleich Starkregen bewältigen helfen.",
+    "Welcher Vorschlag berücksichtigt beide Ziele?",
+    [
+     "Bäume, Sitzplätze und geeignete versickerungsfähige Flächen prüfen.",
+     "Nur das Aussehen bewerten.",
+     "Nur eine Kennzahl betrachten und alle anderen Bedürfnisse ignorieren."
+    ],
+    0,
+    [
+     "Eine Mehrzielplanung verbindet Nutzbarkeit mit Wasserbewirtschaftung.",
+     "Ästhetik allein sagt nichts über den Wasserabfluss aus.",
+     "Ein einzelnes Kriterium bildet Nutzungskonflikte nicht vollständig ab."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein anderer Stadtteil besitzt schlecht durchlässigen Boden.",
+    "Was ist bei der Übertragung deiner Planung wichtig?",
+    [
+     "Dieselben Maßnahmen garantieren dieselbe Wirkung.",
+     "Boden, Gefälle und Ableitung vor einer Entscheidung prüfen.",
+     "Die Regenmenge ist grundsätzlich unwichtig."
+    ],
+    1,
+    [
+     "Standortbedingungen können die Wirksamkeit verändern.",
+     "Die lokale Prüfung verhindert eine unzulässige Übertragung von Ergebnissen.",
+     "Regenmenge beeinflusst die zu bewältigende Wassermenge."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "market",
+  "icon": "🧮",
+  "field": "Mathematik · Wirtschaft",
+  "title": "Der kleine Buchladen",
+  "goal": "Stückkosten, Erlös, Gewinn und die Grenzen einfacher Modelle unterscheiden.",
+  "stages": [
+   [
+    "Einkaufen",
+    "Ein fiktiver Buchladen kauft 20 Notizbücher für insgesamt 60 €.",
+    "Wie hoch sind die variablen Einkaufskosten je Stück?",
+    [
+     "3 €",
+     "20 €",
+     "1.200 €"
+    ],
+    0,
+    [
+     "60 € geteilt durch 20 ergeben 3 € je Stück.",
+     "20 ist die Anzahl, nicht der Stückpreis.",
+     "Hier wäre Multiplikation statt Division die falsche Operation."
+    ]
+   ],
+   [
+    "Verkaufen",
+    "Alle 20 Notizbücher werden zu jeweils 5 € verkauft.",
+    "Wie hoch ist der Erlös?",
+    [
+     "40 €",
+     "100 €",
+     "60 €"
+    ],
+    1,
+    [
+     "40 € ist die Differenz zwischen Erlös und Einkaufskosten.",
+     "20 mal 5 € sind 100 € Erlös.",
+     "60 € sind die Einkaufskosten."
+    ]
+   ],
+   [
+    "Die Rechnung",
+    "Es fallen zusätzlich 25 € fixe Kosten an.",
+    "Wie groß ist der Gewinn im vereinfachten Modell?",
+    [
+     "40 €",
+     "15 €",
+     "75 €"
+    ],
+    1,
+    [
+     "40 € berücksichtigt die zusätzlichen Fixkosten noch nicht.",
+     "100 € minus 60 € minus 25 € ergeben 15 €.",
+     "75 € zieht nur die Fixkosten vom Erlös ab."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein vergleichbarer Laden hat 50 € fixe Kosten und 2 € Deckungsbeitrag je verkauftem Stück.",
+    "Wie viele Stücke müssen verkauft werden, um im Modell die Gewinnschwelle zu erreichen?",
+    [
+     "25",
+     "50",
+     "100"
+    ],
+    0,
+    [
+     "50 € geteilt durch 2 € je Stück ergeben 25 Stück.",
+     "50 Stück würden bereits 100 € Deckungsbeitrag liefern.",
+     "100 Stück würden die Fixkosten deutlich übersteigen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "archive",
+  "icon": "📚",
+  "field": "Geschichte · Quellenkritik",
+  "title": "Das Archiv der Stimmen",
+  "goal": "Perspektiven, Entstehungskontexte und Belege anhand fiktiver Quellen unterscheiden.",
+  "stages": [
+   [
+    "Zwei Berichte",
+    "In einem fiktiven Archiv beschreiben eine Händlerin und ein Stadtrat dasselbe Marktgesetz unterschiedlich.",
+    "Wie gehst du zuerst vor?",
+    [
+     "Einen Bericht allein wegen seiner Länge auswählen.",
+     "Entstehungszeit, Rolle und Absicht beider Verfasser untersuchen.",
+     "Alle Unterschiede als Fehler behandeln."
+    ],
+    1,
+    [
+     "Die Länge einer Quelle belegt nicht ihre Verlässlichkeit.",
+     "Äußere und innere Quellenkritik berücksichtigen Entstehung und Perspektive.",
+     "Verschiedene Perspektiven können unterschiedliche Erfahrungen sichtbar machen."
+    ]
+   ],
+   [
+    "Die Behauptung",
+    "Ein Bericht nennt eine Verdopplung der Marktbesucher, ohne Zahlen anzugeben.",
+    "Was wäre ein passender zusätzlicher Beleg?",
+    [
+     "Zeitnahe Besucherstatistiken mit vergleichbarer Erhebungsmethode.",
+     "Eine spätere Zeichnung ohne Mengenangaben.",
+     "Ein weiteres unüberprüftes Gerücht."
+    ],
+    0,
+    [
+     "Vergleichbare Statistiken können die konkrete Mengenbehauptung prüfen.",
+     "Eine Zeichnung zeigt keine zuverlässigen Besucherzahlen.",
+     "Ein Gerücht ersetzt keinen unabhängigen Mengenbeleg."
+    ]
+   ],
+   [
+    "Die Lücke",
+    "Aus einer Woche sind keine Unterlagen erhalten.",
+    "Wie gehst du mit dieser Lücke um?",
+    [
+     "Fehlende Zahlen nach Belieben ergänzen.",
+     "Die Lücke benennen und die Schlussfolgerung begrenzen.",
+     "Annehmen, dass in dieser Woche nichts geschah."
+    ],
+    1,
+    [
+     "Erfundene Angaben sind keine Belege.",
+     "Quellenkritik macht Unsicherheiten sichtbar und vermeidet Überinterpretation.",
+     "Nicht dokumentiert bedeutet nicht automatisch nicht geschehen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei spätere Bücher wiederholen denselben ursprünglichen Bericht.",
+    "Wie viele unabhängige ursprüngliche Belege liegen damit allein vor?",
+    [
+     "Drei",
+     "Zwei",
+     "Einer"
+    ],
+    2,
+    [
+     "Die Wiederholung erzeugt keine unabhängigen Ursprungsquellen.",
+     "Die beiden Bücher stützen sich auf denselben Bericht.",
+     "Gemeinsame Herkunft begrenzt die Unabhängigkeit der Belege."
+    ]
+   ]
+  ]
+ }
+];
+let adventureRun=null;
+function adventureCards(){return '<section class="nova-adventures"><div class="eyebrow">NOVA · Learning Adventures</div><h2>Wissen erleben</h2><p>Entscheide in einer zusammenhängenden Situation und erhalte erklärendes Feedback. Ohne Zeitdruck.</p><div class="play-grid">'+LEARNING_ADVENTURES.map(a=>'<article class="card nova-adventure"><span class="adventure-icon" aria-hidden="true">'+esc(a.icon)+'</span><div class="eyebrow">'+esc(a.field)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p><small>'+a.stages.length+' Entscheidungen · Lernentwurf</small>'+button('Adventure starten','playAdventureStart','primary',a.id)+'</article>').join('')+'</div></section>';}
+function adventureView(){
+ const r=adventureRun,a=LEARNING_ADVENTURES.find(x=>x.id===r?.id);if(!a){adventureRun=null;return playView()}
+ const i=r.answers.length,total=a.stages.length;
+ const back=button('‹ Alle Missionen','playAdventureBack','ghost');
+ if(i===total){const right=r.answers.filter((v,j)=>v===a.stages[j][3]).length;return back+heading('Learning Adventure · Abschluss',a.title,right+' von '+total+' Entscheidungen richtig. Die Ergebnisse dienen deiner Selbstkontrolle.')+'<section class="card"><h2>Dein Rückblick</h2>'+a.stages.map((s,j)=>'<div class="line"><strong>'+esc(s[0])+'</strong><p>'+esc(s[4][r.answers[j]])+'</p><small>Passende Lösung: '+esc(s[2][s[3]])+'</small></div>').join('')+'<p class="muted">Keine XP und kein Langzeit-Kompetenznachweis für diese Auswahlaufgaben. Trainiere anschließend selbstständigen Abruf im Lernsystem.</p><div class="actions">'+button('Adventure wiederholen','playAdventureStart','primary',a.id)+button('Weitere Lerngebiete','nav','ghost','entdecken')+'</div></section>'}
+ const [title,context,prompt,options,correct,feedback]=a.stages[i];
+ return back+heading(a.field+' · Learning Adventure',a.title,a.goal)+'<section class="card adventure-stage"><div class="row between"><span class="eyebrow">Abschnitt '+(i+1)+' / '+total+'</span><span class="pill">'+esc(title)+'</span></div><div class="bar" role="progressbar" aria-label="Adventure-Fortschritt" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+i+'"><span style="width:'+100*i/total+'%"></span></div><p class="adventure-context">'+esc(context)+'</p><h2>'+esc(prompt)+'</h2>'+(r.picked===null?options.map((o,j)=>button(o,'playAdventureChoose','option',j)).join(''):'<div class="callout" id="adventureFeedback" role="status"><strong>'+ (r.picked===correct?'Passende Entscheidung':'Noch nicht passend')+'</strong><p>'+esc(feedback[r.picked])+'</p><p><strong>Passende Lösung:</strong> '+esc(options[correct])+'</p>'+button(i===total-1?'Auswertung ansehen':'Weiter','playAdventureNext','primary')+'</div>')+'</section><p class="muted">Freiwilliger Lernentwurf · keine automatische Kompetenzbewertung.</p>';
+}
+function adventureAction(action,id){
+ if(action==='playAdventureStart'){if(LEARNING_ADVENTURES.some(a=>a.id===id)){adventureRun={id,answers:[],picked:null};render();window.scrollTo(0,0)}return true}
+ if(action==='playAdventureBack'){adventureRun=null;render();return true}
+ if(!action.startsWith('playAdventure'))return false;
+ const r=adventureRun,a=LEARNING_ADVENTURES.find(x=>x.id===r?.id),s=a?.stages[r.answers.length];if(!s)return true;
+ if(action==='playAdventureChoose'&&r.picked===null){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<s[2].length){r.picked=i;render()}}
+ if(action==='playAdventureNext'&&r.picked!==null){r.answers.push(r.picked);r.picked=null;render()}
+ return true;
+}
 function playView(){
  if(!playEnabled())return heading('NOVA PLAY','Spielmodus deaktiviert','Dein Lernfortschritt bleibt erhalten.')+button('Einstellungen','nav','primary','settings');
+ if(adventureRun)return adventureView();
  let p=playPoints(nodes,state);
  return heading('NOVA PLAY','Dein Wissensabenteuer','Freiwillige Missionen ohne Zeitdruck, Strafmechanismen oder tägliche Pflicht.')+
  '<section class="card play-hero"><div><div class="eyebrow">Entdecken · Anwenden · Meistern</div><h2>Level '+p.level+'</h2><p>'+p.xp+' XP aus '+p.count+' unterschiedlichen selbstständig richtig gelösten Aufgabenfamilien.</p><div class="bar" role="progressbar" aria-label="XP zum nächsten Level" aria-valuenow="'+p.progress+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.progress+'%"></span></div><small>'+p.progress+' / 100 XP · '+p.subjects+' Wissensgebiete mit selbstständigen Lösungen</small></div><span class="play-orbit" aria-hidden="true">✦</span></section>'+
  '<div class="card play-controls"><div><label for="playSubject">Fach für Quest, Boss und Mastery</label><select id="playSubject">'+subjects.map(s=>'<option value="'+s.id+'" '+(state.goals[0]===s.id?'selected':'')+'>'+esc(s.title)+'</option>').join('')+'</select></div><div><label for="playCount">Aufgaben pro Mission</label><select id="playCount"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option></select></div></div>'+
- '<h2>Missionen</h2><div class="play-grid">'+PLAY_MODES.map(([id,t,d],i)=>'<article class="card play-mode"><span class="eyebrow">MISSION '+String(i+1).padStart(2,'0')+'</span><h3>'+esc(t)+'</h3><p>'+esc(d)+'</p>'+button('Öffnen','playLaunch','primary',id)+'</article>').join('')+'</div>'+
+ adventureCards()+'<h2>Missionen</h2><div class="play-grid">'+PLAY_MODES.map(([id,t,d],i)=>'<article class="card play-mode"><span class="eyebrow">MISSION '+String(i+1).padStart(2,'0')+'</span><h3>'+esc(t)+'</h3><p>'+esc(d)+'</p>'+button('Öffnen','playLaunch','primary',id)+'</article>').join('')+'</div>'+
  '<h2>Persönliche Meilensteine</h2><div class="grid">'+[[p.count>=1,'Erster Funke','Eine Aufgabenfamilie selbstständig richtig gelöst.'],[p.count>=10,'Wissenssammler','Zehn unterschiedliche Aufgabenfamilien.'],[p.subjects>=5,'Brückenbauer','Eigenständige Lösungen in fünf Wissensgebieten.']].map(([done,t,d])=>'<div class="card"><small>'+(done?'✓ Erreicht':'Optionales Ziel')+'</small><h3>'+esc(t)+'</h3><p>'+esc(d)+'</p></div>').join('')+'</div><p class="muted">XP zählen nur unterschiedliche Aufgabenfamilien mit selbstständigen freien oder numerischen richtigen Antworten. Keine XP für Wiederholungsklicks, Auswahlfragen oder offene Selbstkontrolle. XP sind kein wissenschaftlich zertifizierter Kompetenznachweis.</p>';
 }
 function labView(){
@@ -50,7 +439,7 @@ function labView(){
 }
 function playAction(action,id){
  if(action==='playToggle'){state={...state,playEnabled:!playEnabled()};persist();render();return true}
- if(!action.startsWith('play'))return false;if(!playEnabled())return true;
+ if(!action.startsWith('play'))return false;if(!playEnabled())return true;if(adventureAction(action,id))return true;
  if(action==='playLaunch'){
   if(id==='lab'){labKind='parabola';labValue=1;labPrediction='';labRevealed=false;nav('lab');return true}
   let p=planPlay(id,nodes,state,$('playSubject')?.value,$('playCount')?.value);
@@ -64,4 +453,4 @@ function playSummary(s,top){
  let p=playPoints(nodes,state),right=s.answers.filter(x=>x===1).length,wrong=s.answers.filter(x=>x===0).length;
  return top+heading('NOVA PLAY',playName(s.mode)+' abgeschlossen','Deine Mission ist beendet. Nutze das Feedback oder lege eine Pause ein.')+'<div class="grid">'+metric('Richtig',right,'Automatisch bewertete Lösungen')+metric('Noch nicht richtig',wrong,'Gelegenheit zur Verbesserung')+metric('Offen / übersprungen',s.answers.length-right-wrong,'Keine automatische Bewertung')+'</div><div class="card"><h3>Dein Wissenslevel: '+p.level+'</h3><p>'+p.xp+' XP. Geeignete Wiederholungen wurden im Lernsystem eingeplant.</p><div class="actions">'+button('Missionen','nav','primary','play')+button('Wiederholungen','nav','ghost','wiederholen')+button('Zum Lernraum','nav','ghost','heute')+'</div></div></div>';
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={planPlay,playPoints,labModel};
+if(typeof module!=='undefined'&&module.exports)module.exports={planPlay,playPoints,labModel,LEARNING_ADVENTURES};

@@ -65,9 +65,9 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await auditCard.getAttribute('data-audit-counted-topics'),String(metrics.countedTopics));
   assert.match(await auditCard.textContent(),/exakte Dubletten abgezogen/);
   assert.equal(await auditCard.locator('[role="progressbar"]').count(),Object.keys(await page.evaluate(()=>Engine.auditMetrics(CAT,DATA).targets)).length);
-  assert.match(await auditCard.textContent(),/NOVA 2X/);
-  assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Wissensgebiete"]').getAttribute('aria-valuemax'),'200');
-  assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Selbstchecks"]').getAttribute('aria-valuemax'),'2574');
+  assert.match(await auditCard.textContent(),/NOVA 10X/);
+  assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Wissensgebiete"]').getAttribute('aria-valuemax'),'205');
+  assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Selbstchecks"]').getAttribute('aria-valuemax'),'14820');
   await page.locator('[data-action="coverageDetail"]').click();
   assert.match(await page.locator('#app h1').textContent(),/Produktionsstand/);
   await nav('atlas');
@@ -132,6 +132,12 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.evaluate(()=>state.attempts.length),1);
   await page.locator('[data-action="playToggle"]').click();
   await page.setViewportSize({width:390,height:844});await nav('play');
+  assert.equal(await page.locator('[data-action="playAdventureStart"]').count(),5);
+  await page.locator('[data-action="playAdventureStart"][data-id="paris"]').click();
+  for(const answer of [0,1,0,0]){await page.locator('[data-action="playAdventureChoose"][data-id="'+answer+'"]').click();await page.locator('#adventureFeedback').waitFor();await page.locator('[data-action="playAdventureNext"]').click();}
+  assert.match(await page.locator('#app').textContent(),/4 von 4 Entscheidungen richtig/);
+  await page.locator('[data-action="playAdventureBack"]').click();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Adventure navigation overflows');
   assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile page overflows');
   await nav('heute');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile dashboard overflows');
