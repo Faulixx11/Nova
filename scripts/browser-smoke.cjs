@@ -143,7 +143,10 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.evaluate(()=>state.attempts.length),1);
   await page.locator('[data-action="playToggle"]').click();
   await page.setViewportSize({width:390,height:844});await nav('play');
-  assert.equal(await page.locator('[data-action="playAdventureStart"]').count(),9);
+  const expectedAdventures=require('../app/play.js').LEARNING_ADVENTURES.map(a=>a.id).sort();
+  const actualAdventures=await page.locator('[data-action="playAdventureStart"]').evaluateAll(buttons=>buttons.map(b=>b.dataset.id).sort());
+  assert.deepEqual(actualAdventures,expectedAdventures,'All authored adventures must be individually reachable');
+  for(const id of ['map-library','sound-studio','debug-library','policy-workshop','fraction-kitchen'])assert.ok(actualAdventures.includes(id),'Missing new adventure '+id);
   await page.locator('[data-action="playAdventureStart"][data-id="paris"]').click();
   const beforeAdventure=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
   await page.locator('[data-action="playAdventureChoose"][data-id="0"]').click();
