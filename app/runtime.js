@@ -1406,15 +1406,15 @@ const LEARNING_ADVENTURES=[
     "Eine Lampe beleuchtet eine Kugel im dunklen Raum.",
     "Wie viel der Kugeloberfläche wird idealisiert direkt beleuchtet?",
     [
+     "Die ganze Kugel",
      "Ungefähr die Hälfte",
-     "Nur der von dir sichtbare Teil",
-     "Die ganze Kugel"
+     "Nur der von dir sichtbare Teil"
     ],
-    0,
+    1,
     [
+     "Die Rückseite erhält kein direktes Licht.",
      "Eine Lichtquelle beleuchtet die zugewandte Hälfte.",
-     "Sichtbarkeit hängt von deiner Blickrichtung ab, Beleuchtung von der Lichtquelle.",
-     "Die Rückseite erhält kein direktes Licht."
+     "Sichtbarkeit hängt von deiner Blickrichtung ab, Beleuchtung von der Lichtquelle."
     ]
    ],
    [
@@ -1422,15 +1422,15 @@ const LEARNING_ADVENTURES=[
     "Du gehst um die beleuchtete Kugel herum.",
     "Was verändert sich für dich?",
     [
-     "Der Durchmesser der Kugel",
      "Der sichtbare Anteil der beleuchteten Hälfte",
-     "Die Leistung der Lampe"
+     "Die Leistung der Lampe",
+     "Der Durchmesser der Kugel"
     ],
-    1,
+    0,
     [
-     "Die Kugel bleibt gleich groß.",
      "Die Blickrichtung bestimmt, wie viel der hellen Hälfte sichtbar ist.",
-     "Die Lampe bleibt bei diesem Modell unverändert."
+     "Die Lampe bleibt bei diesem Modell unverändert.",
+     "Die Kugel bleibt gleich groß."
     ]
    ],
    [
@@ -1438,15 +1438,15 @@ const LEARNING_ADVENTURES=[
     "Ein Besucher meint, jede Mondphase sei der Erdschatten.",
     "Wie korrigierst du das?",
     [
-     "Die Sonne verändert täglich ihre Größe.",
      "Der Mond erzeugt wechselnd eigenes Licht.",
-     "Die Phasen entstehen durch wechselnde Beleuchtungsansicht; Erdschatten verursacht Mondfinsternisse."
+     "Die Phasen entstehen durch wechselnde Beleuchtungsansicht; Erdschatten verursacht Mondfinsternisse.",
+     "Die Sonne verändert täglich ihre Größe."
     ],
-    2,
+    1,
     [
-     "Die Sonne muss ihre Größe nicht ändern.",
      "Der Mond reflektiert vor allem Sonnenlicht.",
-     "Mondphase und Finsternis sind unterschiedliche geometrische Situationen."
+     "Mondphase und Finsternis sind unterschiedliche geometrische Situationen.",
+     "Die Sonne muss ihre Größe nicht ändern."
     ]
    ],
    [
@@ -1454,15 +1454,15 @@ const LEARNING_ADVENTURES=[
     "Bei Vollmond ist die erdzugewandte Mondseite fast vollständig hell.",
     "Warum findet nicht jeden Vollmond eine Finsternis statt?",
     [
-     "Die Mondbahn ist gegen die Erdbahnebene geneigt.",
      "Die Erde wirft nie einen Schatten.",
-     "Vollmond tritt nur bei Neumond auf."
+     "Vollmond tritt nur bei Neumond auf.",
+     "Die Mondbahn ist gegen die Erdbahnebene geneigt."
     ],
-    0,
+    2,
     [
-     "Meist verläuft der Mond oberhalb oder unterhalb des Erdschattens.",
      "Die Erde wirft einen Schatten, der bei einer Finsternis relevant ist.",
-     "Vollmond und Neumond sind verschiedene Phasen."
+     "Vollmond und Neumond sind verschiedene Phasen.",
+     "Meist verläuft der Mond oberhalb oder unterhalb des Erdschattens."
     ]
    ]
   ]
@@ -1479,15 +1479,15 @@ const LEARNING_ADVENTURES=[
     "Eine Schule möchte die Zufriedenheit aller Jahrgänge untersuchen.",
     "Welche Stichprobe ist eher geeignet?",
     [
+     "Nur freiwillige besonders unzufriedene Personen",
      "Nur Mitglieder der Schülervertretung",
-     "Zufällig ausgewählte Personen aus allen Jahrgängen",
-     "Nur freiwillige besonders unzufriedene Personen"
+     "Zufällig ausgewählte Personen aus allen Jahrgängen"
     ],
-    1,
+    2,
     [
+     "Selbstselektion kann die Ergebnisse systematisch verzerren.",
      "Die Schülervertretung kann andere Erfahrungen als die übrigen Schüler haben.",
-     "Die geschichtete Zufallsauswahl verbessert die Abdeckung der Jahrgänge.",
-     "Selbstselektion kann die Ergebnisse systematisch verzerren."
+     "Die geschichtete Zufallsauswahl verbessert die Abdeckung der Jahrgänge."
     ]
    ],
    [
@@ -1495,15 +1495,15 @@ const LEARNING_ADVENTURES=[
     "Von 100 eingeladenen Personen antworten 40.",
     "Was ist die Rücklaufquote?",
     [
-     "100 %",
      "60 %",
-     "40 %"
+     "40 %",
+     "100 %"
     ],
-    2,
+    1,
     [
-     "Nicht alle eingeladenen Personen haben geantwortet.",
      "60 Prozent ist der Anteil ohne Antwort.",
-     "40 geteilt durch 100 entspricht 40 Prozent."
+     "40 geteilt durch 100 entspricht 40 Prozent.",
+     "Nicht alle eingeladenen Personen haben geantwortet."
     ]
    ],
    [
@@ -1511,15 +1511,15 @@ const LEARNING_ADVENTURES=[
     "30 von 40 Antwortenden sind zufrieden.",
     "Welche Aussage ist direkt durch die Daten gedeckt?",
     [
-     "75 % der Antwortenden sind zufrieden.",
      "75 % der gesamten Schule sind sicher zufrieden.",
-     "30 % der Antwortenden sind zufrieden."
+     "30 % der Antwortenden sind zufrieden.",
+     "75 % der Antwortenden sind zufrieden."
     ],
-    0,
+    2,
     [
-     "30 von 40 entspricht 75 Prozent; die Bezugsgruppe ist entscheidend.",
      "Die Übertragung auf die ganze Schule erfordert zusätzliche Annahmen.",
-     "Die Prozentzahl bezieht sich auf 40 Antworten, nicht 100 Einladungen."
+     "Die Prozentzahl bezieht sich auf 40 Antworten, nicht 100 Einladungen.",
+     "30 von 40 entspricht 75 Prozent; die Bezugsgruppe ist entscheidend."
     ]
    ],
    [
@@ -1527,15 +1527,15 @@ const LEARNING_ADVENTURES=[
     "In einem Jahrgang antworten besonders wenige Personen.",
     "Wie berichtest du das?",
     [
-     "Den Jahrgang ohne Hinweis entfernen",
      "Unsicherheit und unterschiedliche Rückläufe offenlegen",
-     "Fehlende Antworten als zufrieden zählen"
+     "Fehlende Antworten als zufrieden zählen",
+     "Den Jahrgang ohne Hinweis entfernen"
     ],
-    1,
+    0,
     [
-     "Eine stille Entfernung verändert die Grundgesamtheit.",
      "Die unterschiedliche Beteiligung begrenzt die Aussagekraft des Vergleichs.",
-     "Fehlende Werte sind keine beobachteten positiven Antworten."
+     "Fehlende Werte sind keine beobachteten positiven Antworten.",
+     "Eine stille Entfernung verändert die Grundgesamtheit."
     ]
    ]
   ]
@@ -1552,15 +1552,15 @@ const LEARNING_ADVENTURES=[
     "Zwei gleich warme Modellhäuser stehen in einem kühleren Raum; eines ist gedämmt.",
     "Was bewirkt eine geeignete Dämmung?",
     [
-     "Sie erzeugt selbst dauerhaft Energie.",
      "Sie verhindert jeden Wärmeaustausch.",
-     "Sie verringert die Rate des Wärmeverlustes."
+     "Sie verringert die Rate des Wärmeverlustes.",
+     "Sie erzeugt selbst dauerhaft Energie."
     ],
-    2,
+    1,
     [
-     "Dämmung ist keine Energiequelle.",
      "Reale Dämmung verhindert Wärmeübertragung nicht vollständig.",
-     "Die Temperatur des gedämmten Modells fällt unter gleichen Bedingungen langsamer."
+     "Die Temperatur des gedämmten Modells fällt unter gleichen Bedingungen langsamer.",
+     "Dämmung ist keine Energiequelle."
     ]
    ],
    [
@@ -1568,15 +1568,15 @@ const LEARNING_ADVENTURES=[
     "Beide Modelle sollen verglichen werden.",
     "Welche Startbedingung ist sinnvoll?",
     [
+     "Ein Modell in einen anderen Raum stellen",
      "Gleiche Ausgangstemperatur und gleicher Raum",
-     "Unterschiedliche Starttemperaturen ohne Korrektur",
-     "Ein Modell in einen anderen Raum stellen"
+     "Unterschiedliche Starttemperaturen ohne Korrektur"
     ],
-    0,
+    1,
     [
+     "Eine andere Umgebung führt zusätzliche Einflussgrößen ein.",
      "Vergleichbare Bedingungen isolieren die Wirkung der Dämmung.",
-     "Unterschiede am Anfang erschweren die Zuordnung.",
-     "Eine andere Umgebung führt zusätzliche Einflussgrößen ein."
+     "Unterschiede am Anfang erschweren die Zuordnung."
     ]
    ],
    [
@@ -1600,15 +1600,15 @@ const LEARNING_ADVENTURES=[
     "Ein Haus verliert zusätzlich Wärme durch Luftaustausch.",
     "Welche Modellgrenze sollte untersucht werden?",
     [
-     "Nur die Farbe des Sensors",
      "Ob Celsius in Minuten umgerechnet werden kann",
-     "Der Beitrag von Luftwechsel zusätzlich zur Wärmeleitung"
+     "Der Beitrag von Luftwechsel zusätzlich zur Wärmeleitung",
+     "Nur die Farbe des Sensors"
     ],
-    2,
+    1,
     [
-     "Die Sensorfarbe beschreibt den Luftwechsel nicht.",
      "Temperatur und Zeit sind verschiedene Größen.",
-     "Wärmeleitung und Luftaustausch sind getrennte Verlustmechanismen."
+     "Wärmeleitung und Luftaustausch sind getrennte Verlustmechanismen.",
+     "Die Sensorfarbe beschreibt den Luftwechsel nicht."
     ]
    ]
   ]
@@ -1625,15 +1625,15 @@ const LEARNING_ADVENTURES=[
     "In einem Gedankenexperiment lösen sich 5 g Salz in Wasser.",
     "Wo befindet sich das gelöste Salz?",
     [
-     "Als verteilte Ionen in der Lösung",
      "Es ist aus dem Stoffsystem verschwunden.",
-     "Nur als sichtbare Körner am Boden"
+     "Nur als sichtbare Körner am Boden",
+     "Als verteilte Ionen in der Lösung"
     ],
-    0,
+    2,
     [
-     "Bei Natriumchlorid verteilen sich hydratisierte Ionen im Wasser.",
      "Lösen beseitigt die Stoffmenge nicht.",
-     "Eine homogene Lösung enthält keine sichtbaren Salzkörner."
+     "Eine homogene Lösung enthält keine sichtbaren Salzkörner.",
+     "Bei Natriumchlorid verteilen sich hydratisierte Ionen im Wasser."
     ]
    ],
    [
@@ -1641,15 +1641,15 @@ const LEARNING_ADVENTURES=[
     "Die 5 g befinden sich in 0,5 L fertiger Lösung.",
     "Wie groß ist die Massenkonzentration?",
     [
-     "2,5 g/L",
      "10 g/L",
-     "0,1 g/L"
+     "0,1 g/L",
+     "2,5 g/L"
     ],
-    1,
+    0,
     [
-     "Masse mal Volumen liefert nicht die Massenkonzentration.",
      "5 g geteilt durch 0,5 L ergibt 10 g/L.",
-     "Die richtige Einheit entsteht durch Masse geteilt durch Volumen."
+     "Die richtige Einheit entsteht durch Masse geteilt durch Volumen.",
+     "Masse mal Volumen liefert nicht die Massenkonzentration."
     ]
    ],
    [
@@ -1657,15 +1657,15 @@ const LEARNING_ADVENTURES=[
     "Eine Probe enthält gelöstes Salz und sichtbare Sandkörner.",
     "Was kann ein gewöhnlicher Papierfilter trennen?",
     [
+     "Die ausreichend großen Sandpartikel",
      "Salzionen aus der Lösung",
-     "Wasser in Wasserstoff und Sauerstoff",
-     "Die ausreichend großen Sandpartikel"
+     "Wasser in Wasserstoff und Sauerstoff"
     ],
-    2,
+    0,
     [
+     "Suspensionspartikel können im Filter zurückbleiben.",
      "Gelöste Ionen passieren üblicherweise einen solchen Filter.",
-     "Filtration trennt keine chemischen Elemente aus Wasser.",
-     "Suspensionspartikel können im Filter zurückbleiben."
+     "Filtration trennt keine chemischen Elemente aus Wasser."
     ]
    ],
    [
@@ -1673,15 +1673,15 @@ const LEARNING_ADVENTURES=[
     "Zwei klare Proben sehen gleich aus, enthalten aber verschieden viel gelöstes Salz.",
     "Welche Aussage trifft zu?",
     [
+     "Klare Flüssigkeiten sind stets reines Wasser.",
      "Klarheit allein beweist gleiche Zusammensetzung nicht.",
-     "Gleiche Farbe beweist gleiche Konzentration.",
-     "Klare Flüssigkeiten sind stets reines Wasser."
+     "Gleiche Farbe beweist gleiche Konzentration."
     ],
-    0,
+    1,
     [
+     "Auch Lösungen vieler Stoffe sind durchsichtig.",
      "Optische Beobachtung allein reicht für die Bestimmung gelöster Stoffe nicht.",
-     "Farblose Lösungen können verschiedene Konzentrationen haben.",
-     "Auch Lösungen vieler Stoffe sind durchsichtig."
+     "Farblose Lösungen können verschiedene Konzentrationen haben."
     ]
    ]
   ]
@@ -1714,15 +1714,15 @@ const LEARNING_ADVENTURES=[
     "Ein proteinkodierender Abschnitt wird transkribiert.",
     "Was entsteht zunächst?",
     [
+     "Ein RNA-Transkript",
      "Ein vollständiger neuer Zellkern",
-     "Ein fertiges Protein unmittelbar aus DNA",
-     "Ein RNA-Transkript"
+     "Ein fertiges Protein unmittelbar aus DNA"
     ],
-    2,
+    0,
     [
+     "Die RNA wird anhand der DNA-Vorlage synthetisiert.",
      "Transkription kopiert einen Informationsabschnitt.",
-     "Die Proteinherstellung benötigt einen weiteren Übersetzungsschritt.",
-     "Die RNA wird anhand der DNA-Vorlage synthetisiert."
+     "Die Proteinherstellung benötigt einen weiteren Übersetzungsschritt."
     ]
    ],
    [
@@ -1730,15 +1730,15 @@ const LEARNING_ADVENTURES=[
     "Ein Ribosom liest eine reife Boten-RNA.",
     "Welche Bausteine werden bei der Translation verknüpft?",
     [
+     "Fettsäuren als notwendige Proteinbausteine",
      "Aminosäuren",
-     "DNA-Doppelstränge",
-     "Fettsäuren als notwendige Proteinbausteine"
+     "DNA-Doppelstränge"
     ],
-    0,
+    1,
     [
+     "Fettsäuren sind keine normalen Proteinbausteine.",
      "Aminosäuren bilden die Polypeptidkette.",
-     "DNA wird bei der Translation nicht als Produkt verknüpft.",
-     "Fettsäuren sind keine normalen Proteinbausteine."
+     "DNA wird bei der Translation nicht als Produkt verknüpft."
     ]
    ],
    [
@@ -1771,15 +1771,15 @@ const LEARNING_ADVENTURES=[
     "Ein Hinweis lautet: The museum opens at nine.",
     "Welche Information steht dort?",
     [
-     "Das Museum schließt um neun.",
      "Das Museum ist seit neun Jahren geöffnet.",
-     "Das Museum öffnet um neun."
+     "Das Museum öffnet um neun.",
+     "Das Museum schließt um neun."
     ],
-    2,
+    1,
     [
-     "Opens bedeutet öffnet, nicht schließt.",
      "At nine bezeichnet hier eine Uhrzeit.",
-     "Das Simple Present beschreibt hier einen Öffnungszeitpunkt."
+     "Das Simple Present beschreibt hier einen Öffnungszeitpunkt.",
+     "Opens bedeutet öffnet, nicht schließt."
     ]
    ],
    [
@@ -1787,15 +1787,15 @@ const LEARNING_ADVENTURES=[
     "Im Reisebericht steht: We visited the gallery yesterday.",
     "Welche Zeitform ist das?",
     [
+     "Future mit will",
      "Simple Past",
-     "Present Progressive",
-     "Future mit will"
+     "Present Progressive"
     ],
-    0,
+    1,
     [
+     "Es steht kein will im Satz.",
      "Visited und yesterday markieren einen abgeschlossenen vergangenen Vorgang.",
-     "Die Form be visiting fehlt.",
-     "Es steht kein will im Satz."
+     "Die Form be visiting fehlt."
     ]
    ],
    [
@@ -1803,15 +1803,15 @@ const LEARNING_ADVENTURES=[
     "Du brauchst einen Stadtplan am Informationsschalter.",
     "Welche höfliche Frage ist idiomatisch?",
     [
+     "Where yesterday a map?",
      "I am a map, please.",
-     "Could I have a map, please?",
-     "Where yesterday a map?"
+     "Could I have a map, please?"
     ],
-    1,
+    2,
     [
+     "Die dritte Wortfolge bildet keine sinnvolle Frage.",
      "I am beschreibt, was jemand ist.",
-     "Could I have bittet höflich um etwas.",
-     "Die dritte Wortfolge bildet keine sinnvolle Frage."
+     "Could I have bittet höflich um etwas."
     ]
    ],
    [
@@ -1860,15 +1860,15 @@ const LEARNING_ADVENTURES=[
     "A ist wahr, B ist falsch.",
     "Welchen Wert hat A AND B?",
     [
+     "Nicht definiert",
      "Wahr",
-     "Falsch",
-     "Nicht definiert"
+     "Falsch"
     ],
-    1,
+    2,
     [
+     "Boolesche Operatoren sind hier vollständig definiert.",
      "Eine wahre Eingabe allein reicht nicht aus.",
-     "Mindestens eine falsche Eingabe macht AND falsch.",
-     "Boolesche Operatoren sind hier vollständig definiert."
+     "Mindestens eine falsche Eingabe macht AND falsch."
     ]
    ],
    [
@@ -1876,15 +1876,15 @@ const LEARNING_ADVENTURES=[
     "Ein Hinweis soll erscheinen, wenn mindestens einer der Sensorwerte wahr ist.",
     "Welche Bedingung passt?",
     [
+     "A OR B",
      "A AND B",
-     "NOT (A OR B)",
-     "A OR B"
+     "NOT (A OR B)"
     ],
-    2,
+    0,
     [
+     "Das inklusive OR umfasst auch zwei wahre Eingaben.",
      "AND verlangt beide Eingaben.",
-     "Die Negation von OR ist nur bei beiden falschen Eingaben wahr.",
-     "Das inklusive OR umfasst auch zwei wahre Eingaben."
+     "Die Negation von OR ist nur bei beiden falschen Eingaben wahr."
     ]
    ],
    [
@@ -1892,15 +1892,15 @@ const LEARNING_ADVENTURES=[
     "Du willst eine Regel mit zwei booleschen Eingaben vollständig testen.",
     "Wie viele verschiedene Eingabekombinationen gibt es?",
     [
+     "Acht",
      "Vier",
-     "Zwei",
-     "Acht"
+     "Zwei"
     ],
-    0,
+    1,
     [
+     "Acht Kombinationen wären für drei binäre Eingaben passend.",
      "Zwei unabhängige binäre Eingaben ergeben 2² Kombinationen.",
-     "Zwei Kombinationen decken nicht die gesamte Wahrheitstabelle.",
-     "Acht Kombinationen wären für drei binäre Eingaben passend."
+     "Zwei Kombinationen decken nicht die gesamte Wahrheitstabelle."
     ]
    ]
   ]
@@ -1933,15 +1933,15 @@ const LEARNING_ADVENTURES=[
     "Die Kuratorin vergleicht 1848 mit 1871.",
     "Wie viele Jahre liegen zwischen den Jahreszahlen?",
     [
+     "23",
      "13",
-     "33",
-     "23"
+     "33"
     ],
-    2,
+    0,
     [
+     "1871 − 1848 ergibt 23 Jahre.",
      "1871 minus 1848 ist nicht 13.",
-     "Die Differenz beträgt weniger als drei Jahrzehnte.",
-     "1871 − 1848 ergibt 23 Jahre."
+     "Die Differenz beträgt weniger als drei Jahrzehnte."
     ]
    ],
    [
@@ -1949,15 +1949,15 @@ const LEARNING_ADVENTURES=[
     "Eine rückblickende Erinnerung von 1970 schildert ein Ereignis aus 1919.",
     "Was ist bei der Datierung wichtig?",
     [
+     "Rückblicke sind grundsätzlich wertlos.",
      "Ereigniszeit und Entstehungszeit unterscheiden.",
-     "Die Quelle ist automatisch 1919 entstanden.",
-     "Rückblicke sind grundsätzlich wertlos."
+     "Die Quelle ist automatisch 1919 entstanden."
     ],
-    0,
+    1,
     [
+     "Rückblicke können wertvoll sein, müssen aber kontextualisiert werden.",
      "Entstehungszeit und berichtete Zeit erfüllen verschiedene Funktionen.",
-     "Die Erinnerung wurde erst 1970 aufgezeichnet.",
-     "Rückblicke können wertvoll sein, müssen aber kontextualisiert werden."
+     "Die Erinnerung wurde erst 1970 aufgezeichnet."
     ]
    ],
    [
@@ -1965,15 +1965,15 @@ const LEARNING_ADVENTURES=[
     "Ein Ereignis A liegt zeitlich vor B.",
     "Welche Schlussfolgerung ist allein daraus zulässig?",
     [
+     "B hat immer dieselbe Ursache wie A.",
      "A hat B definitiv verursacht.",
-     "A geht B zeitlich voraus; die Kausalität bleibt zu prüfen.",
-     "B hat immer dieselbe Ursache wie A."
+     "A geht B zeitlich voraus; die Kausalität bleibt zu prüfen."
     ],
-    1,
+    2,
     [
+     "Eine Reihenfolge beweist keine gemeinsame Ursache.",
      "Zeitliche Reihenfolge allein belegt keine Ursache.",
-     "Für Kausalität sind weitere Belege und Mechanismen nötig.",
-     "Eine Reihenfolge beweist keine gemeinsame Ursache."
+     "Für Kausalität sind weitere Belege und Mechanismen nötig."
     ]
    ]
   ]
@@ -2006,15 +2006,15 @@ const LEARNING_ADVENTURES=[
     "Es werden 20 Stück hergestellt.",
     "Wie hoch sind die Gesamtkosten?",
     [
+     "120 Euro",
      "100 Euro",
-     "40 Euro",
-     "120 Euro"
+     "40 Euro"
     ],
-    0,
+    1,
     [
+     "Die Fixkosten betragen 60 Euro; hinzu kommen 40 Euro.",
      "60 + 2 mal 20 ergibt 100 Euro.",
-     "40 Euro sind nur die variablen Kosten.",
-     "Die Fixkosten betragen 60 Euro; hinzu kommen 40 Euro."
+     "40 Euro sind nur die variablen Kosten."
     ]
    ],
    [
@@ -2022,15 +2022,15 @@ const LEARNING_ADVENTURES=[
     "Der Verkaufspreis beträgt 5 Euro pro Stück; jedes Stück wird verkauft.",
     "Wie viel trägt ein zusätzliches Stück nach variablen Kosten zur Fixkostendeckung bei?",
     [
+     "7 Euro",
      "5 Euro",
-     "3 Euro",
-     "7 Euro"
+     "3 Euro"
     ],
-    1,
+    2,
     [
+     "Variable Kosten werden abgezogen und nicht addiert.",
      "Der Erlös allein ignoriert die variablen Kosten.",
-     "5 minus 2 ergibt einen Stückdeckungsbeitrag von 3 Euro.",
-     "Variable Kosten werden abgezogen und nicht addiert."
+     "5 minus 2 ergibt einen Stückdeckungsbeitrag von 3 Euro."
     ]
    ],
    [
@@ -2038,15 +2038,15 @@ const LEARNING_ADVENTURES=[
     "Alle Annahmen bleiben gleich.",
     "Bei welcher verkauften Stückzahl sind Erlös und Gesamtkosten gleich?",
     [
+     "20",
      "12",
-     "30",
-     "20"
+     "30"
     ],
-    2,
+    0,
     [
+     "60 geteilt durch 3 ergibt 20 Stück.",
      "12 Stück decken bei 3 Euro Beitrag nur 36 Euro Fixkosten.",
-     "30 Stück ergeben bereits einen positiven Überschuss.",
-     "60 geteilt durch 3 ergibt 20 Stück."
+     "30 Stück ergeben bereits einen positiven Überschuss."
     ]
    ]
   ]
@@ -2063,15 +2063,15 @@ const LEARNING_ADVENTURES=[
     "In einer Debatte heißt es: Die Bibliothek sollte länger öffnen.",
     "Welche Formulierung ist ein möglicher Grund?",
     [
-     "Viele Lernende können sie erst am späten Nachmittag nutzen.",
      "Die Bibliothek sollte länger öffnen, weil sie länger öffnen sollte.",
-     "Die Bibliothek hat ein Dach."
+     "Die Bibliothek hat ein Dach.",
+     "Viele Lernende können sie erst am späten Nachmittag nutzen."
     ],
-    0,
+    2,
     [
-     "Der Grund stellt einen Bezug zum Zugang der Lernenden her.",
      "Die Begründung wiederholt die These zirkulär.",
-     "Die Dachinformation stützt die Öffnungsforderung nicht ohne weitere Verbindung."
+     "Die Dachinformation stützt die Öffnungsforderung nicht ohne weitere Verbindung.",
+     "Der Grund stellt einen Bezug zum Zugang der Lernenden her."
     ]
    ],
    [
@@ -2079,15 +2079,15 @@ const LEARNING_ADVENTURES=[
     "Längere Öffnung erfordert zusätzliches Personal.",
     "Welche Reaktion nimmt den Einwand ernst?",
     [
+     "Die Person, die den Einwand nennt, abwerten.",
      "Personal spielt niemals eine Rolle.",
-     "Kosten und Nutzen verschiedener Öffnungszeiten vergleichen.",
-     "Die Person, die den Einwand nennt, abwerten."
+     "Kosten und Nutzen verschiedener Öffnungszeiten vergleichen."
     ],
-    1,
+    2,
     [
+     "Ein Angriff auf die Person beantwortet das Argument nicht.",
      "Die Ressourcenfrage ist für die Umsetzung relevant.",
-     "Der Vergleich macht den Zielkonflikt überprüfbar.",
-     "Ein Angriff auf die Person beantwortet das Argument nicht."
+     "Der Vergleich macht den Zielkonflikt überprüfbar."
     ]
    ],
    [
@@ -2095,15 +2095,15 @@ const LEARNING_ADVENTURES=[
     "Eine Umfrage zeigt, dass viele Teilnehmer längere Öffnung wünschen.",
     "Was stützt der Befund unmittelbar?",
     [
+     "Unter den Befragten besteht entsprechendes Interesse.",
      "Die Kosten sind garantiert null.",
-     "Jede einzelne Person befürwortet die Änderung.",
-     "Unter den Befragten besteht entsprechendes Interesse."
+     "Jede einzelne Person befürwortet die Änderung."
     ],
-    2,
+    0,
     [
+     "Die Reichweite des Belegs entspricht zunächst der befragten Gruppe.",
      "Eine Präferenzumfrage misst keine Personalkosten.",
-     "Die Aussage über viele gilt nicht automatisch für alle.",
-     "Die Reichweite des Belegs entspricht zunächst der befragten Gruppe."
+     "Die Aussage über viele gilt nicht automatisch für alle."
     ]
    ],
    [
@@ -2111,15 +2111,15 @@ const LEARNING_ADVENTURES=[
     "Eine neue Regel erlaubt zwei zusätzliche Stunden an einem Wochentag.",
     "Wie lässt sich der Vorschlag fair bewerten?",
     [
-     "Vorab Kriterien festlegen und tatsächliche Nutzung sowie Aufwand prüfen.",
      "Erfolg einfach voraussetzen.",
-     "Jede Änderung wegen eines möglichen Einwands ausschließen."
+     "Jede Änderung wegen eines möglichen Einwands ausschließen.",
+     "Vorab Kriterien festlegen und tatsächliche Nutzung sowie Aufwand prüfen."
     ],
-    0,
+    2,
     [
-     "Vorab festgelegte Kriterien verbinden Ziele, Daten und Umsetzung.",
      "Eine Annahme ersetzt keine Auswertung.",
-     "Ein Einwand kann auch durch eine begrenzte Alternative berücksichtigt werden."
+     "Ein Einwand kann auch durch eine begrenzte Alternative berücksichtigt werden.",
+     "Vorab festgelegte Kriterien verbinden Ziele, Daten und Umsetzung."
     ]
    ]
   ]
@@ -2136,15 +2136,15 @@ const LEARNING_ADVENTURES=[
     "Zwei Farbflächen sind gleich hell, erscheinen aber blau und orange.",
     "Welche Eigenschaft unterscheidet sie unmittelbar?",
     [
+     "Die Pixelanzahl",
      "Das Papierformat",
-     "Der Farbton",
-     "Die Pixelanzahl"
+     "Der Farbton"
     ],
-    1,
+    2,
     [
+     "Die Anzahl der Pixel bestimmt nicht allein den Farbton.",
      "Das Format erklärt die unterschiedlichen Farben nicht.",
-     "Blau und Orange sind verschiedene Farbtöne.",
-     "Die Anzahl der Pixel bestimmt nicht allein den Farbton."
+     "Blau und Orange sind verschiedene Farbtöne."
     ]
    ],
    [
@@ -2152,15 +2152,15 @@ const LEARNING_ADVENTURES=[
     "Eine Infotafel hat sehr ähnlichen Text- und Hintergrundhelligkeitswert.",
     "Welche Änderung kann die Lesbarkeit verbessern?",
     [
-     "Textgröße halbieren",
      "Nur den Dateinamen ändern",
-     "Deutlicheren Helligkeitskontrast herstellen"
+     "Deutlicheren Helligkeitskontrast herstellen",
+     "Textgröße halbieren"
     ],
-    2,
+    1,
     [
-     "Kleinerer Text kann die Lesbarkeit weiter reduzieren.",
      "Der Dateiname beeinflusst die visuelle Darstellung nicht.",
-     "Helligkeitsunterschiede helfen, Schrift und Hintergrund zu trennen."
+     "Helligkeitsunterschiede helfen, Schrift und Hintergrund zu trennen.",
+     "Kleinerer Text kann die Lesbarkeit weiter reduzieren."
     ]
    ],
    [
@@ -2184,15 +2184,15 @@ const LEARNING_ADVENTURES=[
     "Dasselbe Plakat wirkt auf einem anderen Bildschirm anders.",
     "Was sollte bei der Beurteilung geprüft werden?",
     [
-     "Nur der Dateiname",
      "Darstellung, Lichtbedingungen und Kontrast auf mehreren Geräten",
-     "Ob alle Bildschirme dieselbe Größe haben"
+     "Ob alle Bildschirme dieselbe Größe haben",
+     "Nur der Dateiname"
     ],
-    1,
+    0,
     [
-     "Der Name sagt nichts über Farbwiedergabe aus.",
      "Geräteeigenschaften und Umgebung können die wahrgenommene Darstellung beeinflussen.",
-     "Die Bildschirmgröße allein erfasst keine Farbabweichungen."
+     "Die Bildschirmgröße allein erfasst keine Farbabweichungen.",
+     "Der Name sagt nichts über Farbwiedergabe aus."
     ]
    ]
   ]
@@ -2209,15 +2209,15 @@ const LEARNING_ADVENTURES=[
     "A ist mit B verbunden, B mit C; direkte Verbindung A–C fehlt.",
     "Wie erreicht man C von A?",
     [
-     "Gar nicht",
      "Nur über C selbst",
-     "Über B"
+     "Über B",
+     "Gar nicht"
     ],
-    2,
+    1,
     [
-     "Die zwei vorhandenen Kanten bilden einen Weg.",
      "C ist das Ziel, nicht der notwendige Zwischenpunkt.",
-     "A–B–C ist ein Weg mit zwei Kanten."
+     "A–B–C ist ein Weg mit zwei Kanten.",
+     "Die zwei vorhandenen Kanten bilden einen Weg."
     ]
    ],
    [
@@ -2225,15 +2225,15 @@ const LEARNING_ADVENTURES=[
     "A–B dauert 4 Minuten, B–C 7 Minuten.",
     "Wie lang dauert der Weg ohne Wartezeit?",
     [
-     "11 Minuten",
      "28 Minuten",
-     "3 Minuten"
+     "3 Minuten",
+     "11 Minuten"
     ],
-    0,
+    2,
     [
-     "Die Kantengewichte werden entlang des Weges addiert.",
      "Multiplikation beschreibt nicht die Gesamtzeit eines Weges.",
-     "Die Differenz der Gewichte ist nicht die Wegdauer."
+     "Die Differenz der Gewichte ist nicht die Wegdauer.",
+     "Die Kantengewichte werden entlang des Weges addiert."
     ]
    ],
    [
@@ -2241,15 +2241,15 @@ const LEARNING_ADVENTURES=[
     "Eine direkte Verbindung A–C benötigt 15 Minuten.",
     "Welche Verbindung ist unter den Annahmen schneller?",
     [
+     "Beide sind gleich schnell.",
      "Die direkte, weil sie nur eine Kante hat.",
-     "Die Verbindung über B mit 11 Minuten.",
-     "Beide sind gleich schnell."
+     "Die Verbindung über B mit 11 Minuten."
     ],
-    1,
+    2,
     [
+     "Die beiden Wegzeiten unterscheiden sich um vier Minuten.",
      "Weniger Kanten bedeuten bei unterschiedlichen Gewichten nicht weniger Zeit.",
-     "11 Minuten sind kürzer als 15 Minuten.",
-     "Die beiden Wegzeiten unterscheiden sich um vier Minuten."
+     "11 Minuten sind kürzer als 15 Minuten."
     ]
    ],
    [
@@ -2257,15 +2257,15 @@ const LEARNING_ADVENTURES=[
     "An B entstehen zusätzlich 6 Minuten Wartezeit.",
     "Welche Wahl ist nun schneller?",
     [
+     "Direkt A–C mit 15 statt 17 Minuten",
      "Immer noch über B mit 11 Minuten",
-     "Beide dauern 15 Minuten.",
-     "Direkt A–C mit 15 statt 17 Minuten"
+     "Beide dauern 15 Minuten."
     ],
-    2,
+    0,
     [
+     "Mit der zusätzlichen Wartezeit ist der direkte Weg kürzer.",
      "Die Wartezeit muss zur ursprünglichen Wegdauer addiert werden.",
-     "Über B entstehen 11 + 6 = 17 Minuten.",
-     "Mit der zusätzlichen Wartezeit ist der direkte Weg kürzer."
+     "Über B entstehen 11 + 6 = 17 Minuten."
     ]
    ]
   ]
@@ -2324,13 +2324,13 @@ const LEARNING_ADVENTURES=[
     "Zwei Stationen haben unterschiedliche Höhenlagen.",
     "Was gehört in einen vorsichtigen Temperaturvergleich?",
     [
-     "Standort, Zeitraum und Messbedingungen",
-     "Nur der höchste einzelne Messwert"
+     "Nur der höchste einzelne Messwert",
+     "Standort, Zeitraum und Messbedingungen"
     ],
-    0,
+    1,
     [
-     "Die Höhenlage und Messpraxis beeinflussen den Vergleich.",
-     "Ein Extremwert repräsentiert keinen vollständigen Temperaturvergleich."
+     "Ein Extremwert repräsentiert keinen vollständigen Temperaturvergleich.",
+     "Die Höhenlage und Messpraxis beeinflussen den Vergleich."
     ]
    ]
   ]
@@ -2347,13 +2347,13 @@ const LEARNING_ADVENTURES=[
     "Zwei gleich teure Hefte und ein Stift für 3 Euro kosten zusammen 11 Euro.",
     "Welche Gleichung beschreibt den Heftpreis x?",
     [
-     "2x + 3 = 11",
-     "3x + 2 = 11"
+     "3x + 2 = 11",
+     "2x + 3 = 11"
     ],
-    0,
+    1,
     [
-     "Zwei Hefte kosten 2x; hinzu kommt der feste Stiftpreis.",
-     "Anzahl der Hefte und Stiftpreis sind vertauscht."
+     "Anzahl der Hefte und Stiftpreis sind vertauscht.",
+     "Zwei Hefte kosten 2x; hinzu kommt der feste Stiftpreis."
     ]
    ],
    [
@@ -2361,13 +2361,13 @@ const LEARNING_ADVENTURES=[
     "Du ziehst auf beiden Seiten der Gleichung 3 ab.",
     "Welche Gleichung entsteht dabei?",
     [
-     "x = 8",
-     "2x = 8"
+     "2x = 8",
+     "x = 8"
     ],
-    1,
+    0,
     [
-     "Der Faktor zwei verschwindet erst durch Division.",
-     "Elf minus drei ergibt acht; der Faktor bleibt erhalten."
+     "Elf minus drei ergibt acht; der Faktor bleibt erhalten.",
+     "Der Faktor zwei verschwindet erst durch Division."
     ]
    ],
    [
@@ -2375,13 +2375,13 @@ const LEARNING_ADVENTURES=[
     "Ein Heft kostet nach der Rechnung 4 Euro.",
     "Welche Rechnung prüft die ursprüngliche Kaufbedingung?",
     [
-     "2 · 4 + 3 = 11",
-     "4 + 3 = 7"
+     "4 + 3 = 7",
+     "2 · 4 + 3 = 11"
     ],
-    0,
+    1,
     [
-     "Die eingesetzte Lösung erfüllt die Ausgangsgleichung.",
-     "Hier fehlt das zweite gleich teure Heft."
+     "Hier fehlt das zweite gleich teure Heft.",
+     "Die eingesetzte Lösung erfüllt die Ausgangsgleichung."
     ]
    ],
    [
@@ -2389,13 +2389,13 @@ const LEARNING_ADVENTURES=[
     "Drei Hefte und derselbe Stift kosten 18 Euro.",
     "Welcher neue Heftpreis folgt aus diesen Angaben?",
     [
-     "6 Euro",
-     "5 Euro"
+     "5 Euro",
+     "6 Euro"
     ],
-    1,
+    0,
     [
-     "Achtzehn geteilt durch drei berücksichtigt den Stift nicht.",
-     "Nach Abzug des Stiftpreises bleiben fünfzehn Euro für drei Hefte."
+     "Nach Abzug des Stiftpreises bleiben fünfzehn Euro für drei Hefte.",
+     "Achtzehn geteilt durch drei berücksichtigt den Stift nicht."
     ]
    ]
   ]
@@ -2412,13 +2412,13 @@ const LEARNING_ADVENTURES=[
     "Ein Plan hat den Maßstab 1:10.000.",
     "Was entspricht einem Zentimeter auf diesem Plan?",
     [
-     "10 Meter",
-     "100 Meter"
+     "100 Meter",
+     "10 Meter"
     ],
-    1,
+    0,
     [
-     "Zehntausend Zentimeter entsprechen hundert Metern.",
-     "Die Maßstabszahl gibt das Verhältnis gleichartiger Längeneinheiten an."
+     "Die Maßstabszahl gibt das Verhältnis gleichartiger Längeneinheiten an.",
+     "Zehntausend Zentimeter entsprechen hundert Metern."
     ]
    ],
    [
@@ -2454,13 +2454,13 @@ const LEARNING_ADVENTURES=[
     "Die geplante Route folgt kurvigen Wegen.",
     "Warum genügt die Luftlinienentfernung zur Weglängenbestimmung nicht?",
     [
-     "Der tatsächliche Weg kann länger sein.",
-     "Der Maßstab gilt nur für gerade Wege."
+     "Der Maßstab gilt nur für gerade Wege.",
+     "Der tatsächliche Weg kann länger sein."
     ],
-    0,
+    1,
     [
-     "Kurven und Hindernisse beeinflussen die Länge der Route.",
-     "Ein Kartenmaßstab gilt auch für gekrümmte Strecken, die entsprechend gemessen werden."
+     "Ein Kartenmaßstab gilt auch für gekrümmte Strecken, die entsprechend gemessen werden.",
+     "Kurven und Hindernisse beeinflussen die Länge der Route."
     ]
    ]
   ]
@@ -2491,13 +2491,13 @@ const LEARNING_ADVENTURES=[
     "Die Frequenz des zweiten Tons ist doppelt so hoch.",
     "Welches musikalische Intervall entspricht 2:1?",
     [
-     "Oktave",
-     "Quinte"
+     "Quinte",
+     "Oktave"
     ],
-    0,
+    1,
     [
-     "Das Frequenzverhältnis einer Oktave beträgt zwei zu eins.",
-     "Eine reine Quinte besitzt das Verhältnis drei zu zwei."
+     "Eine reine Quinte besitzt das Verhältnis drei zu zwei.",
+     "Das Frequenzverhältnis einer Oktave beträgt zwei zu eins."
     ]
    ],
    [
@@ -2519,13 +2519,13 @@ const LEARNING_ADVENTURES=[
     "Zwei Instrumente spielen dieselbe Grundfrequenz und klingen verschieden.",
     "Welche Eigenschaft erklärt unterschiedliche Klangfarben?",
     [
-     "Obertonspektrum und zeitlicher Verlauf",
-     "Nur die Grundfrequenz"
+     "Nur die Grundfrequenz",
+     "Obertonspektrum und zeitlicher Verlauf"
     ],
-    0,
+    1,
     [
-     "Spektrum und Einschwingvorgang prägen den Klangcharakter.",
-     "Sie ist gleich und reicht daher nicht zur Erklärung aus."
+     "Sie ist gleich und reicht daher nicht zur Erklärung aus.",
+     "Spektrum und Einschwingvorgang prägen den Klangcharakter."
     ]
    ]
   ]
@@ -2556,13 +2556,13 @@ const LEARNING_ADVENTURES=[
     "Eine Ausleihtabelle soll auf ein Buch verweisen.",
     "Welche Information stellt die Beziehung her?",
     [
-     "Anzahl aller Bücher",
-     "Buch-ID als Fremdschlüssel"
+     "Buch-ID als Fremdschlüssel",
+     "Anzahl aller Bücher"
     ],
-    1,
+    0,
     [
-     "Eine Gesamtzahl identifiziert kein bestimmtes Buch.",
-     "Der Fremdschlüssel verweist auf den zugehörigen Primärschlüssel."
+     "Der Fremdschlüssel verweist auf den zugehörigen Primärschlüssel.",
+     "Eine Gesamtzahl identifiziert kein bestimmtes Buch."
     ]
    ],
    [
@@ -2635,13 +2635,13 @@ const LEARNING_ADVENTURES=[
     "Demain, je vais prendre le train.",
     "Welche Konstruktion drückt den Reiseplan aus?",
     [
-     "Avoir plus Partizip",
-     "Aller im Präsens plus Infinitiv"
+     "Aller im Präsens plus Infinitiv",
+     "Avoir plus Partizip"
     ],
-    1,
+    0,
     [
-     "Diese Konstruktion bildet häufig das passé composé.",
-     "Je vais prendre ist ein futur proche."
+     "Je vais prendre ist ein futur proche.",
+     "Diese Konstruktion bildet häufig das passé composé."
     ]
    ],
    [
@@ -2686,13 +2686,13 @@ const LEARNING_ADVENTURES=[
     "Ein Lernender ruft einen Begriff falsch ab.",
     "Welche Rückmeldung hilft bei der Fehlerkorrektur?",
     [
-     "Die falsche Antwort als richtig bestätigen",
-     "Die richtige Lösung mit Erklärung vergleichen"
+     "Die richtige Lösung mit Erklärung vergleichen",
+     "Die falsche Antwort als richtig bestätigen"
     ],
-    1,
+    0,
     [
-     "Falsches Feedback kann einen Irrtum verstärken.",
-     "Korrigierendes Feedback macht Fehlvorstellungen sichtbar."
+     "Korrigierendes Feedback macht Fehlvorstellungen sichtbar.",
+     "Falsches Feedback kann einen Irrtum verstärken."
     ]
    ],
    [
@@ -2700,13 +2700,13 @@ const LEARNING_ADVENTURES=[
     "Du willst langfristiges Behalten vergleichen.",
     "Welcher zusätzliche Messzeitpunkt ist dafür relevant?",
     [
-     "Ein Test nach einer Verzögerung",
-     "Nur unmittelbar vor dem Lernen"
+     "Nur unmittelbar vor dem Lernen",
+     "Ein Test nach einer Verzögerung"
     ],
-    0,
+    1,
     [
-     "Der verzögerte Test erfasst längerfristige Abrufleistung.",
-     "Vorwissen misst nicht den späteren Lernzuwachs."
+     "Vorwissen misst nicht den späteren Lernzuwachs.",
+     "Der verzögerte Test erfasst längerfristige Abrufleistung."
     ]
    ],
    [
@@ -2737,13 +2737,13 @@ const LEARNING_ADVENTURES=[
     "Eine virtuelle Brücke liegt an beiden Enden auf Auflagern.",
     "Welche physikalische Größe beschreibt eine aufgebrachte mechanische Last?",
     [
-     "Dateigröße",
-     "Kraft"
+     "Kraft",
+     "Dateigröße"
     ],
-    1,
+    0,
     [
-     "Die Dateigröße ist keine mechanische Größe.",
-     "Mechanische Lasten werden unter anderem durch Kräfte beschrieben."
+     "Mechanische Lasten werden unter anderem durch Kräfte beschrieben.",
+     "Die Dateigröße ist keine mechanische Größe."
     ]
    ],
    [
@@ -2802,13 +2802,13 @@ const LEARNING_ADVENTURES=[
     "In einem Teichmodell steigt die Zahl der Algen bei mehr verfügbaren Nährstoffen.",
     "Welche Hypothese zum Algenwachstum passt zum Befund?",
     [
-     "Nährstoffe können limitierend sein.",
-     "Nährstoffe sind grundsätzlich bedeutungslos."
+     "Nährstoffe sind grundsätzlich bedeutungslos.",
+     "Nährstoffe können limitierend sein."
     ],
-    0,
+    1,
     [
-     "Wenn Nährstoffe limitieren, kann mehr Angebot Wachstum ermöglichen.",
-     "Der beobachtete Unterschied spricht gegen die pauschale Behauptung."
+     "Der beobachtete Unterschied spricht gegen die pauschale Behauptung.",
+     "Wenn Nährstoffe limitieren, kann mehr Angebot Wachstum ermöglichen."
     ]
    ],
    [
@@ -2830,13 +2830,13 @@ const LEARNING_ADVENTURES=[
     "Zwei Modellteiche haben unterschiedliche Temperaturen und Nährstoffmengen.",
     "Was erschwert die Zuordnung der Wachstumsunterschiede?",
     [
-     "Zwei Einflussgrößen verändern sich gleichzeitig.",
-     "Beide Teiche besitzen Wasser."
+     "Beide Teiche besitzen Wasser.",
+     "Zwei Einflussgrößen verändern sich gleichzeitig."
     ],
-    0,
+    1,
     [
-     "Ohne weitere Tests lassen sich die Wirkungen nicht trennen.",
-     "Gemeinsame Eigenschaften sind nicht das zentrale Problem des Vergleichs."
+     "Gemeinsame Eigenschaften sind nicht das zentrale Problem des Vergleichs.",
+     "Ohne weitere Tests lassen sich die Wirkungen nicht trennen."
     ]
    ],
    [
@@ -2844,13 +2844,13 @@ const LEARNING_ADVENTURES=[
     "Ein dritter Modelllauf hält die Temperatur konstant und variiert Nährstoffe.",
     "Welchen Effekt isoliert der neue Modelllauf besser?",
     [
-     "Nur den Einfluss der Temperatur",
-     "Den Nährstoffeffekt bei gleicher Temperatur"
+     "Den Nährstoffeffekt bei gleicher Temperatur",
+     "Nur den Einfluss der Temperatur"
     ],
-    1,
+    0,
     [
-     "Die Temperatur wird hier gerade nicht verändert.",
-     "Die kontrollierte Variation reduziert eine wichtige Störgröße."
+     "Die kontrollierte Variation reduziert eine wichtige Störgröße.",
+     "Die Temperatur wird hier gerade nicht verändert."
     ]
    ]
   ]
@@ -2881,13 +2881,13 @@ const LEARNING_ADVENTURES=[
     "Eine zweite Seite zitiert lediglich dieselbe erste Umfrage.",
     "Ist das eine unabhängige Bestätigung der Ergebnisse?",
     [
-     "Nein, beide beruhen auf derselben Erhebung.",
-     "Ja, es sind zwei Webseiten."
+     "Ja, es sind zwei Webseiten.",
+     "Nein, beide beruhen auf derselben Erhebung."
     ],
-    0,
+    1,
     [
-     "Mehrfaches Zitieren schafft keine unabhängige Datengrundlage.",
-     "Unabhängigkeit hängt von der zugrunde liegenden Quelle ab."
+     "Unabhängigkeit hängt von der zugrunde liegenden Quelle ab.",
+     "Mehrfaches Zitieren schafft keine unabhängige Datengrundlage."
     ]
    ],
    [
@@ -2895,13 +2895,13 @@ const LEARNING_ADVENTURES=[
     "Du willst die Parkmeldung präziser formulieren.",
     "Welche Überschrift begrenzt die Aussage auf ihre tatsächliche Bezugsgruppe?",
     [
-     "Die Stadt ist ausnahmslos dafür.",
-     "Befragte Parkbesucher äußern sich positiv."
+     "Befragte Parkbesucher äußern sich positiv.",
+     "Die Stadt ist ausnahmslos dafür."
     ],
-    1,
+    0,
     [
-     "Die Grundgesamtheit wurde nicht ausreichend untersucht.",
-     "Die Aussage benennt die tatsächlich Befragten."
+     "Die Aussage benennt die tatsächlich Befragten.",
+     "Die Grundgesamtheit wurde nicht ausreichend untersucht."
     ]
    ],
    [
@@ -2946,13 +2946,13 @@ const LEARNING_ADVENTURES=[
     "Der Würfel hat sechs gleich große quadratische Flächen.",
     "Wie groß ist die gesamte Oberfläche dieses Würfels?",
     [
-     "64 cm²",
-     "96 cm²"
+     "96 cm²",
+     "64 cm²"
     ],
-    1,
+    0,
     [
-     "Vierundsechzig Kubikzentimeter beschreibt das Volumen.",
-     "Sechs mal vier zum Quadrat ergibt sechsundneunzig Quadratzentimeter."
+     "Sechs mal vier zum Quadrat ergibt sechsundneunzig Quadratzentimeter.",
+     "Vierundsechzig Kubikzentimeter beschreibt das Volumen."
     ]
    ],
    [
@@ -2960,13 +2960,13 @@ const LEARNING_ADVENTURES=[
     "Alle Kanten werden verdoppelt.",
     "Mit welchem Faktor wächst dadurch das Würfelvolumen?",
     [
-     "8",
-     "4"
+     "4",
+     "8"
     ],
-    0,
+    1,
     [
-     "Zwei hoch drei entspricht der Vergrößerung in drei Raumrichtungen.",
-     "Vier ist der Faktor für die Oberfläche, nicht das Volumen."
+     "Vier ist der Faktor für die Oberfläche, nicht das Volumen.",
+     "Zwei hoch drei entspricht der Vergrößerung in drei Raumrichtungen."
     ]
    ],
    [
@@ -2974,13 +2974,13 @@ const LEARNING_ADVENTURES=[
     "Eine Verpackung soll doppeltes Volumen erhalten, ihre Form aber behalten.",
     "Welcher lineare Skalierungsfaktor verdoppelt das Volumen?",
     [
-     "2",
-     "Kubikwurzel aus 2"
+     "Kubikwurzel aus 2",
+     "2"
     ],
-    1,
+    0,
     [
-     "Der Kantenfaktor zwei würde das Volumen verachtfachen.",
-     "Der Faktor k muss die Gleichung k³ = 2 erfüllen."
+     "Der Faktor k muss die Gleichung k³ = 2 erfüllen.",
+     "Der Kantenfaktor zwei würde das Volumen verachtfachen."
     ]
    ]
   ]
@@ -3025,13 +3025,13 @@ const LEARNING_ADVENTURES=[
     "Produkt B benötigt zusätzlich während jeder Nutzung Energie.",
     "Welche Phasen sind für eine vollständigere Energiebilanz relevant?",
     [
-     "Nur die Herstellung",
-     "Herstellung und Nutzung nach gleichen Bilanzgrenzen"
+     "Herstellung und Nutzung nach gleichen Bilanzgrenzen",
+     "Nur die Herstellung"
     ],
-    1,
+    0,
     [
-     "Das lässt die zusätzliche Energie während der Nutzung aus.",
-     "Die Nutzungsenergie kann die Gesamtbilanz wesentlich verändern."
+     "Die Nutzungsenergie kann die Gesamtbilanz wesentlich verändern.",
+     "Das lässt die zusätzliche Energie während der Nutzung aus."
     ]
    ],
    [
@@ -3039,13 +3039,793 @@ const LEARNING_ADVENTURES=[
     "Die Lebensdauer ist unbekannt.",
     "Wie lässt sich diese Unsicherheit in der Produktbilanz darstellen?",
     [
-     "Mehrere plausible Lebensdauerannahmen vergleichen",
-     "Eine beliebige Lebensdauer als sichere Tatsache angeben"
+     "Eine beliebige Lebensdauer als sichere Tatsache angeben",
+     "Mehrere plausible Lebensdauerannahmen vergleichen"
+    ],
+    1,
+    [
+     "Eine ungeprüfte Annahme ist keine gesicherte Beobachtung.",
+     "Eine Sensitivitätsanalyse zeigt die Abhängigkeit von der Annahme."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "civic-budget",
+  "field": "Politische Bildung",
+  "icon": "🏛️",
+  "title": "Der fiktive Jugendrat",
+  "goal": "Zuständigkeiten, Zielkonflikte und transparente Entscheidungen unterscheiden.",
+  "stages": [
+   [
+    "Antrag",
+    "Ein Jugendrat kann über ein fiktives Projektbudget von 1.000 Euro beraten.",
+    "Was sollte vor einem Projektbeschluss geklärt werden?",
+    [
+     "Nur welches Projekt den schönsten Namen hat",
+     "Zuständigkeit, Budget und Entscheidungskriterien"
+    ],
+    1,
+    [
+     "Ein Name beschreibt weder Nutzen noch Kosten.",
+     "Die Entscheidung braucht einen klaren Rahmen und vergleichbare Kriterien."
+    ]
+   ],
+   [
+    "Priorisierung",
+    "Projekt A kostet 600 Euro, Projekt B 500 Euro. Beide sind nicht teilbar.",
+    "Kann der Rat beide aus dem Budget finanzieren?",
+    [
+     "Nein, zusammen kosten sie 1.100 Euro.",
+     "Ja, jedes einzelne Projekt ist günstiger als 1.000 Euro."
     ],
     0,
     [
-     "Eine Sensitivitätsanalyse zeigt die Abhängigkeit von der Annahme.",
-     "Eine ungeprüfte Annahme ist keine gesicherte Beobachtung."
+     "Das verfügbare Budget würde um 100 Euro überschritten.",
+     "Die gemeinsame Finanzierung hängt von der Summe ab."
+    ]
+   ],
+   [
+    "Beratung",
+    "Zwei Gruppen gewichten Zugänglichkeit und Reichweite unterschiedlich.",
+    "Wie kann der Rat den Zielkonflikt transparent machen?",
+    [
+     "Eine unterschiedliche Gewichtung als Rechenfehler behandeln",
+     "Kriterien, Gewichtung und Begründung offenlegen"
+    ],
+    1,
+    [
+     "Die Wahl der Kriterien und ihrer Bedeutung enthält Wertentscheidungen.",
+     "So können die Beteiligten die Entscheidung nachvollziehen und diskutieren."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Nach der Entscheidung liegen neue Informationen zu einem Projekt vor.",
+    "Wie kann ein vorher festgelegtes Überprüfungsverfahren helfen?",
+    [
+     "Neue Belege anhand derselben Kriterien bewerten",
+     "Neue Daten unabhängig von ihrer Relevanz ignorieren"
+    ],
+    0,
+    [
+     "Transparente Kriterien erlauben nachvollziehbare Korrekturen.",
+     "Entscheidungen können durch wesentlich veränderte Tatsachen überprüfungsbedürftig werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "contract-model",
+  "field": "Rechtskunde · Grundbegriffe",
+  "icon": "⚖️",
+  "title": "Der fiktive Büchertausch",
+  "goal": "Tatsachen, Normen und rechtliche Schlussfolgerungen in einem abstrakten Beispiel trennen.",
+  "stages": [
+   [
+    "Sachverhalt",
+    "In einem erfundenen Regelsystem gilt: Wer ein Buch ausleiht, muss es am vereinbarten Tag zurückgeben. Mia vereinbart Freitag.",
+    "Was ist im Beispiel eine Tatsache?",
+    [
+     "Mia vereinbart Freitag als Rückgabetag.",
+     "Alle Ausleihenden sind zur Rückgabe verpflichtet."
+    ],
+    0,
+    [
+     "Die Vereinbarung ist Teil des beschriebenen Sachverhalts.",
+     "Das ist die abstrakte Regel, nicht die einzelne Tatsache."
+    ]
+   ],
+   [
+    "Norm",
+    "Die Modellregel verlangt Rückgabe am vereinbarten Tag.",
+    "Was beschreibt diese Regel?",
+    [
+     "Eine allgemeine Anforderung an Ausleihende",
+     "Einen Bericht über Mias tatsächliches Verhalten"
+    ],
+    0,
+    [
+     "Die Regel legt fest, was bei einer Ausleihe geschehen soll.",
+     "Die Regel sagt nicht, wann Mia das Buch tatsächlich zurückgibt."
+    ]
+   ],
+   [
+    "Anwendung",
+    "Mia gibt das Buch am Samstag zurück; eine Ausnahme ist im Modell nicht vorgesehen.",
+    "Wie ist der Fall nach der Modellregel einzuordnen?",
+    [
+     "Es liegt zwingend ein tatsächlicher Straftatbestand vor.",
+     "Die vereinbarte Frist wurde überschritten."
+    ],
+    1,
+    [
+     "Die fiktive Rückgaberegel trifft keine solche strafrechtliche Aussage.",
+     "Samstag liegt nach dem vereinbarten Freitag."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine zweite Modellregel erlaubt ausdrücklich eine vereinbarte Fristverlängerung.",
+    "Was muss für den neuen Fall zusätzlich geklärt werden?",
+    [
+     "Ob das Buch einen blauen Einband hat",
+     "Ob eine wirksame Verlängerung nach den Modellregeln vereinbart wurde"
+    ],
+    1,
+    [
+     "Die Farbe ist nach den beschriebenen Regeln unerheblich.",
+     "Die Ausnahme kann die anzuwendende Frist verändern."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "data-distribution",
+  "field": "Statistik · Lageparameter",
+  "icon": "📈",
+  "title": "Das Wartezeitenlabor",
+  "goal": "Mittelwert und Median in kleinen Datenreihen interpretieren.",
+  "stages": [
+   [
+    "Daten",
+    "Fünf fiktive Wartezeiten sind 2, 3, 3, 4 und 18 Minuten.",
+    "Welcher Wert ist der Median der fünf Zeiten?",
+    [
+     "3 Minuten",
+     "6 Minuten"
+    ],
+    0,
+    [
+     "Der mittlere Wert der sortierten Reihe ist die dritte Beobachtung.",
+     "Sechs Minuten ist hier das arithmetische Mittel."
+    ]
+   ],
+   [
+    "Mittelwert",
+    "Die Summe der fünf Werte beträgt 30 Minuten.",
+    "Welches arithmetische Mittel ergibt die Wartezeitreihe?",
+    [
+     "3 Minuten",
+     "6 Minuten"
+    ],
+    1,
+    [
+     "Das ist der Median, nicht die Summe geteilt durch fünf.",
+     "Dreißig geteilt durch fünf ergibt sechs Minuten."
+    ]
+   ],
+   [
+    "Ausreißer",
+    "Der größte Wert wird von 18 auf 38 Minuten geändert.",
+    "Was geschieht mit dem Median dieser Reihe?",
+    [
+     "Er wächst um 20 Minuten.",
+     "Er bleibt bei 3 Minuten."
+    ],
+    1,
+    [
+     "Der Median übernimmt nicht einfach die Änderung eines Extremwerts.",
+     "Die mittlere Position in der sortierten Reihe verändert sich nicht."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du möchtest typische Wartezeit und seltene lange Wartezeit gemeinsam sichtbar machen.",
+    "Welche Darstellung liefert mehr Information?",
+    [
+     "Median, Mittelwert und Verteilung der Beobachtungen",
+     "Nur ein Mittelwert ohne weitere Angaben"
+    ],
+    0,
+    [
+     "Diese Kombination zeigt typische Werte und ungewöhnlich lange Wartezeiten.",
+     "Ein einzelner Lageparameter verdeckt die Verteilung."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "search-sort",
+  "field": "Informatik · Algorithmen",
+  "icon": "🔎",
+  "title": "Die Nummernkartei",
+  "goal": "Lineare und binäre Suche an einer sortierten Liste vergleichen.",
+  "stages": [
+   [
+    "Kartei",
+    "Die Liste enthält 2, 5, 8, 12, 17, 21, 29.",
+    "Welche Voraussetzung erfüllt sie für eine klassische binäre Suche?",
+    [
+     "Die Zahlen sind aufsteigend sortiert.",
+     "Alle Zahlen besitzen dieselbe Stellenzahl."
+    ],
+    0,
+    [
+     "Die Sortierung erlaubt es, nach einem Vergleich eine Hälfte auszuschließen.",
+     "Binäre Suche benötigt keine einheitliche Stellenzahl."
+    ]
+   ],
+   [
+    "Erster Schritt",
+    "Der gesuchte Wert ist 21; zuerst wird der mittlere Wert 12 geprüft.",
+    "Welche Hälfte enthält den gesuchten Wert?",
+    [
+     "Die linke Hälfte mit kleineren Zahlen",
+     "Die rechte Hälfte mit größeren Zahlen"
+    ],
+    1,
+    [
+     "Ein Wert größer als zwölf liegt nicht in dieser Hälfte.",
+     "Die Ordnung erlaubt das Ausschließen der kleineren Werte."
+    ]
+   ],
+   [
+    "Zweiter Schritt",
+    "Die rechte Hälfte enthält 17, 21, 29.",
+    "Was ergibt der Vergleich mit ihrem mittleren Wert?",
+    [
+     "Der Wert wurde gefunden.",
+     "Die gesamte Liste muss neu sortiert werden."
+    ],
+    0,
+    [
+     "Der mittlere Wert stimmt mit dem Suchziel überein.",
+     "Die vorhandene Sortierung reicht bereits für den Treffer aus."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine andere Kartei ist nicht sortiert und soll nur einmal durchsucht werden.",
+    "Welche Strategie benötigt keine vorausgehende Sortierung?",
+    [
+     "Unveränderte binäre Suche",
+     "Lineare Suche"
+    ],
+    1,
+    [
+     "Ohne Ordnung lässt sich keine Hälfte zuverlässig ausschließen.",
+     "Ein sequentieller Vergleich kann unsortierte Einträge prüfen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "energy-balance",
+  "field": "Physik · Energie",
+  "icon": "⚡",
+  "title": "Das virtuelle Energiekonto",
+  "goal": "Energieformen, Umwandlungen und Wirkungsgrad bilanzieren.",
+  "stages": [
+   [
+    "Modell",
+    "Ein virtuelles Gerät nimmt 100 J Energie auf und gibt 70 J in der gewünschten Form ab.",
+    "Wie groß ist sein Wirkungsgrad im betrachteten Betrieb?",
+    [
+     "30 Prozent",
+     "70 Prozent"
+    ],
+    1,
+    [
+     "Das ist der Anteil, der nicht in der gewünschten Form abgegeben wird.",
+     "Siebzig Joule geteilt durch hundert Joule ergibt 0,7."
+    ]
+   ],
+   [
+    "Bilanz",
+    "Die übrigen 30 J werden als Wärme an die Umgebung übertragen.",
+    "Was geschieht mit dieser Energie?",
+    [
+     "Sie wurde im Gerät vernichtet.",
+     "Sie erscheint als andere Energieabgabe in der Bilanz."
+    ],
+    1,
+    [
+     "Die Energiebilanz berücksichtigt auch nicht gewünschte Energieformen.",
+     "Energie verschwindet nicht, wenn sie in einer anderen Form abgegeben wird."
+    ]
+   ],
+   [
+    "Vergleich",
+    "Ein zweites Modell erhält 200 J und gibt 150 J in gewünschter Form ab.",
+    "Welches Modell nutzt den größeren Anteil der Eingangsenergie?",
+    [
+     "Das erste mit 70 Prozent",
+     "Das zweite mit 75 Prozent"
+    ],
+    1,
+    [
+     "Das zweite erreicht 150 geteilt durch 200, also 75 Prozent.",
+     "Sein Verhältnis gewünschter Ausgabe zu Eingang ist größer."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du vergleichst Geräte mit unterschiedlicher gewünschter Funktion.",
+    "Was ist vor einem Wirkungsgradvergleich zu definieren?",
+    [
+     "Welche Energieausgabe als nützlich gilt und welche Systemgrenze verwendet wird",
+     "Nur die Farbe der Geräte"
+    ],
+    0,
+    [
+     "Die Definition des Nutzens beeinflusst den berechneten Wirkungsgrad.",
+     "Die Farbe definiert weder Nutzen noch Bilanzgrenze."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "plant-window",
+  "field": "Biologie · Pflanzenphysiologie",
+  "icon": "🌱",
+  "title": "Das Gewächshausmodell",
+  "goal": "Fotosynthese, Zellatmung und limitierende Faktoren verstehen.",
+  "stages": [
+   [
+    "Licht",
+    "In einem Modell erhalten zwei Pflanzen dieselbe Wassermenge, aber unterschiedlich viel Licht.",
+    "Welche Funktion erfüllt Licht bei der Fotosynthese?",
+    [
+     "Es liefert direkt alle Kohlenstoffatome.",
+     "Es liefert Energie für die lichtabhängigen Prozesse."
+    ],
+    1,
+    [
+     "Kohlenstoff für Zucker stammt hauptsächlich aus aufgenommenem Kohlenstoffdioxid.",
+     "Lichtenergie ermöglicht die Umwandlung in chemisch gebundene Energie."
+    ]
+   ],
+   [
+    "Kohlenstoff",
+    "Die Pflanzen nehmen Kohlenstoffdioxid aus der Umgebung auf.",
+    "Wofür wird der Kohlenstoff im Grundmodell verwendet?",
+    [
+     "Zum Aufbau organischer Verbindungen",
+     "Nur für die Bildung von Sauerstoffgas"
+    ],
+    0,
+    [
+     "Fixierter Kohlenstoff kann in Zucker und weiteren organischen Stoffen gespeichert werden.",
+     "Das Kohlenstoffatom ist kein Bestandteil eines Sauerstoffmoleküls."
+    ]
+   ],
+   [
+    "Dunkelheit",
+    "Ein Modelllauf betrachtet die Pflanze bei Dunkelheit.",
+    "Welche Aussage über ihre Zellatmung ist richtig?",
+    [
+     "Zellatmung findet grundsätzlich nur bei direkter Sonneneinstrahlung statt.",
+     "Sie kann auch bei Dunkelheit weiter stattfinden."
+    ],
+    1,
+    [
+     "Das verwechselt Zellatmung mit lichtabhängigen Prozessen der Fotosynthese.",
+     "Zellatmung benötigt nicht unmittelbar Licht."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Mehr Licht steigert die Fotosyntheserate im Modell nicht weiter.",
+    "Welche zusätzliche Hypothese ist plausibel?",
+    [
+     "Ein anderer Faktor wie CO₂-Angebot kann limitieren.",
+     "Licht hat bei Fotosynthese niemals eine Funktion."
+    ],
+    0,
+    [
+     "Mehrere Faktoren können die erreichbare Fotosyntheserate begrenzen.",
+     "Der Befund betrifft einen bestimmten Bereich der Bedingungen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "grammar-editor",
+  "field": "Deutsch · Textanalyse",
+  "icon": "📝",
+  "title": "Die Textredaktion",
+  "goal": "Aussage, Begründung und sprachliche Wirkung untersuchen.",
+  "stages": [
+   [
+    "Text",
+    "Ein Entwurf beginnt: Die Schulbibliothek braucht einen ruhigen Arbeitsbereich.",
+    "Welche Funktion erfüllt dieser Satz im argumentativen Text?",
+    [
+     "Eine These oder Forderung",
+     "Ein konkreter empirischer Nachweis"
+    ],
+    0,
+    [
+     "Der Satz formuliert den Standpunkt, der begründet werden soll.",
+     "Der Satz enthält keine Daten oder Beobachtung als Beleg."
+    ]
+   ],
+   [
+    "Begründung",
+    "Die nächste Zeile lautet: Viele Lernende arbeiten dort an längeren Texten.",
+    "Welche Beziehung kann sie zur These herstellen?",
+    [
+     "Sie beweist automatisch alle Behauptungen des Textes.",
+     "Sie liefert einen möglichen Grund für konzentriertes Arbeiten."
+    ],
+    1,
+    [
+     "Eine einzelne Begründung belegt nicht jeden weiteren Satz.",
+     "Der genannte Bedarf kann die Forderung nach Ruhe stützen."
+    ]
+   ],
+   [
+    "Sprache",
+    "Der Autor schreibt: Die Bibliothek ist ein Hafen der Ruhe.",
+    "Welches Stilmittel wird hier verwendet?",
+    [
+     "Eine Metapher",
+     "Eine wörtliche Ortsbeschreibung eines Seehafens"
+    ],
+    0,
+    [
+     "Das Bild überträgt die Vorstellung von Schutz und Ruhe auf die Bibliothek.",
+     "Der Bibliothek wird bildlich eine Eigenschaft eines Hafens zugeordnet."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Gegenargument weist auf den Bedarf an Gruppenarbeit hin.",
+    "Wie wird der Text differenzierter?",
+    [
+     "Den Einwand aufgreifen und getrennte Arbeitszonen erwägen",
+     "Das Gegenargument ohne Begründung streichen"
+    ],
+    0,
+    [
+     "Der Vorschlag nimmt beide Bedürfnisse in die Argumentation auf.",
+     "Ein relevanter Einwand sollte sachlich behandelt werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "time-zone-model",
+  "field": "Geographie · Erdrotation",
+  "icon": "🌍",
+  "title": "Die Weltuhr-Ausstellung",
+  "goal": "Längengrade, Rotation und vereinfachte Zeitmodelle verstehen.",
+  "stages": [
+   [
+    "Rotation",
+    "Die Erde dreht sich näherungsweise in 24 Stunden einmal um ihre Achse.",
+    "Wie viele Längengrade entsprechen im idealisierten Modell einer Stunde?",
+    [
+     "24 Grad",
+     "15 Grad"
+    ],
+    1,
+    [
+     "Die Stundenzahl ist nicht die Zahl der Längengrade pro Stunde.",
+     "Dreihundertsechzig Grad geteilt durch vierundzwanzig ergibt fünfzehn."
+    ]
+   ],
+   [
+    "Modellzeit",
+    "Ort B liegt im Modell 30 Grad östlich von Ort A.",
+    "Wie groß ist der idealisierte Unterschied der lokalen Sonnenzeit?",
+    [
+     "Zwei Stunden",
+     "Eine Stunde"
+    ],
+    0,
+    [
+     "Weiter östlich wird derselbe Sonnenstand im Tagesverlauf früher erreicht.",
+     "Dreißig Grad entsprechen bei fünfzehn Grad pro Stunde zwei Stunden."
+    ]
+   ],
+   [
+    "Zeitzone",
+    "Reale Staaten verwenden gesetzlich festgelegte Zeitzonen.",
+    "Warum kann die amtliche Zeit vom reinen Längengradmodell abweichen?",
+    [
+     "Die Erdrotation hält an Staatsgrenzen an.",
+     "Zeitzonengrenzen berücksichtigen politische und praktische Entscheidungen."
+    ],
+    1,
+    [
+     "Die physikalische Rotation ist nicht von Staatsgrenzen abhängig.",
+     "Die gesetzliche Zeit muss nicht exakt der lokalen Sonnenzeit entsprechen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine fiktive Uhr zeigt UTC+2, eine andere UTC−3.",
+    "Wie groß ist die Differenz der angezeigten Ortszeiten zum selben Zeitpunkt?",
+    [
+     "Fünf Stunden",
+     "Eine Stunde"
+    ],
+    0,
+    [
+     "Zwei minus minus drei ergibt fünf Stunden Differenz.",
+     "Die Vorzeichen der beiden UTC-Abweichungen müssen berücksichtigt werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "museum-symmetry",
+  "field": "Mathematik · Symmetrie",
+  "icon": "🪞",
+  "title": "Die Ornamentwerkstatt",
+  "goal": "Spiegelung, Drehung und Invarianten erkennen.",
+  "stages": [
+   [
+    "Muster",
+    "Ein geometrisches Quadrat wird an einer Diagonalen gespiegelt.",
+    "Bleibt seine Form als Ganzes unverändert?",
+    [
+     "Nein, es wird zu einem Rechteck mit ungleichen Seiten.",
+     "Ja, die Diagonale ist eine Symmetrieachse des Quadrats."
+    ],
+    1,
+    [
+     "Eine Spiegelung erhält Längen und Winkel.",
+     "Die Spiegelung bildet das Quadrat auf sich selbst ab."
+    ]
+   ],
+   [
+    "Drehung",
+    "Das Quadrat wird um seinen Mittelpunkt gedreht.",
+    "Welcher Winkel ist eine nichttriviale Drehsymmetrie?",
+    [
+     "90 Grad",
+     "45 Grad"
+    ],
+    0,
+    [
+     "Jede Vierteldrehung bildet das Quadrat auf sich selbst ab.",
+     "Eine Drehung um 45 Grad bildet die ursprüngliche Ausrichtung nicht auf sich ab."
+    ]
+   ],
+   [
+    "Vergleich",
+    "Ein Rechteck hat unterschiedliche Seitenlängen.",
+    "Welche Drehung um den Mittelpunkt bildet es auf sich selbst ab?",
+    [
+     "180 Grad",
+     "90 Grad"
+    ],
+    0,
+    [
+     "Eine halbe Drehung erhält die Lage des Rechtecks als Ganzes.",
+     "Eine Vierteldrehung vertauscht die unterschiedlich langen Seitenrichtungen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Ornament besteht aus einer Form und ihrem Spiegelbild.",
+    "Welche Größe bleibt bei der Spiegelung des einzelnen Elements gleich?",
+    [
+     "Orientierung im Sinn einer Händigkeit",
+     "Flächeninhalt"
+    ],
+    1,
+    [
+     "Eine Spiegelung kann die Orientierung umkehren.",
+     "Spiegelungen sind längen- und flächenerhaltende Abbildungen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "measurement-lab",
+  "field": "Messtechnik",
+  "icon": "📏",
+  "title": "Das Präzisionslabor",
+  "goal": "Auflösung, Wiederholbarkeit und systematische Abweichung unterscheiden.",
+  "stages": [
+   [
+    "Geräte",
+    "Zwei virtuelle Anzeigen geben 10,2 cm und 10,24 cm aus.",
+    "Was beschreibt die zusätzliche Dezimalstelle zunächst?",
+    [
+     "Automatisch einen kleineren systematischen Fehler",
+     "Eine feinere angezeigte Auflösung"
+    ],
+    1,
+    [
+     "Die Abweichung von einer Referenz muss gesondert geprüft werden.",
+     "Mehr Stellen unterscheiden kleinere angezeigte Werte, beweisen aber keine höhere Richtigkeit."
+    ]
+   ],
+   [
+    "Wiederholung",
+    "Ein Gerät zeigt mehrfach denselben Wert 10,20 cm.",
+    "Welche Eigenschaft deutet das an?",
+    [
+     "Gute Wiederholbarkeit unter diesen Bedingungen",
+     "Garantierte Übereinstimmung mit einem Referenzwert"
+    ],
+    0,
+    [
+     "Gleiche Anzeigen sprechen für geringe Streuung in dieser Messreihe.",
+     "Wiederholbarkeit ist nicht dasselbe wie Richtigkeit."
+    ]
+   ],
+   [
+    "Referenz",
+    "Ein bekannter Referenzwert beträgt 10,00 cm; das Gerät zeigt wiederholt 10,20 cm.",
+    "Welche Abweichung wird beobachtet?",
+    [
+     "+0,20 cm",
+     "−0,20 cm"
+    ],
+    0,
+    [
+     "Messwert minus Referenzwert ergibt plus null Komma zwei Zentimeter.",
+     "Der angezeigte Messwert liegt oberhalb der Referenz."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein zweiter Referenzwert ergibt eine andere Abweichung.",
+    "Was sollte vor einer Korrektur über den gesamten Messbereich geprüft werden?",
+    [
+     "Ob die Gerätefarbe gleich bleibt",
+     "Die Abweichung bei mehreren Referenzwerten"
+    ],
+    1,
+    [
+     "Die Farbe beschreibt nicht den Verlauf des Messfehlers.",
+     "Der Fehler kann vom Messwert abhängen und ist nicht zwingend konstant."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "design-prototype",
+  "field": "Produktgestaltung · Nutzerforschung",
+  "icon": "🧩",
+  "title": "Das Prototypenstudio",
+  "goal": "Annahmen, Aufgabenbeobachtung und iterative Gestaltung unterscheiden.",
+  "stages": [
+   [
+    "Hypothese",
+    "Ein Prototyp besitzt zwei unterschiedliche Suchoberflächen.",
+    "Wie formulierst du eine überprüfbare Frage?",
+    [
+     "Welche Oberfläche ist für alle Menschen für immer perfekt?",
+     "Mit welcher Oberfläche finden Testpersonen einen vorgegebenen Eintrag zuverlässiger?"
+    ],
+    1,
+    [
+     "Die Formulierung ist unbeschränkt und besitzt keine klaren Messkriterien.",
+     "Eine definierte Aufgabe ermöglicht einen vergleichbaren Test."
+    ]
+   ],
+   [
+    "Test",
+    "Testpersonen sollen denselben Eintrag in beiden Varianten finden.",
+    "Warum sollten die Aufgaben vergleichbar sein?",
+    [
+     "Unterschiede in der Aufgabe könnten die Auswertung verzerren.",
+     "Weil unterschiedliche Aufgaben niemals Informationen liefern."
+    ],
+    0,
+    [
+     "Eine ähnliche Schwierigkeit erleichtert die Zuordnung zur Gestaltung.",
+     "Verschiedene Aufgaben können nützlich sein, müssen aber berücksichtigt werden."
+    ]
+   ],
+   [
+    "Beobachtung",
+    "Eine Variante ist schneller, führt jedoch häufiger zu falschen Treffern.",
+    "Was zeigt diese Auswertung?",
+    [
+     "Schnelligkeit ist immer das einzige Qualitätsmerkmal.",
+     "Es besteht möglicherweise ein Zielkonflikt zwischen Tempo und Genauigkeit."
+    ],
+    1,
+    [
+     "Fehlerquote und weitere Kriterien können ebenfalls wichtig sein.",
+     "Beide Messgrößen sollten bei der Entscheidung berücksichtigt werden."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du verbesserst die Fehlermeldung im langsameren Prototyp.",
+    "Wie prüfst du die Wirkung der Änderung?",
+    [
+     "Die Verbesserung allein aus dem neuen Aussehen ableiten",
+     "Mit vergleichbaren Aufgaben erneut testen und beide Messgrößen erfassen"
+    ],
+    1,
+    [
+     "Eine Designänderung garantiert noch keinen besseren Nutzungserfolg.",
+     "Ein Wiederholungstest macht Veränderungen in Tempo und Genauigkeit sichtbar."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "exchange-desk",
+  "field": "Spanisch · Alltag",
+  "icon": "🇪🇸",
+  "title": "Die spanische Informationsstelle",
+  "goal": "Ortsfragen, Uhrzeiten und höfliche Bitten im Alltag einsetzen.",
+  "stages": [
+   [
+    "Anfrage",
+    "Du suchst einen fiktiven Bahnhof in einer Stadt.",
+    "Welche spanische Frage erkundigt sich nach seinem Ort?",
+    [
+     "¿Dónde está la estación?",
+     "¿Cuánto cuesta la estación?"
+    ],
+    0,
+    [
+     "Dónde fragt nach einem Ort; está bezeichnet hier die Lage.",
+     "Cuánto cuesta fragt nach einem Preis."
+    ]
+   ],
+   [
+    "Zeitplan",
+    "Ein Schild lautet: El museo abre a las diez.",
+    "Was steht auf dem Schild?",
+    [
+     "Das Museum öffnet um zehn.",
+     "Das Museum schließt um zehn."
+    ],
+    0,
+    [
+     "A las diez benennt hier den Öffnungszeitpunkt.",
+     "Abre bedeutet öffnet und nicht schließt."
+    ]
+   ],
+   [
+    "Bitte",
+    "Du möchtest einen Stadtplan am Informationsschalter.",
+    "Welche spanische Bitte ist passend?",
+    [
+     "Soy un mapa, por favor.",
+     "Quisiera un mapa, por favor."
+    ],
+    1,
+    [
+     "Soy bedeutet ich bin und drückt keine Bestellung aus.",
+     "Quisiera formuliert einen höflichen Wunsch; un mapa ist ein Stadtplan."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Hinweis lautet: La oficina está cerrada los domingos.",
+    "Welche Einschränkung wird angegeben?",
+    [
+     "Die Informationsstelle öffnet ausschließlich sonntags.",
+     "Die Informationsstelle ist sonntags geschlossen."
+    ],
+    1,
+    [
+     "Cerrada bedeutet geschlossen.",
+     "Los domingos bezeichnet hier die wiederkehrenden Sonntage."
     ]
    ]
   ]
