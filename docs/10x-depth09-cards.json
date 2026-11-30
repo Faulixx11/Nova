@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "base": "09caea78c778ced05a883081d6a870b34576da73",
+  "batch": "depth09-cards",
+  "nodes": [
+    "s141-10x09-linear-color",
+    "s166-10x09-wbs",
+    "s182-10x09-tracheal",
+    "s189-10x09-tonicity",
+    "s192-10x09-cache-ways",
+    "s208-10x09-equilibrium-line",
+    "s218-10x09-period",
+    "s219-10x09-light-dose",
+    "s220-10x09-diataxis",
+    "s221-10x09-pareto"
+  ],
+  "authored": {
+    "nodes": 10,
+    "mainTopics": 10,
+    "tasks": 50,
+    "studySections": 50,
+    "selfChecks": 20,
+    "flashcards": 20,
+    "sourceLinks": 10,
+    "sectionWords": 1719
+  },
+  "status": "draft",
+  "independentReview": false
+}
