@@ -83,3 +83,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 11
 18 Module in Datenbanken, Softwareentwicklung, Robotik, Elektronik, Cloud Computing, Politik, internationalen Beziehungen, Diplomatie und Soziologie. 54 gespeicherte Aufgaben und 18 Selbstchecks. Inhalte sind Entwürfe. CI offen.
+
+## Evolution-Batch 12
+23 Module in Geschichte, Geografie, Kartografie, Psychologie und Philosophie. 69 gespeicherte Aufgaben und 23 Selbstchecks, vier Auswahloptionen je Anwendungsfrage, fachbezogene Voraussetzungen sofern eindeutige Referenz vorhanden. Inhalte sind Entwürfe. CI offen.
