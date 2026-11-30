@@ -132,3 +132,6 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 
 ## NOVA 2X – Inhaltspaket 04 (integriert)
 22 zusätzliche Wissensgebiete, 49 Lernknoten und Hauptthemen, 147 gespeicherte Aufgaben, 196 Lernabschnitte und 49 Selbstchecks. Drei Fächer aus dem parallelen Paket (Mathematische Optimierung, Demografie, Computergraphik) wurden zusammengeführt; die bereits vorhandene Alpha-Komposition wurde nicht dupliziert. Alle 20 parallel hinzugefügten Modelle und vorhandenen IDs bleiben unverändert. Neue Inhalte sind redaktionelle Entwürfe; keine vollständige Curriculumabdeckung oder unabhängige Fachprüfung behauptet. Browser-Test für den erweiterten Katalog ergänzt. CI erforderlich.
+
+## NOVA 2× – Katalogausbau 05 (integriert)
+56 eigenständige Lernmodule mit 168 Aufgaben, 56 Selbstchecks und 224 Lernabschnitten. 39 weitere Wissensgebiete, 17 bereits parallel aufgenommene Fächer erhalten eine zusätzliche Lektion. Elf inhaltliche Überschneidungen wurden durch fachlich neue Themen ersetzt; alle veröffentlichten IDs und Inhalte bleiben unverändert. Zielbestand: 205 Fächer mit tatsächlichen Lerninhalten. Keine vollständigen Fachcurricula behauptet. Redaktionelle Entwürfe; fachliche Quellenprüfung offen; CI erforderlich.

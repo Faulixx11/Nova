@@ -53,13 +53,15 @@
   },
   "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly. Supplementary actual values are the same fixed baseline, not live counts.",
   "nextBatch": {
-    "subjects": 22,
-    "nodes": 49,
-    "tasks": 147,
-    "selfChecks": 49,
-    "studySections": 196,
-    "overlappingModulesExcluded": 1,
-    "status": "pending_ci"
+    "subjects": 39,
+    "nodes": 56,
+    "tasks": 168,
+    "selfChecks": 56,
+    "studySections": 224,
+    "rewrittenOverlaps": 11,
+    "existingSubjectsDeepened": 17,
+    "status": "pending_ci",
+    "parallelMerge": "968fc8c0774441dddc508dc4578845f3852115b3"
   },
   "goalRevision": {
     "date": "2026-11-30",
@@ -68,10 +70,9 @@
     "quality": "No duplicate or placeholder subjects, nodes, topics or tasks count as intentional expansion."
   },
   "previousBatch": {
-    "nodes": 20,
-    "tasks": 60,
-    "selfChecks": 20,
+    "subjects": 22,
+    "nodes": 49,
     "status": "merged_after_ci",
-    "pullRequest": 25
+    "pullRequest": 27
   }
 }
