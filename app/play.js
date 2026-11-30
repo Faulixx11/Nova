@@ -1057,6 +1057,590 @@ const LEARNING_ADVENTURES=[
     ]
    ]
   ]
+ },
+ {
+  "id": "electricity-audit",
+  "icon": "💡",
+  "field": "Physik · Energie",
+  "title": "Die Stromrechnung entschlüsseln",
+  "goal": "Leistung und Energie in einem fiktiven Verbrauchsmodell unterscheiden.",
+  "stages": [
+   [
+    "Gerätevergleich",
+    "Zwei Geräte mit 60 W und 120 W laufen gleich lange.",
+    "Welches der beiden Geräte verbraucht mehr Energie?",
+    [
+     "60 W",
+     "120 W",
+     "Beide gleich"
+    ],
+    1,
+    [
+     "Geringere Leistung bedeutet bei gleicher Dauer weniger Energie.",
+     "Energie ist Leistung mal Zeit; 120 W sind doppelt so viel.",
+     "Die unterschiedlichen Leistungen führen zu verschiedenen Energiemengen."
+    ]
+   ],
+   [
+    "Verbrauch",
+    "Eine Lampe hat 20 W Leistung und leuchtet fünf Stunden.",
+    "Wie viele Wattstunden benötigt die Lampe?",
+    [
+     "100 Wh",
+     "4 Wh",
+     "25 Wh"
+    ],
+    0,
+    [
+     "20 W mal fünf Stunden ergeben 100 Wh.",
+     "Division durch Zeit ergibt keine Energiemenge.",
+     "Leistung und Zeit können nicht addiert werden."
+    ]
+   ],
+   [
+    "Zwei Programme",
+    "Gerät A: 100 W für zwei Stunden; Gerät B: 250 W für eine halbe Stunde.",
+    "Welches Programm benötigt die größere Energiemenge?",
+    [
+     "B",
+     "Beide gleich",
+     "A"
+    ],
+    2,
+    [
+     "B braucht 125 Wh, A dagegen 200 Wh.",
+     "125 Wh und 200 Wh sind verschieden.",
+     "A benötigt 200 Wh, B benötigt 125 Wh."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein fiktiver Tarif kostet 0,30 € pro kWh. Ein Gerät benötigt 2 kWh.",
+    "Wie hoch sind seine reinen Energiekosten?",
+    [
+     "0,60 €",
+     "6 €",
+     "0,15 €"
+    ],
+    0,
+    [
+     "2 kWh mal 0,30 Euro pro kWh ergeben 0,60 Euro.",
+     "Sechs Euro wären bei einem zehnmal höheren Preis richtig.",
+     "Der Preis pro Energieeinheit wird mit der Menge multipliziert."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "translation-editor",
+  "icon": "🌐",
+  "field": "Sprachwissenschaft · Übersetzung",
+  "title": "Die Redaktion der Bedeutungen",
+  "goal": "Mehrdeutigkeit erkennen und passende Übersetzungen begründen.",
+  "stages": [
+   [
+    "Flussufer",
+    "I sat on the bank and watched the river.",
+    "Welche Bedeutung von bank passt zum Flusskontext?",
+    [
+     "Geldinstitut",
+     "Ufer",
+     "Bankkonto"
+    ],
+    1,
+    [
+     "Der Flusskontext spricht gegen die finanzielle Bedeutung.",
+     "Die Person sitzt am Flussufer; der Satz löst die Mehrdeutigkeit.",
+     "Ein Konto ist kein Ort, an dem die Person sitzt."
+    ]
+   ],
+   [
+    "Fehlender Satz",
+    "Ein Zettel enthält nur das Wort light.",
+    "Wie löst du die Mehrdeutigkeit von light zuverlässig?",
+    [
+     "Immer Licht wählen",
+     "Immer leicht wählen",
+     "Satz oder Situation erfragen"
+    ],
+    2,
+    [
+     "Licht ist möglich, aber nicht die einzige Bedeutung.",
+     "Leicht ist möglich, ohne Kontext jedoch nicht sicher.",
+     "Der Satz kann Wortart und Bedeutung präzisieren."
+    ]
+   ],
+   [
+    "Bitte",
+    "In einer E-Mail steht Could you send me the file?",
+    "Welche Übertragung erhält die höfliche Bitte?",
+    [
+     "Könntest du mir die Datei schicken?",
+     "Du kannst eine Datei schicken.",
+     "Du hast die Datei geschickt."
+    ],
+    0,
+    [
+     "Diese Formulierung erhält die höfliche Bitte.",
+     "Eine Aussage über Fähigkeit ist keine gleichwertige Bitte.",
+     "Die Vergangenheitsform ändert die Bedeutung."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine einfache Aufgabe wird als a piece of cake beschrieben.",
+    "Welche deutsche Übersetzung erhält die Bedeutung dieser Redewendung?",
+    [
+     "Ein Stück Kuchen",
+     "Ganz einfach",
+     "Eine Mahlzeit"
+    ],
+    1,
+    [
+     "Die wörtliche Übersetzung verfehlt hier die Redewendung.",
+     "Die englische Redewendung bezeichnet etwas sehr Einfaches.",
+     "Im gegebenen Kontext wird keine Mahlzeit beschrieben."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "design-studio-accessible",
+  "icon": "🎨",
+  "field": "Gestaltung · Barrierefreiheit",
+  "title": "Das Plakat für alle",
+  "goal": "Lesbarkeit, Hierarchie und redundante visuelle Hinweise prüfen.",
+  "stages": [
+   [
+    "Entwurf",
+    "Ort, Datum und Titel eines Plakats sind gleich groß.",
+    "Wie verbesserst du die Informationshierarchie des Plakats?",
+    [
+     "Zufällig platzieren",
+     "Titel hervorheben und Angaben gruppieren",
+     "Alles kleiner schreiben"
+    ],
+    1,
+    [
+     "Zufällige Anordnung erschwert das Auffinden.",
+     "Eine klare Hierarchie lenkt den Blick, Gruppierung erleichtert das Lesen.",
+     "Kleinere Schrift löst das Hierarchieproblem nicht."
+    ]
+   ],
+   [
+    "Wegweiser",
+    "Zwei Symbole unterscheiden sich ausschließlich durch Rot und Grün.",
+    "Welche zusätzliche Kennzeichnung hilft unabhängig von Farbwahrnehmung?",
+    [
+     "Beschriftungen und unterschiedliche Symbole",
+     "Ähnliche Farben",
+     "Beschriftungen entfernen"
+    ],
+    0,
+    [
+     "Redundante Signale ermöglichen die Unterscheidung auch ohne Farben.",
+     "Weitere ähnliche Farben lösen das Problem nicht.",
+     "Beschriftungen tragen zur eindeutigen Interpretation bei."
+    ]
+   ],
+   [
+    "Mobilansicht",
+    "Auf einem Smartphone überlagert ein langer Titel das Datum.",
+    "Welche gezielte Layoutprüfung ist hier sinnvoll?",
+    [
+     "Nur Desktopansicht",
+     "Nur Wortzahl",
+     "Flexible Umbrüche in schmalen Ansichten"
+    ],
+    2,
+    [
+     "Der Fehler tritt gerade in der schmalen Ansicht auf.",
+     "Wortzahl allein sagt nichts über das tatsächliche Layout.",
+     "Flexible Darstellung und gezielte Tests decken den Fehler auf."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Quiz markiert richtige Antworten nur mit grünem Rahmen.",
+    "Wie wird das Quizfeedback auch ohne Farbsignal verständlich?",
+    [
+     "Rahmen dünner machen",
+     "Text Richtig und Symbol ergänzen",
+     "Nur Hintergrund wechseln"
+    ],
+    1,
+    [
+     "Die Information bleibt weiterhin von Farbe abhängig.",
+     "Text und Symbol vermitteln die Bedeutung unabhängig von Farbe.",
+     "Ein anderer Hintergrund kann ebenfalls nur Farbinformation sein."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "water-lab",
+  "icon": "💧",
+  "field": "Chemie · Stofftrennung",
+  "title": "Das Wasserproben-Labor",
+  "goal": "Stofftrennung ausschließlich anhand sicherer Papiermodelle erklären.",
+  "stages": [
+   [
+    "Modellgemisch",
+    "Auf Papier sind Wasser, ungelöster Sand und gelöstes Salz dargestellt.",
+    "Welches Verfahren trennt im Papiermodell den ungelösten Sand ab?",
+    [
+     "Filtration",
+     "Magnettrennung",
+     "Farbumschlag"
+    ],
+    0,
+    [
+     "Ein geeigneter Filter hält die Sandkörner zurück.",
+     "Sand ist in diesem Modell nicht magnetisch.",
+     "Ein Farbumschlag trennt keine Sandkörner ab."
+    ]
+   ],
+   [
+    "Gelöstes Salz",
+    "Nach der modellierten Filtration bleibt Salz gelöst.",
+    "Warum passiert das gelöste Salz einen gewöhnlichen Filter?",
+    [
+     "Es verschwindet",
+     "Gelöste Teilchen gelangen mit der Flüssigkeit hindurch",
+     "Der Filter zerstört das Salz"
+    ],
+    1,
+    [
+     "Gelöstes Salz bleibt Bestandteil der Lösung.",
+     "Gewöhnliche Filter trennen größere ungelöste Teilchen, nicht gelöste Ionen.",
+     "Es findet keine solche chemische Zerstörung statt."
+    ]
+   ],
+   [
+    "Massenverhältnis",
+    "Modell A enthält 5 g Salz und 100 g Wasser; Modell B 10 g Salz und 100 g Wasser.",
+    "Welche Modelllösung enthält relativ zum Wasser mehr Salz?",
+    [
+     "A",
+     "Beide gleich",
+     "B"
+    ],
+    2,
+    [
+     "Fünf Gramm sind bei gleicher Wassermenge weniger als zehn.",
+     "Die Massenverhältnisse unterscheiden sich.",
+     "Gleiche Wassermenge und mehr Salz bedeuten höheren Salzanteil."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Bild zeigt klares Wasser unbekannter Zusammensetzung nach Filtration.",
+    "Was belegt die sichtbare Klarheit über die Trinkbarkeit?",
+    [
+     "Sichere Trinkbarkeit",
+     "Keinen ausreichenden Nachweis",
+     "Vollständige Entfernung gelöster Stoffe"
+    ],
+    1,
+    [
+     "Viele gelöste Stoffe oder Mikroorganismen sind nicht sichtbar.",
+     "Klarheit allein ist kein ausreichender Nachweis der Trinkbarkeit.",
+     "Gewöhnliche Filtration entfernt nicht zwingend gelöste Stoffe."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "budget-cooperative",
+  "icon": "📊",
+  "field": "Mathematik · Wirtschaft",
+  "title": "Der Budgetrat der Bibliothek",
+  "goal": "Fixe und variable Kosten in einem fiktiven Budget vergleichen.",
+  "stages": [
+   [
+    "Kostenmodell",
+    "Eine Veranstaltung kostet 30 € Raumpauschale plus 5 € Material je Person.",
+    "Welcher Term beschreibt die Veranstaltungskosten für n Personen?",
+    [
+     "30 + 5n",
+     "35n",
+     "120 − 30n"
+    ],
+    0,
+    [
+     "Die Raumpauschale fällt einmal an, Material pro Person.",
+     "Dieser Term würde die Pauschale pro Person berechnen.",
+     "Dieser Term beschreibt nicht die angegebenen Kosten."
+    ]
+   ],
+   [
+    "Budgetgrenze",
+    "Für die Veranstaltung stehen 120 € zur Verfügung.",
+    "Wie viele Personen sind mit diesem Kostenmodell maximal finanzierbar?",
+    [
+     "24",
+     "18",
+     "30"
+    ],
+    1,
+    [
+     "24 Personen kosten allein 120 €, ohne Pauschale.",
+     "Nach 30 € bleiben 90 €; geteilt durch fünf ergibt 18.",
+     "30 Personen überschreiten die Budgetgrenze."
+    ]
+   ],
+   [
+    "Angebote",
+    "A kostet 20 € plus 4 € je Person; B kostet 50 € pauschal. Zehn Personen kommen.",
+    "Welches Angebot kostet bei zehn Personen weniger?",
+    [
+     "A",
+     "Beide gleich",
+     "B"
+    ],
+    2,
+    [
+     "A kostet 60 €, also mehr als B.",
+     "60 Euro und 50 Euro sind nicht gleich.",
+     "B kostet 50 €, A dagegen 60 €."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Dieselben Angebote gelten nun für fünf Personen.",
+    "Welches Angebot ist bei fünf Personen günstiger?",
+    [
+     "A",
+     "B",
+     "Nicht vergleichbar"
+    ],
+    0,
+    [
+     "A kostet 40 €, B 50 €; die Menge verändert den Vergleich.",
+     "Bei fünf Personen ist B teurer.",
+     "Die Kostenangaben erlauben einen reinen Preisvergleich."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "historian-desk",
+  "icon": "🗞️",
+  "field": "Geschichte · Quellenkritik",
+  "title": "Die Redaktion der Vergangenheit",
+  "goal": "Beleg, Interpretation und Repräsentativität an fiktiven Quellen unterscheiden.",
+  "stages": [
+   [
+    "Briefe",
+    "Ein fiktiver Brief lobt eine Stadtfeier, ein anderer kritisiert den Lärm.",
+    "Was belegen diese beiden Briefe über die Wahrnehmung der Feier?",
+    [
+     "Alle Einwohner waren begeistert",
+     "Mindestens zwei unterschiedliche dokumentierte Perspektiven",
+     "Die Feier fand sicher nie statt"
+    ],
+    1,
+    [
+     "Zwei Briefe belegen nicht die Meinung aller Einwohner.",
+     "Die Dokumente belegen unterschiedliche Perspektiven ihrer Verfasser.",
+     "Widersprüchliche Bewertungen beweisen nicht den Ausfall der Feier."
+    ]
+   ],
+   [
+    "Zeitabstand",
+    "Ein Bericht entstand am Tag der Feier, einer vierzig Jahre später.",
+    "Wie vergleichst du den zeitnahen Bericht und die spätere Erinnerung?",
+    [
+     "Entstehungssituation beider prüfen",
+     "Spätere Quelle immer verwerfen",
+     "Ältere Quelle immer für wahr halten"
+    ],
+    0,
+    [
+     "Beide Quellen haben unterschiedliche Stärken und mögliche Verzerrungen.",
+     "Spätere Erinnerungen können nützlich sein, benötigen aber Kontext.",
+     "Auch zeitnahe Berichte können einseitig oder fehlerhaft sein."
+    ]
+   ],
+   [
+    "Gegenprobe",
+    "Ein Brief behauptet, die ganze Stadt habe teilgenommen.",
+    "Welche Belege könnten die behauptete breite Teilnahme besser überprüfen?",
+    [
+     "Unbelegte Wiederholung",
+     "Erfundene Zahl",
+     "Unabhängige zeitgenössische Aufzeichnungen"
+    ],
+    2,
+    [
+     "Eine unbelegte Wiederholung ist kein unabhängiger Nachweis.",
+     "Erfundene Zahlen sind keine historischen Belege.",
+     "Unabhängige Quellen können die Aussage stützen, einschränken oder widerlegen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Die Teilnehmerzahl bleibt nach der Recherche unbekannt.",
+    "Welche Formulierung trennt Quellenbehauptung und gesichertes Wissen?",
+    [
+     "Alle waren dort",
+     "Ein Brief behauptet breite Teilnahme; die genaue Zahl ist unbelegt",
+     "Die Zahl war null"
+    ],
+    1,
+    [
+     "Eine Quellenbehauptung ist nicht automatisch eine Tatsache.",
+     "Die Formulierung trennt belegten Quelleninhalt von der offenen Sachfrage.",
+     "Unbekannt bedeutet nicht null."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "data-quality-lab",
+  "icon": "🔍",
+  "field": "Informatik · Datenqualität",
+  "title": "Die rätselhafte Umfrage",
+  "goal": "Fehlende Werte, unplausible Eingaben und Stichproben beurteilen.",
+  "stages": [
+   [
+    "Leerer Wert",
+    "Eine fiktive Umfrage erfasst Lesezeiten in Minuten. Ein Eintrag ist leer.",
+    "Wie kennzeichnest du den leeren Eintrag der Lesezeit?",
+    [
+     "Als gemessene Null",
+     "Als fehlenden Wert",
+     "Als größte Zahl"
+    ],
+    1,
+    [
+     "Ein fehlender Wert ist nicht dasselbe wie eine gemessene Null.",
+     "Die Kennzeichnung trennt Unbekanntes von erhobenen Daten.",
+     "Der größte Wert wäre eine willkürliche Ergänzung."
+    ]
+   ],
+   [
+    "Unplausibel",
+    "Ein Eintrag nennt minus 30 Minuten Lesezeit am Vortag.",
+    "Was machst du mit dieser negativen Zeitangabe?",
+    [
+     "Markieren und Erhebung prüfen",
+     "Vorzeichen automatisch entfernen",
+     "Ohne Prüfung übernehmen"
+    ],
+    0,
+    [
+     "Eine negative Dauer ist hier unplausibel; die Ursache bleibt zu prüfen.",
+     "Die automatische Änderung könnte den tatsächlichen Fehler verschleiern.",
+     "Die Bedeutung der Variablen schließt negative Dauern aus."
+    ]
+   ],
+   [
+    "Stichprobe",
+    "Befragt wurde ausschließlich eine freiwillige Lese-AG.",
+    "Was begrenzt Rückschlüsse der Lese-AG-Umfrage auf alle Schüler?",
+    [
+     "Nur die Tabellenlänge",
+     "Nur die Schriftgröße",
+     "Mögliche Auswahlverzerrung"
+    ],
+    2,
+    [
+     "Eine größere selektive Stichprobe behebt Auswahlverzerrung nicht automatisch.",
+     "Die Schriftgröße beeinflusst die Repräsentativität nicht.",
+     "Teilnehmer einer Lese-AG können sich systematisch von anderen unterscheiden."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Fünf Werte fehlen, zwanzig sind gültig.",
+    "Wie berichtest du den Datenumfang der Umfrage transparent?",
+    [
+     "Fehlende als Null zählen und verschweigen",
+     "20 gültige und fünf fehlende Werte nennen",
+     "Alle 25 als vollständig gemessen bezeichnen"
+    ],
+    1,
+    [
+     "Das würde eine nicht belegte Annahme verschweigen.",
+     "Die Angabe beider Zahlen macht den Umfang nachvollziehbar.",
+     "Die Datenerhebung war nicht vollständig."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "ecosystem-garden",
+  "icon": "🌱",
+  "field": "Biologie · Versuchsplanung",
+  "title": "Das Gartenexperiment",
+  "goal": "Kontrollierte Vergleiche, Wiederholungen und alternative Erklärungen verstehen.",
+  "stages": [
+   [
+    "Forschungsfrage",
+    "Ein Modellversuch untersucht unterschiedliche Beleuchtungsdauer und Pflanzenwachstum.",
+    "Welche unabhängige Variable verändert das Gartenexperiment?",
+    [
+     "Pflanzenart und Boden gleichzeitig",
+     "Beleuchtungsdauer",
+     "Alle Bedingungen zufällig"
+    ],
+    1,
+    [
+     "Mehrere gleichzeitige Änderungen erschweren die Zuordnung.",
+     "Die Beleuchtungsdauer ist die untersuchte unabhängige Variable.",
+     "Zufälliges Ändern aller Faktoren beantwortet die konkrete Frage nicht."
+    ]
+   ],
+   [
+    "Vergleich",
+    "Die Lichtdauer unterscheidet sich; Wasser, Pflanzenart und Temperatur bleiben vergleichbar.",
+    "Warum bleiben diese anderen Bedingungen im Gartenmodell vergleichbar?",
+    [
+     "Alternative Erklärungen verringern",
+     "Ein bestimmtes Ergebnis garantieren",
+     "Jede Messunsicherheit beseitigen"
+    ],
+    0,
+    [
+     "Vergleichbare Bedingungen erleichtern die Zuordnung zur untersuchten Variable.",
+     "Kontrollierte Bedingungen garantieren kein gewünschtes Resultat.",
+     "Messfehler können trotz kontrollierter Bedingungen auftreten."
+    ]
+   ],
+   [
+    "Wiederholung",
+    "Eine Pflanze pro Gruppe liefert unterschiedliche Höhen.",
+    "Warum sind mehrere Pflanzen je Gruppe aussagekräftiger?",
+    [
+     "Wachstum wird immer gleich",
+     "Messungen entfallen",
+     "Individuelle Unterschiede lassen sich besser abschätzen"
+    ],
+    2,
+    [
+     "Wiederholungen beseitigen biologische Variation nicht.",
+     "Wiederholungen erfordern zusätzliche Messungen.",
+     "Mehrere Beobachtungen zeigen die Streuung innerhalb einer Gruppe."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein anderes Experiment verändert gleichzeitig Lichtdauer und Wassermenge.",
+    "Was lässt sich über den isolierten Lichteffekt aus diesem Vergleich sagen?",
+    [
+     "Licht ist zweifelsfrei die einzige Ursache",
+     "Die Einflüsse lassen sich allein daraus nicht trennen",
+     "Wasser hat grundsätzlich keinen Einfluss"
+    ],
+    1,
+    [
+     "Die veränderte Wassermenge ist eine alternative Erklärung.",
+     "Bei gemeinsam veränderten Faktoren ist ihre Einzelwirkung nicht identifizierbar.",
+     "Wasser kann das Pflanzenwachstum beeinflussen."
+    ]
+   ]
+  ]
  }
 ];
 let adventureOpenId=null;
