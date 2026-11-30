@@ -107,3 +107,6 @@ Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-
 
 ## Next Generation 04 – integriert
 25 zusätzliche redaktionelle Module, 75 Aufgaben und 25 Selbstchecks; auf parallel veröffentlichten Evolution-14-Stand integriert. Keine fachliche Freigabe. CI und Metrik ausstehend.
+
+## Next Generation 06 – Rechtsgrundlagen
+12 eigenständige Module in EU-Recht, Verfassungsrecht, Zivilrecht, Strafrecht, Verwaltungsrecht und Völkerrecht. 36 redaktionelle Aufgaben, 24 Selbstchecks und fachbezogene Voraussetzungen; amtliche Primärnormen verlinkt. Rechtsinhalte dienen der Allgemeinbildung, nicht individueller Rechtsberatung. Kein unabhängiges fachliches Review. CI erforderlich.
