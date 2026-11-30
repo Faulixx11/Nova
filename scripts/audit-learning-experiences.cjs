@@ -23,7 +23,7 @@ function countAdventures(adventures){
 }
 function report(adventures,catalog={subjects:[]},data={nodes:[]},diagrams=NOVA_STATIC_DIAGRAMS,entries=assessments){
  const vocab=Engine.vocabularyMetrics(catalog,data);if(vocab.invalid)throw Error('Invalid vocabulary entries: '+vocab.invalid);
- const counts={...countAdventures(adventures),...AssessmentEngine.counts(entries,catalog),vocabulary:vocab.count,staticVisualizations:staticDiagramMetrics(catalog,data,diagrams)};
+ const counts={...countAdventures(adventures),...AssessmentEngine.counts(entries,catalog,data),vocabulary:vocab.count,staticVisualizations:staticDiagramMetrics(catalog,data,diagrams)};
  return Object.fromEntries(Object.entries(spec.rows).map(([key,row])=>{
   const current=row.implemented?counts[key]:null;
   if(row.implemented&&!Number.isInteger(current))throw Error('Missing measurement '+key);

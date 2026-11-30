@@ -22,3 +22,5 @@
 - Komposition: Der zweiteilige musikalische Entwurf
 - Qualitätsmanagement: Die fiktive Werkstattkennzahl
 - Bildungsdiagnostik: Die differenzierte Sprachdiagnostik
+
+Reconciled with 38d671ec8f9771e92b7c8067806b684bf4fadcf8: preserved the independent course-final implementation and all its tests. The 40 new authored entries are still separate from course-final blueprints. No reused question is counted as newly authored.

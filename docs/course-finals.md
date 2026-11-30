@@ -1,0 +1,3 @@
+# Kursabschlussprüfungen
+
+Pro Wissensgebiet wird genau eine geeignete Kursstufe ausgewählt. Alle Lernknoten der Stufe müssen mit mindestens einer eindeutigen bewertbaren Frage abgedeckt sein; mindestens sechs Fragen, zwei Themen und eine Anwendungs-/Transferfrage sind Pflicht. Die Fragen stammen aus dem bestehenden Atlas und werden nicht erneut als neu geschriebene Aufgaben gezählt. Auswahl, Ziele, Bewertung und Lernzielauswertung sind deterministisch. Geänderte Aufgaben oder Lernziele erzeugen eine neue Prüfungs-ID. Zu dünne Kursstufen bleiben ausdrücklich unberücksichtigt. Ergebnisse sind Übungsprüfungen, keine gesicherten oder zertifizierten Kompetenznachweise. Alle Inhalte bleiben Entwürfe.
