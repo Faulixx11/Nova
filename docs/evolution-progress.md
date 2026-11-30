@@ -77,3 +77,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 09
 20 neue Module in den zehn niedrigsten Abdeckungsfächern der Audit-Auswertung; 60 gespeicherte Aufgaben und 20 Selbstchecks. Inhalte sind Entwürfe; keine unabhängige Freigabe. CI offen.
+
+## Evolution-Batch 10
+20 zusätzliche Module in Biochemie, Mikrobiologie, Botanik, Zoologie, Informatik, Programmierung, Web- und App-Entwicklung, KI und Data Science; 60 gespeicherte Aufgaben und 20 Selbstchecks. Inhalte sind Entwürfe. CI offen.
