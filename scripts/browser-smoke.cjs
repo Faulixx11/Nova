@@ -68,6 +68,20 @@ const server=http.createServer(async(req,res)=>{
   await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
   await page.waitForFunction(()=>state.assessmentResults?.['test-tariff']?.score===2);
   assert.equal(await page.evaluate(()=>Engine.validBackup(state)),true);
+  await nav('training');
+  await page.locator('[data-action="assessmentKind"][data-id="final"]').click();
+  const finalExam=await page.evaluate(()=>assessmentCatalog().find(a=>a.kind==='final'));
+  assert.ok(finalExam&&finalExam.questions.length>=6);
+  await page.locator('#assessmentSubject').selectOption(String(finalExam.subject));
+  await page.locator('[data-action="assessmentOpen"][data-id="'+finalExam.id+'"]').click();
+  assert.match(await page.locator('#app').textContent(),/KURSPRÜFUNG/);
+  for(const q of finalExam.questions){
+   if(q.type==='number')await page.locator('#assessmentAnswer').fill(q.answers[0]);
+   else await page.locator('[data-action="assessmentPick"][data-id="'+q.options.indexOf(q.answers[0])+'"]').click();
+   await page.locator('[data-action="assessmentSubmit"]').click();
+  }
+  assert.match(await page.locator('#app').textContent(),/Ergebnis nach Lernmodul/);
+  assert.equal(await page.evaluate(id=>state.assessmentResults[id].score,finalExam.id),finalExam.questions.length);
   await nav('entdecken');
   await page.locator('#search').waitFor();
   assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
