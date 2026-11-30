@@ -31,8 +31,8 @@
     "staticVisualizations": {
       "baseline": null,
       "target": 400,
-      "measurement": "Distinct accessible educational diagrams with explicit caption and pedagogical purpose, excluding the existing interactive model metric.",
-      "implemented": false
+      "measurement": "Distinct accessible educational diagrams with explicit caption and pedagogical purpose, excluding the existing interactive model metric. Authored SVG registry with reachable course-node validation and exact SVG deduplication; semantic visual equivalence remains editorial.",
+      "implemented": true
     },
     "caseStudies": {
       "baseline": null,
