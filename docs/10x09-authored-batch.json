@@ -64,7 +64,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://learn.microsoft.com/en-gb/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s141-2x04-raster-vector"
@@ -98,14 +98,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Teilweise bedeckte Pixel können Zwischenwerte erhalten",
-            "Farbmischung hängt von der Kodierung ab",
             "Jede geglättete Kante besitzt unendliche Auflösung",
-            "Es verschiebt grundsätzlich jede Kante"
+            "Teilweise bedeckte Pixel können Zwischenwerte erhalten",
+            "Es verschiebt grundsätzlich jede Kante",
+            "Farbmischung hängt von der Kodierung ab"
           ],
           "solution": [
-            0,
-            1
+            1,
+            3
           ]
         },
         {
@@ -210,7 +210,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://wgbis.ces.iisc.ac.in/energy/monograph1/Limpage4.html",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s155-2x04-eutrophication"
@@ -245,13 +245,13 @@
           "points": 1,
           "options": [
             "Das Pelagial ist freies Wasser",
-            "Das Benthal umfasst den Gewässerboden",
             "Litoral bedeutet immer Tiefenwasser",
+            "Das Benthal umfasst den Gewässerboden",
             "Alle Organismen bleiben lebenslang in genau einer Zone"
           ],
           "solution": [
             0,
-            1
+            2
           ]
         },
         {
@@ -361,7 +361,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://knowledgehub.ice.org.uk/cpd/delivery-exc/structural-load-paths/",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s162-2x04-circulation"
@@ -395,13 +395,13 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Es kann Kraftübertragungswege erklären",
+            "Ein Pfeildiagramm garantiert Standsicherheit",
             "Die Kraftverteilung hängt auch von Lagerung und Steifigkeit ab",
-            "Alle Wände sind zwingend tragend",
-            "Ein Pfeildiagramm garantiert Standsicherheit"
+            "Es kann Kraftübertragungswege erklären",
+            "Alle Wände sind zwingend tragend"
           ],
           "solution": [
-            0,
+            2,
             1
           ]
         },
@@ -510,7 +510,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://www.gao.gov/assets/d24105506.pdf",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s166-2x04-risk-register"
@@ -544,14 +544,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Beobachtbares Ergebnis",
-            "Nachvollziehbare Prüfmethode",
             "Unbegrenzter Funktionsumfang",
-            "Ausschließlich subjektives Lob"
+            "Ausschließlich subjektives Lob",
+            "Beobachtbares Ergebnis",
+            "Nachvollziehbare Prüfmethode"
           ],
           "solution": [
-            0,
-            1
+            2,
+            3
           ]
         },
         {
@@ -659,7 +659,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://www2.math.upenn.edu/~gressman/analysis/03-compactconnected.html",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s176-2x05-homeomorphism"
@@ -693,14 +693,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "[0,1] ist kompakt",
             "(0,1) ist nicht kompakt",
+            "Nur endliche Mengen können kompakt sein",
             "Jede beschränkte Menge ist kompakt",
-            "Nur endliche Mengen können kompakt sein"
+            "[0,1] ist kompakt"
           ],
           "solution": [
-            0,
-            1
+            3,
+            0
           ]
         },
         {
@@ -805,7 +805,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec24-26.pdf",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s178-2x05-entropy"
@@ -840,13 +840,13 @@
           "points": 1,
           "options": [
             "H(X,Y)=H(Y)+H(X|Y)",
-            "I(X;Y)=H(X)−H(X|Y)",
+            "H(X|Y) ist grundsätzlich größer als H(X)",
             "H(X|Y)=H(Y) in jedem Fall",
-            "H(X|Y) ist grundsätzlich größer als H(X)"
+            "I(X;Y)=H(X)−H(X|Y)"
           ],
           "solution": [
             0,
-            1
+            3
           ]
         },
         {
@@ -954,7 +954,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://csg.csail.mit.edu/6.175/archive/2014/resources/archbook.pdf",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s192-2x05-pipeline"
@@ -988,14 +988,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Sie kann Pipeline-Leerlauf reduzieren",
-            "Fehlvorhersagen können zusätzliche Arbeit verursachen",
             "Sie ändert das korrekte Ergebnis eines Programms absichtlich",
-            "Jeder Sprung wird sicher richtig vorhergesagt"
+            "Sie kann Pipeline-Leerlauf reduzieren",
+            "Jeder Sprung wird sicher richtig vorhergesagt",
+            "Fehlvorhersagen können zusätzliche Arbeit verursachen"
           ],
           "solution": [
-            0,
-            1
+            1,
+            3
           ]
         },
         {
@@ -1103,7 +1103,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://math.libretexts.org/Bookshelves/Abstract_and_Geometric_Algebra/Elementary_Abstract_Algebra_%28Clark%29/01%3A_Chapters/1.08%3A_Cosets_and_Lagrange%27s_Theorem",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s207-2x05-homomorphism"
@@ -1138,13 +1138,13 @@
           "points": 1,
           "options": [
             "Sie zerlegen die Gruppe",
-            "Sie haben dieselbe Mächtigkeit wie die Untergruppe",
             "Sie sind stets selbst Untergruppen",
+            "Sie haben dieselbe Mächtigkeit wie die Untergruppe",
             "Jede Teilmenge passender Größe ist eine Untergruppe"
           ],
           "solution": [
             0,
-            1
+            2
           ]
         },
         {
@@ -1252,7 +1252,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s209-2x05-terraces"
@@ -1286,13 +1286,13 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Niederschlag",
+            "Der Name des Flusses",
             "Verdunstung",
-            "Die Farbe der eingezeichneten Grenze",
-            "Der Name des Flusses"
+            "Niederschlag",
+            "Die Farbe der eingezeichneten Grenze"
           ],
           "solution": [
-            0,
+            2,
             1
           ]
         },
@@ -1401,7 +1401,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s215-2x05-crs"
@@ -1435,14 +1435,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Koordinatenreferenzsysteme vergleichen",
-            "Räumliches Prädikat festlegen",
             "Datensätze grundsätzlich zufällig anordnen",
-            "Grenzfälle immer ohne Prüfung löschen"
+            "Grenzfälle immer ohne Prüfung löschen",
+            "Koordinatenreferenzsysteme vergleichen",
+            "Räumliches Prädikat festlegen"
           ],
           "solution": [
-            0,
-            1
+            2,
+            3
           ]
         },
         {
@@ -1550,7 +1550,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony/",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s218-2x05-phrase"
@@ -1584,14 +1584,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "V–I kann eine Auflösung vermitteln",
             "Ein Halbschluss kann offen wirken",
+            "Kadenzen sind unabhängig vom musikalischen Kontext",
             "Jedes V–I innerhalb eines Stücks beendet eine Phrase",
-            "Kadenzen sind unabhängig vom musikalischen Kontext"
+            "V–I kann eine Auflösung vermitteln"
           ],
           "solution": [
-            0,
-            1
+            3,
+            0
           ]
         },
         {
@@ -1699,7 +1699,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s221-2x05-pdca"
@@ -1734,13 +1734,13 @@
           "points": 1,
           "options": [
             "Zeitliche Reihenfolge ist wichtig",
-            "Auffällige Muster können auf Änderungen hinweisen",
+            "Jede einzelne Schwankung erfordert einen Eingriff",
             "Sie garantieren die Einhaltung aller Kundenanforderungen",
-            "Jede einzelne Schwankung erfordert einen Eingriff"
+            "Auffällige Muster können auf Änderungen hinweisen"
           ],
           "solution": [
             0,
-            1
+            3
           ]
         },
         {
@@ -1848,7 +1848,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6759012/",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s222-2x05-criterion-reference"
@@ -1882,14 +1882,14 @@
           "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
           "points": 1,
           "options": [
-            "Validität betrifft die begründete Interpretation",
-            "Messunsicherheit sollte berücksichtigt werden",
             "Hohe Reliabilität beweist automatisch vollständige Validität",
-            "Ein einzelner Test beschreibt eine Person vollständig"
+            "Validität betrifft die begründete Interpretation",
+            "Ein einzelner Test beschreibt eine Person vollständig",
+            "Messunsicherheit sollte berücksichtigt werden"
           ],
           "solution": [
-            0,
-            1
+            1,
+            3
           ]
         },
         {
@@ -1935,5 +1935,6 @@
         }
       ]
     }
-  ]
+  ],
+  "baseCommit": "2469472653f426fa9c0e63f53f1aabc491893e6b"
 }
