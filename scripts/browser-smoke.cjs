@@ -30,6 +30,17 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
    else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
   };
+  await nav('atlas');
+  assert.ok(await page.locator('.atlas-tile').count()>0);
+  await page.locator('.atlas-tile').first().click();
+  assert.equal(await page.locator('.atlas-tile[aria-pressed="true"]').count(),1);
+  assert.equal(await page.locator('.atlasbranches .branch').count(),1);
+  await page.locator('[data-action="atlasTopic"][data-id=""]').click();
+  assert.ok(await page.locator('.atlasbranches .branch').count()>1);
+  await page.locator('#searchBtn').click();
+  await page.locator('#globalSearch').fill('verschlußzeit');
+  assert.ok(await page.locator('#commandResults [data-action="searchTask"]').count()>0);
+  await page.locator('#closeSearch').click();
   await nav('play');
   assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
   await page.locator('[data-action="playLaunch"][data-id="mixed"]').click();
