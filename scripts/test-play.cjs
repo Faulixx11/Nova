@@ -26,7 +26,10 @@ console.log('Active sequence, matching and prediction fixtures passed');
 
 const {checkedAdventureRun}=require('../app/play.js'),E=require('../engine/core.js');
 const demo=LEARNING_ADVENTURES.find(a=>a.id==='paris'),run={version:1,answers:[0,1],picked:0};
-assert.equal(LEARNING_ADVENTURES.length,14);
+assert.equal(LEARNING_ADVENTURES.length,58);
+for(const id of ["electricity-audit","translation-editor","design-studio-accessible","water-lab","budget-cooperative","historian-desk","data-quality-lab","ecosystem-garden"]){const a=LEARNING_ADVENTURES.find(x=>x.id===id);assert.ok(a);assert.equal(a.stages.length,4);const complete={version:1,answers:a.stages.map(s=>s[4]),picked:null};assert.deepEqual(checkedAdventureRun(complete,a),complete);}
+assert.equal(LEARNING_ADVENTURES.reduce((n,a)=>n+a.stages.length,0),232);
+assert.equal(new Set(LEARNING_ADVENTURES.flatMap(a=>a.stages.map(s=>s[2].normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de')))).size,232);
 assert.deepEqual(checkedAdventureRun(run,demo),run);
 assert.equal(checkedAdventureRun({...run,version:2},demo),null);
 assert.equal(checkedAdventureRun({...run,answers:[9]},demo),null);

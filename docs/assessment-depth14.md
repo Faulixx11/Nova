@@ -26,3 +26,5 @@
 Reconciled with 38d671ec8f9771e92b7c8067806b684bf4fadcf8: preserved the independent course-final implementation and all its tests. The 40 new authored entries are still separate from course-final blueprints. No reused question is counted as newly authored.
 
 Reconciled with d2425c4c6996da1854a30314fea319fecb0504f8: retained the concurrent 20-subject breadth package. Combined registry contains 78 cases, 78 knowledge tests, 390 separately scored questions and 78 subjects. Full exact-prompt uniqueness verified.
+
+Reconciled with 98ee5af187af9709131619e5e76cd6cf29709a81: preserved the updated adventure registry, new search module, atlas loaders and cross-disciplinary lessons. The stale exact total assertion was replaced with minimum totals plus exact checks of the authored batch. Combined CI required.
