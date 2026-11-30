@@ -1,0 +1,2139 @@
+{
+  "schemaVersion": 1,
+  "id": "10x14-atlas",
+  "baseCommit": "d573abb86ba14cae3d2028eb7a9734282d565fc5",
+  "nodes": [
+    {
+      "id": "s110-10x14-atlas-elastic-modulus",
+      "subject": 110,
+      "topic": "s110-10x14-atlas-elastic-modulus-t",
+      "title": "Elastizitätsmodul und lineare Dehnung",
+      "goal": "Spannung, Dehnung und Steifigkeit in einem idealisierten Werkstoffmodell unterscheiden.",
+      "explanation": "Eine mechanische Spannung beschreibt eine Kraft bezogen auf die belastete Querschnittsfläche. Die relative Längenänderung heißt Dehnung und ist dimensionslos. Im linear-elastischen Bereich verbindet der Elastizitätsmodul beide Größen: E = σ/ε. Ein größerer Modul bedeutet bei gleicher Spannung eine kleinere elastische Dehnung.",
+      "example": "Zwei idealisierte Proben erfahren dieselbe Spannung von 10 MPa. Probe A besitzt den Modul 100 GPa, Probe B 50 GPa. Ihre Dehnungen betragen 0,0001 beziehungsweise 0,0002. Bei gleicher Ausgangslänge verlängert sich B im Modell doppelt so stark.",
+      "trap": "Steifigkeit ist nicht gleich Festigkeit. Der Elastizitätsmodul beschreibt die Steigung des linearen Spannungs-Dehnungs-Verlaufs; die maximale ertragbare Spannung ist eine andere Materialeigenschaft. Aus einem hohen Modul lässt sich daher weder die Bruchdehnung noch die Sicherheit eines realen Bauteils bestimmen.",
+      "method": "Bringe alle Spannungsgrößen zunächst in dieselbe Einheit. Teile die Spannung durch den Modul, um die dimensionslose Dehnung zu erhalten. Multipliziere diese bei Bedarf mit der Ausgangslänge. Prüfe dabei, ob die ausdrücklich angenommene lineare Elastizität für das betrachtete Rechenmodell gilt.",
+      "deepening": "Nach Entlastung verschwindet im ideal elastischen Modell die Verformung wieder. Plastische Verformung verbleibt dagegen teilweise. Reale Werkstoffe können zusätzlich von Temperatur, Belastungsgeschichte und Richtung abhängen; dieser vereinfachte Modellvergleich ist kein konstruktiver Sicherheitsnachweis.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine mechanische Spannung beschreibt eine Kraft bezogen auf die belastete Querschnittsfläche. Die relative Längenänderung heißt Dehnung und ist dimensionslos. Im linear-elastischen Bereich verbindet der Elastizitätsmodul beide Größen: E = σ/ε. Ein größerer Modul bedeutet bei gleicher Spannung eine kleinere elastische Dehnung."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Zwei idealisierte Proben erfahren dieselbe Spannung von 10 MPa. Probe A besitzt den Modul 100 GPa, Probe B 50 GPa. Ihre Dehnungen betragen 0,0001 beziehungsweise 0,0002. Bei gleicher Ausgangslänge verlängert sich B im Modell doppelt so stark."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Steifigkeit ist nicht gleich Festigkeit. Der Elastizitätsmodul beschreibt die Steigung des linearen Spannungs-Dehnungs-Verlaufs; die maximale ertragbare Spannung ist eine andere Materialeigenschaft. Aus einem hohen Modul lässt sich daher weder die Bruchdehnung noch die Sicherheit eines realen Bauteils bestimmen."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bringe alle Spannungsgrößen zunächst in dieselbe Einheit. Teile die Spannung durch den Modul, um die dimensionslose Dehnung zu erhalten. Multipliziere diese bei Bedarf mit der Ausgangslänge. Prüfe dabei, ob die ausdrücklich angenommene lineare Elastizität für das betrachtete Rechenmodell gilt.",
+          "check": [
+            "Welche Größe besitzt keine Einheit?",
+            "Die relative Dehnung."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Nach Entlastung verschwindet im ideal elastischen Modell die Verformung wieder. Plastische Verformung verbleibt dagegen teilweise. Reale Werkstoffe können zusätzlich von Temperatur, Belastungsgeschichte und Richtung abhängen; dieser vereinfachte Modellvergleich ist kein konstruktiver Sicherheitsnachweis.",
+          "check": [
+            "Was sagt ein größerer Modul bei gleicher Spannung aus?",
+            "Die elastische Dehnung ist kleiner."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-card1",
+          "front": "Was ist die mechanische Dehnung?",
+          "back": "Relative Längenänderung ΔL/L₀."
+        },
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-card2",
+          "front": "Welche Einheit besitzt der Elastizitätsmodul?",
+          "back": "Pascal, beispielsweise Gigapascal."
+        },
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-card3",
+          "front": "Wie unterscheiden sich elastische und plastische Verformung?",
+          "back": "Elastische Verformung geht bei Entlastung zurück, plastische kann verbleiben."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s110-2x01-grain-boundaries"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-q1",
+          "family": "s110-10x14-atlas-elastic-modulus-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Proportionalitätskonstante σ/ε im linearen einachsigen Modell?",
+          "answers": [
+            "Elastizitätsmodul"
+          ],
+          "feedback": "Lösung: Elastizitätsmodul. Eine mechanische Spannung beschreibt eine Kraft bezogen auf die belastete Querschnittsfläche. Die relative Längenänderung heißt Dehnung und ist dimensionslos. Im linear-elastischen Bereich verbindet der Elastizitätsmodul beide Größen: E = σ/ε. Ein größerer Modul bedeutet bei gleicher Spannung eine kleinere elastische Dehnung.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-q2",
+          "family": "s110-10x14-atlas-elastic-modulus-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über den Elastizitätsmodul sind korrekt?",
+          "answers": [
+            "Er hat die Einheit Pascal.",
+            "Bei gleicher Spannung führt ein höherer Modul zu geringerer Dehnung."
+          ],
+          "feedback": "Richtig: Er hat die Einheit Pascal.; Bei gleicher Spannung führt ein höherer Modul zu geringerer Dehnung.. Steifigkeit ist nicht gleich Festigkeit. Der Elastizitätsmodul beschreibt die Steigung des linearen Spannungs-Dehnungs-Verlaufs; die maximale ertragbare Spannung ist eine andere Materialeigenschaft. Aus einem hohen Modul lässt sich daher weder die Bruchdehnung noch die Sicherheit eines realen Bauteils bestimmen.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Er hat die Einheit Pascal.",
+            "Er ist mit der Zugfestigkeit identisch.",
+            "Bei gleicher Spannung führt ein höherer Modul zu geringerer Dehnung.",
+            "Er gibt unmittelbar die Bruchdehnung an."
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-q3",
+          "family": "s110-10x14-atlas-elastic-modulus-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Rechenschritte zur relativen Längenänderung.",
+          "answers": [
+            "Einheiten vereinheitlichen",
+            "Spannung durch Modul teilen",
+            "Bei Bedarf mit Ausgangslänge multiplizieren"
+          ],
+          "feedback": "Einheiten vereinheitlichen → Spannung durch Modul teilen → Bei Bedarf mit Ausgangslänge multiplizieren. Bringe alle Spannungsgrößen zunächst in dieselbe Einheit. Teile die Spannung durch den Modul, um die dimensionslose Dehnung zu erhalten. Multipliziere diese bei Bedarf mit der Ausgangslänge. Prüfe dabei, ob die ausdrücklich angenommene lineare Elastizität für das betrachtete Rechenmodell gilt.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Spannung durch Modul teilen",
+            "Einheiten vereinheitlichen",
+            "Bei Bedarf mit Ausgangslänge multiplizieren"
+          ],
+          "solution": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s110-10x14-atlas-elastic-modulus-q4",
+          "family": "s110-10x14-atlas-elastic-modulus-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum lässt sich aus einem größeren Elastizitätsmodul nicht unmittelbar eine größere Bruchlast folgern?",
+          "answers": [
+            "Der Modul charakterisiert die elastische Steifigkeit; Festigkeit, Geometrie und weitere Werkstoffeigenschaften bestimmen die Bruchlast."
+          ],
+          "feedback": "Der Modul charakterisiert die elastische Steifigkeit; Festigkeit, Geometrie und weitere Werkstoffeigenschaften bestimmen die Bruchlast.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s115-10x14-atlas-allophones",
+      "subject": 115,
+      "topic": "s115-10x14-atlas-allophones-t",
+      "title": "Allophone und komplementäre Lautverteilung",
+      "goal": "Phonetische Varianten von bedeutungsunterscheidenden Lautkategorien abgrenzen.",
+      "explanation": "Phoneme sind abstrakte lautliche Kategorien eines Sprachsystems, während Phone konkrete Sprachlaute bezeichnen. Allophone sind Realisierungsvarianten eines Phonems, die in der betrachteten Sprache keinen eigenständigen Bedeutungsgegensatz erzeugen. Ihre Auswahl kann vom umgebenden Lautkontext abhängen oder in bestimmten Situationen variabel sein.",
+      "example": "Im Englischen wird der Laut /p/ in betonten Silbenanfängen häufig stärker behaucht als nach /s/. Die Wörter pin und spin zeigen diese unterschiedlichen Realisierungen. Die Varianten unterscheiden sich phonetisch, ohne in diesem Beispiel unterschiedliche Phoneme /p/ und /pʰ/ zu begründen.",
+      "trap": "Komplementäre Verteilung allein beweist nicht sicher, dass zwei Laute zu einem Phonem gehören. Phonetische Ähnlichkeit, morphologische Wechsel und weitere Daten sind ebenfalls relevant. Außerdem kann derselbe Lautunterschied in einer anderen Sprache durchaus eine bedeutungsunterscheidende Funktion besitzen.",
+      "method": "Sammle Lautbelege mit ihrer jeweiligen Umgebung. Suche zunächst nach Minimalpaaren, in denen der Lautwechsel einen Bedeutungsunterschied bewirkt. Untersuche anschließend, ob die Varianten systematisch in verschiedenen Umgebungen erscheinen. Begründe die vorgeschlagene Phonemanalyse anhand mehrerer Befunde statt eines Einzelbeispiels.",
+      "deepening": "Die Schrägstriche / / kennzeichnen häufig phonologische Kategorien, die eckigen Klammern [ ] konkrete phonetische Realisierungen. Diese Unterscheidung hilft zu erkennen, ob eine Transkription die abstrakte Lautstruktur oder detaillierte Aussprache darstellen soll.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Phoneme sind abstrakte lautliche Kategorien eines Sprachsystems, während Phone konkrete Sprachlaute bezeichnen. Allophone sind Realisierungsvarianten eines Phonems, die in der betrachteten Sprache keinen eigenständigen Bedeutungsgegensatz erzeugen. Ihre Auswahl kann vom umgebenden Lautkontext abhängen oder in bestimmten Situationen variabel sein."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Im Englischen wird der Laut /p/ in betonten Silbenanfängen häufig stärker behaucht als nach /s/. Die Wörter pin und spin zeigen diese unterschiedlichen Realisierungen. Die Varianten unterscheiden sich phonetisch, ohne in diesem Beispiel unterschiedliche Phoneme /p/ und /pʰ/ zu begründen."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Komplementäre Verteilung allein beweist nicht sicher, dass zwei Laute zu einem Phonem gehören. Phonetische Ähnlichkeit, morphologische Wechsel und weitere Daten sind ebenfalls relevant. Außerdem kann derselbe Lautunterschied in einer anderen Sprache durchaus eine bedeutungsunterscheidende Funktion besitzen."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Sammle Lautbelege mit ihrer jeweiligen Umgebung. Suche zunächst nach Minimalpaaren, in denen der Lautwechsel einen Bedeutungsunterschied bewirkt. Untersuche anschließend, ob die Varianten systematisch in verschiedenen Umgebungen erscheinen. Begründe die vorgeschlagene Phonemanalyse anhand mehrerer Befunde statt eines Einzelbeispiels.",
+          "check": [
+            "Wie werden konkrete phonetische Realisierungen gewöhnlich notiert?",
+            "In eckigen Klammern."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Schrägstriche / / kennzeichnen häufig phonologische Kategorien, die eckigen Klammern [ ] konkrete phonetische Realisierungen. Diese Unterscheidung hilft zu erkennen, ob eine Transkription die abstrakte Lautstruktur oder detaillierte Aussprache darstellen soll.",
+          "check": [
+            "Kann derselbe Lautunterschied in zwei Sprachen verschiedene Funktionen besitzen?",
+            "Ja."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s115-10x14-atlas-allophones-card1",
+          "front": "Was unterscheidet Phon und Phonem?",
+          "back": "Phon: konkrete Lautrealisierung; Phonem: abstrakte bedeutungsunterscheidende Kategorie."
+        },
+        {
+          "id": "s115-10x14-atlas-allophones-card2",
+          "front": "Was bedeutet komplementäre Verteilung?",
+          "back": "Zwei Varianten treten in unterschiedlichen, sich nicht überschneidenden Kontexten auf."
+        },
+        {
+          "id": "s115-10x14-atlas-allophones-card3",
+          "front": "Was zeigt ein Minimalpaar?",
+          "back": "Dass ein Lautunterschied in vergleichbarem Kontext Bedeutungen unterscheiden kann."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/4-4-complementary-distribution/",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s115-2x01-phonemes"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s115-10x14-atlas-allophones-q1",
+          "family": "s115-10x14-atlas-allophones-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißen nicht bedeutungsunterscheidende Realisierungsvarianten eines Phonems?",
+          "answers": [
+            "Allophone"
+          ],
+          "feedback": "Lösung: Allophone. Phoneme sind abstrakte lautliche Kategorien eines Sprachsystems, während Phone konkrete Sprachlaute bezeichnen. Allophone sind Realisierungsvarianten eines Phonems, die in der betrachteten Sprache keinen eigenständigen Bedeutungsgegensatz erzeugen. Ihre Auswahl kann vom umgebenden Lautkontext abhängen oder in bestimmten Situationen variabel sein.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s115-10x14-atlas-allophones-q2",
+          "family": "s115-10x14-atlas-allophones-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Befunde können für eine Allophonanalyse sprechen?",
+          "answers": [
+            "Phonetische Ähnlichkeit",
+            "Vorhersagbare komplementäre Verteilung"
+          ],
+          "feedback": "Richtig: Phonetische Ähnlichkeit; Vorhersagbare komplementäre Verteilung. Komplementäre Verteilung allein beweist nicht sicher, dass zwei Laute zu einem Phonem gehören. Phonetische Ähnlichkeit, morphologische Wechsel und weitere Daten sind ebenfalls relevant. Außerdem kann derselbe Lautunterschied in einer anderen Sprache durchaus eine bedeutungsunterscheidende Funktion besitzen.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Vorhersagbare komplementäre Verteilung",
+            "Ein eindeutig bedeutungsunterscheidendes Minimalpaar als alleiniger Nachweis",
+            "Ausschließlich gleiche Schreibweise",
+            "Phonetische Ähnlichkeit"
+          ],
+          "solution": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s115-10x14-atlas-allophones-q3",
+          "family": "s115-10x14-atlas-allophones-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne eine erste phonologische Untersuchung.",
+          "answers": [
+            "Lautbelege und Umgebungen sammeln",
+            "Verteilungsmuster vergleichen",
+            "Analyse anhand der Evidenz begründen"
+          ],
+          "feedback": "Lautbelege und Umgebungen sammeln → Verteilungsmuster vergleichen → Analyse anhand der Evidenz begründen. Sammle Lautbelege mit ihrer jeweiligen Umgebung. Suche zunächst nach Minimalpaaren, in denen der Lautwechsel einen Bedeutungsunterschied bewirkt. Untersuche anschließend, ob die Varianten systematisch in verschiedenen Umgebungen erscheinen. Begründe die vorgeschlagene Phonemanalyse anhand mehrerer Befunde statt eines Einzelbeispiels.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Verteilungsmuster vergleichen",
+            "Lautbelege und Umgebungen sammeln",
+            "Analyse anhand der Evidenz begründen"
+          ],
+          "solution": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s115-10x14-atlas-allophones-q4",
+          "family": "s115-10x14-atlas-allophones-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum genügt die Beobachtung, dass zwei Laute niemals in derselben Umgebung auftreten, noch nicht als abschließender Beweis für Allophonie?",
+          "answers": [
+            "Komplementäre Verteilung kann auch bei verschiedenen Phonemen vorkommen. Phonetische Ähnlichkeit und zusätzliche kontrastive oder morphologische Evidenz sind zu prüfen."
+          ],
+          "feedback": "Komplementäre Verteilung kann auch bei verschiedenen Phonemen vorkommen. Phonetische Ähnlichkeit und zusätzliche kontrastive oder morphologische Evidenz sind zu prüfen.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s121-10x14-atlas-radiocarbon-context",
+      "subject": 121,
+      "topic": "s121-10x14-atlas-radiocarbon-context-t",
+      "title": "Radiokarbondatierung und archäologischer Kontext",
+      "goal": "Messalter, kalibrierte Zeitintervalle und Datierung eines historischen Ereignisses unterscheiden.",
+      "explanation": "Radiokarbondatierung nutzt den zeitabhängigen Rückgang eines natürlich vorkommenden Kohlenstoffisotops in ehemals lebendem Material. Nach dem Ende des Kohlenstoffaustauschs verändert sich sein Isotopenverhältnis. Die Messung liefert ein altersbezogenes Ergebnis, das mithilfe einer geeigneten Kalibrationskurve in kalendarische Zeitbereiche übersetzt werden kann.",
+      "example": "Eine fiktive Ausgrabung findet ein Holzkohlestück in einer Schicht. Die Datierung kann Hinweise auf das Alter des untersuchten Holzmaterials geben. Sie beweist jedoch nicht automatisch das Baujahr eines benachbarten Gebäudes: Das Holz könnte älter gewesen oder erst später in die Schicht gelangt sein.",
+      "trap": "Ein kalibrierter Zeitbereich ist kein frei auswählbares exaktes Datum. Schwankungen des atmosphärischen Radiokarbongehalts und Messunsicherheit können zu mehreren möglichen Kalenderintervallen führen. Auch Probenkontext und mögliche Fremdkohlenstoffanteile beeinflussen die Interpretation.",
+      "method": "Bestimme zuerst die historische Fragestellung und den dokumentierten Fundkontext. Trenne dann das tatsächlich datierte Material vom Ereignis, das untersucht werden soll. Interpretiere die angegebenen kalibrierten Intervalle und vergleiche sie mit stratigrafischen Beziehungen sowie unabhängigen historischen Belegen.",
+      "deepening": "Chronologische Modelle können mehrere Datierungen mit nachvollziehbaren Schichtbeziehungen verbinden. Sie liefern keine Gewissheit ohne Voraussetzungen: Falsche Zuordnung einer Probe zu einem Ereignis kann auch bei präziser Messung eine irreführende historische Schlussfolgerung ergeben.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Radiokarbondatierung nutzt den zeitabhängigen Rückgang eines natürlich vorkommenden Kohlenstoffisotops in ehemals lebendem Material. Nach dem Ende des Kohlenstoffaustauschs verändert sich sein Isotopenverhältnis. Die Messung liefert ein altersbezogenes Ergebnis, das mithilfe einer geeigneten Kalibrationskurve in kalendarische Zeitbereiche übersetzt werden kann."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Eine fiktive Ausgrabung findet ein Holzkohlestück in einer Schicht. Die Datierung kann Hinweise auf das Alter des untersuchten Holzmaterials geben. Sie beweist jedoch nicht automatisch das Baujahr eines benachbarten Gebäudes: Das Holz könnte älter gewesen oder erst später in die Schicht gelangt sein."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Ein kalibrierter Zeitbereich ist kein frei auswählbares exaktes Datum. Schwankungen des atmosphärischen Radiokarbongehalts und Messunsicherheit können zu mehreren möglichen Kalenderintervallen führen. Auch Probenkontext und mögliche Fremdkohlenstoffanteile beeinflussen die Interpretation."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bestimme zuerst die historische Fragestellung und den dokumentierten Fundkontext. Trenne dann das tatsächlich datierte Material vom Ereignis, das untersucht werden soll. Interpretiere die angegebenen kalibrierten Intervalle und vergleiche sie mit stratigrafischen Beziehungen sowie unabhängigen historischen Belegen.",
+          "check": [
+            "Was wird bei der Datierung zunächst untersucht?",
+            "Das Alter des Probenmaterials, nicht automatisch ein historisches Ereignis."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Chronologische Modelle können mehrere Datierungen mit nachvollziehbaren Schichtbeziehungen verbinden. Sie liefern keine Gewissheit ohne Voraussetzungen: Falsche Zuordnung einer Probe zu einem Ereignis kann auch bei präziser Messung eine irreführende historische Schlussfolgerung ergeben.",
+          "check": [
+            "Warum sind kalibrierte Bereiche nicht immer einzelne Jahreszahlen?",
+            "Messunsicherheit und die Form der Kalibrationskurve erzeugen Zeitintervalle."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-card1",
+          "front": "Was ist eine kalibrierte Radiokarbondatierung?",
+          "back": "Ein anhand einer Kalibrationskurve abgeleiteter kalendarischer Altersbereich."
+        },
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-card2",
+          "front": "Warum ist das Probenalter nicht immer das Ereignisalter?",
+          "back": "Material kann gelagert, wiederverwendet oder später verlagert worden sein."
+        },
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-card3",
+          "front": "Wozu dienen stratigrafische Beziehungen?",
+          "back": "Sie geben relative zeitliche Beziehungen zwischen Befunden an."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://historicengland.org.uk/images-books/publications/radiocarbon-dating-chronological-modelling/radiocarbon-dating/",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s121-2x01-stratigraphy"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-q1",
+          "family": "s121-10x14-atlas-radiocarbon-context-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Umrechnung von Radiokarbon-Messergebnissen in kalendarische Zeitbereiche?",
+          "answers": [
+            "Kalibrierung"
+          ],
+          "feedback": "Lösung: Kalibrierung. Radiokarbondatierung nutzt den zeitabhängigen Rückgang eines natürlich vorkommenden Kohlenstoffisotops in ehemals lebendem Material. Nach dem Ende des Kohlenstoffaustauschs verändert sich sein Isotopenverhältnis. Die Messung liefert ein altersbezogenes Ergebnis, das mithilfe einer geeigneten Kalibrationskurve in kalendarische Zeitbereiche übersetzt werden kann.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-q2",
+          "family": "s121-10x14-atlas-radiocarbon-context-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen zur archäologischen Datierungsinterpretation sind richtig?",
+          "answers": [
+            "Der Fundkontext bleibt entscheidend.",
+            "Ein Zeitintervall kann Messunsicherheit ausdrücken."
+          ],
+          "feedback": "Richtig: Der Fundkontext bleibt entscheidend.; Ein Zeitintervall kann Messunsicherheit ausdrücken.. Ein kalibrierter Zeitbereich ist kein frei auswählbares exaktes Datum. Schwankungen des atmosphärischen Radiokarbongehalts und Messunsicherheit können zu mehreren möglichen Kalenderintervallen führen. Auch Probenkontext und mögliche Fremdkohlenstoffanteile beeinflussen die Interpretation.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Ein Zeitintervall kann Messunsicherheit ausdrücken.",
+            "Stratigrafie wird durch eine Messung bedeutungslos.",
+            "Der Fundkontext bleibt entscheidend.",
+            "Jede Probe datiert zwingend das Gebäude daneben."
+          ],
+          "solution": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-q3",
+          "family": "s121-10x14-atlas-radiocarbon-context-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Interpretation einer vorliegenden Datierung.",
+          "answers": [
+            "Fragestellung und Fundkontext klären",
+            "Probenalter und Zielereignis unterscheiden",
+            "Kalibrierte Intervalle mit anderen Belegen vergleichen"
+          ],
+          "feedback": "Fragestellung und Fundkontext klären → Probenalter und Zielereignis unterscheiden → Kalibrierte Intervalle mit anderen Belegen vergleichen. Bestimme zuerst die historische Fragestellung und den dokumentierten Fundkontext. Trenne dann das tatsächlich datierte Material vom Ereignis, das untersucht werden soll. Interpretiere die angegebenen kalibrierten Intervalle und vergleiche sie mit stratigrafischen Beziehungen sowie unabhängigen historischen Belegen.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Kalibrierte Intervalle mit anderen Belegen vergleichen",
+            "Fragestellung und Fundkontext klären",
+            "Probenalter und Zielereignis unterscheiden"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s121-10x14-atlas-radiocarbon-context-q4",
+          "family": "s121-10x14-atlas-radiocarbon-context-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Ein datiertes Holzstück stammt aus einer deutlich später verfüllten Grube. Warum kann sein Alter nicht direkt das Verfüllungsjahr festlegen?",
+          "answers": [
+            "Das Material kann vor der Verfüllung entstanden sein. Nur die stratigrafische Beziehung und weitere Belege begründen die zeitliche Zuordnung."
+          ],
+          "feedback": "Das Material kann vor der Verfüllung entstanden sein. Nur die stratigrafische Beziehung und weitere Belege begründen die zeitliche Zuordnung.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s126-10x14-atlas-linear-forcing",
+      "subject": 126,
+      "topic": "s126-10x14-atlas-linear-forcing-t",
+      "title": "Lineare Differentialgleichungen mit konstantem Antrieb",
+      "goal": "Eine lineare Differentialgleichung mit konstanter Quelle lösen und den stationären Zustand interpretieren.",
+      "explanation": "Eine Differentialgleichung der Form y′ + ky = c mit konstantem k>0 beschreibt einen Zustand, dessen Änderung aus einem konstanten Antrieb und einem zum Zustand proportionalen Rückgang entsteht. Die konstante Gleichgewichtslösung ist y*=c/k. Die Abweichung z=y−y* erfüllt z′=−kz.",
+      "example": "Für y′+2y=6 und y(0)=1 ist das Gleichgewicht 3. Die Anfangsabweichung beträgt −2. Daher gilt y(t)=3−2e^(−2t). Der Wert steigt in Richtung drei, ohne im Modell zu einem endlichen Zeitpunkt über das Gleichgewicht hinauszuschießen.",
+      "trap": "Die Lösung der homogenen Gleichung Ce^(−kt) allein erfüllt die inhomogene Gleichung mit c≠0 nicht. Der konstante Gleichgewichtsterm muss hinzukommen. Auch darf die Formel c/k nicht für k=0 verwendet werden; dann erhält man eine andere Gleichung.",
+      "method": "Bestimme bei positivem k zuerst den konstanten Zustand, indem du y′ gleich null setzt. Subtrahiere diesen Zustand von y und löse die entstehende homogene Gleichung. Nutze anschließend den Anfangswert, um die verbleibende Konstante festzulegen, und prüfe das Ergebnis durch Einsetzen.",
+      "deepening": "Der Ansatz lässt sich als Spezialfall der Integrationsfaktormethode verstehen. Multiplikation mit e^(kt) erzeugt auf der linken Seite die Ableitung des Produkts e^(kt)y. Bei veränderlichen Koeffizienten müssen Integrationsfaktor und Integrale entsprechend angepasst werden.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine Differentialgleichung der Form y′ + ky = c mit konstantem k>0 beschreibt einen Zustand, dessen Änderung aus einem konstanten Antrieb und einem zum Zustand proportionalen Rückgang entsteht. Die konstante Gleichgewichtslösung ist y*=c/k. Die Abweichung z=y−y* erfüllt z′=−kz."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Für y′+2y=6 und y(0)=1 ist das Gleichgewicht 3. Die Anfangsabweichung beträgt −2. Daher gilt y(t)=3−2e^(−2t). Der Wert steigt in Richtung drei, ohne im Modell zu einem endlichen Zeitpunkt über das Gleichgewicht hinauszuschießen."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Die Lösung der homogenen Gleichung Ce^(−kt) allein erfüllt die inhomogene Gleichung mit c≠0 nicht. Der konstante Gleichgewichtsterm muss hinzukommen. Auch darf die Formel c/k nicht für k=0 verwendet werden; dann erhält man eine andere Gleichung."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bestimme bei positivem k zuerst den konstanten Zustand, indem du y′ gleich null setzt. Subtrahiere diesen Zustand von y und löse die entstehende homogene Gleichung. Nutze anschließend den Anfangswert, um die verbleibende Konstante festzulegen, und prüfe das Ergebnis durch Einsetzen.",
+          "check": [
+            "Welches Gleichgewicht hat y′+4y=8?",
+            "2."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Der Ansatz lässt sich als Spezialfall der Integrationsfaktormethode verstehen. Multiplikation mit e^(kt) erzeugt auf der linken Seite die Ableitung des Produkts e^(kt)y. Bei veränderlichen Koeffizienten müssen Integrationsfaktor und Integrale entsprechend angepasst werden.",
+          "check": [
+            "Wie groß ist die Anfangsabweichung bei y*=5 und y(0)=2?",
+            "−3."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s126-10x14-atlas-linear-forcing-card1",
+          "front": "Was ist eine Gleichgewichtslösung?",
+          "back": "Eine konstante Lösung, bei der die zeitliche Ableitung null ist."
+        },
+        {
+          "id": "s126-10x14-atlas-linear-forcing-card2",
+          "front": "Wie lautet die Abweichungsgleichung zu y′+ky=c?",
+          "back": "z′=−kz mit z=y−c/k."
+        },
+        {
+          "id": "s126-10x14-atlas-linear-forcing-card3",
+          "front": "Welche Rolle spielt der Anfangswert?",
+          "back": "Er bestimmt die Konstante der homogenen Lösung."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s126-2x03-exponential-decay"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s126-10x14-atlas-linear-forcing-q1",
+          "family": "s126-10x14-atlas-linear-forcing-f1",
+          "type": "number",
+          "dimension": "Abruf",
+          "prompt": "Welcher konstante Zustand löst y′+3y=12?",
+          "answers": [
+            "4"
+          ],
+          "feedback": "Lösung: 4. Eine Differentialgleichung der Form y′ + ky = c mit konstantem k>0 beschreibt einen Zustand, dessen Änderung aus einem konstanten Antrieb und einem zum Zustand proportionalen Rückgang entsteht. Die konstante Gleichgewichtslösung ist y*=c/k. Die Abweichung z=y−y* erfüllt z′=−kz.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s126-10x14-atlas-linear-forcing-q2",
+          "family": "s126-10x14-atlas-linear-forcing-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen gelten für y′+ky=c bei k>0?",
+          "answers": [
+            "Das Gleichgewicht ist c/k.",
+            "Abweichungen vom Gleichgewicht nehmen exponentiell ab."
+          ],
+          "feedback": "Richtig: Das Gleichgewicht ist c/k.; Abweichungen vom Gleichgewicht nehmen exponentiell ab.. Die Lösung der homogenen Gleichung Ce^(−kt) allein erfüllt die inhomogene Gleichung mit c≠0 nicht. Der konstante Gleichgewichtsterm muss hinzukommen. Auch darf die Formel c/k nicht für k=0 verwendet werden; dann erhält man eine andere Gleichung.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Der Antrieb c darf bei der Lösung ignoriert werden.",
+            "Das Gleichgewicht ist c/k.",
+            "Jede Lösung ist grundsätzlich eine lineare Funktion.",
+            "Abweichungen vom Gleichgewicht nehmen exponentiell ab."
+          ],
+          "solution": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "s126-10x14-atlas-linear-forcing-q3",
+          "family": "s126-10x14-atlas-linear-forcing-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Lösung über eine Abweichungsvariable.",
+          "answers": [
+            "Gleichgewicht berechnen",
+            "Homogene Gleichung der Abweichung lösen",
+            "Konstante Gleichgewichtslösung ergänzen",
+            "Anfangswert einsetzen"
+          ],
+          "feedback": "Gleichgewicht berechnen → Homogene Gleichung der Abweichung lösen → Konstante Gleichgewichtslösung ergänzen → Anfangswert einsetzen. Bestimme bei positivem k zuerst den konstanten Zustand, indem du y′ gleich null setzt. Subtrahiere diesen Zustand von y und löse die entstehende homogene Gleichung. Nutze anschließend den Anfangswert, um die verbleibende Konstante festzulegen, und prüfe das Ergebnis durch Einsetzen.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Anfangswert einsetzen",
+            "Gleichgewicht berechnen",
+            "Homogene Gleichung der Abweichung lösen",
+            "Konstante Gleichgewichtslösung ergänzen"
+          ],
+          "solution": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s126-10x14-atlas-linear-forcing-q4",
+          "family": "s126-10x14-atlas-linear-forcing-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Wie verändert sich die Lösung qualitativ, wenn ein Anfangswert oberhalb des Gleichgewichts liegt?",
+          "answers": [
+            "Die positive Abweichung nimmt für k>0 exponentiell ab. Die Lösung nähert sich dem Gleichgewicht von oben."
+          ],
+          "feedback": "Die positive Abweichung nimmt für k>0 exponentiell ab. Die Lösung nähert sich dem Gleichgewicht von oben.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s127-10x14-atlas-gradient-direction",
+      "subject": 127,
+      "topic": "s127-10x14-atlas-gradient-direction-t",
+      "title": "Gradient und Richtung des stärksten Anstiegs",
+      "goal": "Partielle Ableitungen zu einem Gradienten zusammenfassen und lokale Änderungsrichtungen beurteilen.",
+      "explanation": "Für eine differenzierbare reellwertige Funktion mehrerer Variablen sammelt der Gradient ihre partiellen Ableitungen in einem Vektor. Die Richtungsableitung in einer Einheitsrichtung u ergibt sich durch das Skalarprodukt ∇f·u. Ist der Gradient nicht null, zeigt er in die Richtung des lokal stärksten Anstiegs.",
+      "example": "Betrachte f(x,y)=x²+2y². Im Punkt (1,1) ist der Gradient (2,4). Eine Bewegung in positiver y-Richtung hat dort die Richtungsableitung 4, eine Bewegung in positiver x-Richtung die Ableitung 2. Die Richtung des stärksten Anstiegs kombiniert beide Komponenten.",
+      "trap": "Der Gradient ist kein Funktionswert und seine Richtung ist eine lokale Aussage. Ein Gradientenverfahren mit zu großer Schrittweite kann ein Minimum überschreiten oder divergieren. An Randpunkten einer zulässigen Menge sind nicht alle mathematischen Richtungen als tatsächliche Schritte erlaubt.",
+      "method": "Berechne zunächst jede partielle Ableitung und setze den betrachteten Punkt ein. Für den Vergleich einer beliebigen Bewegungsrichtung normiere den Richtungsvektor. Bilde dann das Skalarprodukt. Suche für einen lokalen Abstieg in Richtung des negativen Gradienten, sofern diese Richtung zulässig ist.",
+      "deepening": "Der Gradient steht an regulären Punkten senkrecht zu den Niveaulinien derselben Funktion. Wo der Gradient null ist, liefert er keine eindeutige bevorzugte Anstiegsrichtung. Solche stationären Punkte müssen weiter untersucht werden, weil sie Minima, Maxima oder Sattelpunkte sein können.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Für eine differenzierbare reellwertige Funktion mehrerer Variablen sammelt der Gradient ihre partiellen Ableitungen in einem Vektor. Die Richtungsableitung in einer Einheitsrichtung u ergibt sich durch das Skalarprodukt ∇f·u. Ist der Gradient nicht null, zeigt er in die Richtung des lokal stärksten Anstiegs."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Betrachte f(x,y)=x²+2y². Im Punkt (1,1) ist der Gradient (2,4). Eine Bewegung in positiver y-Richtung hat dort die Richtungsableitung 4, eine Bewegung in positiver x-Richtung die Ableitung 2. Die Richtung des stärksten Anstiegs kombiniert beide Komponenten."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Der Gradient ist kein Funktionswert und seine Richtung ist eine lokale Aussage. Ein Gradientenverfahren mit zu großer Schrittweite kann ein Minimum überschreiten oder divergieren. An Randpunkten einer zulässigen Menge sind nicht alle mathematischen Richtungen als tatsächliche Schritte erlaubt."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Berechne zunächst jede partielle Ableitung und setze den betrachteten Punkt ein. Für den Vergleich einer beliebigen Bewegungsrichtung normiere den Richtungsvektor. Bilde dann das Skalarprodukt. Suche für einen lokalen Abstieg in Richtung des negativen Gradienten, sofern diese Richtung zulässig ist.",
+          "check": [
+            "In welche Richtung zeigt der negative Gradient lokal?",
+            "In Richtung des stärksten lokalen Abstiegs, falls der Gradient nicht null ist."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Der Gradient steht an regulären Punkten senkrecht zu den Niveaulinien derselben Funktion. Wo der Gradient null ist, liefert er keine eindeutige bevorzugte Anstiegsrichtung. Solche stationären Punkte müssen weiter untersucht werden, weil sie Minima, Maxima oder Sattelpunkte sein können.",
+          "check": [
+            "Warum muss u bei der üblichen Richtungsableitung ein Einheitsvektor sein?",
+            "Damit die Änderung pro Längeneinheit verglichen wird."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s127-10x14-atlas-gradient-direction-card1",
+          "front": "Was ist eine Richtungsableitung?",
+          "back": "Lokale Änderungsrate einer Funktion in einer normierten Richtung."
+        },
+        {
+          "id": "s127-10x14-atlas-gradient-direction-card2",
+          "front": "Welche Richtung maximiert die Richtungsableitung?",
+          "back": "Die Richtung des nichtverschwindenden Gradienten."
+        },
+        {
+          "id": "s127-10x14-atlas-gradient-direction-card3",
+          "front": "Warum sind stationäre Punkte zu klassifizieren?",
+          "back": "Gradient null unterscheidet allein nicht Minimum, Maximum und Sattelpunkt."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s127-2x03-quadratic-minimum"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s127-10x14-atlas-gradient-direction-q1",
+          "family": "s127-10x14-atlas-gradient-direction-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt der Vektor der partiellen Ableitungen einer skalaren Funktion?",
+          "answers": [
+            "Gradient"
+          ],
+          "feedback": "Lösung: Gradient. Für eine differenzierbare reellwertige Funktion mehrerer Variablen sammelt der Gradient ihre partiellen Ableitungen in einem Vektor. Die Richtungsableitung in einer Einheitsrichtung u ergibt sich durch das Skalarprodukt ∇f·u. Ist der Gradient nicht null, zeigt er in die Richtung des lokal stärksten Anstiegs.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s127-10x14-atlas-gradient-direction-q2",
+          "family": "s127-10x14-atlas-gradient-direction-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über den Gradienten sind richtig?",
+          "answers": [
+            "Er steht an regulären Punkten senkrecht zu Niveaulinien.",
+            "Der negative Gradient kann eine lokale Abstiegsrichtung geben."
+          ],
+          "feedback": "Richtig: Er steht an regulären Punkten senkrecht zu Niveaulinien.; Der negative Gradient kann eine lokale Abstiegsrichtung geben.. Der Gradient ist kein Funktionswert und seine Richtung ist eine lokale Aussage. Ein Gradientenverfahren mit zu großer Schrittweite kann ein Minimum überschreiten oder divergieren. An Randpunkten einer zulässigen Menge sind nicht alle mathematischen Richtungen als tatsächliche Schritte erlaubt.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Er steht an regulären Punkten senkrecht zu Niveaulinien.",
+            "Jeder Punkt mit Gradient null ist ein globales Minimum.",
+            "Der negative Gradient kann eine lokale Abstiegsrichtung geben.",
+            "Eine größere Schrittweite ist immer besser."
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s127-10x14-atlas-gradient-direction-q3",
+          "family": "s127-10x14-atlas-gradient-direction-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Berechnung einer Richtungsableitung.",
+          "answers": [
+            "Partielle Ableitungen bestimmen",
+            "Gradient am Punkt auswerten",
+            "Richtungsvektor normieren",
+            "Skalarprodukt bilden"
+          ],
+          "feedback": "Partielle Ableitungen bestimmen → Gradient am Punkt auswerten → Richtungsvektor normieren → Skalarprodukt bilden. Berechne zunächst jede partielle Ableitung und setze den betrachteten Punkt ein. Für den Vergleich einer beliebigen Bewegungsrichtung normiere den Richtungsvektor. Bilde dann das Skalarprodukt. Suche für einen lokalen Abstieg in Richtung des negativen Gradienten, sofern diese Richtung zulässig ist.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Richtungsvektor normieren",
+            "Partielle Ableitungen bestimmen",
+            "Gradient am Punkt auswerten",
+            "Skalarprodukt bilden"
+          ],
+          "solution": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "id": "s127-10x14-atlas-gradient-direction-q4",
+          "family": "s127-10x14-atlas-gradient-direction-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann der negative Gradient bei einer Optimierung mit Nebenbedingungen nicht ohne Prüfung als nächster Schritt genutzt werden?",
+          "answers": [
+            "Der vorgeschlagene Schritt kann die zulässige Menge verlassen. Eine geeignete Behandlung der Nebenbedingungen ist erforderlich."
+          ],
+          "feedback": "Der vorgeschlagene Schritt kann die zulässige Menge verlassen. Eine geeignete Behandlung der Nebenbedingungen ist erforderlich.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s130-10x14-atlas-slit-diffraction",
+      "subject": 130,
+      "topic": "s130-10x14-atlas-slit-diffraction-t",
+      "title": "Einzelspaltbeugung und Winkelbreite",
+      "goal": "Den Zusammenhang zwischen Spaltbreite, Wellenlänge und Beugungsbild anhand eines abstrakten Wellenmodells erklären.",
+      "explanation": "Wellen breiten sich hinter einer Öffnung nicht ausschließlich geradlinig aus. Beim idealisierten Einzelspalt überlagern sich Beiträge verschiedener Stellen innerhalb der Öffnung. In der Fernfeldnäherung ergeben sich seitlich vom zentralen Maximum dunkle Richtungen, für die a sin θ = mλ gilt, mit ganzzahligem m ungleich null.",
+      "example": "Vergleiche zwei gedachte Öffnungen bei unveränderter Wellenlänge. Die schmalere Öffnung hat ein größeres Verhältnis λ/a. Deshalb liegt das erste Minimum bei einem größeren Winkel, sofern es in der betrachteten Geometrie existiert. Das zentrale helle Gebiet wird breiter.",
+      "trap": "Ein Beugungsmuster entsteht durch Wellenüberlagerung und darf nicht als bloßer Schatten einer Öffnung interpretiert werden. Die Fernfeldgleichung beschreibt idealisierte Bedingungen. Sie eignet sich nicht automatisch für jede nahe Beobachtungsfläche oder eine beliebige Öffnungsform.",
+      "method": "Markiere in einer Modellskizze die zentrale Richtung θ=0. Bestimme das Verhältnis λ/a und vergleiche es für unterschiedliche Öffnungen. Für kleine Winkel in Radiant kann sin θ näherungsweise durch θ ersetzt werden. Prüfe immer, ob die Voraussetzungen der Näherung erfüllt sind.",
+      "deepening": "Auch die endliche Größe optischer Öffnungen begrenzt die Winkelauflösung eines Abbildungssystems. Für kreisförmige Öffnungen unterscheidet sich die genaue Form vom Einzelspalt, das grundlegende Phänomen bleibt jedoch die Wellenbeugung.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Wellen breiten sich hinter einer Öffnung nicht ausschließlich geradlinig aus. Beim idealisierten Einzelspalt überlagern sich Beiträge verschiedener Stellen innerhalb der Öffnung. In der Fernfeldnäherung ergeben sich seitlich vom zentralen Maximum dunkle Richtungen, für die a sin θ = mλ gilt, mit ganzzahligem m ungleich null."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Vergleiche zwei gedachte Öffnungen bei unveränderter Wellenlänge. Die schmalere Öffnung hat ein größeres Verhältnis λ/a. Deshalb liegt das erste Minimum bei einem größeren Winkel, sofern es in der betrachteten Geometrie existiert. Das zentrale helle Gebiet wird breiter."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Ein Beugungsmuster entsteht durch Wellenüberlagerung und darf nicht als bloßer Schatten einer Öffnung interpretiert werden. Die Fernfeldgleichung beschreibt idealisierte Bedingungen. Sie eignet sich nicht automatisch für jede nahe Beobachtungsfläche oder eine beliebige Öffnungsform."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Markiere in einer Modellskizze die zentrale Richtung θ=0. Bestimme das Verhältnis λ/a und vergleiche es für unterschiedliche Öffnungen. Für kleine Winkel in Radiant kann sin θ näherungsweise durch θ ersetzt werden. Prüfe immer, ob die Voraussetzungen der Näherung erfüllt sind.",
+          "check": [
+            "Was geschieht mit der zentralen Winkelbreite beim schmaleren idealen Spalt?",
+            "Sie nimmt zu."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Auch die endliche Größe optischer Öffnungen begrenzt die Winkelauflösung eines Abbildungssystems. Für kreisförmige Öffnungen unterscheidet sich die genaue Form vom Einzelspalt, das grundlegende Phänomen bleibt jedoch die Wellenbeugung.",
+          "check": [
+            "Ist θ=0 in diesem Muster ein erstes dunkles Minimum?",
+            "Nein, es ist die zentrale Maximumrichtung."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-card1",
+          "front": "Welche Gleichung beschreibt die dunklen Richtungen eines idealen Einzelspalts?",
+          "back": "a sin θ=mλ für m=±1,±2,…"
+        },
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-card2",
+          "front": "Was ist das Fernfeld?",
+          "back": "Der Bereich, in dem das Winkelmuster unter geeigneten geometrischen Näherungen beschrieben wird."
+        },
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-card3",
+          "front": "Warum beeinflusst die Apertur die Auflösung?",
+          "back": "Eine endliche Öffnung erzeugt ein Beugungsmuster statt eines ideal punktförmigen Bildes."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s130-2x03-thin-lens"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-q1",
+          "family": "s130-10x14-atlas-slit-diffraction-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welches Wellenphänomen erklärt die Ausbreitung hinter einer schmalen Öffnung?",
+          "answers": [
+            "Beugung"
+          ],
+          "feedback": "Lösung: Beugung. Wellen breiten sich hinter einer Öffnung nicht ausschließlich geradlinig aus. Beim idealisierten Einzelspalt überlagern sich Beiträge verschiedener Stellen innerhalb der Öffnung. In der Fernfeldnäherung ergeben sich seitlich vom zentralen Maximum dunkle Richtungen, für die a sin θ = mλ gilt, mit ganzzahligem m ungleich null.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-q2",
+          "family": "s130-10x14-atlas-slit-diffraction-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen zum idealisierten Einzelspalt stimmen?",
+          "answers": [
+            "Das erste Minimum hängt vom Verhältnis λ/a ab.",
+            "Eine schmalere Öffnung führt bei gleicher Wellenlänge zu einem breiteren zentralen Muster."
+          ],
+          "feedback": "Richtig: Das erste Minimum hängt vom Verhältnis λ/a ab.; Eine schmalere Öffnung führt bei gleicher Wellenlänge zu einem breiteren zentralen Muster.. Ein Beugungsmuster entsteht durch Wellenüberlagerung und darf nicht als bloßer Schatten einer Öffnung interpretiert werden. Die Fernfeldgleichung beschreibt idealisierte Bedingungen. Sie eignet sich nicht automatisch für jede nahe Beobachtungsfläche oder eine beliebige Öffnungsform.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Eine schmalere Öffnung führt bei gleicher Wellenlänge zu einem breiteren zentralen Muster.",
+            "Die zentrale Richtung ist immer dunkel.",
+            "Die Fernfeldnäherung ist unabhängig von ihrer Geometrie gültig.",
+            "Das erste Minimum hängt vom Verhältnis λ/a ab."
+          ],
+          "solution": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-q3",
+          "family": "s130-10x14-atlas-slit-diffraction-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Analyse eines vereinfachten Beugungsmusters.",
+          "answers": [
+            "Wellenlänge und Spaltbreite vergleichen",
+            "Gültigkeit der Winkelnäherung prüfen",
+            "Zentrale und erste dunkle Richtung bestimmen"
+          ],
+          "feedback": "Wellenlänge und Spaltbreite vergleichen → Gültigkeit der Winkelnäherung prüfen → Zentrale und erste dunkle Richtung bestimmen. Markiere in einer Modellskizze die zentrale Richtung θ=0. Bestimme das Verhältnis λ/a und vergleiche es für unterschiedliche Öffnungen. Für kleine Winkel in Radiant kann sin θ näherungsweise durch θ ersetzt werden. Prüfe immer, ob die Voraussetzungen der Näherung erfüllt sind.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Gültigkeit der Winkelnäherung prüfen",
+            "Wellenlänge und Spaltbreite vergleichen",
+            "Zentrale und erste dunkle Richtung bestimmen"
+          ],
+          "solution": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s130-10x14-atlas-slit-diffraction-q4",
+          "family": "s130-10x14-atlas-slit-diffraction-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann die geometrische Optik eine sehr kleine Öffnung nicht vollständig beschreiben?",
+          "answers": [
+            "Sie behandelt Strahlen ohne die für kleine Öffnungen wesentliche Wellenüberlagerung; Beugung verändert die Ausbreitung."
+          ],
+          "feedback": "Sie behandelt Strahlen ohne die für kleine Öffnungen wesentliche Wellenüberlagerung; Beugung verändert die Ausbreitung.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s131-10x14-atlas-entropy-transfer",
+      "subject": 131,
+      "topic": "s131-10x14-atlas-entropy-transfer-t",
+      "title": "Entropieänderung und Wärmeaustausch",
+      "goal": "Entropie als Zustandsgröße von Energieübertragung unterscheiden.",
+      "explanation": "Entropie ist eine thermodynamische Zustandsgröße. Für einen reversiblen Wärmeaustausch bei konstanter absoluter Temperatur T gilt ΔS=Qrev/T. Bei veränderlicher Temperatur wird entlang eines reversiblen Pfades integriert. Die Einheit ist Joule pro Kelvin; die Entropieänderung eines Systems hängt nur von Anfangs- und Endzustand ab.",
+      "example": "In einem Gedankenmodell gibt ein Wärmereservoir bei 400 K eine Wärme von 120 J ab, ein zweites bei 300 K nimmt dieselbe Wärme auf. Die Entropieänderungen betragen −0,3 J/K und +0,4 J/K. Die Summe ist +0,1 J/K.",
+      "trap": "Die Formel Q/T darf nicht ohne Einschränkung auf jede irreversible Zustandsänderung eines beliebigen Systems angewendet werden. Zur Berechnung der Entropiedifferenz kann ein reversibler Vergleichspfad dienen. Entropie ist zudem keine andere Bezeichnung für Energie.",
+      "method": "Lege zuerst die Systemgrenzen und die Vorzeichen der Wärme fest. Verwende für ein konstantes Reservoir die absolute Temperatur in Kelvin. Berechne die Entropieänderungen der beteiligten Reservoirs getrennt. Addiere sie, wenn die Änderung des Gesamtsystems untersucht wird.",
+      "deepening": "Der zweite Hauptsatz fordert, dass die Entropie eines isolierten Gesamtsystems nicht abnimmt. Sie kann in einem Teilsystem sinken, sofern die übrigen Veränderungen dies mindestens ausgleichen. Ein spontaner Wärmeaustausch zwischen unterschiedlichen Temperaturen erzeugt im betrachteten Modell positive Gesamtentropie.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Entropie ist eine thermodynamische Zustandsgröße. Für einen reversiblen Wärmeaustausch bei konstanter absoluter Temperatur T gilt ΔS=Qrev/T. Bei veränderlicher Temperatur wird entlang eines reversiblen Pfades integriert. Die Einheit ist Joule pro Kelvin; die Entropieänderung eines Systems hängt nur von Anfangs- und Endzustand ab."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "In einem Gedankenmodell gibt ein Wärmereservoir bei 400 K eine Wärme von 120 J ab, ein zweites bei 300 K nimmt dieselbe Wärme auf. Die Entropieänderungen betragen −0,3 J/K und +0,4 J/K. Die Summe ist +0,1 J/K."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Die Formel Q/T darf nicht ohne Einschränkung auf jede irreversible Zustandsänderung eines beliebigen Systems angewendet werden. Zur Berechnung der Entropiedifferenz kann ein reversibler Vergleichspfad dienen. Entropie ist zudem keine andere Bezeichnung für Energie."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Lege zuerst die Systemgrenzen und die Vorzeichen der Wärme fest. Verwende für ein konstantes Reservoir die absolute Temperatur in Kelvin. Berechne die Entropieänderungen der beteiligten Reservoirs getrennt. Addiere sie, wenn die Änderung des Gesamtsystems untersucht wird.",
+          "check": [
+            "Welche Einheit besitzt Entropie?",
+            "J/K."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Der zweite Hauptsatz fordert, dass die Entropie eines isolierten Gesamtsystems nicht abnimmt. Sie kann in einem Teilsystem sinken, sofern die übrigen Veränderungen dies mindestens ausgleichen. Ein spontaner Wärmeaustausch zwischen unterschiedlichen Temperaturen erzeugt im betrachteten Modell positive Gesamtentropie.",
+          "check": [
+            "Kann die Entropie eines Teilsystems sinken?",
+            "Ja, wenn die Gesamtentropie des isolierten Systems nicht abnimmt."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-card1",
+          "front": "Wann gilt unmittelbar ΔS=Qrev/T?",
+          "back": "Bei reversiblem Wärmeaustausch mit konstanter absoluter Temperatur."
+        },
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-card2",
+          "front": "Was fordert der zweite Hauptsatz für ein isoliertes System?",
+          "back": "Seine Gesamtentropie nimmt nicht ab."
+        },
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-card3",
+          "front": "Warum ist Entropie keine Energie?",
+          "back": "Sie ist eine andere Zustandsgröße mit der Einheit J/K."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s131-2x03-isothermal-gas"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-q1",
+          "family": "s131-10x14-atlas-entropy-transfer-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die thermodynamische Zustandsgröße mit Einheit J/K?",
+          "answers": [
+            "Entropie"
+          ],
+          "feedback": "Lösung: Entropie. Entropie ist eine thermodynamische Zustandsgröße. Für einen reversiblen Wärmeaustausch bei konstanter absoluter Temperatur T gilt ΔS=Qrev/T. Bei veränderlicher Temperatur wird entlang eines reversiblen Pfades integriert. Die Einheit ist Joule pro Kelvin; die Entropieänderung eines Systems hängt nur von Anfangs- und Endzustand ab.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-q2",
+          "family": "s131-10x14-atlas-entropy-transfer-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über Entropie sind richtig?",
+          "answers": [
+            "Sie ist eine Zustandsgröße.",
+            "Absolute Temperatur wird in Kelvin eingesetzt."
+          ],
+          "feedback": "Richtig: Sie ist eine Zustandsgröße.; Absolute Temperatur wird in Kelvin eingesetzt.. Die Formel Q/T darf nicht ohne Einschränkung auf jede irreversible Zustandsänderung eines beliebigen Systems angewendet werden. Zur Berechnung der Entropiedifferenz kann ein reversibler Vergleichspfad dienen. Entropie ist zudem keine andere Bezeichnung für Energie.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Absolute Temperatur wird in Kelvin eingesetzt.",
+            "Die Gesamtentropie eines isolierten Systems nimmt spontan ab.",
+            "Sie ist eine Zustandsgröße.",
+            "Sie ist grundsätzlich in Joule statt J/K angegeben."
+          ],
+          "solution": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-q3",
+          "family": "s131-10x14-atlas-entropy-transfer-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Entropiebilanz zweier Wärmereservoirs.",
+          "answers": [
+            "Wärmevorzeichen und Systemgrenzen festlegen",
+            "Absolute Temperaturen einsetzen",
+            "Einzelne Entropieänderungen berechnen",
+            "Einzelne Entropieänderungen addieren"
+          ],
+          "feedback": "Wärmevorzeichen und Systemgrenzen festlegen → Absolute Temperaturen einsetzen → Einzelne Entropieänderungen berechnen → Einzelne Entropieänderungen addieren. Lege zuerst die Systemgrenzen und die Vorzeichen der Wärme fest. Verwende für ein konstantes Reservoir die absolute Temperatur in Kelvin. Berechne die Entropieänderungen der beteiligten Reservoirs getrennt. Addiere sie, wenn die Änderung des Gesamtsystems untersucht wird.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Einzelne Entropieänderungen addieren",
+            "Wärmevorzeichen und Systemgrenzen festlegen",
+            "Absolute Temperaturen einsetzen",
+            "Einzelne Entropieänderungen berechnen"
+          ],
+          "solution": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s131-10x14-atlas-entropy-transfer-q4",
+          "family": "s131-10x14-atlas-entropy-transfer-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Weshalb ist die Entropiezunahme beim kälteren Reservoir betragsmäßig größer, wenn gleich viel Wärme vom warmen zum kalten Reservoir übergeht?",
+          "answers": [
+            "Bei gleicher Wärmemenge ist Q/T für die niedrigere absolute Temperatur größer; deshalb ergibt die Summe eine positive Entropieänderung."
+          ],
+          "feedback": "Bei gleicher Wärmemenge ist Q/T für die niedrigere absolute Temperatur größer; deshalb ergibt die Summe eine positive Entropieänderung.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s132-10x14-atlas-viscous-profile",
+      "subject": 132,
+      "topic": "s132-10x14-atlas-viscous-profile-t",
+      "title": "Viskosität und Haftbedingung in Strömungen",
+      "goal": "Geschwindigkeitsunterschiede benachbarter Fluidschichten und Wandbedingungen verstehen.",
+      "explanation": "Die dynamische Viskosität beschreibt bei einem newtonschen Fluid den Zusammenhang zwischen Scherspannung und Geschwindigkeitsgradient. Unterschiedlich schnell bewegte Fluidschichten tauschen Impuls aus. Je größer die Viskosität, desto größer ist bei gleichem Geschwindigkeitsgradient die zugehörige Scherspannung.",
+      "example": "In einem abstrakten Strömungsprofil zwischen zwei ruhenden Wänden ist die Strömungsgeschwindigkeit direkt an den Wänden im üblichen Haftmodell null. Bei einer vollständig entwickelten laminaren Druckströmung zwischen parallelen Platten liegt die größte Geschwindigkeit in der Mitte.",
+      "trap": "Laminar bedeutet nicht automatisch reibungsfrei. Gerade eine geordnete Schichtenströmung kann erhebliche viskose Dissipation besitzen. Auch die Haftbedingung ist eine Modellannahme, deren Eignung von der betrachteten Grenzfläche und Größenskala abhängt.",
+      "method": "Skizziere einen Querschnitt und markiere die Richtung der Strömung. Zeichne die Wandgeschwindigkeiten entsprechend der Haftannahme ein. Vergleiche die Änderung der Geschwindigkeit senkrecht zur Strömungsrichtung und ordne Bereiche mit größerem Geschwindigkeitsgradient einer stärkeren Scherung zu.",
+      "deepening": "Die Einheit der dynamischen Viskosität ist Pascal-Sekunde. Kinematische Viskosität ergibt sich durch Division durch die Massendichte. Beide Größen dürfen nicht ohne Umrechnung verwechselt werden; sie spielen unterschiedliche Rollen in Strömungsmodellen und dimensionslosen Kennzahlen.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Die dynamische Viskosität beschreibt bei einem newtonschen Fluid den Zusammenhang zwischen Scherspannung und Geschwindigkeitsgradient. Unterschiedlich schnell bewegte Fluidschichten tauschen Impuls aus. Je größer die Viskosität, desto größer ist bei gleichem Geschwindigkeitsgradient die zugehörige Scherspannung."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "In einem abstrakten Strömungsprofil zwischen zwei ruhenden Wänden ist die Strömungsgeschwindigkeit direkt an den Wänden im üblichen Haftmodell null. Bei einer vollständig entwickelten laminaren Druckströmung zwischen parallelen Platten liegt die größte Geschwindigkeit in der Mitte."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Laminar bedeutet nicht automatisch reibungsfrei. Gerade eine geordnete Schichtenströmung kann erhebliche viskose Dissipation besitzen. Auch die Haftbedingung ist eine Modellannahme, deren Eignung von der betrachteten Grenzfläche und Größenskala abhängt."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Skizziere einen Querschnitt und markiere die Richtung der Strömung. Zeichne die Wandgeschwindigkeiten entsprechend der Haftannahme ein. Vergleiche die Änderung der Geschwindigkeit senkrecht zur Strömungsrichtung und ordne Bereiche mit größerem Geschwindigkeitsgradient einer stärkeren Scherung zu.",
+          "check": [
+            "Wie groß ist die Fluidgeschwindigkeit direkt an einer ruhenden Wand im Haftmodell?",
+            "Null."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Einheit der dynamischen Viskosität ist Pascal-Sekunde. Kinematische Viskosität ergibt sich durch Division durch die Massendichte. Beide Größen dürfen nicht ohne Umrechnung verwechselt werden; sie spielen unterschiedliche Rollen in Strömungsmodellen und dimensionslosen Kennzahlen.",
+          "check": [
+            "Besitzt eine laminare Strömung zwangsläufig keine innere Reibung?",
+            "Nein."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s132-10x14-atlas-viscous-profile-card1",
+          "front": "Was bedeutet Haftbedingung?",
+          "back": "Die Fluidgeschwindigkeit an der Grenzfläche entspricht der Wandgeschwindigkeit."
+        },
+        {
+          "id": "s132-10x14-atlas-viscous-profile-card2",
+          "front": "Welche Einheit besitzt dynamische Viskosität?",
+          "back": "Pa·s."
+        },
+        {
+          "id": "s132-10x14-atlas-viscous-profile-card3",
+          "front": "Wie erhält man kinematische Viskosität?",
+          "back": "Dynamische Viskosität durch Massendichte teilen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s132-2x03-continuity-area"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s132-10x14-atlas-viscous-profile-q1",
+          "family": "s132-10x14-atlas-viscous-profile-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche Stoffeigenschaft charakterisiert die newtonsche Scherreaktion?",
+          "answers": [
+            "Dynamische Viskosität"
+          ],
+          "feedback": "Lösung: Dynamische Viskosität. Die dynamische Viskosität beschreibt bei einem newtonschen Fluid den Zusammenhang zwischen Scherspannung und Geschwindigkeitsgradient. Unterschiedlich schnell bewegte Fluidschichten tauschen Impuls aus. Je größer die Viskosität, desto größer ist bei gleichem Geschwindigkeitsgradient die zugehörige Scherspannung.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s132-10x14-atlas-viscous-profile-q2",
+          "family": "s132-10x14-atlas-viscous-profile-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen zur viskosen Strömung sind richtig?",
+          "answers": [
+            "Die Haftbedingung verknüpft Fluid- und Wandgeschwindigkeit.",
+            "Ein Geschwindigkeitsgradient kann Scherspannung erzeugen."
+          ],
+          "feedback": "Richtig: Die Haftbedingung verknüpft Fluid- und Wandgeschwindigkeit.; Ein Geschwindigkeitsgradient kann Scherspannung erzeugen.. Laminar bedeutet nicht automatisch reibungsfrei. Gerade eine geordnete Schichtenströmung kann erhebliche viskose Dissipation besitzen. Auch die Haftbedingung ist eine Modellannahme, deren Eignung von der betrachteten Grenzfläche und Größenskala abhängt.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Dynamische und kinematische Viskosität sind stets gleich.",
+            "Die Haftbedingung verknüpft Fluid- und Wandgeschwindigkeit.",
+            "Laminar und reibungsfrei sind identisch.",
+            "Ein Geschwindigkeitsgradient kann Scherspannung erzeugen."
+          ],
+          "solution": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "s132-10x14-atlas-viscous-profile-q3",
+          "family": "s132-10x14-atlas-viscous-profile-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die qualitative Untersuchung eines Strömungsprofils.",
+          "answers": [
+            "Wände und Strömungsrichtung markieren",
+            "Haftannahme auf Randwerte anwenden",
+            "Geschwindigkeitsgradienten vergleichen"
+          ],
+          "feedback": "Wände und Strömungsrichtung markieren → Haftannahme auf Randwerte anwenden → Geschwindigkeitsgradienten vergleichen. Skizziere einen Querschnitt und markiere die Richtung der Strömung. Zeichne die Wandgeschwindigkeiten entsprechend der Haftannahme ein. Vergleiche die Änderung der Geschwindigkeit senkrecht zur Strömungsrichtung und ordne Bereiche mit größerem Geschwindigkeitsgradient einer stärkeren Scherung zu.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Geschwindigkeitsgradienten vergleichen",
+            "Wände und Strömungsrichtung markieren",
+            "Haftannahme auf Randwerte anwenden"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s132-10x14-atlas-viscous-profile-q4",
+          "family": "s132-10x14-atlas-viscous-profile-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum können zwei Fluide bei identischem Geschwindigkeitsprofil unterschiedliche Scherspannungen aufweisen?",
+          "answers": [
+            "Ihre dynamischen Viskositäten können unterschiedlich sein; bei gleichem Gradienten wächst im newtonschen Modell die Scherspannung mit der Viskosität."
+          ],
+          "feedback": "Ihre dynamischen Viskositäten können unterschiedlich sein; bei gleichem Gradienten wächst im newtonschen Modell die Scherspannung mit der Viskosität.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s152-10x14-atlas-gene-flow",
+      "subject": 152,
+      "topic": "s152-10x14-atlas-gene-flow-t",
+      "title": "Genfluss zwischen Populationen",
+      "goal": "Genfluss von Selektion und Drift unterscheiden und ein einfaches Mischungsmodell interpretieren.",
+      "explanation": "Genfluss bezeichnet die Übertragung genetischer Varianten zwischen Populationen durch Fortpflanzung nach Wanderung von Individuen oder durch Austausch von Keimzellen. Dadurch kann sich die Allelhäufigkeit der aufnehmenden Population ändern. Der Vorgang kann genetische Unterschiede zwischen Populationen vermindern, aber auch neue Varianten in eine Population einbringen.",
+      "example": "Eine idealisierte Population besitzt die Allelhäufigkeit p=0,2. Nach einem Austausch stammt ein Anteil von 25 Prozent des betrachteten Genpools aus einer Population mit p=0,6. Ohne weitere Veränderungen ergibt das einfache Mischungsmodell p′=0,75·0,2+0,25·0,6=0,3.",
+      "trap": "Die Wanderung einzelner Individuen ist nicht automatisch genetisch wirksam. Entscheidend ist ihr Beitrag zum Genpool nach Fortpflanzung. Genfluss unterscheidet sich von Mutation, die neue Varianten hervorbringen kann, und von genetischer Drift, bei der zufällige Stichprobeneffekte die Häufigkeiten verändern.",
+      "method": "Bestimme zunächst die Ausgangshäufigkeiten beider Populationen. Ermittle im vereinfachten Modell den Anteil genetischer Beiträge aus der anderen Population. Bilde einen gewichteten Mittelwert. Prüfe anschließend, welche Prozesse durch das Modell bewusst ausgeschlossen wurden.",
+      "deepening": "Genfluss kann zusammen mit Selektion wirken. Wenn verschiedene Umweltbedingungen unterschiedliche Allele begünstigen, kann Selektion populationsspezifische Unterschiede trotz Austausch aufrechterhalten. Die beobachteten Häufigkeiten allein reichen nicht aus, um die relative Stärke aller Prozesse festzustellen.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Genfluss bezeichnet die Übertragung genetischer Varianten zwischen Populationen durch Fortpflanzung nach Wanderung von Individuen oder durch Austausch von Keimzellen. Dadurch kann sich die Allelhäufigkeit der aufnehmenden Population ändern. Der Vorgang kann genetische Unterschiede zwischen Populationen vermindern, aber auch neue Varianten in eine Population einbringen."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Eine idealisierte Population besitzt die Allelhäufigkeit p=0,2. Nach einem Austausch stammt ein Anteil von 25 Prozent des betrachteten Genpools aus einer Population mit p=0,6. Ohne weitere Veränderungen ergibt das einfache Mischungsmodell p′=0,75·0,2+0,25·0,6=0,3."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Die Wanderung einzelner Individuen ist nicht automatisch genetisch wirksam. Entscheidend ist ihr Beitrag zum Genpool nach Fortpflanzung. Genfluss unterscheidet sich von Mutation, die neue Varianten hervorbringen kann, und von genetischer Drift, bei der zufällige Stichprobeneffekte die Häufigkeiten verändern."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bestimme zunächst die Ausgangshäufigkeiten beider Populationen. Ermittle im vereinfachten Modell den Anteil genetischer Beiträge aus der anderen Population. Bilde einen gewichteten Mittelwert. Prüfe anschließend, welche Prozesse durch das Modell bewusst ausgeschlossen wurden.",
+          "check": [
+            "Welche Allelhäufigkeit ergibt sich bei Mischung gleicher Anteile mit p=0,2 und p=0,6?",
+            "0,4."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Genfluss kann zusammen mit Selektion wirken. Wenn verschiedene Umweltbedingungen unterschiedliche Allele begünstigen, kann Selektion populationsspezifische Unterschiede trotz Austausch aufrechterhalten. Die beobachteten Häufigkeiten allein reichen nicht aus, um die relative Stärke aller Prozesse festzustellen.",
+          "check": [
+            "Ist jeder Ortswechsel eines Organismus automatisch Genfluss?",
+            "Nein, ein genetischer Beitrag zur anderen Population ist erforderlich."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s152-10x14-atlas-gene-flow-card1",
+          "front": "Was ist Genfluss?",
+          "back": "Übertragung genetischer Varianten zwischen Populationen."
+        },
+        {
+          "id": "s152-10x14-atlas-gene-flow-card2",
+          "front": "Was ist genetische Drift?",
+          "back": "Zufallsbedingte Änderung von Allelhäufigkeiten durch endliche Stichproben."
+        },
+        {
+          "id": "s152-10x14-atlas-gene-flow-card3",
+          "front": "Kann Genfluss eine Population genetisch vielfältiger machen?",
+          "back": "Ja, durch Einbringen zuvor nicht vorhandener Varianten."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/biology/pages/19-2-population-genetics",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s152-2x04-selection"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s152-10x14-atlas-gene-flow-q1",
+          "family": "s152-10x14-atlas-gene-flow-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welcher Evolutionsprozess überträgt genetische Varianten zwischen Populationen?",
+          "answers": [
+            "Genfluss"
+          ],
+          "feedback": "Lösung: Genfluss. Genfluss bezeichnet die Übertragung genetischer Varianten zwischen Populationen durch Fortpflanzung nach Wanderung von Individuen oder durch Austausch von Keimzellen. Dadurch kann sich die Allelhäufigkeit der aufnehmenden Population ändern. Der Vorgang kann genetische Unterschiede zwischen Populationen vermindern, aber auch neue Varianten in eine Population einbringen.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s152-10x14-atlas-gene-flow-q2",
+          "family": "s152-10x14-atlas-gene-flow-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über Genfluss stimmen?",
+          "answers": [
+            "Er kann Allelhäufigkeiten verändern.",
+            "Er kann Unterschiede zwischen Populationen verringern."
+          ],
+          "feedback": "Richtig: Er kann Allelhäufigkeiten verändern.; Er kann Unterschiede zwischen Populationen verringern.. Die Wanderung einzelner Individuen ist nicht automatisch genetisch wirksam. Entscheidend ist ihr Beitrag zum Genpool nach Fortpflanzung. Genfluss unterscheidet sich von Mutation, die neue Varianten hervorbringen kann, und von genetischer Drift, bei der zufällige Stichprobeneffekte die Häufigkeiten verändern.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Er kann Allelhäufigkeiten verändern.",
+            "Er ist immer identisch mit Mutation.",
+            "Er kann Unterschiede zwischen Populationen verringern.",
+            "Er schließt natürliche Selektion grundsätzlich aus."
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s152-10x14-atlas-gene-flow-q3",
+          "family": "s152-10x14-atlas-gene-flow-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne ein vereinfachtes Allelfrequenz-Mischungsmodell.",
+          "answers": [
+            "Ausgangshäufigkeiten bestimmen",
+            "Anteil der genetischen Beiträge ermitteln",
+            "Gewichteten Mittelwert bilden",
+            "Modellgrenzen prüfen"
+          ],
+          "feedback": "Ausgangshäufigkeiten bestimmen → Anteil der genetischen Beiträge ermitteln → Gewichteten Mittelwert bilden → Modellgrenzen prüfen. Bestimme zunächst die Ausgangshäufigkeiten beider Populationen. Ermittle im vereinfachten Modell den Anteil genetischer Beiträge aus der anderen Population. Bilde einen gewichteten Mittelwert. Prüfe anschließend, welche Prozesse durch das Modell bewusst ausgeschlossen wurden.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Gewichteten Mittelwert bilden",
+            "Ausgangshäufigkeiten bestimmen",
+            "Anteil der genetischen Beiträge ermitteln",
+            "Modellgrenzen prüfen"
+          ],
+          "solution": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "id": "s152-10x14-atlas-gene-flow-q4",
+          "family": "s152-10x14-atlas-gene-flow-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum müssen zwei Populationen trotz regelmäßigem Genfluss nicht identische Allelhäufigkeiten besitzen?",
+          "answers": [
+            "Unterschiedliche Selektion, Drift, zeitlich variabler Austausch und weitere Prozesse können Unterschiede aufrechterhalten."
+          ],
+          "feedback": "Unterschiedliche Selektion, Drift, zeitlich variabler Austausch und weitere Prozesse können Unterschiede aufrechterhalten.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s157-10x14-atlas-deadlock",
+      "subject": 157,
+      "topic": "s157-10x14-atlas-deadlock-t",
+      "title": "Verklemmung und Ressourcenabhängigkeiten",
+      "goal": "Deadlock von bloßer Wartezeit unterscheiden und zyklische Abhängigkeiten analysieren.",
+      "explanation": "Ein Deadlock ist eine Situation, in der mehrere Ausführungseinheiten auf Ressourcen oder Ereignisse warten, die nur durch andere wartende Einheiten freigegeben werden können. Im typischen Ressourcenmodell spielen wechselseitiger Ausschluss, Halten und Warten, fehlender erzwungener Entzug sowie zyklisches Warten eine Rolle.",
+      "example": "Zwei gedachte Threads T1 und T2 benötigen die exklusiven Ressourcen A und B. T1 hält A und wartet auf B, während T2 B hält und auf A wartet. Kann keiner seine gehaltene Ressource freigeben, bevor er die andere erhält, entsteht eine Verklemmung.",
+      "trap": "Nicht jede längere Wartezeit bedeutet Deadlock. Ein Thread kann auf ein vorübergehend beschäftigt gehaltenes Objekt warten, das später regulär freigegeben wird. Auch ist ein Zyklus in allgemeineren Ressourcenmodellen mit mehreren gleichartigen Instanzen nicht stets hinreichender Beweis für eine Verklemmung.",
+      "method": "Modelliere im einfachen Fall Ressourcenbesitz und Warteanforderungen als gerichtete Beziehungen. Verfolge, welche Einheit auf welche Ressource wartet. Untersuche geschlossene Abhängigkeitsketten und prüfe, ob die beteiligten Ressourcen überhaupt unabhängig von den wartenden Einheiten frei werden können.",
+      "deepening": "Eine einheitliche Reihenfolge beim Erwerb exklusiver Ressourcen kann im passenden Modell zyklisches Warten verhindern. Das ist eine Entwurfsstrategie für die Softwarelogik; sie ersetzt nicht die Prüfung anderer Nebenläufigkeitsprobleme wie Datenrennen oder unfaire Wartezeiten.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Ein Deadlock ist eine Situation, in der mehrere Ausführungseinheiten auf Ressourcen oder Ereignisse warten, die nur durch andere wartende Einheiten freigegeben werden können. Im typischen Ressourcenmodell spielen wechselseitiger Ausschluss, Halten und Warten, fehlender erzwungener Entzug sowie zyklisches Warten eine Rolle."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Zwei gedachte Threads T1 und T2 benötigen die exklusiven Ressourcen A und B. T1 hält A und wartet auf B, während T2 B hält und auf A wartet. Kann keiner seine gehaltene Ressource freigeben, bevor er die andere erhält, entsteht eine Verklemmung."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Nicht jede längere Wartezeit bedeutet Deadlock. Ein Thread kann auf ein vorübergehend beschäftigt gehaltenes Objekt warten, das später regulär freigegeben wird. Auch ist ein Zyklus in allgemeineren Ressourcenmodellen mit mehreren gleichartigen Instanzen nicht stets hinreichender Beweis für eine Verklemmung."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Modelliere im einfachen Fall Ressourcenbesitz und Warteanforderungen als gerichtete Beziehungen. Verfolge, welche Einheit auf welche Ressource wartet. Untersuche geschlossene Abhängigkeitsketten und prüfe, ob die beteiligten Ressourcen überhaupt unabhängig von den wartenden Einheiten frei werden können.",
+          "check": [
+            "Wie heißt die gegenseitige Verklemmung wartender Ausführungseinheiten?",
+            "Deadlock."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Eine einheitliche Reihenfolge beim Erwerb exklusiver Ressourcen kann im passenden Modell zyklisches Warten verhindern. Das ist eine Entwurfsstrategie für die Softwarelogik; sie ersetzt nicht die Prüfung anderer Nebenläufigkeitsprobleme wie Datenrennen oder unfaire Wartezeiten.",
+          "check": [
+            "Ist eine kurze blockierende Wartezeit automatisch Deadlock?",
+            "Nein."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s157-10x14-atlas-deadlock-card1",
+          "front": "Was bedeutet zyklisches Warten?",
+          "back": "Eine geschlossene Kette von Einheiten, die aufeinander angewiesen sind."
+        },
+        {
+          "id": "s157-10x14-atlas-deadlock-card2",
+          "front": "Was ist wechselseitiger Ausschluss?",
+          "back": "Eine Ressource darf zur selben Zeit nur von einer berechtigten Einheit genutzt werden."
+        },
+        {
+          "id": "s157-10x14-atlas-deadlock-card3",
+          "front": "Was verhindert eine konsistente Erwerbsreihenfolge im einfachen Modell?",
+          "back": "Zyklische Wartebeziehungen bei den geordneten Ressourcen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-deadlock.pdf",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s157-2x04-process-thread"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s157-10x14-atlas-deadlock-q1",
+          "family": "s157-10x14-atlas-deadlock-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welcher Begriff bezeichnet dauerhaft blockierte zyklische Ressourcenabhängigkeit?",
+          "answers": [
+            "Deadlock"
+          ],
+          "feedback": "Lösung: Deadlock. Ein Deadlock ist eine Situation, in der mehrere Ausführungseinheiten auf Ressourcen oder Ereignisse warten, die nur durch andere wartende Einheiten freigegeben werden können. Im typischen Ressourcenmodell spielen wechselseitiger Ausschluss, Halten und Warten, fehlender erzwungener Entzug sowie zyklisches Warten eine Rolle.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s157-10x14-atlas-deadlock-q2",
+          "family": "s157-10x14-atlas-deadlock-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über den einfachen exklusiven Ressourcenfall sind richtig?",
+          "answers": [
+            "Ein zyklischer Besitz- und Wartekonflikt kann einen Deadlock erzeugen.",
+            "Eine feste Erwerbsreihenfolge kann zyklisches Warten verhindern."
+          ],
+          "feedback": "Richtig: Ein zyklischer Besitz- und Wartekonflikt kann einen Deadlock erzeugen.; Eine feste Erwerbsreihenfolge kann zyklisches Warten verhindern.. Nicht jede längere Wartezeit bedeutet Deadlock. Ein Thread kann auf ein vorübergehend beschäftigt gehaltenes Objekt warten, das später regulär freigegeben wird. Auch ist ein Zyklus in allgemeineren Ressourcenmodellen mit mehreren gleichartigen Instanzen nicht stets hinreichender Beweis für eine Verklemmung.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Jede Zeitscheibenunterbrechung ist ein Deadlock.",
+            "Eine feste Erwerbsreihenfolge kann zyklisches Warten verhindern.",
+            "Nebenläufigkeit schließt Wartezeiten grundsätzlich aus.",
+            "Ein zyklischer Besitz- und Wartekonflikt kann einen Deadlock erzeugen."
+          ],
+          "solution": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "s157-10x14-atlas-deadlock-q3",
+          "family": "s157-10x14-atlas-deadlock-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Analyse eines vereinfachten Ressourcengraphen.",
+          "answers": [
+            "Ressourcenbesitz erfassen",
+            "Warteanforderungen erfassen",
+            "Geschlossene Warteketten suchen",
+            "Mögliche Freigaben prüfen"
+          ],
+          "feedback": "Ressourcenbesitz erfassen → Warteanforderungen erfassen → Geschlossene Warteketten suchen → Mögliche Freigaben prüfen. Modelliere im einfachen Fall Ressourcenbesitz und Warteanforderungen als gerichtete Beziehungen. Verfolge, welche Einheit auf welche Ressource wartet. Untersuche geschlossene Abhängigkeitsketten und prüfe, ob die beteiligten Ressourcen überhaupt unabhängig von den wartenden Einheiten frei werden können.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Geschlossene Warteketten suchen",
+            "Ressourcenbesitz erfassen",
+            "Warteanforderungen erfassen",
+            "Mögliche Freigaben prüfen"
+          ],
+          "solution": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "id": "s157-10x14-atlas-deadlock-q4",
+          "family": "s157-10x14-atlas-deadlock-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann ein Thread, der auf eine Ressource wartet, dennoch ohne Deadlock später fortfahren?",
+          "answers": [
+            "Wenn eine andere Ausführungseinheit die Ressource ohne eigene blockierende Abhängigkeit freigeben kann, endet die Wartezeit."
+          ],
+          "feedback": "Wenn eine andere Ausführungseinheit die Ressource ohne eigene blockierende Abhängigkeit freigeben kann, endet die Wartezeit.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s159-10x14-atlas-logical-clocks",
+      "subject": 159,
+      "topic": "s159-10x14-atlas-logical-clocks-t",
+      "title": "Logische Uhren und kausale Ereignisordnung",
+      "goal": "Kausale Reihenfolge in verteilten Systemen von physikalischer Zeit unterscheiden.",
+      "explanation": "Verteilte Prozesse besitzen keine notwendigerweise perfekt übereinstimmenden lokalen Uhren. Für eine kausale Ereignisordnung kann man logische Zähler verwenden. Die Happened-before-Relation entsteht aus der Reihenfolge innerhalb eines Prozesses, aus Sende- und Empfangsbeziehungen sowie aus deren transitiver Verknüpfung.",
+      "example": "Prozess A sendet eine Nachricht mit logischem Zeitstempel 5. Der Zähler von B steht vor dem Empfang auf 3. Nach der Lamport-Regel setzt B beim Empfang seinen Zähler auf max(3,5)+1=6. Damit folgt der Empfang dem Senden in der logischen Ordnung.",
+      "trap": "Aus L(a)<L(b) folgt bei Lamport-Uhren nicht zwingend, dass a kausal vor b liegt. Unabhängige Ereignisse können unterschiedliche Zählerstände besitzen. Logische Werte beschreiben außerdem keine verlässlichen Sekundenabstände und ersetzen keine physikalische Zeitsynchronisation.",
+      "method": "Zeichne zunächst die Reihenfolgen innerhalb aller Prozesse und die Nachrichtenpfeile. Erhöhe den lokalen Zähler bei relevanten Ereignissen. Übertrage beim Senden den Zählerwert und aktualisiere beim Empfang auf das Maximum aus lokalem und empfangenem Wert plus eins.",
+      "deepening": "Die kausale Relation ist eine partielle Ordnung: Nicht alle Ereignisse müssen kausal vergleichbar sein. Vektoruhren sind ein weiterführendes Verfahren, das unter passenden Annahmen zusätzliche Aussagen über Kausalität und nebenläufige Ereignisse ermöglicht.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Verteilte Prozesse besitzen keine notwendigerweise perfekt übereinstimmenden lokalen Uhren. Für eine kausale Ereignisordnung kann man logische Zähler verwenden. Die Happened-before-Relation entsteht aus der Reihenfolge innerhalb eines Prozesses, aus Sende- und Empfangsbeziehungen sowie aus deren transitiver Verknüpfung."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Prozess A sendet eine Nachricht mit logischem Zeitstempel 5. Der Zähler von B steht vor dem Empfang auf 3. Nach der Lamport-Regel setzt B beim Empfang seinen Zähler auf max(3,5)+1=6. Damit folgt der Empfang dem Senden in der logischen Ordnung."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Aus L(a)<L(b) folgt bei Lamport-Uhren nicht zwingend, dass a kausal vor b liegt. Unabhängige Ereignisse können unterschiedliche Zählerstände besitzen. Logische Werte beschreiben außerdem keine verlässlichen Sekundenabstände und ersetzen keine physikalische Zeitsynchronisation."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Zeichne zunächst die Reihenfolgen innerhalb aller Prozesse und die Nachrichtenpfeile. Erhöhe den lokalen Zähler bei relevanten Ereignissen. Übertrage beim Senden den Zählerwert und aktualisiere beim Empfang auf das Maximum aus lokalem und empfangenem Wert plus eins.",
+          "check": [
+            "Wie wird aus lokalem Zähler 8 und empfangenem Stempel 11 der neue Lamport-Wert?",
+            "12."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die kausale Relation ist eine partielle Ordnung: Nicht alle Ereignisse müssen kausal vergleichbar sein. Vektoruhren sind ein weiterführendes Verfahren, das unter passenden Annahmen zusätzliche Aussagen über Kausalität und nebenläufige Ereignisse ermöglicht.",
+          "check": [
+            "Sind logische Zeitstempel automatisch Sekundenwerte?",
+            "Nein."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s159-10x14-atlas-logical-clocks-card1",
+          "front": "Was bedeutet Happened-before?",
+          "back": "Kausale partielle Ordnung über lokale Ereignisfolgen und Nachrichtenbeziehungen."
+        },
+        {
+          "id": "s159-10x14-atlas-logical-clocks-card2",
+          "front": "Wie lautet die Lamport-Empfangsregel?",
+          "back": "L:=max(L, Nachrichtenzähler)+1."
+        },
+        {
+          "id": "s159-10x14-atlas-logical-clocks-card3",
+          "front": "Was unterscheidet eine logische Uhr von einer physikalischen Uhr?",
+          "back": "Sie beschreibt Ordnung, nicht die tatsächliche Uhrzeit oder Dauer."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://ds.cs.luc.edu/clocks/clocks.html",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s159-2x04-replication"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s159-10x14-atlas-logical-clocks-q1",
+          "family": "s159-10x14-atlas-logical-clocks-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißen Zähler, die in verteilten Systemen eine Ereignisordnung unterstützen?",
+          "answers": [
+            "Logische Uhren"
+          ],
+          "feedback": "Lösung: Logische Uhren. Verteilte Prozesse besitzen keine notwendigerweise perfekt übereinstimmenden lokalen Uhren. Für eine kausale Ereignisordnung kann man logische Zähler verwenden. Die Happened-before-Relation entsteht aus der Reihenfolge innerhalb eines Prozesses, aus Sende- und Empfangsbeziehungen sowie aus deren transitiver Verknüpfung.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s159-10x14-atlas-logical-clocks-q2",
+          "family": "s159-10x14-atlas-logical-clocks-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über Lamport-Zeitstempel sind richtig?",
+          "answers": [
+            "Kausal frühere Ereignisse besitzen kleinere Stempel.",
+            "Beim Empfang wird das Maximum der beiden Werte erhöht."
+          ],
+          "feedback": "Richtig: Kausal frühere Ereignisse besitzen kleinere Stempel.; Beim Empfang wird das Maximum der beiden Werte erhöht.. Aus L(a)<L(b) folgt bei Lamport-Uhren nicht zwingend, dass a kausal vor b liegt. Unabhängige Ereignisse können unterschiedliche Zählerstände besitzen. Logische Werte beschreiben außerdem keine verlässlichen Sekundenabstände und ersetzen keine physikalische Zeitsynchronisation.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Beim Empfang wird das Maximum der beiden Werte erhöht.",
+            "Sie messen direkt die physikalische Netzlaufzeit.",
+            "Kausal frühere Ereignisse besitzen kleinere Stempel.",
+            "Ein kleinerer Stempel beweist immer Kausalität."
+          ],
+          "solution": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s159-10x14-atlas-logical-clocks-q3",
+          "family": "s159-10x14-atlas-logical-clocks-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Verarbeitung einer empfangenen Nachricht.",
+          "answers": [
+            "Lokalen und empfangenen Stempel lesen",
+            "Maximum der beiden Zähler bilden",
+            "Maximum um eins erhöhen"
+          ],
+          "feedback": "Lokalen und empfangenen Stempel lesen → Maximum der beiden Zähler bilden → Maximum um eins erhöhen. Zeichne zunächst die Reihenfolgen innerhalb aller Prozesse und die Nachrichtenpfeile. Erhöhe den lokalen Zähler bei relevanten Ereignissen. Übertrage beim Senden den Zählerwert und aktualisiere beim Empfang auf das Maximum aus lokalem und empfangenem Wert plus eins.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Maximum der beiden Zähler bilden",
+            "Lokalen und empfangenen Stempel lesen",
+            "Maximum um eins erhöhen"
+          ],
+          "solution": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s159-10x14-atlas-logical-clocks-q4",
+          "family": "s159-10x14-atlas-logical-clocks-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum können zwei Ereignisse mit unterschiedlichen Lamport-Zeitstempeln trotzdem nebenläufig sein?",
+          "answers": [
+            "Die Zeitstempel respektieren Kausalität, ihr Größenvergleich allein stellt aber keinen kausalen Pfad zwischen unabhängigen Ereignissen fest."
+          ],
+          "feedback": "Die Zeitstempel respektieren Kausalität, ihr Größenvergleich allein stellt aber keinen kausalen Pfad zwischen unabhängigen Ereignissen fest.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s175-10x14-atlas-cartesian-product",
+      "subject": 175,
+      "topic": "s175-10x14-atlas-cartesian-product-t",
+      "title": "Kartesisches Produkt und geordnete Paare",
+      "goal": "Kartesische Produkte bilden, zählen und von Vereinigungen unterscheiden.",
+      "explanation": "Das kartesische Produkt A×B enthält sämtliche geordneten Paare (a,b), bei denen a aus A und b aus B stammt. Anders als bei einer gewöhnlichen Menge von Einzelelementen spielt innerhalb eines Paares die Position eine Rolle. Bei endlichen Mengen ergibt sich die Mächtigkeit durch Multiplikation der beiden Anzahlen.",
+      "example": "Sei A={rot, blau} und B={klein, mittel, groß}. Dann enthält A×B sechs Paare, etwa (rot, klein) und (blau, groß). Das Produkt beschreibt alle Kombinationen der beiden Merkmale. Die umgekehrte Reihenfolge B×A enthält Paare mit der Größe an erster Position.",
+      "trap": "Das kartesische Produkt ist nicht die Vereinigungsmenge. Bei der Vereinigung werden Einzelelemente zusammengefasst, beim Produkt Kombinationen erzeugt. Auch darf A×B im Allgemeinen nicht mit B×A gleichgesetzt werden, selbst wenn beide Produkte gleich viele Elemente besitzen.",
+      "method": "Liste die Elemente der ersten Menge auf und kombiniere jedes davon genau einmal mit jedem Element der zweiten Menge. Nutze bei Bedarf eine Tabelle mit Zeilen und Spalten. Prüfe anschließend, ob jede zulässige Kombination genau einmal vorhanden ist.",
+      "deepening": "Eine binäre Relation zwischen A und B ist eine Teilmenge des kartesischen Produkts. Dadurch können zum Beispiel nur ausgewählte Beziehungen zwischen zwei Gruppen modelliert werden, während das vollständige Produkt sämtliche möglichen Beziehungen enthält.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Das kartesische Produkt A×B enthält sämtliche geordneten Paare (a,b), bei denen a aus A und b aus B stammt. Anders als bei einer gewöhnlichen Menge von Einzelelementen spielt innerhalb eines Paares die Position eine Rolle. Bei endlichen Mengen ergibt sich die Mächtigkeit durch Multiplikation der beiden Anzahlen."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Sei A={rot, blau} und B={klein, mittel, groß}. Dann enthält A×B sechs Paare, etwa (rot, klein) und (blau, groß). Das Produkt beschreibt alle Kombinationen der beiden Merkmale. Die umgekehrte Reihenfolge B×A enthält Paare mit der Größe an erster Position."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Das kartesische Produkt ist nicht die Vereinigungsmenge. Bei der Vereinigung werden Einzelelemente zusammengefasst, beim Produkt Kombinationen erzeugt. Auch darf A×B im Allgemeinen nicht mit B×A gleichgesetzt werden, selbst wenn beide Produkte gleich viele Elemente besitzen."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Liste die Elemente der ersten Menge auf und kombiniere jedes davon genau einmal mit jedem Element der zweiten Menge. Nutze bei Bedarf eine Tabelle mit Zeilen und Spalten. Prüfe anschließend, ob jede zulässige Kombination genau einmal vorhanden ist.",
+          "check": [
+            "Wie viele Paare enthält das Produkt einer zweielementigen und einer vierelementigen Menge?",
+            "8."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Eine binäre Relation zwischen A und B ist eine Teilmenge des kartesischen Produkts. Dadurch können zum Beispiel nur ausgewählte Beziehungen zwischen zwei Gruppen modelliert werden, während das vollständige Produkt sämtliche möglichen Beziehungen enthält.",
+          "check": [
+            "Was ergibt A×∅?",
+            "Die leere Menge."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s175-10x14-atlas-cartesian-product-card1",
+          "front": "Was ist ein geordnetes Paar?",
+          "back": "Ein Paar, dessen erste und zweite Position unterschieden werden."
+        },
+        {
+          "id": "s175-10x14-atlas-cartesian-product-card2",
+          "front": "Wie berechnet man |A×B| für endliche Mengen?",
+          "back": "|A|·|B|."
+        },
+        {
+          "id": "s175-10x14-atlas-cartesian-product-card3",
+          "front": "Was ist eine binäre Relation zwischen A und B?",
+          "back": "Eine Teilmenge von A×B."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://math.libretexts.org/Courses/Monroe_Community_College/MTH_220_Discrete_Math/4%253A_Sets/4.4%253A_Cartesian_Products",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s175-2x05-set-difference"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s175-10x14-atlas-cartesian-product-q1",
+          "family": "s175-10x14-atlas-cartesian-product-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Menge sämtlicher geordneter Kombinationen aus A und B?",
+          "answers": [
+            "Kartesisches Produkt"
+          ],
+          "feedback": "Lösung: Kartesisches Produkt. Das kartesische Produkt A×B enthält sämtliche geordneten Paare (a,b), bei denen a aus A und b aus B stammt. Anders als bei einer gewöhnlichen Menge von Einzelelementen spielt innerhalb eines Paares die Position eine Rolle. Bei endlichen Mengen ergibt sich die Mächtigkeit durch Multiplikation der beiden Anzahlen.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s175-10x14-atlas-cartesian-product-q2",
+          "family": "s175-10x14-atlas-cartesian-product-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über kartesische Produkte endlicher Mengen stimmen?",
+          "answers": [
+            "Die Mächtigkeit ist |A|·|B|.",
+            "Eine binäre Relation kann eine Teilmenge von A×B sein."
+          ],
+          "feedback": "Richtig: Die Mächtigkeit ist |A|·|B|.; Eine binäre Relation kann eine Teilmenge von A×B sein.. Das kartesische Produkt ist nicht die Vereinigungsmenge. Bei der Vereinigung werden Einzelelemente zusammengefasst, beim Produkt Kombinationen erzeugt. Auch darf A×B im Allgemeinen nicht mit B×A gleichgesetzt werden, selbst wenn beide Produkte gleich viele Elemente besitzen.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Das Produkt ist mit der Vereinigung identisch.",
+            "Die Mächtigkeit ist |A|·|B|.",
+            "A×B ist stets gleich B×A.",
+            "Eine binäre Relation kann eine Teilmenge von A×B sein."
+          ],
+          "solution": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "s175-10x14-atlas-cartesian-product-q3",
+          "family": "s175-10x14-atlas-cartesian-product-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Konstruktion eines endlichen kartesischen Produkts.",
+          "answers": [
+            "Beide Mengen erfassen",
+            "Jedes erste Element mit jedem zweiten kombinieren",
+            "Vollständigkeit der Paare prüfen"
+          ],
+          "feedback": "Beide Mengen erfassen → Jedes erste Element mit jedem zweiten kombinieren → Vollständigkeit der Paare prüfen. Liste die Elemente der ersten Menge auf und kombiniere jedes davon genau einmal mit jedem Element der zweiten Menge. Nutze bei Bedarf eine Tabelle mit Zeilen und Spalten. Prüfe anschließend, ob jede zulässige Kombination genau einmal vorhanden ist.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Jedes erste Element mit jedem zweiten kombinieren",
+            "Beide Mengen erfassen",
+            "Vollständigkeit der Paare prüfen"
+          ],
+          "solution": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s175-10x14-atlas-cartesian-product-q4",
+          "family": "s175-10x14-atlas-cartesian-product-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum besitzen A×B und B×A dieselbe Mächtigkeit, obwohl sie im Allgemeinen nicht gleich sind?",
+          "answers": [
+            "Die Vertauschung (a,b)↦(b,a) ist eine Bijektion zwischen den Produkten; sie ändert aber die Position der Elemente."
+          ],
+          "feedback": "Die Vertauschung (a,b)↦(b,a) ist eine Bijektion zwischen den Produkten; sie ändert aber die Position der Elemente.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s179-10x14-atlas-complex-conjugation",
+      "subject": 179,
+      "topic": "s179-10x14-atlas-complex-conjugation-t",
+      "title": "Komplexe Konjugation und Division",
+      "goal": "Die Konjugation geometrisch deuten und komplexe Quotienten vereinfachen.",
+      "explanation": "Zu einer komplexen Zahl z=a+bi gehört die konjugierte Zahl z̄=a−bi. Geometrisch entspricht die Konjugation der Spiegelung an der reellen Achse. Das Produkt z·z̄=a²+b² ist reell und gleich dem Quadrat des Betrags. Diese Eigenschaft erleichtert die Division komplexer Zahlen.",
+      "example": "Für (3+i)/(1−i) multiplizieren wir Zähler und Nenner mit 1+i. Der Zähler wird (3+i)(1+i)=2+4i, der Nenner (1−i)(1+i)=2. Der Quotient ist damit 1+2i. Die Probe durch Rückmultiplikation ergibt wieder 3+i.",
+      "trap": "Bei der Konjugation wechselt nur der Imaginärteil das Vorzeichen. Die Zahl −z dagegen negiert Real- und Imaginärteil. Eine Division durch eine komplexe Null ist auch nach Konjugation nicht definiert; die Umformung setzt einen von null verschiedenen Nenner voraus.",
+      "method": "Bestimme zunächst die konjugierte Zahl des Nenners. Multipliziere Zähler und Nenner mit ihr, sodass sich der Bruchwert nicht verändert. Nutze i²=−1 und fasse Real- sowie Imaginärteil getrennt zusammen. Kontrolliere den Quotienten durch Rückmultiplikation.",
+      "deepening": "Die Konjugation verträgt sich mit Addition und Multiplikation: Die Konjugierte einer Summe ist die Summe der Konjugierten; für Produkte gilt Entsprechendes. Eine komplexe Zahl ist genau dann reell, wenn sie ihrer Konjugierten entspricht.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Zu einer komplexen Zahl z=a+bi gehört die konjugierte Zahl z̄=a−bi. Geometrisch entspricht die Konjugation der Spiegelung an der reellen Achse. Das Produkt z·z̄=a²+b² ist reell und gleich dem Quadrat des Betrags. Diese Eigenschaft erleichtert die Division komplexer Zahlen."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Für (3+i)/(1−i) multiplizieren wir Zähler und Nenner mit 1+i. Der Zähler wird (3+i)(1+i)=2+4i, der Nenner (1−i)(1+i)=2. Der Quotient ist damit 1+2i. Die Probe durch Rückmultiplikation ergibt wieder 3+i."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Bei der Konjugation wechselt nur der Imaginärteil das Vorzeichen. Die Zahl −z dagegen negiert Real- und Imaginärteil. Eine Division durch eine komplexe Null ist auch nach Konjugation nicht definiert; die Umformung setzt einen von null verschiedenen Nenner voraus."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bestimme zunächst die konjugierte Zahl des Nenners. Multipliziere Zähler und Nenner mit ihr, sodass sich der Bruchwert nicht verändert. Nutze i²=−1 und fasse Real- sowie Imaginärteil getrennt zusammen. Kontrolliere den Quotienten durch Rückmultiplikation.",
+          "check": [
+            "Was ist die Konjugierte von 2−5i?",
+            "2+5i."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Konjugation verträgt sich mit Addition und Multiplikation: Die Konjugierte einer Summe ist die Summe der Konjugierten; für Produkte gilt Entsprechendes. Eine komplexe Zahl ist genau dann reell, wenn sie ihrer Konjugierten entspricht.",
+          "check": [
+            "Wie groß ist z·z̄ für z=3+4i?",
+            "25."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-card1",
+          "front": "Wie lautet die komplexe Konjugierte von a+bi?",
+          "back": "a−bi."
+        },
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-card2",
+          "front": "Was ist z·z̄?",
+          "back": "|z|²=a²+b²."
+        },
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-card3",
+          "front": "Wie erkennt man reelle Zahlen anhand der Konjugation?",
+          "back": "Sie erfüllen z=z̄."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s179-2x05-complex-plane"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-q1",
+          "family": "s179-10x14-atlas-complex-conjugation-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Spiegelung a+bi↦a−bi?",
+          "answers": [
+            "Komplexe Konjugation"
+          ],
+          "feedback": "Lösung: Komplexe Konjugation. Zu einer komplexen Zahl z=a+bi gehört die konjugierte Zahl z̄=a−bi. Geometrisch entspricht die Konjugation der Spiegelung an der reellen Achse. Das Produkt z·z̄=a²+b² ist reell und gleich dem Quadrat des Betrags. Diese Eigenschaft erleichtert die Division komplexer Zahlen.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-q2",
+          "family": "s179-10x14-atlas-complex-conjugation-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen zur komplexen Konjugation sind korrekt?",
+          "answers": [
+            "z·z̄ ist reell und nichtnegativ.",
+            "Der Betrag bleibt erhalten."
+          ],
+          "feedback": "Richtig: z·z̄ ist reell und nichtnegativ.; Der Betrag bleibt erhalten.. Bei der Konjugation wechselt nur der Imaginärteil das Vorzeichen. Die Zahl −z dagegen negiert Real- und Imaginärteil. Eine Division durch eine komplexe Null ist auch nach Konjugation nicht definiert; die Umformung setzt einen von null verschiedenen Nenner voraus.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "z·z̄ ist reell und nichtnegativ.",
+            "Konjugation ändert das Vorzeichen beider Komponenten.",
+            "Der Betrag bleibt erhalten.",
+            "Division durch null wird dadurch möglich."
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-q3",
+          "family": "s179-10x14-atlas-complex-conjugation-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne das Vereinfachen eines komplexen Quotienten.",
+          "answers": [
+            "Konjugierten Nenner bestimmen",
+            "Zähler und Nenner damit multiplizieren",
+            "Real- und Imaginärteile zusammenfassen",
+            "Ergebnis rückmultiplizieren"
+          ],
+          "feedback": "Konjugierten Nenner bestimmen → Zähler und Nenner damit multiplizieren → Real- und Imaginärteile zusammenfassen → Ergebnis rückmultiplizieren. Bestimme zunächst die konjugierte Zahl des Nenners. Multipliziere Zähler und Nenner mit ihr, sodass sich der Bruchwert nicht verändert. Nutze i²=−1 und fasse Real- sowie Imaginärteil getrennt zusammen. Kontrolliere den Quotienten durch Rückmultiplikation.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Real- und Imaginärteile zusammenfassen",
+            "Konjugierten Nenner bestimmen",
+            "Zähler und Nenner damit multiplizieren",
+            "Ergebnis rückmultiplizieren"
+          ],
+          "solution": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "id": "s179-10x14-atlas-complex-conjugation-q4",
+          "family": "s179-10x14-atlas-complex-conjugation-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum eignet sich die Konjugation zur Division durch eine von null verschiedene komplexe Zahl?",
+          "answers": [
+            "Die Multiplikation des Nenners mit seiner Konjugierten ergibt das positive reelle Betragsquadrat, sodass der Quotient in Real- und Imaginärteil getrennt werden kann."
+          ],
+          "feedback": "Die Multiplikation des Nenners mit seiner Konjugierten ergibt das positive reelle Betragsquadrat, sodass der Quotient in Real- und Imaginärteil getrennt werden kann.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s181-10x14-atlas-decomposer-cycle",
+      "subject": 181,
+      "topic": "s181-10x14-atlas-decomposer-cycle-t",
+      "title": "Pilze als Zersetzer im Stoffkreislauf",
+      "goal": "Außerzelluliche Verdauung und Nährstoffkreisläufe ökologisch einordnen.",
+      "explanation": "Viele Pilze gewinnen Nährstoffe aus abgestorbenem organischem Material. Sie geben Enzyme in ihre Umgebung ab, die größere organische Moleküle in kleinere aufnehmungsfähige Bestandteile zerlegen. Diese werden anschließend über Zelloberflächen aufgenommen. Als Destruenten tragen solche Pilze zur Rückführung von Nährstoffen in Ökosysteme bei.",
+      "example": "Ein fiktiver Waldboden enthält abgefallenes Laub. Pilzhyphen und andere Zersetzer erschließen Bestandteile dieses Materials. Ein Teil des aufgenommenen Kohlenstoffs wird in neue Biomasse eingebaut, ein weiterer Teil durch Stoffwechselprozesse als Kohlendioxid abgegeben. Andere Nährstoffe können später erneut verfügbar werden.",
+      "trap": "Zersetzung bedeutet nicht, dass Materie verschwindet. Stoffe werden umgewandelt, verlagert und teilweise in Biomasse gebunden. Die Rolle der Pilze hängt außerdem von Art, Substrat und Bedingungen ab; nicht alle Pilze ernähren sich ausschließlich von abgestorbenem Material.",
+      "method": "Unterscheide in einer ökologischen Modellskizze abgestorbenes organisches Material, Zersetzerbiomasse und mineralische beziehungsweise gasförmige Produkte. Verfolge mögliche Stoffwege zwischen diesen Bereichen. Betrachte dabei auch andere beteiligte Organismen und vermeide die Annahme eines einzigen Zersetzers für das gesamte System.",
+      "deepening": "Die Geschwindigkeit der Zersetzung hängt unter anderem von Temperatur, Feuchtigkeit, Sauerstoffverfügbarkeit und chemischen Eigenschaften des Materials ab. Ein langsamer Abbau kann organischen Kohlenstoff länger im System halten. Daraus folgen Wechselwirkungen mit Bodeneigenschaften und Stoffkreisläufen.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Viele Pilze gewinnen Nährstoffe aus abgestorbenem organischem Material. Sie geben Enzyme in ihre Umgebung ab, die größere organische Moleküle in kleinere aufnehmungsfähige Bestandteile zerlegen. Diese werden anschließend über Zelloberflächen aufgenommen. Als Destruenten tragen solche Pilze zur Rückführung von Nährstoffen in Ökosysteme bei."
+        },
+        {
+          "title": "Beispiel",
+          "kind": "example",
+          "text": "Ein fiktiver Waldboden enthält abgefallenes Laub. Pilzhyphen und andere Zersetzer erschließen Bestandteile dieses Materials. Ein Teil des aufgenommenen Kohlenstoffs wird in neue Biomasse eingebaut, ein weiterer Teil durch Stoffwechselprozesse als Kohlendioxid abgegeben. Andere Nährstoffe können später erneut verfügbar werden."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Zersetzung bedeutet nicht, dass Materie verschwindet. Stoffe werden umgewandelt, verlagert und teilweise in Biomasse gebunden. Die Rolle der Pilze hängt außerdem von Art, Substrat und Bedingungen ab; nicht alle Pilze ernähren sich ausschließlich von abgestorbenem Material."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Unterscheide in einer ökologischen Modellskizze abgestorbenes organisches Material, Zersetzerbiomasse und mineralische beziehungsweise gasförmige Produkte. Verfolge mögliche Stoffwege zwischen diesen Bereichen. Betrachte dabei auch andere beteiligte Organismen und vermeide die Annahme eines einzigen Zersetzers für das gesamte System.",
+          "check": [
+            "Welche Organismengruppe bezeichnet man in diesem Zusammenhang als Destruenten?",
+            "Organismen, die organisches Material abbauen."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Geschwindigkeit der Zersetzung hängt unter anderem von Temperatur, Feuchtigkeit, Sauerstoffverfügbarkeit und chemischen Eigenschaften des Materials ab. Ein langsamer Abbau kann organischen Kohlenstoff länger im System halten. Daraus folgen Wechselwirkungen mit Bodeneigenschaften und Stoffkreisläufen.",
+          "check": [
+            "Verschwindet bei der Zersetzung Materie einfach?",
+            "Nein, sie wird umgewandelt und weitergegeben."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-card1",
+          "front": "Wie gewinnen viele zersetzende Pilze Nährstoffe?",
+          "back": "Durch außerzellulichen enzymatischen Abbau und Aufnahme kleinerer Moleküle."
+        },
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-card2",
+          "front": "Was bedeutet Destruent?",
+          "back": "Ein Organismus, der organisches Material abbaut und Stoffkreisläufe unterstützt."
+        },
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-card3",
+          "front": "Welche Bedingungen beeinflussen Zersetzung?",
+          "back": "Unter anderem Substrat, Temperatur, Feuchtigkeit, Sauerstoff und beteiligte Organismen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "https://openstax.org/books/biology-2e/pages/24-3-ecology-of-fungi",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s181-2x05-hyphae-mycelium"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-q1",
+          "family": "s181-10x14-atlas-decomposer-cycle-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die ökologische Rolle organisches Material abbauender Organismen?",
+          "answers": [
+            "Destruenten"
+          ],
+          "feedback": "Lösung: Destruenten. Viele Pilze gewinnen Nährstoffe aus abgestorbenem organischem Material. Sie geben Enzyme in ihre Umgebung ab, die größere organische Moleküle in kleinere aufnehmungsfähige Bestandteile zerlegen. Diese werden anschließend über Zelloberflächen aufgenommen. Als Destruenten tragen solche Pilze zur Rückführung von Nährstoffen in Ökosysteme bei.",
+          "hint": "Rufe den gesuchten Begriff oder Zusammenhang ab.",
+          "points": 1
+        },
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-q2",
+          "family": "s181-10x14-atlas-decomposer-cycle-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen über zersetzende Pilze treffen zu?",
+          "answers": [
+            "Sie können Enzyme außerhalb ihrer Zellen wirksam werden lassen.",
+            "Sie beteiligen sich an Nährstoffkreisläufen."
+          ],
+          "feedback": "Richtig: Sie können Enzyme außerhalb ihrer Zellen wirksam werden lassen.; Sie beteiligen sich an Nährstoffkreisläufen.. Zersetzung bedeutet nicht, dass Materie verschwindet. Stoffe werden umgewandelt, verlagert und teilweise in Biomasse gebunden. Die Rolle der Pilze hängt außerdem von Art, Substrat und Bedingungen ab; nicht alle Pilze ernähren sich ausschließlich von abgestorbenem Material.",
+          "hint": "Prüfe jede Aussage am fachlichen Modell.",
+          "points": 1,
+          "options": [
+            "Alle Pilze sind ausschließlich Zersetzer.",
+            "Sie beteiligen sich an Nährstoffkreisläufen.",
+            "Sie vernichten chemische Elemente vollständig.",
+            "Sie können Enzyme außerhalb ihrer Zellen wirksam werden lassen."
+          ],
+          "solution": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-q3",
+          "family": "s181-10x14-atlas-decomposer-cycle-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne das vereinfachte Modell der außerzellulichen Nährstoffgewinnung.",
+          "answers": [
+            "Enzyme wirken auf organisches Material",
+            "Abbauprodukte entstehen",
+            "Kleinere Moleküle aufnehmen"
+          ],
+          "feedback": "Enzyme wirken auf organisches Material → Abbauprodukte entstehen → Kleinere Moleküle aufnehmen. Unterscheide in einer ökologischen Modellskizze abgestorbenes organisches Material, Zersetzerbiomasse und mineralische beziehungsweise gasförmige Produkte. Verfolge mögliche Stoffwege zwischen diesen Bereichen. Betrachte dabei auch andere beteiligte Organismen und vermeide die Annahme eines einzigen Zersetzers für das gesamte System.",
+          "hint": "Beginne bei den Voraussetzungen und verfolge die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Kleinere Moleküle aufnehmen",
+            "Enzyme wirken auf organisches Material",
+            "Abbauprodukte entstehen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s181-10x14-atlas-decomposer-cycle-q4",
+          "family": "s181-10x14-atlas-decomposer-cycle-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann organisches Material in zwei ansonsten ähnlichen Ökosystemen unterschiedlich schnell abgebaut werden?",
+          "answers": [
+            "Substratzusammensetzung, Feuchtigkeit, Temperatur, Sauerstoff und die vorhandenen Zersetzer beeinflussen die Abbaugeschwindigkeit."
+          ],
+          "feedback": "Substratzusammensetzung, Feuchtigkeit, Temperatur, Sauerstoff und die vorhandenen Zersetzer beeinflussen die Abbaugeschwindigkeit.",
+          "hint": "Begründe mit dem fachlichen Prinzip und den Grenzen des Modells.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
