@@ -97,5 +97,13 @@ Interaktiver Themenatlas mit Filter, echten Entdeckungszahlen und fälligen Wied
 ## Next Generation 03
 Manifest, eigenes SVG-App-Icon und versionsgebundener Service Worker für statische NOVA-Daten. Erster Online-Aufruf erforderlich; lokale Lernfortschrittsdaten bleiben unverändert und werden nicht im Service-Worker-Cache gespeichert. Offline-Browser-Fixture ergänzt; plattformübergreifende Installationsprüfung offen.
 
-## Next Generation 04
-25 zusätzliche eigenständige redaktionelle Module in Mathematik, Naturwissenschaften, Informatik, Wirtschaft, Kultur und Alltagskompetenzen; 75 gespeicherte Aufgaben und ebenso viele Selbstchecks wie Module. Keine fachliche Freigabe. CI und neue Metrik ausstehend.
+## Evolution-Batch 13
+25 Module in Wirtschafts-, Gesundheits-, Musik-, Medien- und weiteren angewandten Wissensgebieten; 75 Aufgaben, 25 Selbstchecks, fachbezogene Voraussetzungen. Redaktionelle Entwürfe. CI offen.
+
+## Evolution-Batch 14
+24 zusätzliche Französisch- und Englischmodule mit Grammatik, Satzbildung, Vergleich, Register und Kontext; 72 Aufgaben, 24 Selbstchecks, fachbezogene Voraussetzungen und explizite Antwortalternativen. Redaktionelle Entwürfe. CI offen.
+
+Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-Stands 01–03 integriert. Der Service-Worker-Cache erhält die neue Version und entdeckt den zusätzlichen Chunk über den Entry Point.
+
+## Next Generation 04 – integriert
+25 zusätzliche redaktionelle Module, 75 Aufgaben und 25 Selbstchecks; auf parallel veröffentlichten Evolution-14-Stand integriert. Keine fachliche Freigabe. CI und Metrik ausstehend.

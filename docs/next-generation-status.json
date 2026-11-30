@@ -32,7 +32,7 @@
     "design": "partial",
     "atlas": "tested_in_pr10",
     "search": "tested_in_pr10",
-    "pwa": "implemented_pending_ci",
+    "pwa": "tested_offline_in_pr11",
     "deviceSync": "open",
     "accessibility": "partial",
     "performance": "partial",
@@ -43,6 +43,8 @@
   "nextBatch": {
     "nodes": 25,
     "tasks": 75,
-    "status": "pending_ci"
+    "status": "pending_ci",
+    "parallelMerge": "e845ce70666c81e25523e7ce13d4aa32063d4ddb",
+    "skipped": []
   }
 }
