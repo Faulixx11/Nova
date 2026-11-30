@@ -38,6 +38,7 @@ Vier neue Lernmodule mit insgesamt 20 Aufgaben; bestehende Module bleiben erhalt
 
 Die auf GitHub Pages veröffentlichte modulare Website enthält ein Web-App-Manifest und einen Service Worker. Nach einem erfolgreichen vollständigen Online-Aufruf kann der Browser die statischen Lerninhalte auch offline laden. Installation als App hängt vom Browser und Betriebssystem ab. Persönliche Lernfortschritte bleiben lokal; weiterhin regelmäßig die Backup-Funktion nutzen. Die einzelne `NOVA.html` benötigt keinen Service Worker.
 
-## NOVA 2X – aktuelles Ausbauziel
+## Aktuelles Ausbauziel: NOVA 2×
+200 eigenständige Wissensgebiete, 4.500 Lernknoten, 14.400 exakt dublettenbereinigte Aufgaben, 3.800 Hauptthemen und 500.000 Lehrwörter. Der gemeinsame Browser-/CLI-Audit ist maßgeblich; die historischen Ausgangszahlen oben bleiben unverändert. Inhalte sind bis zur dokumentierten Fachfreigabe Lernentwürfe.
 
-Der gemeinsame Browser-/Node-Audit nutzt feste Ziele: 200 Wissensgebiete, 4.500 Lernknoten, 14.400 konservativ gezählte Aufgaben, 3.800 Hauptthemen, 500.000 Lehrwörter nach Abzug identischer Textblöcke, 9.954 Lernabschnitte, 2.574 Selbstchecks und 40 Knoten mit Modellen. Das Dashboard unter Analyse zeigt den realen Bestand. `node scripts/audit.cjs --require-targets` überprüft den vollständigen Meilenstein; die normale CI prüft auch während des Ausbaus die Datenintegrität. Keine künstliche Aufblähung oder fachliche Freigabe durch bloße Mengenmessung.
+Ergänzende 2×-Ziele auf derselben festen CI-Ausgangsbasis: 9.954 Lernabschnitte, 2.574 Selbstchecks und 40 Knoten mit interaktiven Modellen. Diese Ziele werden im gemeinsamen Audit und auf der Analyse-Seite berechnet.

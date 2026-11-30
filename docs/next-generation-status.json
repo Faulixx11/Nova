@@ -23,6 +23,7 @@
       "actual": 230843,
       "target": 500000
     },
+    "reviewedNodes": 0,
     "studySections": {
       "actual": 4977,
       "target": 9954
@@ -34,8 +35,7 @@
     "visualNodes": {
       "actual": 20,
       "target": 40
-    },
-    "reviewedNodes": 0
+    }
   },
   "areas": {
     "content": "partial",
@@ -51,6 +51,20 @@
     "play": "partial",
     "deployment": "baseline_verified"
   },
-  "measurement": "Fixed starting baseline audited in CI; actual fields are the starting values, not the current live counts. Tasks and topics use conservative exact deduplication. Use node scripts/audit.cjs for live counts. No semantic or independent factual review implied.",
-  "milestone": "NOVA 2X"
+  "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly. Supplementary actual values are the same fixed baseline, not live counts.",
+  "nextBatch": {
+    "subjects": 12,
+    "nodes": 26,
+    "tasks": 78,
+    "selfChecks": 26,
+    "studySections": 104,
+    "overlappingModulesExcluded": 6,
+    "status": "pending_ci"
+  },
+  "goalRevision": {
+    "date": "2026-11-30",
+    "factor": 2,
+    "basis": "previous agreed minimum targets",
+    "quality": "No duplicate or placeholder subjects, nodes, topics or tasks count as intentional expansion."
+  }
 }

@@ -30,6 +30,21 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
    else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
   };
+  await nav('entdecken');
+  await page.locator('#search').waitFor();
+  assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
+  await page.locator('#search').fill('Portugiesisch');
+  const newSubject=page.locator('#results [data-action="subject"][data-id="101"]').first();
+  await newSubject.click();
+  assert.match(await page.locator('#app h1').textContent(),/Portugiesisch/);
+  assert.equal(await page.evaluate(()=>bySubject(101).length),2);
+  await page.evaluate(()=>start('s101-2x01-ser-estar','practice','s101-2x01-ser-estar-q1'));
+  await page.locator('#answer').fill('estar');
+  await page.locator('[data-action="submit"]').click();
+  await page.waitForFunction(()=>session.stage==='feedback');
+  assert.equal(await page.evaluate(()=>session.result),1);
+  // Restore the clean fixture state before the existing learning-flow checks.
+  await page.evaluate(()=>{state.attempts=[];state.reviews={};persist()});
   await nav('analyse');
   const metrics=await page.evaluate(()=>Engine.auditMetrics(CAT,DATA).quality);
   const auditCard=page.locator('[data-audit-counted-tasks]');
@@ -37,6 +52,9 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await auditCard.getAttribute('data-audit-counted-topics'),String(metrics.countedTopics));
   assert.match(await auditCard.textContent(),/exakte Dubletten abgezogen/);
   assert.equal(await auditCard.locator('[role="progressbar"]').count(),5);
+  assert.match(await auditCard.textContent(),/NOVA 2X/);
+  assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Wissensgebiete"]').getAttribute('aria-valuemax'),'200');
+  assert.equal(await auditCard.locator('[role="progressbar"][aria-label="Selbstchecks"]').getAttribute('aria-valuemax'),'2574');
   await page.locator('[data-action="coverageDetail"]').click();
   assert.match(await page.locator('#app h1').textContent(),/Produktionsstand/);
   await nav('atlas');
@@ -51,19 +69,16 @@ const server=http.createServer(async(req,res)=>{
   assert.ok(await page.locator('#commandResults [data-action="searchTask"]').count()>0);
   await page.locator('#closeSearch').click();
   await nav('entdecken');
-  const newSubject=page.locator('[data-action="subject"][data-id="101"]');
-  assert.equal(await newSubject.count(),1);
-  assert.ok(await newSubject.locator('xpath=../..').locator('img.subject-cover').count());
-  await newSubject.click();
-  assert.match(await page.locator('#app h1').textContent(),/Portugiesisch/);
+  const koreanSubject=page.locator('[data-action="subject"][data-id="113"]');
+  assert.equal(await koreanSubject.count(),1);
+  assert.ok(await koreanSubject.locator('xpath=../..').locator('img.subject-cover').count());
+  await koreanSubject.click();
+  assert.match(await page.locator('#app h1').textContent(),/Koreanisch/);
   await nav('atlas');
-  await page.locator('#atlasSelect').selectOption('101');
+  await page.locator('#atlasSelect').selectOption('113');
   assert.equal(await page.locator('.atlas-tile').count(),2);
   await page.locator('.atlas-tile').first().click();
   assert.equal(await page.locator('.atlasbranches .branch').count(),1);
-  await nav('analyse');
-  assert.match(await page.locator('[data-audit-counted-tasks]').textContent(),/NOVA 2X/);
-  assert.equal(await page.locator('[data-audit-counted-tasks] [role="progressbar"][aria-label="Wissensgebiete"]').getAttribute('aria-valuemax'),'200');
   await nav('play');
   assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
   await page.locator('[data-action="playLaunch"][data-id="mixed"]').click();
