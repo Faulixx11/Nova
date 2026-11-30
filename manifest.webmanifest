@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "NOVA – Wissensatlas",
+  "short_name": "NOVA",
+  "description": "Dein lokaler Lernraum für Wissen, Übung und Wiederholung.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141b1a",
+  "theme_color": "#18221f",
+  "icons": [
+    {
+      "src": "app/nova-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

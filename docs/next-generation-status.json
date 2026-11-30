@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "685e4ee43fece81d39d3157b2be6e9e9175e3d57",
+  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46453952208",
+  "metrics": {
+    "subjects": {
+      "actual": 100,
+      "target": 100
+    },
+    "nodes": {
+      "actual": 1815,
+      "target": 2250
+    },
+    "tasks": {
+      "actual": 6245,
+      "target": 7200
+    },
+    "mainTopics": {
+      "actual": 1584,
+      "target": 1900
+    },
+    "uniqueWords": {
+      "actual": 217220,
+      "target": 250000
+    },
+    "reviewedNodes": 0
+  },
+  "areas": {
+    "content": "partial",
+    "sourceReview": "open",
+    "learningEngine": "partial",
+    "design": "partial",
+    "atlas": "implementation_pending_ci",
+    "search": "implementation_pending_ci",
+    "pwa": "implementation_pending_ci",
+    "deviceSync": "open",
+    "accessibility": "partial",
+    "performance": "partial",
+    "play": "partial",
+    "deployment": "baseline_verified"
+  },
+  "measurement": "Baseline CI audit; rerun scripts/audit.cjs for current counts. Stored tasks are not certified semantically unique. Drafts are not factual reviews."
+}

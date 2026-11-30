@@ -87,8 +87,21 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 ## Evolution-Batch 12
 23 Module in Geschichte, Geografie, Kartografie, Psychologie und Philosophie. 69 gespeicherte Aufgaben und 23 Selbstchecks, vier Auswahloptionen je Anwendungsfrage, fachbezogene Voraussetzungen sofern eindeutige Referenz vorhanden. Inhalte sind Entwürfe. CI offen.
 
+
+## Next Generation 01
+Acht eigenständige redaktionelle Module in Musiktheorie, Design, Fotografie, Rhetorik, Kommunikation, Wissenschaftlichem Arbeiten, Kritischem Denken und Pädagogik; 24 Aufgaben und acht Selbstchecks. Inhalte bleiben Entwürfe. Neue Farb- und Typografiesprache (Waldgrün und Papier), bessere Lesebreiten, Fokusdarstellung, mobile Navigation und Atlas-Gruppierung. Bestehende Daten und Lernlogik unverändert. CI und visuelle Prüfung ausstehend; Ausbauziele weiterhin offen.
+
+## Next Generation 02
+Interaktiver Themenatlas mit Filter, echten Entdeckungszahlen und fälligen Wiederholungen, beschrifteter Evidenz und zugänglicher Listenstruktur. Lokale Suche über Lerntexte, Aufgabentexte und private Notizen; akzentunabhängige Normalisierung und Treffergewichtung. Direkter Aufgabenstart und Notiznavigation. Browser-Fixtures ergänzt; CI ausstehend.
+
+## Next Generation 03
+Manifest, eigenes SVG-App-Icon und versionsgebundener Service Worker für statische NOVA-Daten. Erster Online-Aufruf erforderlich; lokale Lernfortschrittsdaten bleiben unverändert und werden nicht im Service-Worker-Cache gespeichert. Offline-Browser-Fixture ergänzt; plattformübergreifende Installationsprüfung offen.
+
 ## Evolution-Batch 13
 25 Module in Wirtschafts-, Gesundheits-, Musik-, Medien- und weiteren angewandten Wissensgebieten; 75 Aufgaben, 25 Selbstchecks, fachbezogene Voraussetzungen. Redaktionelle Entwürfe. CI offen.
 
 ## Evolution-Batch 14
 24 zusätzliche Französisch- und Englischmodule mit Grammatik, Satzbildung, Vergleich, Register und Kontext; 72 Aufgaben, 24 Selbstchecks, fachbezogene Voraussetzungen und explizite Antwortalternativen. Redaktionelle Entwürfe. CI offen.
+
+## Next Generation 04 – Zusammenführung
+49 zusätzliche Knoten, 147 gespeicherte Aufgaben und 49 Hauptthemen aus PR #12 mit den acht Next-Generation-01-Modulen und der PWA aus PR #11 zusammengeführt. Gemeinsame Knoten unverändert; Themen und Kurszuordnungen zusammengeführt. Vollständiges Audit und Browser-CI ausstehend; keine fachliche Freigabe.
