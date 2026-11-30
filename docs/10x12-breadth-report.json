@@ -13,5 +13,7 @@
   },
   "status": "draft",
   "independentReview": false,
-  "notes": "Original lessons with identified external references. Local structural prechecks only; full CI, semantic deduplication and independent editorial review pending. Fixed 10X targets unchanged."
+  "notes": "Original lessons with identified external references. Local structural prechecks only; full CI, semantic deduplication and independent editorial review pending. Fixed 10X targets unchanged.",
+  "integrationBase": "21e7c56a94c7980ecfe16c4550a6ef009865ed5b",
+  "integrationNotes": "Replay of unchanged authored batch onto current main. Preserves existing atlas chunk sequence, source and course data; dedicated new chunk. CI must rerun on integrated commit."
 }
