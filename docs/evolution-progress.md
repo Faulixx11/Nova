@@ -123,3 +123,6 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 
 ## NOVA 2X – Inhaltspaket 02 (integriert)
 12 zusätzliche Wissensgebiete und 26 Lernmodule mit 78 Aufgaben, 104 Lernabschnitten und 26 Selbstchecks. Sechs thematisch überschneidende Module aus dem parallelen Paket wurden bewusst nicht doppelt hinzugefügt. Bestehende IDs und Inhalte erhalten; neue IDs oberhalb 112. Alle zusätzlichen Inhalte sind redaktionelle Entwürfe. Ergänzende Zielwerte: 9.954 Lernabschnitte, 2.574 Selbstchecks und 40 Knoten mit interaktiven Modellen. Audit und UI verwenden dieselben Ziele. CI erforderlich.
+
+## NOVA 2× – Tiefenausbau (integriert)
+20 weitere Lernknoten und Hauptthemen, 60 Aufgaben und 20 Transfer-Selbstchecks. Zwölf bisherige Wissensgebiete und acht neu aufgenommene Fächer erhalten eine vertiefte Lektion mit fachbezogenen Voraussetzungen. Die Phonetik-Lektion wurde auf kontextabhängige Aspiration spezialisiert, damit sie die Einführung zu Phonemen und Minimalpaaren in Sprachwissenschaft ergänzt statt dupliziert. Alle parallel übernommenen Module und die acht Zielkennzahlen bleiben erhalten. Redaktionelle Entwürfe; externe Fachprüfung und CI ausstehend.

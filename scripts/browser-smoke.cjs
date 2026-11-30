@@ -37,7 +37,8 @@ const server=http.createServer(async(req,res)=>{
   const newSubject=page.locator('#results [data-action="subject"][data-id="101"]').first();
   await newSubject.click();
   assert.match(await page.locator('#app h1').textContent(),/Portugiesisch/);
-  assert.equal(await page.evaluate(()=>bySubject(101).length),2);
+  assert.equal(await page.evaluate(()=>bySubject(101).length),await page.evaluate(()=>subject(101).nodeCount));
+  assert.ok(await page.evaluate(()=>bySubject(101).some(n=>n.id==='s101-2x02-regular-ar-verbs')));
   await page.evaluate(()=>start('s101-2x01-ser-estar','practice','s101-2x01-ser-estar-q1'));
   await page.locator('#answer').fill('estar');
   await page.locator('[data-action="submit"]').click();
