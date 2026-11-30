@@ -135,3 +135,6 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 
 ## NOVA 2× – Katalogausbau 05 (integriert)
 56 eigenständige Lernmodule mit 168 Aufgaben, 56 Selbstchecks und 224 Lernabschnitten. 39 weitere Wissensgebiete, 17 bereits parallel aufgenommene Fächer erhalten eine zusätzliche Lektion. Elf inhaltliche Überschneidungen wurden durch fachlich neue Themen ersetzt; alle veröffentlichten IDs und Inhalte bleiben unverändert. Zielbestand: 205 Fächer mit tatsächlichen Lerninhalten. Keine vollständigen Fachcurricula behauptet. Redaktionelle Entwürfe; fachliche Quellenprüfung offen; CI erforderlich.
+
+## NOVA 2X – Inhaltspaket 05 (integriert)
+17 weitere Wissensgebiete, 55 Lernknoten und Hauptthemen, 165 gespeicherte Aufgaben, 220 Lernabschnitte und 55 Selbstchecks. 17 Fächer mit parallel entwickelten Fächern zusammengeführt; 13 inhaltlich überschneidende Module nicht erneut angelegt. Alle 39 parallel veröffentlichten Fächer und ihre Inhalte bleiben erhalten. Kombinierter Katalog umfasst 222 belegte Wissensgebiete. Browser-Test für Fach 222 ergänzt. Umfangsziele sind keine fachliche Freigabe; neue Module bleiben Entwürfe. CI erforderlich.
