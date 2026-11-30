@@ -28,7 +28,9 @@ const server=http.createServer(async(req,res)=>{
    const fields=page.locator('[data-structured]');
    if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
-   else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
+   else if(q.type==='order'){for(const i of q.solution)await page.locator('[data-action="activeOrder"][data-id="'+i+'"]').click()}
+   else if(q.type==='match'){for(let i=0;i<q.solution.length;i++){await page.locator('[data-action="activeMatchLeft"][data-id="'+i+'"]').click();await page.locator('[data-action="activeMatchRight"][data-id="'+q.solution[i]+'"]').click()}}
+   else throw Error('Unsupported structured type '+q.type);
   };
   await nav('entdecken');
   await page.locator('#search').waitFor();

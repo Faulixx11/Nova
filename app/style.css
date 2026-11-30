@@ -64,3 +64,15 @@ nav button.active{background:var(--active);color:var(--accent);border-color:var(
 @media(prefers-reduced-motion:no-preference){html:not([data-motion=reduced]) .nova-adventure,html:not([data-motion=reduced]) button{transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}html:not([data-motion=reduced]) .nova-adventure:hover{transform:translateY(-2px);border-color:var(--accent)}}
 [data-motion=reduced] *,[data-motion=reduced] *::before,[data-motion=reduced] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.nova-constellation{display:none}.nova-session-settings .row{gap:7px}.nova-session-settings button{min-height:44px}}
+
+/* Active learning: compact in-session cards, accessible native buttons. */
+.active-exercise{margin:1rem 0;padding:clamp(.8rem,2vw,1.3rem);border:1px solid var(--accent);border-radius:16px;background:var(--surface2)}
+.active-exercise h3{margin:.5rem 0}.active-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.6rem;margin:.75rem 0}
+.active-tile{min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:.65rem .85rem;border-radius:10px}
+.active-tile.active-selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.active-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.active-sequence{padding-left:1.75rem;min-height:2rem;margin:.75rem 0}.active-sequence li{padding:.35rem;overflow-wrap:anywhere}
+.active-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;margin:.75rem 0}
+.active-match>div{display:grid;align-content:start;gap:.45rem;min-width:0}.active-match .active-tile{width:100%}
+.active-prediction input{max-width:16rem;display:block;margin:.5rem 0}
+@media(max-width:420px){.active-match{grid-template-columns:1fr}}
