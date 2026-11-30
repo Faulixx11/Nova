@@ -24,6 +24,7 @@ jobs:
           node --check engine/core.js
           node scripts/test-metrics.cjs
           node scripts/test-play.cjs
+          node scripts/test-play-scale.cjs
           node scripts/test-adaptive.cjs
           node scripts/test-memory.cjs
           node scripts/test-structured.cjs
