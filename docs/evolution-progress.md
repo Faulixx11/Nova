@@ -163,5 +163,5 @@ Auf aktuellen main-Stand d5e5b21d66631f8a9a988bff8b1fb54a1c705fbe integriert. Si
 Für alle 13 Lektionen wurden thematisch passende Referenzseiten recherchiert und als Quellenhinweise verlinkt; die Volltextprüfung jeder Aussage und unabhängige Freigabe bleiben offen. Die Positionen korrekter Mehrfachauswahlantworten wurden variiert. Der Batch-Replay prüft vollständigen Ausgangsatlas, Dubletten, Karteikarten, Aufgabenbewertung und tatsächliche Integration.
 
 
-## Depth 09 – reconciled
-Ten distinct draft lessons, 50 exercises, 50 sections, 20 checks and 20 flashcards from PR #45 integrated with the 13 lessons already present in main. W3C and Diátaxis reference URLs corrected; no independent factual review claimed. All baseline IDs retained. Full CI required.
+## Depth 09 – reconciled with vocabulary expansion
+Ten distinct draft lessons, 50 exercises, 50 sections, 20 checks and 20 flashcards from PR #45 integrated with the 13 lessons and the separate vocabulary package already present in main. All ten reference URLs verified as relevant source pages; no independent factual review claimed. All baseline IDs retained. Full CI required.

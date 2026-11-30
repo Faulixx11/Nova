@@ -22,3 +22,15 @@ const cat={subjects:[{id:1,title:'Example',topics:[]}]},n={...node,items:[]};
 const audit=E.auditMetrics(cat,{nodes:[n,{...n,id:'n2',flashcards:[{id:'n2-card1',front:' QUESTION 1? ',back:'answer 1.'}]}]});
 assert.equal(audit.stats.flashcards,2);assert.equal(audit.gaps.flashcards,42878);
 console.log('Dedicated flashcard scheduling, migration, separation and deduplication fixtures passed');
+
+const lex={id:'n-v1',front:'fiets · Niederländisch',back:'Fahrrad',vocabulary:{language:'Niederländisch',lemma:'fiets',sense:'Fahrrad',translation:'Fahrrad'}};
+const langCat={subjects:[{id:1,title:'Niederländisch',category:1}]};
+const langNode={...node,flashcards:[lex,node.flashcards[0]]};
+assert.equal(E.flashcardQueue(state,[langNode],null,now,20,'vocabulary').length,1);
+assert.equal(E.flashcardQueue(state,[langNode],null,now,20,'knowledge')[0].card.id,'n-card1');
+assert.deepEqual(E.vocabularyMetrics(langCat,{nodes:[langNode]}),{count:1,byLanguage:{'Niederländisch':1},invalid:0,duplicates:0});
+assert.equal(E.vocabularyMetrics(langCat,{nodes:[langNode,{...langNode,id:'n2',flashcards:[{...lex,id:'n2-v1'}]}]}).duplicates,1);
+assert.equal(E.vocabularyMetrics(langCat,{nodes:[{...langNode,flashcards:[{...lex,back:'wrong'}]}]}).invalid,1);
+assert.equal(E.vocabularyMetrics(langCat,{nodes:[{...langNode,status:'archived'}]}).count,0);
+const lexRated=E.gradeFlashcard(state,langNode,'n-v1',true,now);assert.equal(lexRated.flashcardReviews['n-v1'].lastResult,'Good');assert.deepEqual(lexRated.attempts,state.attempts);
+console.log('Vocabulary identity, deck selection and scheduling passed');
