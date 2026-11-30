@@ -1933,6 +1933,786 @@ const LEARNING_ADVENTURES=[
     ]
    ]
   ]
+ },
+ {
+  "id": "weather-office",
+  "field": "Meteorologie",
+  "icon": "☁️",
+  "title": "Das Wetterbüro",
+  "goal": "Wetter und Klimastatistik unterscheiden.",
+  "stages": [
+   [
+    "Tagesbericht",
+    "Eine Station meldet heute 12 °C und Regen.",
+    "Welche Zeitskala beschreibt diese Messung?",
+    [
+     "Klima",
+     "Wetter"
+    ],
+    1,
+    [
+     "Ein Tag genügt nicht für eine Klimastatistik.",
+     "Der Messwert beschreibt den aktuellen atmosphärischen Zustand."
+    ]
+   ],
+   [
+    "Messreihe",
+    "Die Station hat tägliche Messungen über 30 Jahre gesammelt.",
+    "Was lässt sich anhand dieser Reihe untersuchen?",
+    [
+     "Langfristige lokale Temperaturverteilungen",
+     "Ein exakter Regentag im nächsten Jahr"
+    ],
+    0,
+    [
+     "Viele Beobachtungen erlauben Aussagen über typische Werte.",
+     "Eine historische Verteilung bestimmt keinen einzelnen zukünftigen Tag."
+    ]
+   ],
+   [
+    "Vergleich",
+    "In einem wärmeren Monat fällt ein besonders kalter Tag auf.",
+    "Widerspricht der kalte Tag einem höheren Monatsmittel?",
+    [
+     "Ja, jeder Tag müsste wärmer sein.",
+     "Nein, beide sind miteinander vereinbar."
+    ],
+    1,
+    [
+     "Mittelwerte lassen Abweichungen einzelner Beobachtungen zu.",
+     "Das Mittel hängt von allen Tageswerten ab."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei Stationen haben unterschiedliche Höhenlagen.",
+    "Was gehört in einen vorsichtigen Temperaturvergleich?",
+    [
+     "Standort, Zeitraum und Messbedingungen",
+     "Nur der höchste einzelne Messwert"
+    ],
+    0,
+    [
+     "Die Höhenlage und Messpraxis beeinflussen den Vergleich.",
+     "Ein Extremwert repräsentiert keinen vollständigen Temperaturvergleich."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "number-workshop",
+  "field": "Mathematik · Algebra",
+  "icon": "🔢",
+  "title": "Die Zahlenwerkstatt",
+  "goal": "Gleichungen modellieren und Lösungen kontrollieren.",
+  "stages": [
+   [
+    "Auftrag",
+    "Zwei gleich teure Hefte und ein Stift für 3 Euro kosten zusammen 11 Euro.",
+    "Welche Gleichung beschreibt den Heftpreis x?",
+    [
+     "2x + 3 = 11",
+     "3x + 2 = 11"
+    ],
+    0,
+    [
+     "Zwei Hefte kosten 2x; hinzu kommt der feste Stiftpreis.",
+     "Anzahl der Hefte und Stiftpreis sind vertauscht."
+    ]
+   ],
+   [
+    "Umformung",
+    "Du ziehst auf beiden Seiten der Gleichung 3 ab.",
+    "Welche Gleichung entsteht dabei?",
+    [
+     "x = 8",
+     "2x = 8"
+    ],
+    1,
+    [
+     "Der Faktor zwei verschwindet erst durch Division.",
+     "Elf minus drei ergibt acht; der Faktor bleibt erhalten."
+    ]
+   ],
+   [
+    "Probe",
+    "Ein Heft kostet nach der Rechnung 4 Euro.",
+    "Welche Rechnung prüft die ursprüngliche Kaufbedingung?",
+    [
+     "2 · 4 + 3 = 11",
+     "4 + 3 = 7"
+    ],
+    0,
+    [
+     "Die eingesetzte Lösung erfüllt die Ausgangsgleichung.",
+     "Hier fehlt das zweite gleich teure Heft."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Drei Hefte und derselbe Stift kosten 18 Euro.",
+    "Welcher neue Heftpreis folgt aus diesen Angaben?",
+    [
+     "6 Euro",
+     "5 Euro"
+    ],
+    1,
+    [
+     "Achtzehn geteilt durch drei berücksichtigt den Stift nicht.",
+     "Nach Abzug des Stiftpreises bleiben fünfzehn Euro für drei Hefte."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "map-scale",
+  "field": "Kartografie",
+  "icon": "🗺️",
+  "title": "Die Ausstellungskarte",
+  "goal": "Maßstäbe, Einheiten und Kartenverallgemeinerung anwenden.",
+  "stages": [
+   [
+    "Legende",
+    "Ein Plan hat den Maßstab 1:10.000.",
+    "Was entspricht einem Zentimeter auf diesem Plan?",
+    [
+     "10 Meter",
+     "100 Meter"
+    ],
+    1,
+    [
+     "Zehntausend Zentimeter entsprechen hundert Metern.",
+     "Die Maßstabszahl gibt das Verhältnis gleichartiger Längeneinheiten an."
+    ]
+   ],
+   [
+    "Distanz",
+    "Eine gerade Strecke misst auf dem Plan 3 cm.",
+    "Wie lang ist die abgebildete Strecke in Wirklichkeit?",
+    [
+     "300 m",
+     "3 km"
+    ],
+    0,
+    [
+     "Drei Zentimeter mal hundert Meter je Zentimeter ergibt dreihundert Meter.",
+     "Drei Kilometer würden dreißig Zentimetern auf dem Plan entsprechen."
+    ]
+   ],
+   [
+    "Kartenauswahl",
+    "Ein Gebäude soll mit seinen Eingängen dargestellt werden.",
+    "Welche der beiden Karten kann mehr Gebäudedetails zeigen?",
+    [
+     "Eine grobe Weltübersicht",
+     "Ein detaillierter Gebäudeplan"
+    ],
+    1,
+    [
+     "Eine Weltübersicht generalisiert kleine Strukturen stark.",
+     "Ein großer Maßstab ermöglicht die Darstellung kleiner Details."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Die geplante Route folgt kurvigen Wegen.",
+    "Warum genügt die Luftlinienentfernung zur Weglängenbestimmung nicht?",
+    [
+     "Der tatsächliche Weg kann länger sein.",
+     "Der Maßstab gilt nur für gerade Wege."
+    ],
+    0,
+    [
+     "Kurven und Hindernisse beeinflussen die Länge der Route.",
+     "Ein Kartenmaßstab gilt auch für gekrümmte Strecken, die entsprechend gemessen werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "audio-editor",
+  "field": "Musik · Akustik",
+  "icon": "🎼",
+  "title": "Die Partitur im Tonstudio",
+  "goal": "Frequenz, Amplitude und musikalische Intervalle unterscheiden.",
+  "stages": [
+   [
+    "Ton",
+    "Ein idealer Ton hat 220 Hz, ein zweiter 440 Hz.",
+    "Welcher Ton hat die höhere Grundfrequenz?",
+    [
+     "Der erste",
+     "Der zweite"
+    ],
+    1,
+    [
+     "Zweihundertzwanzig ist kleiner als vierhundertvierzig.",
+     "Vierhundertvierzig Schwingungen pro Sekunde sind doppelt so viele."
+    ]
+   ],
+   [
+    "Intervall",
+    "Die Frequenz des zweiten Tons ist doppelt so hoch.",
+    "Welches musikalische Intervall entspricht 2:1?",
+    [
+     "Oktave",
+     "Quinte"
+    ],
+    0,
+    [
+     "Das Frequenzverhältnis einer Oktave beträgt zwei zu eins.",
+     "Eine reine Quinte besitzt das Verhältnis drei zu zwei."
+    ]
+   ],
+   [
+    "Signal",
+    "Ein digitales Modell vergrößert die Amplitude bei konstanter Frequenz.",
+    "Welche Größe verändert die Amplitudenskalierung direkt?",
+    [
+     "Grundfrequenz",
+     "Signalstärke"
+    ],
+    1,
+    [
+     "Die Zahl der Schwingungen pro Sekunde bleibt vorgegeben.",
+     "Die Amplitude verändert die Signalstärke, nicht die vorgegebene Frequenz."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei Instrumente spielen dieselbe Grundfrequenz und klingen verschieden.",
+    "Welche Eigenschaft erklärt unterschiedliche Klangfarben?",
+    [
+     "Obertonspektrum und zeitlicher Verlauf",
+     "Nur die Grundfrequenz"
+    ],
+    0,
+    [
+     "Spektrum und Einschwingvorgang prägen den Klangcharakter.",
+     "Sie ist gleich und reicht daher nicht zur Erklärung aus."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "database-desk",
+  "field": "Informatik · Datenbanken",
+  "icon": "🗃️",
+  "title": "Der digitale Katalog",
+  "goal": "Schlüssel, Beziehungen und Filter verstehen.",
+  "stages": [
+   [
+    "Bestand",
+    "Eine Bibliothek führt zwei Bücher mit gleichem Titel.",
+    "Was identifiziert jeden Buchdatensatz eindeutig?",
+    [
+     "Stabile Buch-ID",
+     "Der Titel allein"
+    ],
+    0,
+    [
+     "Ein eindeutiger Schlüssel unterscheidet Datensätze dauerhaft.",
+     "Der Titel ist hier ausdrücklich nicht eindeutig."
+    ]
+   ],
+   [
+    "Beziehung",
+    "Eine Ausleihtabelle soll auf ein Buch verweisen.",
+    "Welche Information stellt die Beziehung her?",
+    [
+     "Anzahl aller Bücher",
+     "Buch-ID als Fremdschlüssel"
+    ],
+    1,
+    [
+     "Eine Gesamtzahl identifiziert kein bestimmtes Buch.",
+     "Der Fremdschlüssel verweist auf den zugehörigen Primärschlüssel."
+    ]
+   ],
+   [
+    "Filter",
+    "Du suchst alle Bücher mit Erscheinungsjahr größer als 2000.",
+    "Welche Bedingung schließt genau das Jahr 2000 aus, aber 2001 ein?",
+    [
+     "Jahr > 2000",
+     "Jahr ≥ 2000"
+    ],
+    0,
+    [
+     "Ein strenger Größenvergleich schließt die Grenze selbst aus.",
+     "Diese Bedingung schließt das Grenzjahr mit ein."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Der Titel eines Buchs wird korrigiert.",
+    "Wie bleibt der Bezug bestehender Ausleihen stabil?",
+    [
+     "Fremdschlüssel auf den Titel umstellen",
+     "Die unveränderte Buch-ID weiterverwenden"
+    ],
+    1,
+    [
+     "Titel sind nicht zwingend eindeutig oder unveränderlich.",
+     "Eine stabile ID trennt Identität von veränderlichen Eigenschaften."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "language-pattern",
+  "field": "Französisch · Grammatik",
+  "icon": "🇫🇷",
+  "title": "Der französische Tagesbericht",
+  "goal": "Zeitformen in Alltagsberichten kontextbezogen einsetzen.",
+  "stages": [
+   [
+    "Gestern",
+    "Hier, j’ai visité le musée.",
+    "Welche Form beschreibt den abgeschlossenen Museumsbesuch?",
+    [
+     "Imparfait",
+     "Passé composé"
+    ],
+    1,
+    [
+     "Das Verb steht hier mit avoir und Partizip.",
+     "Avoir im Präsens plus Partizip bildet hier das passé composé."
+    ]
+   ],
+   [
+    "Hintergrund",
+    "Il faisait beau quand je suis arrivé.",
+    "Welcher Satzteil liefert die Wetterbeschreibung im Hintergrund?",
+    [
+     "Il faisait beau",
+     "Je suis arrivé"
+    ],
+    0,
+    [
+     "Das imparfait beschreibt hier die Wetterlage im Hintergrund.",
+     "Das passé composé markiert hier das Eintreffen."
+    ]
+   ],
+   [
+    "Plan",
+    "Demain, je vais prendre le train.",
+    "Welche Konstruktion drückt den Reiseplan aus?",
+    [
+     "Avoir plus Partizip",
+     "Aller im Präsens plus Infinitiv"
+    ],
+    1,
+    [
+     "Diese Konstruktion bildet häufig das passé composé.",
+     "Je vais prendre ist ein futur proche."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du berichtest: Als ich ankam, regnete es.",
+    "Welche französische Variante verbindet vergangenes Ereignis und Hintergrund passend?",
+    [
+     "Quand je suis arrivé, il pleuvait.",
+     "Quand je vais arriver, il pleut."
+    ],
+    0,
+    [
+     "Passé composé bezeichnet das Ankommen; imparfait das Wetter.",
+     "Das futur proche passt nicht zu einem bereits geschehenen Ereignis."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "feedback-studio",
+  "field": "Psychologie · Lernen",
+  "icon": "🧠",
+  "title": "Das Lernexperiment",
+  "goal": "Abrufübung, Rückmeldung und faire Lernvergleiche verstehen.",
+  "stages": [
+   [
+    "Methode",
+    "Zwei Gruppen lernen dieselben Begriffe. Eine liest erneut, die andere versucht sie abzurufen.",
+    "Was kennzeichnet die Abrufgruppe?",
+    [
+     "Sie produziert Antworten aus dem Gedächtnis.",
+     "Sie hat keine Lernziele."
+    ],
+    0,
+    [
+     "Aktiver Abruf unterscheidet sich vom erneuten Lesen der Vorlage.",
+     "Beide Gruppen arbeiten an denselben Begriffen."
+    ]
+   ],
+   [
+    "Rückmeldung",
+    "Ein Lernender ruft einen Begriff falsch ab.",
+    "Welche Rückmeldung hilft bei der Fehlerkorrektur?",
+    [
+     "Die falsche Antwort als richtig bestätigen",
+     "Die richtige Lösung mit Erklärung vergleichen"
+    ],
+    1,
+    [
+     "Falsches Feedback kann einen Irrtum verstärken.",
+     "Korrigierendes Feedback macht Fehlvorstellungen sichtbar."
+    ]
+   ],
+   [
+    "Messung",
+    "Du willst langfristiges Behalten vergleichen.",
+    "Welcher zusätzliche Messzeitpunkt ist dafür relevant?",
+    [
+     "Ein Test nach einer Verzögerung",
+     "Nur unmittelbar vor dem Lernen"
+    ],
+    0,
+    [
+     "Der verzögerte Test erfasst längerfristige Abrufleistung.",
+     "Vorwissen misst nicht den späteren Lernzuwachs."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine Methode wirkt in einer kleinen Untersuchung besser.",
+    "Welche Reichweite hat dieser Befund?",
+    [
+     "Garantierter Erfolg für alle Personen",
+     "Ein Hinweis unter den untersuchten Bedingungen"
+    ],
+    1,
+    [
+     "Lernwirkung variiert zwischen Personen und Situationen.",
+     "Ein einzelnes Experiment stützt eine begrenzte Aussage; Replikation stärkt die Evidenz."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "paper-bridge",
+  "field": "Technik · Konstruktion",
+  "icon": "🏗️",
+  "title": "Das digitale Brückenmodell",
+  "goal": "Lastverteilung, Modellvergleich und Randbedingungen verstehen.",
+  "stages": [
+   [
+    "Modell",
+    "Eine virtuelle Brücke liegt an beiden Enden auf Auflagern.",
+    "Welche physikalische Größe beschreibt eine aufgebrachte mechanische Last?",
+    [
+     "Dateigröße",
+     "Kraft"
+    ],
+    1,
+    [
+     "Die Dateigröße ist keine mechanische Größe.",
+     "Mechanische Lasten werden unter anderem durch Kräfte beschrieben."
+    ]
+   ],
+   [
+    "Vergleich",
+    "Zwei Varianten unterscheiden sich nur in der Querschnittsform.",
+    "Warum ist ein solcher kontrollierter Modellvergleich hilfreich?",
+    [
+     "Der Einfluss der Form lässt sich besser isolieren.",
+     "Alle Materialien werden dadurch gleich steif."
+    ],
+    0,
+    [
+     "Konstante übrige Bedingungen erleichtern die Zuordnung.",
+     "Steifigkeit hängt auch von Materialeigenschaften ab."
+    ]
+   ],
+   [
+    "Auswertung",
+    "Variante A biegt sich bei derselben Modelllast weniger durch.",
+    "Welche Aussage ist unmittelbar durch die Simulation belegt?",
+    [
+     "A ist für jede reale Brücke geeignet.",
+     "A zeigt in diesem Modell geringere Durchbiegung."
+    ],
+    1,
+    [
+     "Reale Konstruktionen erfordern viele weitere Nachweise.",
+     "Die Aussage bleibt auf die untersuchte Modellbedingung beschränkt."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du änderst im Modell die Position der Last.",
+    "Warum muss die Brückensimulation erneut ausgewertet werden?",
+    [
+     "Lastposition kann Kräfte und Verformungen verändern.",
+     "Die Maßeinheiten ändern sich zwangsläufig."
+    ],
+    0,
+    [
+     "Geometrie und Lastposition beeinflussen die mechanische Antwort.",
+     "Eine Ortsänderung ändert nicht automatisch eine Maßeinheit."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "ecosystem-pond",
+  "field": "Ökologie · Gewässer",
+  "icon": "🐟",
+  "title": "Das Teichmodell",
+  "goal": "Nahrungsnetze, Ressourcen und Mehrfachursachen untersuchen.",
+  "stages": [
+   [
+    "Beobachtung",
+    "In einem Teichmodell steigt die Zahl der Algen bei mehr verfügbaren Nährstoffen.",
+    "Welche Hypothese zum Algenwachstum passt zum Befund?",
+    [
+     "Nährstoffe können limitierend sein.",
+     "Nährstoffe sind grundsätzlich bedeutungslos."
+    ],
+    0,
+    [
+     "Wenn Nährstoffe limitieren, kann mehr Angebot Wachstum ermöglichen.",
+     "Der beobachtete Unterschied spricht gegen die pauschale Behauptung."
+    ]
+   ],
+   [
+    "Nacht",
+    "Im Modell betreiben Algen nachts keine lichtabhängige Fotosynthese.",
+    "Welcher biologische Prozess kann nachts Sauerstoff verbrauchen?",
+    [
+     "Direkte Sonneneinstrahlung",
+     "Zellatmung"
+    ],
+    1,
+    [
+     "In der Nachtsituation fehlt diese Einstrahlung.",
+     "Organismen können bei der Zellatmung auch ohne Licht Sauerstoff verbrauchen."
+    ]
+   ],
+   [
+    "Vergleich",
+    "Zwei Modellteiche haben unterschiedliche Temperaturen und Nährstoffmengen.",
+    "Was erschwert die Zuordnung der Wachstumsunterschiede?",
+    [
+     "Zwei Einflussgrößen verändern sich gleichzeitig.",
+     "Beide Teiche besitzen Wasser."
+    ],
+    0,
+    [
+     "Ohne weitere Tests lassen sich die Wirkungen nicht trennen.",
+     "Gemeinsame Eigenschaften sind nicht das zentrale Problem des Vergleichs."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein dritter Modelllauf hält die Temperatur konstant und variiert Nährstoffe.",
+    "Welchen Effekt isoliert der neue Modelllauf besser?",
+    [
+     "Nur den Einfluss der Temperatur",
+     "Den Nährstoffeffekt bei gleicher Temperatur"
+    ],
+    1,
+    [
+     "Die Temperatur wird hier gerade nicht verändert.",
+     "Die kontrollierte Variation reduziert eine wichtige Störgröße."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "newsroom",
+  "field": "Medienkompetenz",
+  "icon": "📰",
+  "title": "Die fiktive Redaktion",
+  "goal": "Quelle, Beleg und Überschrift kritisch abgleichen.",
+  "stages": [
+   [
+    "Meldung",
+    "Die Überschrift Alle Stadtbewohner unterstützen den Park beruht auf einer Umfrage unter 25 Parkbesuchern.",
+    "Welches methodische Problem hat diese Überschrift?",
+    [
+     "Umfragen sind grundsätzlich unbrauchbar.",
+     "Sie verallgemeinert über die befragte Gruppe hinaus."
+    ],
+    1,
+    [
+     "Befragungen können begrenzte Aussagen stützen.",
+     "Parkbesucher repräsentieren nicht automatisch alle Stadtbewohner."
+    ]
+   ],
+   [
+    "Quelle",
+    "Eine zweite Seite zitiert lediglich dieselbe erste Umfrage.",
+    "Ist das eine unabhängige Bestätigung der Ergebnisse?",
+    [
+     "Nein, beide beruhen auf derselben Erhebung.",
+     "Ja, es sind zwei Webseiten."
+    ],
+    0,
+    [
+     "Mehrfaches Zitieren schafft keine unabhängige Datengrundlage.",
+     "Unabhängigkeit hängt von der zugrunde liegenden Quelle ab."
+    ]
+   ],
+   [
+    "Überarbeitung",
+    "Du willst die Parkmeldung präziser formulieren.",
+    "Welche Überschrift begrenzt die Aussage auf ihre tatsächliche Bezugsgruppe?",
+    [
+     "Die Stadt ist ausnahmslos dafür.",
+     "Befragte Parkbesucher äußern sich positiv."
+    ],
+    1,
+    [
+     "Die Grundgesamtheit wurde nicht ausreichend untersucht.",
+     "Die Aussage benennt die tatsächlich Befragten."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine neue repräsentativ angelegte Umfrage erscheint mit dokumentierter Methode.",
+    "Was prüfst du vor der Aktualisierung der Parkmeldung?",
+    [
+     "Stichprobe, Fragen, Datum und Unsicherheit",
+     "Nur ob das Ergebnis zur alten Überschrift passt"
+    ],
+    0,
+    [
+     "Diese Merkmale bestimmen die Reichweite und Qualität des Befunds.",
+     "Auch widersprechende Ergebnisse müssen berücksichtigt werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "space-archive",
+  "field": "Geometrie · Körper",
+  "icon": "📦",
+  "title": "Das Verpackungsarchiv",
+  "goal": "Volumen, Oberfläche und Skalierung unterscheiden.",
+  "stages": [
+   [
+    "Würfel",
+    "Eine würfelförmige Schachtel hat 4 cm Kantenlänge.",
+    "Welches Innenvolumen hat der ideale Würfel?",
+    [
+     "64 cm³",
+     "16 cm³"
+    ],
+    0,
+    [
+     "Vier hoch drei ergibt vierundsechzig Kubikzentimeter.",
+     "Sechzehn Quadratzentimeter ist die Fläche einer Seite."
+    ]
+   ],
+   [
+    "Fläche",
+    "Der Würfel hat sechs gleich große quadratische Flächen.",
+    "Wie groß ist die gesamte Oberfläche dieses Würfels?",
+    [
+     "64 cm²",
+     "96 cm²"
+    ],
+    1,
+    [
+     "Vierundsechzig Kubikzentimeter beschreibt das Volumen.",
+     "Sechs mal vier zum Quadrat ergibt sechsundneunzig Quadratzentimeter."
+    ]
+   ],
+   [
+    "Skalierung",
+    "Alle Kanten werden verdoppelt.",
+    "Mit welchem Faktor wächst dadurch das Würfelvolumen?",
+    [
+     "8",
+     "4"
+    ],
+    0,
+    [
+     "Zwei hoch drei entspricht der Vergrößerung in drei Raumrichtungen.",
+     "Vier ist der Faktor für die Oberfläche, nicht das Volumen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine Verpackung soll doppeltes Volumen erhalten, ihre Form aber behalten.",
+    "Welcher lineare Skalierungsfaktor verdoppelt das Volumen?",
+    [
+     "2",
+     "Kubikwurzel aus 2"
+    ],
+    1,
+    [
+     "Der Kantenfaktor zwei würde das Volumen verachtfachen.",
+     "Der Faktor k muss die Gleichung k³ = 2 erfüllen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "resource-studio",
+  "field": "Nachhaltigkeit · Lebenszyklus",
+  "icon": "♻️",
+  "title": "Das Materialstudio",
+  "goal": "Vergleichseinheiten, Nutzungsdauer und Systemgrenzen beurteilen.",
+  "stages": [
+   [
+    "Vergleich",
+    "Zwei fiktive Produkte erfüllen dieselbe Funktion, halten aber unterschiedlich lange.",
+    "Welche Vergleichseinheit berücksichtigt ihre unterschiedliche Lebensdauer?",
+    [
+     "Ein Produkt unabhängig von der Haltbarkeit",
+     "Dieselbe erbrachte Nutzung, etwa 100 Anwendungen"
+    ],
+    1,
+    [
+     "Die erbrachte Nutzung unterscheidet sich bei diesem Vergleich.",
+     "Eine gemeinsame Funktionseinheit berücksichtigt unterschiedliche Lebensdauern."
+    ]
+   ],
+   [
+    "Bilanz",
+    "Produkt A benötigt in der Herstellung 20 fiktive Energieeinheiten und hält 100 Nutzungen.",
+    "Wie viel Herstellungsenergie entfällt rechnerisch auf eine Anwendung von A?",
+    [
+     "0,2 Einheiten",
+     "20 Einheiten"
+    ],
+    0,
+    [
+     "Zwanzig geteilt durch hundert ergibt null Komma zwei.",
+     "Zwanzig Einheiten entfallen auf die gesamte Herstellung."
+    ]
+   ],
+   [
+    "Grenze",
+    "Produkt B benötigt zusätzlich während jeder Nutzung Energie.",
+    "Welche Phasen sind für eine vollständigere Energiebilanz relevant?",
+    [
+     "Nur die Herstellung",
+     "Herstellung und Nutzung nach gleichen Bilanzgrenzen"
+    ],
+    1,
+    [
+     "Das lässt die zusätzliche Energie während der Nutzung aus.",
+     "Die Nutzungsenergie kann die Gesamtbilanz wesentlich verändern."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Die Lebensdauer ist unbekannt.",
+    "Wie lässt sich diese Unsicherheit in der Produktbilanz darstellen?",
+    [
+     "Mehrere plausible Lebensdauerannahmen vergleichen",
+     "Eine beliebige Lebensdauer als sichere Tatsache angeben"
+    ],
+    0,
+    [
+     "Eine Sensitivitätsanalyse zeigt die Abhängigkeit von der Annahme.",
+     "Eine ungeprüfte Annahme ist keine gesicherte Beobachtung."
+    ]
+   ]
+  ]
  }
 ];
 let adventureOpenId=null;
