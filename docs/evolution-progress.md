@@ -93,3 +93,11 @@ Acht eigenständige redaktionelle Module in Musiktheorie, Design, Fotografie, Rh
 
 ## Next Generation 02
 Interaktiver Themenatlas mit Filter, echten Entdeckungszahlen und fälligen Wiederholungen, beschrifteter Evidenz und zugänglicher Listenstruktur. Lokale Suche über Lerntexte, Aufgabentexte und private Notizen; akzentunabhängige Normalisierung und Treffergewichtung. Direkter Aufgabenstart und Notiznavigation. Browser-Fixtures ergänzt; CI ausstehend.
+
+## Evolution-Batch 13
+25 Module in Wirtschafts-, Gesundheits-, Musik-, Medien- und weiteren angewandten Wissensgebieten; 75 Aufgaben, 25 Selbstchecks, fachbezogene Voraussetzungen. Redaktionelle Entwürfe. CI offen.
+
+## Evolution-Batch 14
+24 zusätzliche Französisch- und Englischmodule mit Grammatik, Satzbildung, Vergleich, Register und Kontext; 72 Aufgaben, 24 Selbstchecks, fachbezogene Voraussetzungen und explizite Antwortalternativen. Redaktionelle Entwürfe. CI offen.
+
+Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-Stands neu integriert.
