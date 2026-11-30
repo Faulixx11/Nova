@@ -12,3 +12,5 @@ Ausgangscommit: 8293a7c4bf358aa7308e89542314c385da31c8cc. Sechs bestehende, bish
 Geplante strukturelle Ergänzungen: 6 Knoten, 6 Hauptthemen, 30 Aufgaben, 30 Lernabschnitte, 12 Selbstchecks und 12 Karten. Das Replay-Skript vergleicht mit dem unveränderlichen Batch-Ausgangscommit und prüft die tatsächlich integrierten Datensätze sowie die Lösungen. Die vollständige CI muss noch ausgeführt werden. Parallel-PRs mit Atlas-Änderungen können eine erneute Integration erforderlich machen.
 
 Nächste Iteration: bisher nur zwei Knoten umfassende Gebiete nach dem redaktionellen Queue-Bericht auswählen; echte fachliche Tiefe und neue Aufgabenformate priorisieren. Nicht durch generische Vorlagen oder Duplikate auffüllen.
+
+Integrated again on 384d4a81cc5c7fddd0fb42fa8819402657c2e97a; no overlapping titles in the six selected subjects. Full CI remains pending.
