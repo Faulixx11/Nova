@@ -3836,6 +3836,2071 @@ const NOVA_ASSESSMENTS=[
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "case-depth14-ndvi-orchard",
+    "subject": 139,
+    "kind": "case",
+    "version": 1,
+    "title": "Spektralvergleich eines Modellfeldes",
+    "objectives": [
+      "NDVI berechnen",
+      "Messgröße von biologischer Interpretation trennen"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-ndvi-orchard-1",
+        "type": "number",
+        "prompt": "Welchen NDVI besitzt Fläche A?",
+        "answers": [
+          "0.5"
+        ],
+        "feedback": "(0,6 − 0,2)/(0,6 + 0,2) = 0,5.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-ndvi-orchard-2",
+        "type": "choice",
+        "prompt": "Was folgt aus den beiden Reflexionswerten von Fläche B?",
+        "options": [
+          "Ihr NDVI ist null.",
+          "Sie besitzt zwingend keine Pflanzen.",
+          "Ihre Biomasse ist genau null."
+        ],
+        "answers": [
+          "Ihr NDVI ist null."
+        ],
+        "feedback": "Zähler null, Nenner positiv; eine ökologische Diagnose benötigt weitere Informationen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Zwei fiktive Flächen werden bei gleichem Beleuchtungsmodell verglichen. Die Messwerte sind normierte Oberflächenreflexionen, nicht direkt gemessene Pflanzenmassen.",
+    "evidence": [
+      "Fläche A: Rot 0,2; nahes Infrarot 0,6.",
+      "Fläche B: Rot 0,3; nahes Infrarot 0,3."
+    ]
+  },
+  {
+    "id": "test-depth14-ndvi-orchard",
+    "subject": 139,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: NDVI berechnen und Messgröße von biologischer Interpretation trennen",
+    "objectives": [
+      "NDVI berechnen",
+      "Messgröße von biologischer Interpretation trennen"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-ndvi-orchard-1",
+        "type": "number",
+        "prompt": "NDVI bei Rot 0,1 und nahem Infrarot 0,9?",
+        "answers": [
+          "0.8"
+        ],
+        "feedback": "(0,9 − 0,1)/(0,9 + 0,1) = 0,8.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-ndvi-orchard-2",
+        "type": "choice",
+        "prompt": "Welche beiden Spektralbereiche werden beim üblichen NDVI kombiniert?",
+        "options": [
+          "Blau und thermisches Infrarot",
+          "Mikrowellen und Ultraviolett",
+          "Rot und nahes Infrarot"
+        ],
+        "answers": [
+          "Rot und nahes Infrarot"
+        ],
+        "feedback": "Der normierte Differenzindex nutzt rote und nahinfrarote Reflexion.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-ndvi-orchard-3",
+        "type": "choice",
+        "prompt": "Was begrenzt einen Vergleich von NDVI-Bildern unterschiedlicher Aufnahmetage?",
+        "options": [
+          "Jede Vegetation reflektiert exakt dieselbe Menge.",
+          "Atmosphäre, Beleuchtung und Sensorbedingungen können sich unterscheiden.",
+          "Der Index besitzt grundsätzlich nur zwei mögliche Werte."
+        ],
+        "answers": [
+          "Atmosphäre, Beleuchtung und Sensorbedingungen können sich unterscheiden."
+        ],
+        "feedback": "Vergleichbarkeit setzt geeignete Korrekturen und Kontextinformationen voraus.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-pulse-window",
+    "subject": 140,
+    "kind": "case",
+    "version": 1,
+    "title": "Das gefilterte Messprotokoll",
+    "objectives": [
+      "Gleitendes Mittel anwenden",
+      "Filterverzögerung und Grenzen erklären"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-pulse-window-1",
+        "type": "number",
+        "prompt": "Welcher Mittelwert gehört zum dritten Messwert der Sensorfolge?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "(2+2+8)/3=4.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-pulse-window-2",
+        "type": "choice",
+        "prompt": "Was passiert bei diesem Dreierfenster mit der kurzen Spitze?",
+        "options": [
+          "Sie beeinflusst drei aufeinanderfolgende vollständige Fenster.",
+          "Sie verschwindet ohne jede Änderung aller Ausgaben.",
+          "Sie wird auf den neunfachen Wert verstärkt."
+        ],
+        "answers": [
+          "Sie beeinflusst drei aufeinanderfolgende vollständige Fenster."
+        ],
+        "feedback": "Die Spitze ist in den Fenstern 1–3, 2–4 und 3–5 enthalten.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Sensor liefert sechs diskrete Werte. Ein nachlaufender gleitender Mittelwert soll einzelne kurze Spitzen abmildern, ohne eine nicht definierte Randbehandlung anzunehmen.",
+    "evidence": [
+      "Messfolge: 2, 2, 8, 2, 2, 2.",
+      "Fensterbreite: drei aufeinanderfolgende Werte, beginnend beim dritten Messwert."
+    ]
+  },
+  {
+    "id": "test-depth14-pulse-window",
+    "subject": 140,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Gleitendes Mittel anwenden und Filterverzögerung und Grenzen erklären",
+    "objectives": [
+      "Gleitendes Mittel anwenden",
+      "Filterverzögerung und Grenzen erklären"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-pulse-window-1",
+        "type": "number",
+        "prompt": "Welchen Dreiermittelwert ergeben 3, 6 und 12?",
+        "answers": [
+          "7"
+        ],
+        "feedback": "Die Summe 21 geteilt durch drei ergibt sieben.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-pulse-window-2",
+        "type": "choice",
+        "prompt": "Warum sind die ersten zwei Ausgabewerte eines nachlaufenden Dreierfensters ohne Randregel nicht definiert?",
+        "options": [
+          "Alle Eingangswerte sind automatisch null.",
+          "Die Abtastfrequenz ist stets unendlich.",
+          "Es fehlen frühere Stichproben."
+        ],
+        "answers": [
+          "Es fehlen frühere Stichproben."
+        ],
+        "feedback": "Ein vollständiges Fenster benötigt drei Werte.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-pulse-window-3",
+        "type": "choice",
+        "prompt": "Welcher Nachteil kann bei stärkerer Glättung auftreten?",
+        "options": [
+          "Die zeitliche Auflösung steigt zwangsläufig.",
+          "Kurze echte Änderungen werden abgeschwächt.",
+          "Alle Messfehler werden exakt erkannt."
+        ],
+        "answers": [
+          "Kurze echte Änderungen werden abgeschwächt."
+        ],
+        "feedback": "Glättung kann wichtige zeitliche Details verdecken.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-curve-editor",
+    "subject": 144,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Kurve für das Museumslogo",
+    "objectives": [
+      "Endpunkte und Kontrollpunkte unterscheiden",
+      "Endtangenten erklären"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-curve-editor-1",
+        "type": "choice",
+        "prompt": "Welcher innere Kontrollpunkt bestimmt zusammen mit P0 die Starttangente?",
+        "options": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "answers": [
+          "P1"
+        ],
+        "feedback": "Die Ableitung bei t=0 ist 3(P1−P0).",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-curve-editor-2",
+        "type": "choice",
+        "prompt": "Muss die kubische Kurve bei diesem Modell durch P1 und P2 verlaufen?",
+        "options": [
+          "Ja, immer durch beide.",
+          "Nur P2 ist zwingend ein Kurvenpunkt.",
+          "Nein, im Allgemeinen nicht."
+        ],
+        "answers": [
+          "Nein, im Allgemeinen nicht."
+        ],
+        "feedback": "Die inneren Kontrollpunkte steuern die Form; sie sind normalerweise keine Interpolationspunkte.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein Gestaltungsteam verwendet eine kubische Bézier-Kurve mit vier Kontrollpunkten. Es möchte die Austrittsrichtung am Anfang ändern, ohne die beiden Endpunkte zu verschieben.",
+    "evidence": [
+      "P0=(0,0), P1=(1,2), P2=(3,2), P3=(4,0).",
+      "Die Endpunkte sollen P0 und P3 bleiben."
+    ]
+  },
+  {
+    "id": "test-depth14-curve-editor",
+    "subject": 144,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Endpunkte und Kontrollpunkte unterscheiden und Endtangenten erklären",
+    "objectives": [
+      "Endpunkte und Kontrollpunkte unterscheiden",
+      "Endtangenten erklären"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-curve-editor-1",
+        "type": "number",
+        "prompt": "Wie viele Kontrollpunkte besitzt eine kubische Bézier-Kurve?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "Der Grad drei benötigt vier Kontrollpunkte.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-curve-editor-2",
+        "type": "choice",
+        "prompt": "Welche Kombination ergibt den Endpunkt bei Parameter t=1?",
+        "options": [
+          "Mittelwert aller Kontrollpunkte",
+          "P3",
+          "P0"
+        ],
+        "answers": [
+          "P3"
+        ],
+        "feedback": "Am rechten Parameterende bleibt nur das Gewicht von P3.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-curve-editor-3",
+        "type": "choice",
+        "prompt": "Wo liegt die gesamte Bézier-Kurve für t zwischen null und eins?",
+        "options": [
+          "In der konvexen Hülle ihrer Kontrollpunkte.",
+          "Immer auf einer Geraden zwischen P0 und P3.",
+          "Zwingend außerhalb des Kontrollpolygons."
+        ],
+        "answers": [
+          "In der konvexen Hülle ihrer Kontrollpunkte."
+        ],
+        "feedback": "Die Bernstein-Gewichte sind nichtnegativ und summieren sich zu eins.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-project-room",
+    "subject": 166,
+    "kind": "case",
+    "version": 1,
+    "title": "Die parallele Ausstellungsvorbereitung",
+    "objectives": [
+      "Abhängigkeiten erkennen",
+      "Kritischen Pfad und Puffer bestimmen"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-project-room-1",
+        "type": "number",
+        "prompt": "Wie viele Tage beträgt die früheste Projektdauer im Ausstellungsmodell?",
+        "answers": [
+          "8"
+        ],
+        "feedback": "Maximal 6 Tage Vorarbeit plus 2 Tage Abnahme.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-project-room-2",
+        "type": "number",
+        "prompt": "Wie viele Tage Puffer besitzt der Plakatpfad im Modell?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "Die Plakate dauern zwei Tage weniger als die parallele Beschriftung.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Verein plant eine Ausstellung. Plakate und Raumbeschriftung können gleichzeitig erstellt werden; die abschließende Abnahme benötigt beide Ergebnisse.",
+    "evidence": [
+      "Plakate: 4 Tage; Raumbeschriftung: 6 Tage.",
+      "Abnahme: 2 Tage nach Abschluss beider Vorarbeiten."
+    ]
+  },
+  {
+    "id": "test-depth14-project-room",
+    "subject": 166,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Abhängigkeiten erkennen und Kritischen Pfad und Puffer bestimmen",
+    "objectives": [
+      "Abhängigkeiten erkennen",
+      "Kritischen Pfad und Puffer bestimmen"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-project-room-1",
+        "type": "choice",
+        "prompt": "Was beschreibt der kritische Pfad bei festgelegten Abhängigkeiten?",
+        "options": [
+          "Die größte Zahl gleichzeitig aktiver Personen.",
+          "Den Pfad mit den billigsten Aufgaben.",
+          "Den längsten zeitlich abhängigen Vorgangspfad."
+        ],
+        "answers": [
+          "Den längsten zeitlich abhängigen Vorgangspfad."
+        ],
+        "feedback": "Er bestimmt unter den Modellannahmen die früheste Fertigstellung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-project-room-2",
+        "type": "choice",
+        "prompt": "Welche Eigenschaft macht ein Abnahmekriterium prüfbar?",
+        "options": [
+          "Eine beliebige nachträgliche Änderung der Zieldefinition.",
+          "Beobachtbare Bedingung und klarer erwarteter Zustand.",
+          "Möglichst viele unbestimmte Qualitätsadjektive."
+        ],
+        "answers": [
+          "Beobachtbare Bedingung und klarer erwarteter Zustand."
+        ],
+        "feedback": "Prüfbare Kriterien ermöglichen nachvollziehbare Abnahmeentscheidungen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-project-room-3",
+        "type": "choice",
+        "prompt": "Was ist bei einem neuen Projektumfang unmittelbar zu untersuchen?",
+        "options": [
+          "Auswirkungen auf Termine, Ressourcen und abhängige Aufgaben.",
+          "Nur die Dateinamen der Dokumente.",
+          "Ob alle bisherigen Tests gelöscht werden können."
+        ],
+        "answers": [
+          "Auswirkungen auf Termine, Ressourcen und abhängige Aufgaben."
+        ],
+        "feedback": "Änderungsmanagement prüft Folgen, bevor ein Umfang angepasst wird.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-compact-exhibit",
+    "subject": 176,
+    "kind": "case",
+    "version": 1,
+    "title": "Der mathematische Intervallvergleich",
+    "objectives": [
+      "Offenheit und Kompaktheit unterscheiden",
+      "Heine-Borel korrekt anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-compact-exhibit-1",
+        "type": "choice",
+        "prompt": "Welche der beiden Mengen A und B ist kompakt?",
+        "options": [
+          "Nur B",
+          "Beide Mengen",
+          "Nur A"
+        ],
+        "answers": [
+          "Nur A"
+        ],
+        "feedback": "A ist abgeschlossen und beschränkt, B ist nicht abgeschlossen in R.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-compact-exhibit-2",
+        "type": "choice",
+        "prompt": "Warum bilden die Mengen (1/n,1), n≥2, keine endliche Überdeckung von B?",
+        "options": [
+          "B enthält den Randpunkt 0.",
+          "Jede endliche Auswahl lässt hinreichend kleine positive Zahlen frei.",
+          "Die einzelnen Intervalle sind alle leer."
+        ],
+        "answers": [
+          "Jede endliche Auswahl lässt hinreichend kleine positive Zahlen frei."
+        ],
+        "feedback": "Die kleinste linke Grenze der ausgewählten Intervalle bleibt positiv.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine mathematische Ausstellung zeigt zwei Teilmengen der reellen Zahlengeraden. Besucher sollen unterscheiden, welche topologischen Eigenschaften aus den eingezeichneten Endpunkten folgen.",
+    "evidence": [
+      "A=[0,1], B=(0,1); übliche Topologie der reellen Zahlen.",
+      "Betrachtet werden die Mengen jeweils mit ihrer Teilraumtopologie."
+    ]
+  },
+  {
+    "id": "test-depth14-compact-exhibit",
+    "subject": 176,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Offenheit und Kompaktheit unterscheiden und Heine-Borel korrekt anwenden",
+    "objectives": [
+      "Offenheit und Kompaktheit unterscheiden",
+      "Heine-Borel korrekt anwenden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-compact-exhibit-1",
+        "type": "choice",
+        "prompt": "Was fordert die Überdeckungsdefinition eines kompakten Raums?",
+        "options": [
+          "Jede offene Überdeckung besitzt eine endliche Teilüberdeckung.",
+          "Jede offene Menge enthält endlich viele Punkte.",
+          "Jede Teilmenge ist automatisch offen."
+        ],
+        "answers": [
+          "Jede offene Überdeckung besitzt eine endliche Teilüberdeckung."
+        ],
+        "feedback": "Kompaktheit betrifft die Auswahl endlich vieler Mengen aus einer Überdeckung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-compact-exhibit-2",
+        "type": "choice",
+        "prompt": "Welche Eigenschaft besitzt das stetige Bild eines kompakten Raums?",
+        "options": [
+          "Es ist immer unendlich.",
+          "Es ist in jedem Zielraum offen.",
+          "Es ist kompakt."
+        ],
+        "answers": [
+          "Es ist kompakt."
+        ],
+        "feedback": "Stetigkeit erhält Kompaktheit.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-compact-exhibit-3",
+        "type": "choice",
+        "prompt": "Warum darf Heine-Borel nicht blind auf beliebige topologische Räume übertragen werden?",
+        "options": [
+          "Der Begriff Beschränktheit ist in jeder Topologie automatisch definiert.",
+          "Seine klassische Charakterisierung gilt für Teilmengen euklidischer Räume.",
+          "Alle topologischen Räume sind identisch."
+        ],
+        "answers": [
+          "Seine klassische Charakterisierung gilt für Teilmengen euklidischer Räume."
+        ],
+        "feedback": "Zusätzliche Struktur und Voraussetzungen sind notwendig.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-message-groups",
+    "subject": 178,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Gruppenkennung",
+    "objectives": [
+      "Shannon-Entropie berechnen",
+      "Bedingte Unsicherheit interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-message-groups-1",
+        "type": "number",
+        "prompt": "Wie viele Bit Unsicherheit bestehen vor Empfang der Gruppenkennung?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "log₂(8)=3.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-message-groups-2",
+        "type": "number",
+        "prompt": "Wie viele Bit bleiben nach eindeutiger Gruppenkennung über die Nachricht übrig?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "Innerhalb der Gruppe gibt es vier gleich wahrscheinliche Möglichkeiten: log₂(4)=2.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Sender wählt mit gleicher Wahrscheinlichkeit eine von acht Nachrichten. Eine Kennung verrät sicher, in welcher von zwei gleich großen Gruppen die Nachricht liegt, aber nicht die Nachricht selbst.",
+    "evidence": [
+      "8 gleich wahrscheinliche Nachrichten.",
+      "Zwei disjunkte Gruppen mit je vier Nachrichten."
+    ]
+  },
+  {
+    "id": "test-depth14-message-groups",
+    "subject": 178,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Shannon-Entropie berechnen und Bedingte Unsicherheit interpretieren",
+    "objectives": [
+      "Shannon-Entropie berechnen",
+      "Bedingte Unsicherheit interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-message-groups-1",
+        "type": "number",
+        "prompt": "Wie viele Bit Entropie haben 16 gleich wahrscheinliche Ausgänge?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "log₂(16)=4.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-message-groups-2",
+        "type": "choice",
+        "prompt": "Welche Beziehung gilt für eine unabhängige Beobachtung Y?",
+        "options": [
+          "H(X|Y)=H(X).",
+          "H(X|Y) ist immer null.",
+          "H(X|Y) ist immer doppelt so groß wie H(X)."
+        ],
+        "answers": [
+          "H(X|Y)=H(X)."
+        ],
+        "feedback": "Unabhängige Beobachtungen ändern die Verteilung von X nicht.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-message-groups-3",
+        "type": "choice",
+        "prompt": "Welche Größe beschreibt die durchschnittliche Verringerung der Unsicherheit über X durch Y?",
+        "options": [
+          "Die Einheit Hertz",
+          "Die Stichprobengröße allein",
+          "Gegenseitige Information I(X;Y)"
+        ],
+        "answers": [
+          "Gegenseitige Information I(X;Y)"
+        ],
+        "feedback": "I(X;Y)=H(X)−H(X|Y).",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-two-state-stationary",
+    "subject": 180,
+    "kind": "case",
+    "version": 1,
+    "title": "Das Ausleihzustandsmodell",
+    "objectives": [
+      "Übergangswahrscheinlichkeiten lesen",
+      "Stationären Fluss und Verteilung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-two-state-stationary-1",
+        "type": "number",
+        "prompt": "Welcher Anteil befindet sich in A, wenn die Verteilung stationär ist?",
+        "answers": [
+          "0.6"
+        ],
+        "feedback": "0,2p=0,3(1−p) ergibt p=0,6.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-two-state-stationary-2",
+        "type": "number",
+        "prompt": "Wie groß ist bei dieser stationären Verteilung der Fluss von B nach A je Schritt?",
+        "answers": [
+          "0.12"
+        ],
+        "feedback": "Der Anteil B beträgt 0,4; multipliziert mit 0,3 ergibt sich 0,12.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine vereinfachte Markov-Kette beschreibt zwei Zustände eines fiktiven Leihobjekts: verfügbar und ausgeliehen. Pro Zeitschritt sind die angegebenen Übergangswahrscheinlichkeiten konstant.",
+    "evidence": [
+      "A→B: 0,2; A→A: 0,8.",
+      "B→A: 0,3; B→B: 0,7."
+    ]
+  },
+  {
+    "id": "test-depth14-two-state-stationary",
+    "subject": 180,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Übergangswahrscheinlichkeiten lesen und Stationären Fluss und Verteilung unterscheiden",
+    "objectives": [
+      "Übergangswahrscheinlichkeiten lesen",
+      "Stationären Fluss und Verteilung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-two-state-stationary-1",
+        "type": "choice",
+        "prompt": "Was bedeutet die Markov-Eigenschaft im Zustandsmodell?",
+        "options": [
+          "Alle Zustände besitzen zwangsläufig dieselbe Wahrscheinlichkeit.",
+          "Die bedingte Verteilung des nächsten Zustands hängt bei gegebenem aktuellem Zustand nicht zusätzlich von der früheren Zustandsfolge ab.",
+          "Der nächste Zustand bleibt immer gleich."
+        ],
+        "answers": [
+          "Die bedingte Verteilung des nächsten Zustands hängt bei gegebenem aktuellem Zustand nicht zusätzlich von der früheren Zustandsfolge ab."
+        ],
+        "feedback": "Der aktuelle Zustand enthält die relevante Information für den nächsten Übergang im Modell.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-two-state-stationary-2",
+        "type": "choice",
+        "prompt": "Was bedeutet eine stationäre Verteilung?",
+        "options": [
+          "Sie bleibt durch Anwendung der Übergangsmatrix unverändert.",
+          "Jedes einzelne Objekt bleibt dauerhaft im selben Zustand.",
+          "Alle Übergänge sind ausgeschlossen."
+        ],
+        "answers": [
+          "Sie bleibt durch Anwendung der Übergangsmatrix unverändert."
+        ],
+        "feedback": "Stationäre Anteile können trotz individueller Wechsel bestehen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-two-state-stationary-3",
+        "type": "number",
+        "prompt": "Wie groß ist die Wahrscheinlichkeit A→B→A bei Übergängen 0,2 und 0,3?",
+        "answers": [
+          "0.06"
+        ],
+        "feedback": "Die Pfadwahrscheinlichkeit ergibt sich als Produkt 0,2·0,3.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-habitat-sizes",
+    "subject": 185,
+    "kind": "case",
+    "version": 1,
+    "title": "Vergleich fiktiver Schutzflächen",
+    "objectives": [
+      "Arten-Areal-Modell anwenden",
+      "Modellannahmen und Grenzen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-habitat-sizes-1",
+        "type": "number",
+        "prompt": "Welche Artenzahl ergibt das Modell für A1=4?",
+        "answers": [
+          "16"
+        ],
+        "feedback": "8·√4=16.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-habitat-sizes-2",
+        "type": "number",
+        "prompt": "Welche Artenzahl ergibt das Modell für A2=9?",
+        "answers": [
+          "24"
+        ],
+        "feedback": "8·√9=24.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein Modell verwendet S=8·√A als Arten-Areal-Beziehung für zwei hypothetische Flächen. Das Modell dient nur zur Illustration, nicht zur Planung realer Schutzgebiete.",
+    "evidence": [
+      "Fläche A1=4 Flächeneinheiten.",
+      "Fläche A2=9 Flächeneinheiten."
+    ]
+  },
+  {
+    "id": "test-depth14-habitat-sizes",
+    "subject": 185,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Arten-Areal-Modell anwenden und Modellannahmen und Grenzen unterscheiden",
+    "objectives": [
+      "Arten-Areal-Modell anwenden",
+      "Modellannahmen und Grenzen unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-habitat-sizes-1",
+        "type": "choice",
+        "prompt": "Was kennzeichnet ein Arten-Areal-Modell mit Exponent z=0,5?",
+        "options": [
+          "Die Artenzahl fällt immer mit zunehmender Fläche.",
+          "Die Artenzahl wächst bei jeder Vergrößerung um denselben absoluten Betrag.",
+          "Die Artenzahl wächst unterproportional mit der Fläche."
+        ],
+        "answers": [
+          "Die Artenzahl wächst unterproportional mit der Fläche."
+        ],
+        "feedback": "Eine Vervierfachung der Fläche verdoppelt bei z=0,5 den Modellwert.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-habitat-sizes-2",
+        "type": "choice",
+        "prompt": "Warum können gleich große Lebensräume verschiedene Artenzahlen besitzen?",
+        "options": [
+          "Eine gleiche Fläche garantiert dieselben Arten.",
+          "Lebensraumqualität, Isolation und Geschichte unterscheiden sich.",
+          "Fläche bestimmt sämtliche Artenzahlen exakt."
+        ],
+        "answers": [
+          "Lebensraumqualität, Isolation und Geschichte unterscheiden sich."
+        ],
+        "feedback": "Fläche allein erklärt nicht alle ökologischen Einflussgrößen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-habitat-sizes-3",
+        "type": "choice",
+        "prompt": "Welche Aussage ist für die Auswertung einer modellierten Artenzahl angemessen?",
+        "options": [
+          "Modellschätzung und beobachtete Artenzahl getrennt kennzeichnen.",
+          "Jeden berechneten Wert als reale Messung ausgeben.",
+          "Modellannahmen aus der Dokumentation entfernen."
+        ],
+        "answers": [
+          "Modellschätzung und beobachtete Artenzahl getrennt kennzeichnen."
+        ],
+        "feedback": "Modelle sind abstrahierte Beschreibungen und benötigen empirische Prüfung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-transcript-archive",
+    "subject": 187,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Transkripte eines Modellgens",
+    "objectives": [
+      "Transkriptverarbeitung erklären",
+      "RNA- und Proteinvarianten unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-transcript-archive-1",
+        "type": "choice",
+        "prompt": "Welche Verarbeitung erklärt die beiden reifen RNA-Varianten im Modell?",
+        "options": [
+          "Chromosomenverdopplung",
+          "Austausch der gesamten DNA",
+          "Alternatives Spleißen"
+        ],
+        "answers": [
+          "Alternatives Spleißen"
+        ],
+        "feedback": "Unterschiedliche Exonwahl erzeugt verschiedene RNA-Produkte.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-transcript-archive-2",
+        "type": "choice",
+        "prompt": "Was folgt ohne weitere Information aus dem Fehlen von Exon B für die Proteinsequenz?",
+        "options": [
+          "Es existiert sicher kein Protein.",
+          "Eine Veränderung ist möglich, aber nicht zwingend.",
+          "Die Proteinsequenz muss doppelt so lang sein."
+        ],
+        "answers": [
+          "Eine Veränderung ist möglich, aber nicht zwingend."
+        ],
+        "feedback": "Nicht alle RNA-Abschnitte werden translatiert; die Konsequenz hängt vom betroffenen Abschnitt ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein vereinfachtes Vorläufertranskript enthält drei Exons und zwei Introns. Bei zwei beobachteten reifen RNA-Varianten ist einmal der mittlere Exonabschnitt enthalten und einmal nicht.",
+    "evidence": [
+      "Vorläufer: A–Intron 1–B–Intron 2–C.",
+      "Reife Varianten: A–B–C und A–C."
+    ]
+  },
+  {
+    "id": "test-depth14-transcript-archive",
+    "subject": 187,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Transkriptverarbeitung erklären und RNA- und Proteinvarianten unterscheiden",
+    "objectives": [
+      "Transkriptverarbeitung erklären",
+      "RNA- und Proteinvarianten unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-transcript-archive-1",
+        "type": "choice",
+        "prompt": "Welche RNA-Abschnitte werden beim beschriebenen gewöhnlichen Spleißen entfernt?",
+        "options": [
+          "Introns",
+          "Sämtliche Exons",
+          "Alle Nukleotide der reifen RNA"
+        ],
+        "answers": [
+          "Introns"
+        ],
+        "feedback": "Introns werden entfernt und ausgewählte Exons verbunden.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-transcript-archive-2",
+        "type": "choice",
+        "prompt": "Welcher Vorgang erzeugt eine RNA anhand einer DNA-Vorlage?",
+        "options": [
+          "Translation",
+          "Diffusion",
+          "Transkription"
+        ],
+        "answers": [
+          "Transkription"
+        ],
+        "feedback": "Die Transkription synthetisiert RNA anhand einer DNA-Vorlage.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-transcript-archive-3",
+        "type": "choice",
+        "prompt": "Welche Aufgabe erfüllt eine tRNA bei der Translation?",
+        "options": [
+          "Sie bestimmt die Zahl der Chromosomen.",
+          "Sie vermittelt zwischen Codon und passender Aminosäure.",
+          "Sie ersetzt das gesamte Ribosom."
+        ],
+        "answers": [
+          "Sie vermittelt zwischen Codon und passender Aminosäure."
+        ],
+        "feedback": "Die passende tRNA trägt eine Aminosäure und erkennt über ihr Anticodon ein Codon.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-membrane-balance",
+    "subject": 190,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Membranvergleich",
+    "objectives": [
+      "Passiven Nettotransport erklären",
+      "Gleichgewicht von Bewegung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-membrane-balance-1",
+        "type": "choice",
+        "prompt": "In welche Richtung erfolgt anfangs der passive Nettotransport des neutralen Stoffs?",
+        "options": [
+          "Von links nach rechts",
+          "Von rechts nach links",
+          "Es findet zwingend kein Transport statt"
+        ],
+        "answers": [
+          "Von links nach rechts"
+        ],
+        "feedback": "Der Konzentrationsgradient begünstigt in diesem vereinfachten Modell den Nettotransport zur niedrigeren Konzentration.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-membrane-balance-2",
+        "type": "choice",
+        "prompt": "Was kann im dynamischen Gleichgewicht trotz fehlenden Nettotransports weiterhin geschehen?",
+        "options": [
+          "Jedes Teilchen steht vollständig still.",
+          "Die Membran muss sich auflösen.",
+          "Teilchen können in beide Richtungen wechseln."
+        ],
+        "answers": [
+          "Teilchen können in beide Richtungen wechseln."
+        ],
+        "feedback": "Gleich große gegenläufige Flüsse können sich im Mittel ausgleichen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Zwei vereinfachte Kammern sind durch eine Membran getrennt. Betrachtet wird ein neutraler Stoff, der über einen geeigneten passiven Kanal transportiert werden kann; weitere treibende Kräfte sind ausgeschlossen.",
+    "evidence": [
+      "Konzentration links: 8 Einheiten/L; rechts: 2 Einheiten/L.",
+      "Keine zusätzliche aktive Energiezufuhr für den betrachteten Transport."
+    ]
+  },
+  {
+    "id": "test-depth14-membrane-balance",
+    "subject": 190,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Passiven Nettotransport erklären und Gleichgewicht von Bewegung unterscheiden",
+    "objectives": [
+      "Passiven Nettotransport erklären",
+      "Gleichgewicht von Bewegung unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-membrane-balance-1",
+        "type": "choice",
+        "prompt": "Was unterscheidet primär aktiven Transport von einfacher Diffusion?",
+        "options": [
+          "Er setzt keine Transportproteine oder Energie voraus.",
+          "Er koppelt Transport unmittelbar an eine Energiequelle.",
+          "Er findet ausschließlich entlang eines Konzentrationsgefälles statt."
+        ],
+        "answers": [
+          "Er koppelt Transport unmittelbar an eine Energiequelle."
+        ],
+        "feedback": "Primär aktive Transporter können beispielsweise chemische Energie nutzen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-membrane-balance-2",
+        "type": "choice",
+        "prompt": "Was bedeutet selektive Permeabilität einer biologischen Membran?",
+        "options": [
+          "Unterschiedliche Stoffe passieren sie unterschiedlich gut.",
+          "Jeder Stoff passiert sie mit exakt gleicher Geschwindigkeit.",
+          "Kein Stoff kann jemals eine Membran passieren."
+        ],
+        "answers": [
+          "Unterschiedliche Stoffe passieren sie unterschiedlich gut."
+        ],
+        "feedback": "Membranstruktur und Transportproteine beeinflussen den Durchtritt.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-membrane-balance-3",
+        "type": "choice",
+        "prompt": "Welche Größe muss bei Ionen zusätzlich zum Konzentrationsgradienten berücksichtigt werden?",
+        "options": [
+          "Die Farbe des Gefäßes",
+          "Die alphabetische Reihenfolge der Ionennamen",
+          "Der elektrische Potentialunterschied"
+        ],
+        "answers": [
+          "Der elektrische Potentialunterschied"
+        ],
+        "feedback": "Für geladene Teilchen ist der elektrochemische Gradient relevant.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-merge-list",
+    "subject": 193,
+    "kind": "case",
+    "version": 1,
+    "title": "Die sortierte Buchnummernliste",
+    "objectives": [
+      "Merge-Schritt nachvollziehen",
+      "Sortierinvarianten und Laufzeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-merge-list-1",
+        "type": "choice",
+        "prompt": "Welche Folge entsteht aus den zwei sortierten Teilfolgen?",
+        "options": [
+          "9, 8, 6, 5, 2, 1",
+          "1, 2, 5, 6, 8, 9",
+          "2, 6, 9, 1, 5, 8"
+        ],
+        "answers": [
+          "1, 2, 5, 6, 8, 9"
+        ],
+        "feedback": "Beim Zusammenführen wird jeweils das kleinste nächste Element gewählt.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-merge-list-2",
+        "type": "number",
+        "prompt": "Welches Element wird im beschriebenen Merge-Schritt als viertes ausgegeben?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "Die ersten vier Elemente sind 1, 2, 5 und 6.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein vereinfachter Bibliotheksalgorithmus soll zwei bereits sortierte Teilfolgen zusammenführen. Jeweils die kleinsten noch nicht übernommenen Elemente stehen am Anfang ihrer Folge.",
+    "evidence": [
+      "Linke Teilfolge: 2, 6, 9.",
+      "Rechte Teilfolge: 1, 5, 8."
+    ]
+  },
+  {
+    "id": "test-depth14-merge-list",
+    "subject": 193,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Merge-Schritt nachvollziehen und Sortierinvarianten und Laufzeit unterscheiden",
+    "objectives": [
+      "Merge-Schritt nachvollziehen",
+      "Sortierinvarianten und Laufzeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-merge-list-1",
+        "type": "choice",
+        "prompt": "Welche Voraussetzung benötigt der einfache lineare Merge-Schritt?",
+        "options": [
+          "Beide Eingabefolgen sind bereits sortiert.",
+          "Die Eingabefolgen besitzen dieselbe Länge.",
+          "Alle Elemente sind paarweise verschieden."
+        ],
+        "answers": [
+          "Beide Eingabefolgen sind bereits sortiert."
+        ],
+        "feedback": "Mit sortierten Folgen genügt die Prüfung der jeweils nächsten Elemente.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-merge-list-2",
+        "type": "choice",
+        "prompt": "Welche asymptotische Laufzeit hat gewöhnliches Mergesort für n Elemente?",
+        "options": [
+          "O(1)",
+          "O(2^n)",
+          "O(n log n)"
+        ],
+        "answers": [
+          "O(n log n)"
+        ],
+        "feedback": "Logarithmisch viele Teilungsebenen mit linearer Zusammenführungsarbeit ergeben n log n.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-merge-list-3",
+        "type": "choice",
+        "prompt": "Wie bleibt Mergesort bei gleichen Schlüsseln stabil?",
+        "options": [
+          "Bei jeder Gleichheit wird die gesamte Folge umgedreht.",
+          "Bei Gleichheit wird zuerst das frühere Element aus der linken Teilfolge übernommen.",
+          "Gleiche Schlüssel werden vollständig gelöscht."
+        ],
+        "answers": [
+          "Bei Gleichheit wird zuerst das frühere Element aus der linken Teilfolge übernommen."
+        ],
+        "feedback": "Stabilität erhält die relative Reihenfolge gleichwertiger Elemente.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-uncertainty-bars",
+    "subject": 194,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Schätzungen im Vereinsbericht",
+    "objectives": [
+      "Punktschätzung und Unsicherheit lesen",
+      "Grenzen visueller Inferenz erkennen"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-uncertainty-bars-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Differenz der Punktschätzungen B minus A?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "14−12=2; das ist eine Differenz der Schätzwerte.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-uncertainty-bars-2",
+        "type": "choice",
+        "prompt": "Was lässt sich allein aus der Überlappung der beiden Intervalle ableiten?",
+        "options": [
+          "Sie überlappen; ein konkreter Signifikanztest benötigt weitere Angaben.",
+          "Die Gruppenwerte sind sicher exakt gleich.",
+          "Ein Unterschied ist grundsätzlich unmöglich."
+        ],
+        "answers": [
+          "Sie überlappen; ein konkreter Signifikanztest benötigt weitere Angaben."
+        ],
+        "feedback": "Für eine statistische Prüfung der Differenz sind Methode, Abhängigkeit und Standardfehler relevant.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Bericht zeigt zwei Punktschätzungen mit 95-%-Konfidenzintervallen. Die Grafik soll verständlich sein, ohne aus der bloßen Überlappung einen Signifikanztest abzuleiten.",
+    "evidence": [
+      "Gruppe A: Schätzung 12; Intervall 9–15.",
+      "Gruppe B: Schätzung 14; Intervall 11–17."
+    ]
+  },
+  {
+    "id": "test-depth14-uncertainty-bars",
+    "subject": 194,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Punktschätzung und Unsicherheit lesen und Grenzen visueller Inferenz erkennen",
+    "objectives": [
+      "Punktschätzung und Unsicherheit lesen",
+      "Grenzen visueller Inferenz erkennen"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-uncertainty-bars-1",
+        "type": "choice",
+        "prompt": "Welche Darstellungsform unterstützt den genauen Vergleich numerischer Werte oft besonders gut?",
+        "options": [
+          "Ausschließlich zufällige Flächenformen",
+          "Dekorative Symbole ohne Skala",
+          "Positionen auf einer gemeinsamen Skala"
+        ],
+        "answers": [
+          "Positionen auf einer gemeinsamen Skala"
+        ],
+        "feedback": "Positionskodierungen auf gemeinsamer Skala ermöglichen vergleichsweise präzise Vergleiche.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-uncertainty-bars-2",
+        "type": "choice",
+        "prompt": "Was muss bei einem Konfidenzintervall in einer Grafik erläutert werden?",
+        "options": [
+          "Dass die Intervallgrenzen immer absolute Gewissheiten sind.",
+          "Intervallart, Konfidenzniveau und relevante Methode.",
+          "Nur die gewählte Schriftfarbe."
+        ],
+        "answers": [
+          "Intervallart, Konfidenzniveau und relevante Methode."
+        ],
+        "feedback": "Fehlerbalken können verschiedene statistische Bedeutungen besitzen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-uncertainty-bars-3",
+        "type": "choice",
+        "prompt": "Wann kann eine abgeschnittene Balkenachse eine irreführende Wirkung haben?",
+        "options": [
+          "Wenn Balkenlängen dadurch relative Unterschiede übertreiben.",
+          "Wenn die Achse korrekt mit null beginnt.",
+          "Wenn die Legende lesbar ist."
+        ],
+        "answers": [
+          "Wenn Balkenlängen dadurch relative Unterschiede übertreiben."
+        ],
+        "feedback": "Balken kodieren Werte über Länge; eine veränderte Basis beeinflusst deren visuelle Relation.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-authority-catalog",
+    "subject": 203,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei gleichnamige Autoren",
+    "objectives": [
+      "Normdaten zur Identifikation einsetzen",
+      "Identität von Namensähnlichkeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-authority-catalog-1",
+        "type": "choice",
+        "prompt": "Welche Information hilft am zuverlässigsten bei der eindeutigen Zuordnung?",
+        "options": [
+          "Die Farbe des Buchumschlags",
+          "Nur die Anzahl der Buchstaben des Namens",
+          "Der dokumentierte eindeutige Normdatenidentifikator"
+        ],
+        "answers": [
+          "Der dokumentierte eindeutige Normdatenidentifikator"
+        ],
+        "feedback": "Ein Identifikator verweist auf einen bestimmten Normdatensatz.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-authority-catalog-2",
+        "type": "choice",
+        "prompt": "Wie gehst du mit einer Publikation um, deren Zuordnung nicht ausreichend belegt ist?",
+        "options": [
+          "Den Normdatensatz der anderen Person löschen.",
+          "Unsicherheit kennzeichnen und weitere Quellen prüfen.",
+          "Sie automatisch beiden Personen eindeutig zuschreiben."
+        ],
+        "answers": [
+          "Unsicherheit kennzeichnen und weitere Quellen prüfen."
+        ],
+        "feedback": "Unbelegte Zusammenführungen können Fehlzuordnungen in den gesamten Katalog übertragen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Bibliothekskatalog enthält zwei Personen mit identischem Namen. Die vorhandenen Publikationen sollen eindeutig der jeweiligen Person zugeordnet werden, ohne allein nach dem Namen zu entscheiden.",
+    "evidence": [
+      "Person A publiziert zur Musikgeschichte; Person B zur Pflanzenökologie.",
+      "Für beide existieren getrennte dokumentierte Normdatensätze."
+    ]
+  },
+  {
+    "id": "test-depth14-authority-catalog",
+    "subject": 203,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Normdaten zur Identifikation einsetzen und Identität von Namensähnlichkeit unterscheiden",
+    "objectives": [
+      "Normdaten zur Identifikation einsetzen",
+      "Identität von Namensähnlichkeit unterscheiden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-authority-catalog-1",
+        "type": "choice",
+        "prompt": "Wozu dienen Normdaten in einem Bibliothekskatalog?",
+        "options": [
+          "Sie machen Entitäten und Namensvarianten konsistent identifizierbar.",
+          "Sie ersetzen sämtliche bibliografischen Angaben.",
+          "Sie garantieren, dass keine zwei Personen gleich heißen."
+        ],
+        "answers": [
+          "Sie machen Entitäten und Namensvarianten konsistent identifizierbar."
+        ],
+        "feedback": "Normdaten unterstützen Verknüpfung und eindeutige Referenzierung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-authority-catalog-2",
+        "type": "choice",
+        "prompt": "Warum können verschiedene Schreibweisen zu demselben Personendatensatz gehören?",
+        "options": [
+          "Alle verschiedenen Namen bezeichnen automatisch dieselbe Person.",
+          "Ein Name ist immer eine unveränderliche eindeutige Kennung.",
+          "Namen können Varianten, Transliterationen und frühere Formen besitzen."
+        ],
+        "answers": [
+          "Namen können Varianten, Transliterationen und frühere Formen besitzen."
+        ],
+        "feedback": "Varianten müssen durch nachvollziehbare Informationen derselben Entität zugeordnet werden.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-authority-catalog-3",
+        "type": "choice",
+        "prompt": "Was ist der Unterschied zwischen einem bibliografischen Datensatz und einem Personennormdatensatz?",
+        "options": [
+          "Ein Normdatensatz darf nie mit Publikationen verknüpft werden.",
+          "Der erste beschreibt eine Publikation, der zweite eine identifizierte Person.",
+          "Beide beschreiben grundsätzlich nur Regalnummern."
+        ],
+        "answers": [
+          "Der erste beschreibt eine Publikation, der zweite eine identifizierte Person."
+        ],
+        "feedback": "Unterschiedliche Entitätstypen erfüllen unterschiedliche Katalogfunktionen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-exhibit-object",
+    "subject": 204,
+    "kind": "case",
+    "version": 1,
+    "title": "Das lückenhafte Objektetikett",
+    "objectives": [
+      "Provenienz von Vermutung unterscheiden",
+      "Unsicherheit verständlich kommunizieren"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-exhibit-object-1",
+        "type": "choice",
+        "prompt": "Welche Formulierung ist auf dem Etikett fachlich vertretbar?",
+        "options": [
+          "Seit 1920 dokumentiert; frühere Herkunft unbekannt.",
+          "Die gesamte Objektgeschichte ist lückenlos belegt.",
+          "Das Objekt wurde sicher 1920 hergestellt."
+        ],
+        "answers": [
+          "Seit 1920 dokumentiert; frühere Herkunft unbekannt."
+        ],
+        "feedback": "Der Inventareintrag belegt einen Erwerb, nicht Herstellungsdatum oder frühere Geschichte.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-exhibit-object-2",
+        "type": "choice",
+        "prompt": "Welche zusätzliche Recherche könnte die Provenienzlücke gezielt verkleinern?",
+        "options": [
+          "Eine passende Herkunftsgeschichte erfinden.",
+          "Die Lücke aus der Dokumentation entfernen.",
+          "Zeitgenössische Kaufunterlagen und frühere Sammlungsinventare prüfen."
+        ],
+        "answers": [
+          "Zeitgenössische Kaufunterlagen und frühere Sammlungsinventare prüfen."
+        ],
+        "feedback": "Weitere belastbare Dokumente können frühere Stationen belegen oder Unsicherheit reduzieren.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktives Museum bereitet ein Etikett für eine historische Schale vor. Ein alter Inventareintrag dokumentiert einen Erwerb, enthält aber keine Angaben zur Zeit davor.",
+    "evidence": [
+      "Inventareintrag von 1920: Erwerb aus einer Privatsammlung.",
+      "Herkunft vor 1920 und Herstellungsort nicht dokumentiert."
+    ]
+  },
+  {
+    "id": "test-depth14-exhibit-object",
+    "subject": 204,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Provenienz von Vermutung unterscheiden und Unsicherheit verständlich kommunizieren",
+    "objectives": [
+      "Provenienz von Vermutung unterscheiden",
+      "Unsicherheit verständlich kommunizieren"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-exhibit-object-1",
+        "type": "choice",
+        "prompt": "Was bedeutet Provenienz eines Museumsobjekts?",
+        "options": [
+          "Nur sein heutiger Versicherungswert.",
+          "Seine dokumentierte Herkunfts- und Besitzgeschichte.",
+          "Ausschließlich seine aktuelle Ausstellungsbeleuchtung."
+        ],
+        "answers": [
+          "Seine dokumentierte Herkunfts- und Besitzgeschichte."
+        ],
+        "feedback": "Provenienz umfasst nachvollziehbare Stationen der Objektgeschichte.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-exhibit-object-2",
+        "type": "choice",
+        "prompt": "Welche Funktion erfüllt eine gute Objektbeschriftung?",
+        "options": [
+          "Sie verbindet beobachtbare Eigenschaften, belegte Informationen und verständlichen Kontext.",
+          "Sie ersetzt die wissenschaftliche Dokumentation vollständig.",
+          "Sie stellt jede Hypothese als gesicherte Tatsache dar."
+        ],
+        "answers": [
+          "Sie verbindet beobachtbare Eigenschaften, belegte Informationen und verständlichen Kontext."
+        ],
+        "feedback": "Eine Beschriftung soll verständlich und zugleich evidenzbewusst sein.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-exhibit-object-3",
+        "type": "choice",
+        "prompt": "Warum sollten Objektbeschreibung und Interpretation unterscheidbar bleiben?",
+        "options": [
+          "Interpretationen sind grundsätzlich verboten.",
+          "Beobachtungen benötigen keine Dokumentation.",
+          "Besucher können Belege und Schlussfolgerungen nachvollziehen."
+        ],
+        "answers": [
+          "Besucher können Belege und Schlussfolgerungen nachvollziehen."
+        ],
+        "feedback": "Transparenz erleichtert kritische Einordnung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-coset-cards",
+    "subject": 207,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Restklassenkartei",
+    "objectives": [
+      "Nebenklassen bilden",
+      "Lagrange-Satz anwenden"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-coset-cards-1",
+        "type": "choice",
+        "prompt": "Welche Elemente enthält die Nebenklasse 2+H?",
+        "options": [
+          "2 und 3",
+          "2 und 5",
+          "0 und 2"
+        ],
+        "answers": [
+          "2 und 5"
+        ],
+        "feedback": "2+0=2 und 2+3=5 modulo 6.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-coset-cards-2",
+        "type": "number",
+        "prompt": "Wie viele Nebenklassen besitzt H in dieser Gruppe?",
+        "answers": [
+          "3"
+        ],
+        "feedback": "Die Gruppenordnung 6 geteilt durch die Untergruppenordnung 2 ergibt 3.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine mathematische Kartei enthält die sechs Elemente der additiven Gruppe Z modulo 6. Die Untergruppe H besteht aus den Elementen 0 und 3; die Kartei soll in linke Nebenklassen aufgeteilt werden.",
+    "evidence": [
+      "G={0,1,2,3,4,5} mit Addition modulo 6.",
+      "H={0,3}."
+    ]
+  },
+  {
+    "id": "test-depth14-coset-cards",
+    "subject": 207,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Nebenklassen bilden und Lagrange-Satz anwenden",
+    "objectives": [
+      "Nebenklassen bilden",
+      "Lagrange-Satz anwenden"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-coset-cards-1",
+        "type": "number",
+        "prompt": "Wie groß ist der Index einer Untergruppe der Ordnung 5 in einer Gruppe der Ordnung 30?",
+        "answers": [
+          "6"
+        ],
+        "feedback": "30/5=6.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-coset-cards-2",
+        "type": "choice",
+        "prompt": "Was gilt für zwei linke Nebenklassen derselben Untergruppe?",
+        "options": [
+          "Sie sind gleich oder disjunkt.",
+          "Sie überlappen stets teilweise.",
+          "Sie enthalten zwingend das neutrale Element."
+        ],
+        "answers": [
+          "Sie sind gleich oder disjunkt."
+        ],
+        "feedback": "Nebenklassen bilden eine Partition der Gruppe.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-coset-cards-3",
+        "type": "choice",
+        "prompt": "Welche Schlussfolgerung erlaubt der Lagrange-Satz über eine Gruppe der Ordnung 14?",
+        "options": [
+          "Sie besitzt zwingend eine Untergruppe jeder beliebigen Ordnung.",
+          "Jede Teilmenge mit sieben Elementen ist eine Untergruppe.",
+          "Sie kann keine Untergruppe der Ordnung 3 besitzen."
+        ],
+        "answers": [
+          "Sie kann keine Untergruppe der Ordnung 3 besitzen."
+        ],
+        "feedback": "Die Ordnung einer Untergruppe muss die Gruppenordnung teilen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-catchment-map",
+    "subject": 209,
+    "kind": "case",
+    "version": 1,
+    "title": "Die vereinfachte Abflusskarte",
+    "objectives": [
+      "Wasserscheiden und Einzugsgebiete zuordnen",
+      "Grenzen der Oberflächentopografie erklären"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-catchment-map-1",
+        "type": "choice",
+        "prompt": "Welcher Geländebereich trennt in diesem Modell die beiden oberirdischen Abflussrichtungen?",
+        "options": [
+          "Die tiefste Stelle eines Tals",
+          "Der Höhenrücken",
+          "Das Bett eines der Nebenbäche"
+        ],
+        "answers": [
+          "Der Höhenrücken"
+        ],
+        "feedback": "Der Rücken bildet die topografische Wasserscheide.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-catchment-map-2",
+        "type": "choice",
+        "prompt": "Welche Flächen tragen zum topografischen Einzugsgebiet des Pegels in Tal A bei?",
+        "options": [
+          "Die zum Pegel entwässernden Teileinzugsgebiete beider Bäche.",
+          "Alle Flächen im gegenüberliegenden Tal.",
+          "Nur die Wasseroberfläche am Pegel."
+        ],
+        "answers": [
+          "Die zum Pegel entwässernden Teileinzugsgebiete beider Bäche."
+        ],
+        "feedback": "Ein Einzugsgebiet umfasst die zum betrachteten Auslass entwässernden Landflächen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Ein fiktiver Landschaftsquerschnitt zeigt zwei Täler, getrennt durch einen Höhenrücken. In einem Tal vereinigen sich zwei Bäche vor einem Pegel; unterirdische Fließwege werden nicht dargestellt.",
+    "evidence": [
+      "Tal A und B liegen auf unterschiedlichen Seiten des Höhenrückens.",
+      "Zwei Nebenbäche im Tal A vereinigen sich vor dem Pegel."
+    ]
+  },
+  {
+    "id": "test-depth14-catchment-map",
+    "subject": 209,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Wasserscheiden und Einzugsgebiete zuordnen und Grenzen der Oberflächentopografie erklären",
+    "objectives": [
+      "Wasserscheiden und Einzugsgebiete zuordnen",
+      "Grenzen der Oberflächentopografie erklären"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-catchment-map-1",
+        "type": "choice",
+        "prompt": "Welche Information fehlt für die zuverlässige Abgrenzung unterirdischer Fließwege?",
+        "options": [
+          "Die Schriftgröße auf der Karte.",
+          "Nur die Farbe der Gewässerlinien.",
+          "Geologische und hydraulische Eigenschaften des Untergrunds."
+        ],
+        "answers": [
+          "Geologische und hydraulische Eigenschaften des Untergrunds."
+        ],
+        "feedback": "Grundwasserbewegung kann von oberirdischer Topografie abweichen.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-catchment-map-2",
+        "type": "choice",
+        "prompt": "Was kann die Abflussmenge gleichermaßen großer Einzugsgebiete unterscheiden?",
+        "options": [
+          "Ausschließlich die Bezeichnung des Pegels.",
+          "Niederschlag, Speicherung und Verdunstung.",
+          "Nur die gewählte Kartensprache."
+        ],
+        "answers": [
+          "Niederschlag, Speicherung und Verdunstung."
+        ],
+        "feedback": "Die Wasserbilanz hängt von mehreren hydrologischen Größen ab.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-catchment-map-3",
+        "type": "choice",
+        "prompt": "Was unterscheidet Abtragung von Ablagerung?",
+        "options": [
+          "Abtragung entfernt Material, Ablagerung lagert es an einem Ort ab.",
+          "Beide Begriffe meinen grundsätzlich nur chemische Lösung.",
+          "Ablagerung ist immer schneller als Abtragung."
+        ],
+        "answers": [
+          "Abtragung entfernt Material, Ablagerung lagert es an einem Ort ab."
+        ],
+        "feedback": "Die Prozesse beschreiben verschiedene Phasen des Materialtransports.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-point-polygons",
+    "subject": 215,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Stadtteilbibliotheken",
+    "objectives": [
+      "Räumliche Prädikate auswählen",
+      "Mehrfachtreffer und Grenzfälle behandeln"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-point-polygons-1",
+        "type": "choice",
+        "prompt": "Was ist für die Zuordnung des Grenzpunkts vorab festzulegen?",
+        "options": [
+          "Die alphabetische Reihenfolge der Standortnamen.",
+          "Die Farbe des Symbols als einziger Zuordnungsmaßstab.",
+          "Ein geeignetes räumliches Prädikat und eine dokumentierte Grenzregel."
+        ],
+        "answers": [
+          "Ein geeignetes räumliches Prädikat und eine dokumentierte Grenzregel."
+        ],
+        "feedback": "Unterschiedliche Prädikate behandeln Grenzlagen unterschiedlich.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-point-polygons-2",
+        "type": "choice",
+        "prompt": "Wie vermeidest du Doppelzählungen des Punkts in der Überlappungsfläche?",
+        "options": [
+          "Alle Punkte in der Stadt grundsätzlich löschen.",
+          "Eine transparente eindeutige Zuordnungsregel vor der Aggregation anwenden.",
+          "Den Punkt automatisch in jeder Fläche voll zählen."
+        ],
+        "answers": [
+          "Eine transparente eindeutige Zuordnungsregel vor der Aggregation anwenden."
+        ],
+        "feedback": "Die Aggregation muss Mehrfachtreffer bewusst behandeln.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine fiktive GIS-Auswertung verbindet Bibliotheksstandorte als Punkte mit Stadtteilflächen. Ein Punkt liegt genau auf einer gemeinsamen Grenze, ein anderer liegt in einer Überlappungsfläche.",
+    "evidence": [
+      "Punktdaten und Polygonflächen besitzen dieselbe Koordinatenreferenz.",
+      "Eine eindeutige Zuordnung ist für die geplante Gesamtzählung erforderlich."
+    ]
+  },
+  {
+    "id": "test-depth14-point-polygons",
+    "subject": 215,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Räumliche Prädikate auswählen und Mehrfachtreffer und Grenzfälle behandeln",
+    "objectives": [
+      "Räumliche Prädikate auswählen",
+      "Mehrfachtreffer und Grenzfälle behandeln"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-point-polygons-1",
+        "type": "choice",
+        "prompt": "Was verbindet ein Spatial Join?",
+        "options": [
+          "Attribute anhand einer räumlichen Beziehung zwischen Geometrien.",
+          "Dateien ausschließlich anhand ihres Erstellungsdatums.",
+          "Nur Datensätze mit identischer Zeilennummer."
+        ],
+        "answers": [
+          "Attribute anhand einer räumlichen Beziehung zwischen Geometrien."
+        ],
+        "feedback": "Geometrische Prädikate ersetzen oder ergänzen den klassischen Tabellenschlüssel.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-point-polygons-2",
+        "type": "choice",
+        "prompt": "Warum müssen Koordinatenreferenzsysteme vor einer räumlichen Analyse geprüft werden?",
+        "options": [
+          "Alle Koordinatenwerte sind automatisch Meter.",
+          "Koordinatensysteme sind ausschließlich visuelle Farben.",
+          "Koordinaten benötigen eine gemeinsame räumliche Interpretation."
+        ],
+        "answers": [
+          "Koordinaten benötigen eine gemeinsame räumliche Interpretation."
+        ],
+        "feedback": "Unterschiedliche Referenzsysteme können gleiche Zahlen räumlich unterschiedlich interpretieren.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-point-polygons-3",
+        "type": "choice",
+        "prompt": "Wie unterscheidet sich Raster- von Vektordarstellung?",
+        "options": [
+          "Raster kennt grundsätzlich keine räumliche Lage.",
+          "Raster speichert Zellwerte, Vektor geometrische Objekte.",
+          "Vektor besteht immer nur aus Tonaufnahmen."
+        ],
+        "answers": [
+          "Raster speichert Zellwerte, Vektor geometrische Objekte."
+        ],
+        "feedback": "Die Repräsentationen besitzen unterschiedliche geometrische Strukturen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-cadence-phrases",
+    "subject": 218,
+    "kind": "case",
+    "version": 1,
+    "title": "Der zweiteilige musikalische Entwurf",
+    "objectives": [
+      "Halbschluss und Tonikaauflösung erkennen",
+      "Harmonie im Phrasenkontext interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-cadence-phrases-1",
+        "type": "choice",
+        "prompt": "Wie bezeichnet die klassische Harmonielehre den Abschluss der ersten Phrase auf V?",
+        "options": [
+          "Halbschluss",
+          "Authentischer Ganzschluss auf I",
+          "Zwingend eine Modulation"
+        ],
+        "answers": [
+          "Halbschluss"
+        ],
+        "feedback": "Ein Halbschluss endet auf der Dominante und kann Fortsetzung erwarten lassen.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-cadence-phrases-2",
+        "type": "choice",
+        "prompt": "Welche Schlusswirkung ist für die zweite Phrase im beschriebenen Kontext naheliegend?",
+        "options": [
+          "Ein vollständiger Verlust jeder Tonart.",
+          "Eine notwendige Verdopplung des Tempos.",
+          "Eine stärkere tonikale Auflösung."
+        ],
+        "answers": [
+          "Eine stärkere tonikale Auflösung."
+        ],
+        "feedback": "Die Dominante-Tonika-Wendung kann die Phrase auf dem tonalen Zentrum abschließen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine kurze fiktive Melodie steht in C-Dur. Die erste Phrase endet auf G-Dur, die zweite auf einer G-Dur–C-Dur-Wendung. Rhythmus und melodische Gestaltung lassen beide Phrasen als Abschlüsse erkennen.",
+    "evidence": [
+      "Erste Phrase: Abschluss auf der Dominante V.",
+      "Zweite Phrase: Schlusswendung V–I."
+    ]
+  },
+  {
+    "id": "test-depth14-cadence-phrases",
+    "subject": 218,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Halbschluss und Tonikaauflösung erkennen und Harmonie im Phrasenkontext interpretieren",
+    "objectives": [
+      "Halbschluss und Tonikaauflösung erkennen",
+      "Harmonie im Phrasenkontext interpretieren"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-cadence-phrases-1",
+        "type": "choice",
+        "prompt": "Welche harmonische Funktion erfüllt in C-Dur der G-Dur-Dreiklang gewöhnlich?",
+        "options": [
+          "Subdominante IV",
+          "Dominante V",
+          "Tonika I"
+        ],
+        "answers": [
+          "Dominante V"
+        ],
+        "feedback": "G ist die fünfte Stufe von C-Dur.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-cadence-phrases-2",
+        "type": "choice",
+        "prompt": "Warum ist nicht jede V–I-Wendung automatisch ein Phrasenschluss?",
+        "options": [
+          "Rhythmus, Melodie und formaler Kontext beeinflussen die Schlusswirkung.",
+          "Akkorde besitzen niemals eine harmonische Funktion.",
+          "V und I dürfen in derselben Phrase nicht vorkommen."
+        ],
+        "answers": [
+          "Rhythmus, Melodie und formaler Kontext beeinflussen die Schlusswirkung."
+        ],
+        "feedback": "Die Kadenzwirkung hängt von ihrer musikalischen Platzierung ab.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-cadence-phrases-3",
+        "type": "choice",
+        "prompt": "Was beschreibt eine motivische Transformation?",
+        "options": [
+          "Die vollständige Entfernung sämtlicher Rhythmen.",
+          "Nur die Umbenennung der Tonart im Titel.",
+          "Eine erkennbare Abwandlung eines musikalischen Ausgangsmotivs."
+        ],
+        "answers": [
+          "Eine erkennbare Abwandlung eines musikalischen Ausgangsmotivs."
+        ],
+        "feedback": "Motive können etwa durch Sequenz, Variation oder rhythmische Veränderung weiterentwickelt werden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-process-signals",
+    "subject": 221,
+    "kind": "case",
+    "version": 1,
+    "title": "Die fiktive Werkstattkennzahl",
+    "objectives": [
+      "Eingriffs- und Spezifikationsgrenzen trennen",
+      "Prozessfähigkeit nicht mit Stabilität verwechseln"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-process-signals-1",
+        "type": "choice",
+        "prompt": "Wie ist der beobachtete Wert 12 Minuten bezüglich der angegebenen Grenzen einzuordnen?",
+        "options": [
+          "Innerhalb der Kundenspezifikation.",
+          "Unter der oberen Eingriffsgrenze, aber außerhalb der Kundenspezifikation.",
+          "Oberhalb beider Grenzen."
+        ],
+        "answers": [
+          "Unter der oberen Eingriffsgrenze, aber außerhalb der Kundenspezifikation."
+        ],
+        "feedback": "12 ist kleiner als 14, überschreitet jedoch die geforderten 11 Minuten.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-process-signals-2",
+        "type": "choice",
+        "prompt": "Was zeigt der Fall über statistische Stabilität?",
+        "options": [
+          "Sie allein garantiert keine Einhaltung der Spezifikation.",
+          "Sie garantiert automatisch alle Kundenanforderungen.",
+          "Sie schließt jede Schwankung aus."
+        ],
+        "answers": [
+          "Sie allein garantiert keine Einhaltung der Spezifikation."
+        ],
+        "feedback": "Ein stabiler Prozess kann ungünstige Lage oder Streuung besitzen.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine Werkstatt betrachtet eine statistisch stabile Bearbeitungsdauer. Die Prozesswerte schwanken um eine Mittellinie, während der Kunde unabhängig davon eine maximale Bearbeitungsdauer verlangt.",
+    "evidence": [
+      "Mittellinie 10 Minuten; obere statistische Eingriffsgrenze 14 Minuten.",
+      "Kundenspezifikation: höchstens 11 Minuten; ein beobachteter Wert beträgt 12 Minuten."
+    ]
+  },
+  {
+    "id": "test-depth14-process-signals",
+    "subject": 221,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Eingriffs- und Spezifikationsgrenzen trennen und Prozessfähigkeit nicht mit Stabilität verwechseln",
+    "objectives": [
+      "Eingriffs- und Spezifikationsgrenzen trennen",
+      "Prozessfähigkeit nicht mit Stabilität verwechseln"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-process-signals-1",
+        "type": "choice",
+        "prompt": "Welche Reihenfolge ist bei einer Regelkarte wesentlich?",
+        "options": [
+          "Die alphabetische Reihenfolge der Produktnamen.",
+          "Eine Sortierung aller Werte von groß nach klein.",
+          "Die tatsächliche zeitliche Messreihenfolge."
+        ],
+        "answers": [
+          "Die tatsächliche zeitliche Messreihenfolge."
+        ],
+        "feedback": "Zeitliche Muster gehen durch Umsortierung verloren.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-process-signals-2",
+        "type": "choice",
+        "prompt": "Was folgt im PDCA-Zyklus nach der Durchführung eines geplanten Verbesserungsversuchs?",
+        "options": [
+          "Die Maßnahme unabhängig vom Ergebnis unbegrenzt wiederholen.",
+          "Ergebnisse prüfen und mit dem Ziel vergleichen.",
+          "Sämtliche Daten verwerfen."
+        ],
+        "answers": [
+          "Ergebnisse prüfen und mit dem Ziel vergleichen."
+        ],
+        "feedback": "Check wertet die beobachteten Ergebnisse aus; Act leitet Konsequenzen ab.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-process-signals-3",
+        "type": "choice",
+        "prompt": "Welchen Zweck erfüllt ein Pareto-Diagramm von Fehlerkategorien?",
+        "options": [
+          "Häufige Fehlerkategorien und kumulierte Anteile sichtbar machen.",
+          "Für jede Kategorie eine Ursache garantieren.",
+          "Alle Kategorien mit gleicher Häufigkeit darstellen."
+        ],
+        "answers": [
+          "Häufige Fehlerkategorien und kumulierte Anteile sichtbar machen."
+        ],
+        "feedback": "Die Darstellung unterstützt Priorisierung, ersetzt jedoch keine Ursachenanalyse.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-depth14-language-evidence",
+    "subject": 222,
+    "kind": "case",
+    "version": 1,
+    "title": "Die differenzierte Sprachdiagnostik",
+    "objectives": [
+      "Reliabilität und Validität unterscheiden",
+      "Bewertungskriterien gezielt verbessern"
+    ],
+    "questions": [
+      {
+        "id": "case-depth14-language-evidence-1",
+        "type": "choice",
+        "prompt": "Welche Schlussfolgerung ist aus der konsistenten Worterkennung allein vertretbar?",
+        "options": [
+          "Sie beweist sämtliche Sprachkompetenzen vollständig.",
+          "Sie schließt weitere Lernziele aus.",
+          "Sie stützt die Zuverlässigkeit dieser Messung, nicht automatisch jede Aussage zur Sprechfähigkeit."
+        ],
+        "answers": [
+          "Sie stützt die Zuverlässigkeit dieser Messung, nicht automatisch jede Aussage zur Sprechfähigkeit."
+        ],
+        "feedback": "Reliabilität einer Messung belegt nicht automatisch die Validität weiterreichender Interpretationen.",
+        "points": 1
+      },
+      {
+        "id": "case-depth14-language-evidence-2",
+        "type": "choice",
+        "prompt": "Welche Maßnahme adressiert die Abweichung zwischen den mündlichen Bewertungen unmittelbar?",
+        "options": [
+          "Die Bewertungen ohne Prüfung zufällig verändern.",
+          "Gemeinsame Kriterien und kalibrierte Beispielbewertungen.",
+          "Die Gesprächsaufgaben vollständig durch Worterkennung ersetzen."
+        ],
+        "answers": [
+          "Gemeinsame Kriterien und kalibrierte Beispielbewertungen."
+        ],
+        "feedback": "Nachvollziehbare Kriterien und Kalibrierung können Übereinstimmung verbessern.",
+        "points": 1
+      }
+    ],
+    "status": "draft",
+    "context": "Eine fiktive Sprachschule vergleicht Ergebnisse eines schriftlichen Worterkennungstests mit zwei mündlichen Gesprächsaufgaben. Beide Verfahren sollen ihrem jeweiligen Zweck entsprechend interpretiert werden.",
+    "evidence": [
+      "Der Worterkennungstest liefert unter vergleichbaren Bedingungen konsistente Ergebnisse.",
+      "Die mündlichen Bewertungen unterscheiden sich deutlich zwischen zwei Beurteilenden."
+    ]
+  },
+  {
+    "id": "test-depth14-language-evidence",
+    "subject": 222,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Wissenstest: Reliabilität und Validität unterscheiden und Bewertungskriterien gezielt verbessern",
+    "objectives": [
+      "Reliabilität und Validität unterscheiden",
+      "Bewertungskriterien gezielt verbessern"
+    ],
+    "questions": [
+      {
+        "id": "test-depth14-language-evidence-1",
+        "type": "choice",
+        "prompt": "Was beschreibt Validität in der pädagogischen Diagnostik?",
+        "options": [
+          "Die begründete Interpretation und Verwendung eines Testergebnisses.",
+          "Die Zahl der Fragen unabhängig vom Lernziel.",
+          "Die unveränderliche Gesamtfähigkeit einer Person."
+        ],
+        "answers": [
+          "Die begründete Interpretation und Verwendung eines Testergebnisses."
+        ],
+        "feedback": "Validität bezieht sich auf beabsichtigte Aussagen und deren Evidenz.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-language-evidence-2",
+        "type": "choice",
+        "prompt": "Welche Funktion hat eine formative Lernstandsdiagnostik?",
+        "options": [
+          "Immer eine endgültige Abschlussnote festlegen.",
+          "Lerngelegenheiten nach dem Test grundsätzlich ausschließen.",
+          "Nächste Lernschritte anhand von Rückmeldung unterstützen."
+        ],
+        "answers": [
+          "Nächste Lernschritte anhand von Rückmeldung unterstützen."
+        ],
+        "feedback": "Formative Verfahren dienen der weiteren Lernentwicklung.",
+        "points": 1
+      },
+      {
+        "id": "test-depth14-language-evidence-3",
+        "type": "choice",
+        "prompt": "Was unterscheidet kriterienorientierte von normorientierter Bewertung?",
+        "options": [
+          "Kriterienorientierung verzichtet grundsätzlich auf Lernziele.",
+          "Erstere vergleicht mit definierten Kriterien, letztere mit einer Bezugsgruppe.",
+          "Beide vergleichen ausschließlich mit Zufallswerten."
+        ],
+        "answers": [
+          "Erstere vergleicht mit definierten Kriterien, letztere mit einer Bezugsgruppe."
+        ],
+        "feedback": "Der Bezugsmaßstab bestimmt die Art der Interpretation.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
   }
 ];
 if(typeof module!=='undefined')module.exports=NOVA_ASSESSMENTS;
