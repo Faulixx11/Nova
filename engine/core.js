@@ -105,8 +105,19 @@ function buildLearningPlan(state,nodes,opts={}){
   if(started||total>=minutes-2)break;
  }
  // Fill remaining budget with varied practice, preferring application, known gaps and goals.
- const practiced=active.filter(n=>encountered.has(n.id)||tasks.some(t=>t.node===n.id)).sort((a,b)=>Number(state.goals.includes(b.subject))-Number(state.goals.includes(a.subject))||a.id.localeCompare(b.id));
- for(const n of practiced){let qs=n.items.slice().sort((a,b)=>Number(!['Anwendung','Problemlösung','Transfer'].includes(a.dimension))-Number(!['Anwendung','Problemlösung','Transfer'].includes(b.dimension)));for(const q of qs){add(n,q,'Anwenden und vertiefen');if(total>=minutes)break}if(total>=minutes)break}
+ const practiced=active.filter(n=>encountered.has(n.id)||tasks.some(t=>t.node===n.id));
+ // Rotate among untouched and older task families instead of repeatedly filling
+ // with the first alphabetical module. Due reviews and error repair run first.
+ const familyLatest=new Map();for(const a of state.attempts){if(all.get(a.node)?.version!==a.version)continue;const k=a.node+'\0'+a.family,p=familyLatest.get(k);if(!p||Date.parse(a.at)>=Date.parse(p.at))familyLatest.set(k,a)}
+ const counts=new Map();for(const t of tasks)counts.set(t.node,(counts.get(t.node)||0)+1);
+ const practice=practiced.flatMap(n=>n.items.map(q=>({n,q,last:familyLatest.get(n.id+'\0'+(q.family||q.id))})));
+ const priority=x=>!x.last?0:x.last.score===0?1:2;
+ while(total<minutes){
+  const pool=practice.filter(({n,q})=>!used.has(n.id+'\0'+q.id)&&!families.has(q.family||q.id)&&total+cost(q)<=minutes);
+  if(!pool.length)break;
+  pool.sort((a,b)=>priority(a)-priority(b)||Number(state.goals.includes(b.n.subject))-Number(state.goals.includes(a.n.subject))||(counts.get(a.n.id)||0)-(counts.get(b.n.id)||0)||Number(!['Anwendung','Problemlösung','Transfer'].includes(a.q.dimension))-Number(!['Anwendung','Problemlösung','Transfer'].includes(b.q.dimension))||(Date.parse(a.last?.at||'1970-01-01')-Date.parse(b.last?.at||'1970-01-01'))||a.q.id.localeCompare(b.q.id));
+  const {n,q}=pool[0];if(!add(n,q,'Anwenden und vertiefen'))break;counts.set(n.id,(counts.get(n.id)||0)+1);
+ }
  for(const {n,q} of reviewCandidates){if(total>=minutes)break;add(n,q,'Weitere Wiederholungen')}
  return {minutes,estimatedMinutes:total,tasks,phases,unplannedDue:reviews.length-reviewCandidates.filter(({n,q})=>used.has(n.id+'\0'+q.id)).length};
 }
