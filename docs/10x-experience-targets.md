@@ -1,0 +1,7 @@
+# Ergänzende Lernformatziele
+
+Die bisherige 10X-Ausgangsbasis bleibt unverändert. `10x-experience-targets.json` ergänzt die bisher nicht separat definierten Erlebnis- und Materialkategorien aus dem Masterprompt. Neue Zielwerte für noch nicht gemessene Formate sind ausdrückliche Mindestziele, keine behauptete Verzehnfachung einer erfundenen Ausgangszahl. Karten werden separat durch die parallel bearbeitete Kartenfunktion definiert; vorhandene strukturelle Zusatzmetriken bleiben erhalten.
+
+`node scripts/audit-learning-experiences.cjs` prüft die historisch fehlenden Lernabenteuer, zählt die aktuellen Abenteuer und unterschiedlichen Entscheidungsfragen und meldet nicht instrumentierte Formate mit `current: null`. Diese gelten ausdrücklich als offen. Die Festlegung von 3.300 Vokabeln folgt 100 Einträgen je der 33 Sprachfächer am Definitionszeitpunkt; 222 Fallstudien, Tests und Abschlussprüfungen folgen dem Katalog mit 222 Fächern. Die übrigen Ziele sind neue redaktionelle Mindestwerte (keine wissenschaftlich abgeleitete optimale Menge). Bei zusätzlichem Fachausbau bleiben die Zahlen Mindestwerte und keine Obergrenzen. Modelle, Simulationen und Diagramme werden nicht zu einer vermeintlich eindeutigen Gesamtsumme addiert.
+
+Der Batch-08-Replay prüft seine unveränderliche ursprüngliche Inhaltsrevision; spätere fachliche Freigaben können deshalb unabhängig erfolgen. Aktuelle Daten unterliegen weiterhin dem gemeinsamen Daten-Audit.

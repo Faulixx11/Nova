@@ -31,6 +31,7 @@ jobs:
           node scripts/test-flashcards.cjs
           node scripts/test-batch08-replay.cjs
           node scripts/audit-10x.cjs
+          node scripts/audit-learning-experiences.cjs
           node scripts/audit.cjs
       - name: Check generated build
         run: |
