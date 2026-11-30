@@ -20,7 +20,8 @@
     "uniqueWords": 2549370,
     "studySections": 57330,
     "selfChecks": 14820,
-    "visualNodes": 400
+    "visualNodes": 400,
+    "flashcards": 42880
   },
   "measurement": "Fixed verified audit counts; tasks and main topics exclude exact normalized duplicates, words exclude identical teaching blocks. Existing 205 domains must all be expanded; domain count is not artificially multiplied. Unmeasured categories are deliberately not assigned fabricated counts.",
   "qualityAtBaseline": {
@@ -31,19 +32,35 @@
     "drafts": 2144
   },
   "additionalCategories": {
-    "subtopics": null,
-    "flashcards": null,
-    "practiceExamples": null,
-    "explanations": null,
-    "applicationTasks": null,
-    "reviewMaterials": null,
-    "knowledgeTests": null,
-    "interactiveLearning": null
+    "subtopics": 2140,
+    "flashcards": 0,
+    "practiceExamples": 2598,
+    "explanations": 3121,
+    "applicationTasks": 3217,
+    "reviewMaterials": 2891,
+    "knowledgeTests": 1482,
+    "interactiveLearning": 60
   },
   "newExperience": {
     "adventures": 5,
     "authoredDecisions": 20,
     "independentReview": false
   },
-  "status": "partial"
+  "status": "partial",
+  "zeroTargets": {
+    "flashcards": 42880
+  },
+  "zeroTargetRationale": "Dedicated flashcards did not exist in the fixed atlas baseline. Two distinct cards per target learning node is an explicit new production goal, not 10 times zero.",
+  "supplementaryVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46478148851",
+  "additionalTargets": {
+    "subtopics": 21400,
+    "flashcards": 42880,
+    "practiceExamples": 25980,
+    "explanations": 31210,
+    "applicationTasks": 32170,
+    "reviewMaterials": 28910,
+    "knowledgeTests": 14820,
+    "interactiveLearning": 600
+  },
+  "supplementaryLimitations": "Structural exact-match proxies; knowledgeTests measures self-check pairs, not complete examinations. InteractiveLearning counts structured questions and visual models, not the number of distinct interaction formats. Semantic deduplication and independent factual review remain open."
 }

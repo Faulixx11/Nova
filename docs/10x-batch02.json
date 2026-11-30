@@ -1,0 +1,154 @@
+{
+  "baselineCommit": "4800d612882d9667113c64fbdf1c53f6c7d31db4",
+  "batch": "10x-02",
+  "subjects": 39,
+  "nodes": 39,
+  "mainTopics": 39,
+  "tasks": 156,
+  "studySections": 234,
+  "selfChecks": 39,
+  "flashcards": 78,
+  "reviewedNodes": 0,
+  "subjectIds": [
+    125,
+    126,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    139,
+    140,
+    142,
+    143,
+    144,
+    169,
+    172,
+    174,
+    177,
+    180,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    190,
+    191,
+    193,
+    194,
+    195,
+    197,
+    198,
+    199,
+    200,
+    203,
+    205
+  ],
+  "nodeIds": [
+    "s125-10x02-addition",
+    "s126-10x02-logistic",
+    "s128-10x02-propagation",
+    "s129-10x02-interference",
+    "s130-10x02-refraction",
+    "s131-10x02-heat-capacity",
+    "s132-10x02-reynolds",
+    "s133-10x02-kirchhoff",
+    "s134-10x02-capacity-factor",
+    "s135-10x02-capacity",
+    "s136-10x02-shadow",
+    "s137-10x02-annuity",
+    "s139-10x02-atmospheric",
+    "s140-10x02-filters",
+    "s142-10x02-integral",
+    "s143-10x02-soil-index",
+    "s144-10x02-affine",
+    "s169-10x02-plural",
+    "s172-10x02-adjective",
+    "s174-10x02-accusative",
+    "s177-10x02-mixed-strategy",
+    "s180-10x02-hitting-time",
+    "s183-10x02-metamorphic",
+    "s184-10x02-isotopes",
+    "s185-10x02-ranges",
+    "s186-10x02-viability",
+    "s187-10x02-translation",
+    "s188-10x02-induction",
+    "s190-10x02-transport",
+    "s191-10x02-tokenization",
+    "s193-10x02-complexity",
+    "s194-10x02-axes",
+    "s195-10x02-relations",
+    "s197-10x02-different",
+    "s198-10x02-accountability",
+    "s199-10x02-representation",
+    "s200-10x02-emic-etic",
+    "s203-10x02-subject-index",
+    "s205-10x02-counterexample"
+  ],
+  "status": "39 authored draft nodes and 78 reachable cards; automated checks pending; independent content review not performed",
+  "flashcardMemory": "FSRS-6 shared equations, separate self-assessment schedule, stored in the local profile; no mastery evidence",
+  "integratedMain": "7d95a003c941c243661cc29155f2f4823bc4114c",
+  "overlapReplacements": [
+    {
+      "subject": 126,
+      "node": "s126-10x02-logistic",
+      "title": "Logistisches Wachstum und Tragfähigkeit"
+    },
+    {
+      "subject": 128,
+      "node": "s128-10x02-propagation",
+      "title": "Unsicherheitsfortpflanzung bei berechneten Messgrößen"
+    },
+    {
+      "subject": 131,
+      "node": "s131-10x02-heat-capacity",
+      "title": "Wärmekapazität bei konstantem Volumen und konstantem Druck"
+    },
+    {
+      "subject": 132,
+      "node": "s132-10x02-reynolds",
+      "title": "Reynolds-Zahl und Strömungsregime"
+    },
+    {
+      "subject": 134,
+      "node": "s134-10x02-capacity-factor",
+      "title": "Kapazitätsfaktor und zeitliche Energieproduktion"
+    },
+    {
+      "subject": 136,
+      "node": "s136-10x02-shadow",
+      "title": "Bindende Nebenbedingungen und marginaler Ressourcenwert"
+    },
+    {
+      "subject": 137,
+      "node": "s137-10x02-annuity",
+      "title": "Barwert gleich hoher periodischer Zahlungen"
+    },
+    {
+      "subject": 139,
+      "node": "s139-10x02-atmospheric",
+      "title": "Atmosphärische Korrektur und Oberflächenreflexion"
+    },
+    {
+      "subject": 177,
+      "node": "s177-10x02-mixed-strategy",
+      "title": "Gemischte Strategien und erwartete Auszahlungen"
+    },
+    {
+      "subject": 180,
+      "node": "s180-10x02-hitting-time",
+      "title": "Erste Treffzeit und erwartete Wartezeit einer Markov-Kette"
+    },
+    {
+      "subject": 203,
+      "node": "s203-10x02-subject-index",
+      "title": "Kontrollierte Schlagwörter und freie Stichwortsuche"
+    }
+  ]
+}
