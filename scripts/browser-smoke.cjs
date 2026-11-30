@@ -30,6 +30,15 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
    else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
   };
+  await nav('analyse');
+  const metrics=await page.evaluate(()=>Engine.auditMetrics(CAT,DATA).quality);
+  const auditCard=page.locator('[data-audit-counted-tasks]');
+  assert.equal(await auditCard.getAttribute('data-audit-counted-tasks'),String(metrics.countedTasks));
+  assert.equal(await auditCard.getAttribute('data-audit-counted-topics'),String(metrics.countedTopics));
+  assert.match(await auditCard.textContent(),/exakte Dubletten abgezogen/);
+  assert.equal(await auditCard.locator('[role="progressbar"]').count(),5);
+  await page.locator('[data-action="coverageDetail"]').click();
+  assert.match(await page.locator('#app h1').textContent(),/Produktionsstand/);
   await nav('atlas');
   assert.ok(await page.locator('.atlas-tile').count()>0);
   await page.locator('.atlas-tile').first().click();

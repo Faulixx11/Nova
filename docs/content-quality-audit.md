@@ -11,3 +11,6 @@
 - Bestehende Aufgaben, Lernfortschritte und IDs bleiben erhalten; der Audit löscht nichts.
 
 Tests: `node scripts/test-metrics.cjs` einschließlich veränderter Antwortreihenfolgen, unterschiedlicher korrekter Lösungen und wiederholter Themenlabels. CI muss vor Veröffentlichung erfolgreich sein.
+
+## Einheitliche Live-Metriken
+Browser und Node verwenden dieselbe Funktion `Engine.auditMetrics`. Die Analyseansicht zeigt die exakt bereinigten Aufgaben- und Themenzahlen, Quellenhinweise, Tiefenindikatoren sowie nach rechnerischer Abdeckung geordnete Fachbestände. Die Funktion ist lokal und wird in der Oberfläche pro geladenem Atlas zwischengespeichert. Browser-Smoke-Test vergleicht die angezeigten Werte mit dem Audit und prüft die Detailnavigation.
