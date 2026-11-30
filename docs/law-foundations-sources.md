@@ -16,3 +16,6 @@ Stand der redaktionellen Recherche: 30.11.2026. Amtliche Primärquellen sind ver
 - Bindungswirkung von Entscheidungen des UN-Sicherheitsrats: https://main.un.org/securitycouncil/en/content/repertoire/functions-and-powers
 
 Ergänzende Normen: [§ 903 BGB](https://www.gesetze-im-internet.de/bgb/__903.html), [§ 199 BGB](https://www.gesetze-im-internet.de/bgb/__199.html), [§ 214 BGB](https://www.gesetze-im-internet.de/bgb/__214.html), [§ 49 VwVfG](https://www.gesetze-im-internet.de/vwvfg/__49.html), [UN-Charta](https://www.un.org/en/about-us/un-charter/full-text).
+
+
+Integration: Die Überschneidungen mit Evolution 15 zu Art. 79 GG, Verjährung und Rücknahme/Widerruf wurden als gezielte Ergänzungen bestehender Module übernommen. Ergänzende amtliche Normtexte: https://www.gesetze-im-internet.de/bgb/__195.html ; https://www.gesetze-im-internet.de/bgb/__199.html ; https://www.gesetze-im-internet.de/vwvfg/__49.html . Die Inhalte bleiben Entwürfe.
