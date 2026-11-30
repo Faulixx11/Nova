@@ -104,3 +104,6 @@ Manifest, eigenes SVG-App-Icon und versionsgebundener Service Worker für statis
 24 zusätzliche Französisch- und Englischmodule mit Grammatik, Satzbildung, Vergleich, Register und Kontext; 72 Aufgaben, 24 Selbstchecks, fachbezogene Voraussetzungen und explizite Antwortalternativen. Redaktionelle Entwürfe. CI offen.
 
 Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-Stands 01–03 integriert. Der Service-Worker-Cache erhält die neue Version und entdeckt den zusätzlichen Chunk über den Entry Point.
+
+## Next Generation 04 – integriert
+25 zusätzliche redaktionelle Module, 75 Aufgaben und 25 Selbstchecks; auf parallel veröffentlichten Evolution-14-Stand integriert. Keine fachliche Freigabe. CI und Metrik ausstehend.

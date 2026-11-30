@@ -30,14 +30,21 @@
     "sourceReview": "open",
     "learningEngine": "partial",
     "design": "partial",
-    "atlas": "implementation_pending_ci",
-    "search": "implementation_pending_ci",
-    "pwa": "implementation_pending_ci",
+    "atlas": "tested_in_pr10",
+    "search": "tested_in_pr10",
+    "pwa": "tested_offline_in_pr11",
     "deviceSync": "open",
     "accessibility": "partial",
     "performance": "partial",
     "play": "partial",
     "deployment": "baseline_verified"
   },
-  "measurement": "Baseline CI audit; rerun scripts/audit.cjs for current counts. Stored tasks are not certified semantically unique. Drafts are not factual reviews."
+  "measurement": "Baseline CI audit; rerun scripts/audit.cjs for current counts. Stored tasks are not certified semantically unique. Drafts are not factual reviews.",
+  "nextBatch": {
+    "nodes": 25,
+    "tasks": 75,
+    "status": "pending_ci",
+    "parallelMerge": "e845ce70666c81e25523e7ce13d4aa32063d4ddb",
+    "skipped": []
+  }
 }
