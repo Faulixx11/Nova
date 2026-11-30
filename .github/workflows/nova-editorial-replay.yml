@@ -1,0 +1,32 @@
+name: NOVA editorial replay
+on:
+  pull_request:
+    paths:
+      - 'scripts/replay-batches.cjs'
+      - 'scripts/test-replay-batches.cjs'
+      - 'scripts/import-batch.cjs'
+      - '.github/workflows/nova-editorial-replay.yml'
+      - 'docs/editorial-multi-batch-replay.md'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/replay-batches.cjs'
+      - 'scripts/test-replay-batches.cjs'
+      - 'scripts/import-batch.cjs'
+      - '.github/workflows/nova-editorial-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate replay fixtures and real atlas
+        run: |
+          node --check scripts/replay-batches.cjs
+          node scripts/test-replay-batches.cjs
+          node scripts/replay-batches.cjs docs/10x11-foundations-batch.json > replay-report.json
+          node -e "const r=require('./replay-report.json'); if(r.added!==0 || r.alreadyIntegrated!==4 || r.applied!==false) throw Error('Expected integrated package to be an exact no-op')"
