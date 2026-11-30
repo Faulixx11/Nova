@@ -137,34 +137,32 @@ function settings(){return heading('WORKSPACE','Einstellungen','Dein lokaler Ler
 function openSearch(){$('globalSearch').value='';commandResults('');$('command').showModal();$('globalSearch').focus()}
 
 let novaSearchIndex=null;
-const searchNorm=v=>String(v||"").toLocaleLowerCase("de-DE").normalize("NFD").replace(/\p{M}/gu,"").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const searchNorm=v=>NovaSearch.norm(v);
 function searchIndex(){
  if(novaSearchIndex)return novaSearchIndex;
- novaSearchIndex=[];
+ const entries=[];
  for(const n of nodes){
   if(["archived","rejected"].includes(n.status))continue;
   const title=subject(n.subject).title+" / "+n.title;
-  novaSearchIndex.push({kind:"node",id:n.id,title,key:searchNorm(title),body:searchNorm([n.goal,n.explanation,n.example,n.trap].join(" "))});
-  for(const q of n.items||[])novaSearchIndex.push({kind:"task",id:q.id,title:q.prompt,context:title,key:searchNorm(q.prompt),body:searchNorm(title)});
+  entries.push({kind:"node",id:n.id,title,key:searchNorm(title),body:searchNorm([n.goal,n.explanation,n.example,n.trap].join(" "))});
+  for(const q of n.items||[])entries.push({kind:"task",id:q.id,title:q.prompt,context:title,key:searchNorm(q.prompt),body:searchNorm(title)});
  }
+ novaSearchIndex=NovaSearch.prepare(entries);
  return novaSearchIndex;
 }
 function commandResults(text){
  const q=searchNorm(text),terms=q.split(" ").filter(Boolean);
  const pageHits=navs.filter(x=>(x[0]!=="lab"&&x[0]!=="play"||playEnabled())&&(!q||searchNorm(x[1]).includes(q)));
- const matches=q?searchIndex().map(x=>{
-  const joined=x.key+" "+x.body;if(!terms.every(t=>joined.includes(t)))return null;
-  let rank=(x.key===q?100:x.key.startsWith(q)?50:x.key.includes(q)?30:0)+terms.filter(t=>x.key.includes(t)).length*5+(x.kind==="node"?2:0);
-  return {...x,rank};
- }).filter(Boolean).sort((a,b)=>b.rank-a.rank):[];
+ const matches=q?NovaSearch.top(searchIndex(),q):{node:[],task:[],matched:0,fallback:false};
  const noteHits=q?state.notes.map((n,i)=>({...n,i})).filter(n=>terms.every(t=>searchNorm(n.title+" "+n.text).includes(t))).slice(0,5):[];
  const resultRow=(x,action)=>'<button type="button" class="commandrow search-hit" data-action="'+action+'" data-id="'+esc(x.id)+'"><strong>'+esc(x.title)+'</strong>'+(x.context?'<small>'+esc(x.context)+'</small>':'')+'</button>';
- const lessons=matches.filter(x=>x.kind==="node").slice(0,10),tasks=matches.filter(x=>x.kind==="task").slice(0,8);
+ const lessons=matches.node,tasks=matches.task;
  $("commandResults").innerHTML='<div class="eyebrow">Navigation</div>'+pageHits.map(x=>button(x[1],"nav","commandrow",x[0])).join("")+
+ (matches.fallback&&matches.matched?'<p class="muted" role="status">Ähnliche Suchbegriffe – mögliche Schreibvarianten oder Synonyme.</p>':"")+
  (lessons.length?'<div class="eyebrow search-group">Lerninhalte</div>'+lessons.map(x=>resultRow(x,"start")).join(""):"")+
  (tasks.length?'<div class="eyebrow search-group">Aufgaben</div>'+tasks.map(x=>resultRow(x,"searchTask")).join(""):"")+
  (noteHits.length?'<div class="eyebrow search-group">Private Notizen</div>'+noteHits.map(n=>button(n.title||"Notiz","searchNote","commandrow",n.i)).join(""):"")+
- (!pageHits.length&&!matches.length&&!noteHits.length?'<p>Keine Treffer. Versuche einen kürzeren Fachbegriff.</p>':"");
+ (!pageHits.length&&!matches.matched&&!noteHits.length?'<p>Keine Treffer. Versuche einen kürzeren Fachbegriff.</p>':"");
 }
 function lessonVisual(n){if(!['s14-n1','s14-v04-6','s19-n1','s19-v04-1','s71-n1'].includes(n.id))return '';let mode=n.id==='s19-n1'?'wave':n.id==='s19-v04-1'?'force':n.id==='s71-n1'?'market':'parabola';let label={wave:'Amplitude A',force:'Resultierende Kraft F',market:'Nachfrageverschiebung',parabola:'Koeffizient a'}[mode];return `<section class="card visual"><h3>Interaktives Modell</h3><p>${esc({wave:'Verändere die Amplitude bei konstanter Periodendauer.',force:'Verändere die resultierende Kraft bei einer festen Modellmasse von 2 kg.',market:'Verschiebe die lineare Nachfragekurve; das Angebot bleibt gleich.',parabola:'Verändere a in y = a·x².'}[mode])}</p><label for="visualSlider">${label}</label><input id="visualSlider" type="range" min="${mode==='parabola'?-2:mode==='market'?-4:0}" max="${mode==='force'?12:mode==='market'?4:2}" step="${mode==='force'||mode==='market'?1:.1}" value="1" data-mode="${mode}"><div id="visualOutput">${visualPlot(mode,1)}</div></section>`}
 function visualPlot(mode,v){v=Number(v);const W=440,H=184;const axes=`<path d="M30 90 H420 M225 10 V168" stroke="currentColor" opacity=".35" fill="none"/>`;let pts=[],other='',caption='';if(mode==='parabola'||mode==='wave'){for(let i=0;i<=100;i++){let x=-3+i*.06,y=mode==='parabola'?v*x*x:v*Math.sin(x*2);pts.push(`${(225+x*60).toFixed(1)},${(90-y*(mode==='parabola'?8:36)).toFixed(1)}`)}caption=mode==='parabola'?`a = ${v.toFixed(1)} · ${v===0?'y = 0':v>0?'nach oben geöffnet':'nach unten geöffnet'}`:`Amplitude = ${v.toFixed(1)} · Periode unverändert`;}if(mode==='force'){other=`<rect x="165" y="60" width="70" height="50" rx="8" fill="var(--active)" stroke="var(--accent)"/><path d="M235 85 H${235+v*12}" stroke="var(--accent)" stroke-width="4"/><text x="175" y="90" fill="currentColor">2 kg</text>`;caption=`F = ${v} N · a = ${(v/2).toFixed(1)} m/s²`;}if(mode==='market'){let x0=50,y0=154;other=`<path d="M${x0} 20 V${y0} H400" stroke="currentColor" opacity=".35" fill="none"/><path d="M70 140 L390 30" stroke="#73a9dc" stroke-width="3"/><path d="M70 ${30-v*5} L390 ${140-v*5}" stroke="var(--accent)" stroke-width="3"/><text x="68" y="17" fill="currentColor" font-size="11">Preis</text><text x="350" y="170" fill="currentColor" font-size="11">Menge</text>`;caption='Blau: Angebot · Violett: Nachfrage · Schematisches Modell';}return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(caption)}">${['wave','parabola'].includes(mode)?axes:''}${pts.length?`<polyline points="${pts.join(' ')}" stroke="var(--accent)" stroke-width="2.5" fill="none"/>`:''}${other}</svg><small>${esc(caption)}</small>`}
@@ -6357,5 +6355,58 @@ function assessmentAction(action,id){
  }
  return true;
 }
+
+/* NOVA search: bounded result selection, exact-first retrieval, title-only typo fallback. */
+const NovaSearch=(()=>{
+ const norm=v=>String(v||"").toLocaleLowerCase("de-DE").normalize("NFD").replace(/\p{M}/gu,"").replace(/ß/g,"ss").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const synonyms=[['mathe','mathematik'],['geo','geographie','geografie'],['bio','biologie'],['grw','gemeinschaftskunde'],['karteikarte','flashcard'],['gedachtnis','memory'],['bruch','bruchrechnung'],['ableitung','differentialrechnung'],['wahrscheinlichkeit','probability']];
+ const aliases=new Map();for(const group of synonyms)for(const word of group)aliases.set(word,group.filter(w=>w!==word));
+ // One insertion, deletion, substitution or adjacent transposition; no costly unbounded edit-distance matrix.
+ function oneEdit(a,b){
+  if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;
+  if(a.length===b.length){let i=0;while(i<a.length&&a[i]===b[i])i++;if(i===a.length)return true;
+   return a.slice(i+1)===b.slice(i+1)||i+1<a.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
+  }
+  if(a.length>b.length)[a,b]=[b,a];let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i)===b.slice(i+1);
+ }
+ function prepare(entries){
+  const words=new Set();
+  for(const entry of entries)for(const t of entry.key.split(' '))if(t.length>=4&&t.length<=48)words.add(t);
+  return {entries,words:[...words].sort()};
+ }
+ function keep(list,hit,limit){
+  if(list.length===limit&&hit.rank<=list[list.length-1].rank)return;
+  let i=list.length;while(i>0&&hit.rank>list[i-1].rank)i--;
+  list.splice(i,0,hit);if(list.length>limit)list.pop();
+ }
+ function top(index,text,limits={node:10,task:8}){
+  const q=norm(String(text??'').slice(0,240)),terms=[...new Set(q.split(' ').filter(Boolean))].slice(0,12);
+  if(!terms.length)return {node:[],task:[],matched:0,fallback:false};
+  const scan=(groups,fallback)=>{
+   const result={node:[],task:[],matched:0,fallback};
+   for(const x of index.entries){
+    const contains=t=>x.key.includes(t)||x.body.includes(t);
+    if(!groups.every(g=>g.some(contains)))continue;
+    result.matched++;
+    const rank=(x.key===q?100:x.key.startsWith(q)?50:x.key.includes(q)?30:0)+terms.filter(t=>x.key.includes(t)).length*5+(x.kind==='node'?2:0);
+    const limit=limits[x.kind]||0;
+    if(limit>0)keep(result[x.kind],{...x,rank},limit);
+   }return result;
+  };
+  const exact=scan(terms.map(t=>[t]),false);if(exact.matched)return exact;
+  const groups=terms.map(t=>{
+   const candidates=[t,...(aliases.get(t)||[])];
+   if(t.length>=5&&t.length<=48){
+    // Restrict correction candidates to actual indexed title tokens, in a stable order.
+    const fixes=index.words.filter(w=>w!==t&&oneEdit(t,w)).slice(0,8);
+    candidates.push(...fixes);
+   }
+   return [...new Set(candidates)];
+  });
+  return groups.some(g=>g.length>1)?scan(groups,true):exact;
+ }
+ return {norm,oneEdit,prepare,top};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=NovaSearch;
 
 (async()=>{try{const errors=[...E.validate(CAT,DATA),...AssessmentEngine.validate(NOVA_ASSESSMENTS,CAT)];if(errors.length)throw Error('Inhaltsprüfung: '+errors.slice(0,5).join('; '));let p=location.hash.slice(1);if(navs.some(n=>n[0]===p))page=p;readLocal();render();await openDB();render()}catch(err){console.error('NOVA startup',err);$('app').textContent='NOVA konnte nicht vollständig starten: '+err.message;}})();

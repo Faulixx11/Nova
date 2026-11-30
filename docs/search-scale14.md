@@ -1,0 +1,3 @@
+# Search scaling and spelling tolerance
+
+Global search preserves the old exact-match ranking and returns bounded top 10 lesson / top 8 task results without sorting the entire match set. Lazy normalized index construction retained. If no exact hits exist, curated aliases and single-edit title token corrections are searched with explicit UI disclosure. No fuzzy search of private notes or unbounded edit distances. The synthetic 21,440-node / 85,760-task fixture verifies exact rank parity, not a production performance or learning-content certification. Browser regression includes an actual spelling error. No new UI menu, external dependency, or change to learner data.
