@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "batch": "10x08",
+  "baseCommit": "7c4b48c9bec0fd9719a03bdb4378262e917191de",
+  "nodeIds": [
+    "s139-10x08-ndvi",
+    "s140-10x08-convolution",
+    "s144-10x08-cubic-bezier",
+    "s177-10x08-nash-pure",
+    "s180-10x08-stationary-distribution",
+    "s195-10x08-disjointness",
+    "s203-10x08-authority",
+    "s193-10x08-insertion-sort"
+  ],
+  "tasks": 32,
+  "selfChecks": 8,
+  "sourceStatus": "unreviewed",
+  "note": "Original teaching content and checked reference links; independent review pending."
+}
