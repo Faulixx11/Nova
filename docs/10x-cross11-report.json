@@ -1,6 +1,6 @@
 {
   "batch": "10x-cross11",
-  "baseCommit": "23101594a346b37487e547d9f5ffce23f8527ce1",
+  "baseCommit": "21e7c56a94c7980ecfe16c4550a6ef009865ed5b",
   "nodes": 4,
   "tasks": 16,
   "studySections": 20,
@@ -8,5 +8,5 @@
   "flashcards": 8,
   "sourceStatus": "unreviewed",
   "status": "pending_ci",
-  "notes": "Replayed against newest main snapshot. Previous CI passed data and build, failed a fixed two-card expectation in mobile smoke test. Test now covers every card in the selected five-card session, rating summary and persisted outcomes. Full CI pending."
+  "notes": "Replayed against newest main snapshot after passing CI on a4f0a39; includes the corrected mobile flashcard test. New combined tree requires CI."
 }
