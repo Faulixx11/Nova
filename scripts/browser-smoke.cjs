@@ -39,6 +39,12 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('[data-diagram="critical-path"]').waitFor();
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Static diagram mobile overflow');
+  for(const d of require('../app/static-visuals.js').NOVA_STATIC_DIAGRAMS){
+    await page.evaluate(id=>start(id),d.node);
+    const diagram=page.locator('[data-diagram="'+d.id+'"] svg[role="img"]');await diagram.waitFor();
+    assert.equal(await diagram.getAttribute('aria-label'),d.alt);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Diagram overflow: '+d.id);
+  }
   await page.setViewportSize({width:1280,height:850});
   await nav('entdecken');
   await page.locator('#search').waitFor();
