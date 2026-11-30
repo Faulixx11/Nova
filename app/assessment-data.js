@@ -10065,6 +10065,2011 @@ const NOVA_ASSESSMENTS=[
       }
     ],
     "status": "draft"
+  },
+  {
+    "id": "case-spec20-phonetic-voice",
+    "subject": 105,
+    "kind": "case",
+    "version": 1,
+    "title": "Das Phonetik-Transkript",
+    "context": "Ein fiktives Transkript vergleicht die deutschen Lautpaare [s] und [z] sowie [f] und [v]. In beiden Paaren bleibt der Artikulationsort gleich, die Stimmlippenschwingung unterscheidet sich.",
+    "evidence": [
+      "[s] und [z]: alveolar",
+      "[f] und [v]: labiodental",
+      "[z] und [v]: stimmhaft"
+    ],
+    "objectives": [
+      "Stimmhaftigkeit von Artikulationsort und -art trennen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-phonetic-voice-1",
+        "type": "choice",
+        "prompt": "Welcher Unterschied erklärt im Modell den Gegensatz [f]–[v]?",
+        "options": [
+          "Stimmhaftigkeit",
+          "Silbenzahl",
+          "Vokalhöhe"
+        ],
+        "answers": [
+          "Stimmhaftigkeit"
+        ],
+        "feedback": "[v] ist stimmhaft, [f] stimmlos; beide sind labiodentale Frikative.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-phonetic-voice-2",
+        "type": "choice",
+        "prompt": "Welcher Laut gehört zur stimmhaften Gruppe?",
+        "options": [
+          "[s]",
+          "[f]",
+          "[z]"
+        ],
+        "answers": [
+          "[z]"
+        ],
+        "feedback": "[z] wird mit Stimmlippenschwingung artikuliert.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-phonetic-voice",
+    "subject": 105,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Phonetik: Lautbeschreibung",
+    "objectives": [
+      "Artikulationsmerkmale und Silbenstruktur unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-phonetic-voice-1",
+        "type": "choice",
+        "prompt": "Welches Merkmal beschreibt bei einem Vokal die Lage der Zunge von vorne nach hinten?",
+        "options": [
+          "Zungenvorder- bzw. -hinterlage",
+          "Stimmhaftigkeitswechsel",
+          "Silbenkoda"
+        ],
+        "answers": [
+          "Zungenvorder- bzw. -hinterlage"
+        ],
+        "feedback": "Die horizontale Zungenposition gehört zur Vokalbeschreibung.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-phonetic-voice-2",
+        "type": "choice",
+        "prompt": "Welcher Bestandteil bildet typischerweise den Kern der Silbe?",
+        "options": [
+          "Ein Satzzeichen",
+          "Ein Vokal oder silbischer Konsonant",
+          "Jeder Anlautkonsonant"
+        ],
+        "answers": [
+          "Ein Vokal oder silbischer Konsonant"
+        ],
+        "feedback": "Der Silbenkern trägt die Silbigkeit.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-phonetic-voice-3",
+        "type": "choice",
+        "prompt": "Wie nennt man kontextabhängige phonetische Varianten desselben Phonems?",
+        "options": [
+          "Synonyme",
+          "Morpheme",
+          "Allophone"
+        ],
+        "answers": [
+          "Allophone"
+        ],
+        "feedback": "Allophone sind Realisierungsvarianten eines Phonems.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-ocean-density",
+    "subject": 108,
+    "kind": "case",
+    "version": 1,
+    "title": "Das Schichtprofil im Modellmeer",
+    "context": "Ein Modellprofil zeigt oben 1023 kg/m³ und unten 1027 kg/m³. Beide Zahlen beschreiben Dichten in einem idealisierten statischen Wasserkörper. Wind und Strömung werden zunächst ignoriert.",
+    "evidence": [
+      "Obere Schicht: 1023 kg/m³",
+      "Untere Schicht: 1027 kg/m³",
+      "Keine erzwungene Durchmischung im Modell"
+    ],
+    "objectives": [
+      "Dichteschichtung und Auftrieb qualitativ interpretieren."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-ocean-density-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Dichtedifferenz in kg/m³?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "1027 − 1023 = 4 kg/m³.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-ocean-density-2",
+        "type": "choice",
+        "prompt": "Welche Aussage beschreibt dieses Dichteprofil am besten?",
+        "options": [
+          "Dichteres Wasser liegt unten; die Schichtung ist statisch stabil.",
+          "Das obere Wasser ist dichter.",
+          "Dichte spielt bei Schichtung keine Rolle."
+        ],
+        "answers": [
+          "Dichteres Wasser liegt unten; die Schichtung ist statisch stabil."
+        ],
+        "feedback": "Die dichtere Schicht liegt unter der leichteren.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-ocean-density",
+    "subject": 108,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Ozeanografie: Wasserbewegung und Schichtung",
+    "objectives": [
+      "Dichte, Auftrieb und Wellenbewegung unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-ocean-density-1",
+        "type": "choice",
+        "prompt": "Was kann die Dichte von Meerwasser beeinflussen?",
+        "options": [
+          "Nur die Farbe des Meeres",
+          "Temperatur und Salzgehalt",
+          "Ausschließlich die Windrichtung"
+        ],
+        "answers": [
+          "Temperatur und Salzgehalt"
+        ],
+        "feedback": "Die Dichte hängt unter anderem von Temperatur, Salzgehalt und Druck ab.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-ocean-density-2",
+        "type": "choice",
+        "prompt": "Was bezeichnet küstennaher Auftrieb im Ozean?",
+        "options": [
+          "Aufstieg von tieferem Wasser in oberflächennahe Bereiche",
+          "Eine permanente Umkehr der Erdrotation",
+          "Ausschließlich die Verdunstung von Oberflächenwasser"
+        ],
+        "answers": [
+          "Aufstieg von tieferem Wasser in oberflächennahe Bereiche"
+        ],
+        "feedback": "Auftrieb kann kühleres und nährstoffreiches Tiefenwasser nach oben bringen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-ocean-density-3",
+        "type": "choice",
+        "prompt": "Was beschreibt eine idealisierte Welle im tiefen Wasser bei kleinen Amplituden?",
+        "options": [
+          "Alle Teilchen wandern mit Wellengeschwindigkeit unbegrenzt vorwärts.",
+          "Die Teilchen führen näherungsweise orbitale Bewegungen aus.",
+          "Die Wasseroberfläche ist überall unbewegt."
+        ],
+        "answers": [
+          "Die Teilchen führen näherungsweise orbitale Bewegungen aus."
+        ],
+        "feedback": "Im linearen Tiefenwassermodell bewegen sich Wasserteilchen näherungsweise auf Kreisbahnen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-ecology-energy",
+    "subject": 109,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Modell-Nahrungskette",
+    "context": "Ein vereinfachtes Ökosystemmodell nimmt an, dass Produzenten 800 Energieeinheiten bereitstellen und im Mittel 10 % auf die jeweils nächste trophische Ebene übertragen werden. Der Prozentsatz ist eine Annahme, kein Naturgesetz.",
+    "evidence": [
+      "Produzenten: 800 Einheiten",
+      "Übertragungsanteil im Modell: 10 %",
+      "Zwei Übergänge bis zum Sekundärkonsumenten"
+    ],
+    "objectives": [
+      "Energieübertragung und Grenzen eines vereinfachten trophischen Modells erklären."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-ecology-energy-1",
+        "type": "number",
+        "prompt": "Wie viele Energieeinheiten erreichen im Modell die Primärkonsumenten?",
+        "answers": [
+          "80"
+        ],
+        "feedback": "800 · 0,1 = 80.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-ecology-energy-2",
+        "type": "number",
+        "prompt": "Wie viele Einheiten erreichen bei erneut 10 % Übertragung die Sekundärkonsumenten?",
+        "answers": [
+          "8"
+        ],
+        "feedback": "80 · 0,1 = 8.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-ecology-energy",
+    "subject": 109,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Ökologie: Nische und Populationswachstum",
+    "objectives": [
+      "Habitat, Nische und Tragfähigkeit unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-ecology-energy-1",
+        "type": "choice",
+        "prompt": "Was beschreibt die ökologische Nische einer Art?",
+        "options": [
+          "Nur ihren Fundort",
+          "Die Gesamtheit ihrer relevanten Umweltansprüche und Wechselwirkungen",
+          "Nur ihre Körpergröße"
+        ],
+        "answers": [
+          "Die Gesamtheit ihrer relevanten Umweltansprüche und Wechselwirkungen"
+        ],
+        "feedback": "Eine Nische beschreibt Bedingungen, Ressourcen und Beziehungen, nicht bloß den Ort.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-ecology-energy-2",
+        "type": "choice",
+        "prompt": "Was bedeutet Tragfähigkeit in einem einfachen Populationsmodell?",
+        "options": [
+          "Maximal langfristig tragbare Populationsgröße unter den Modellbedingungen",
+          "Geschwindigkeit jedes einzelnen Tiers",
+          "Die maximale Masse eines Organismus"
+        ],
+        "answers": [
+          "Maximal langfristig tragbare Populationsgröße unter den Modellbedingungen"
+        ],
+        "feedback": "Die Tragfähigkeit hängt von Ressourcen und Bedingungen ab.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-ecology-energy-3",
+        "type": "choice",
+        "prompt": "Was bedeutet Sukzession in einer Pflanzengemeinschaft?",
+        "options": [
+          "Vollständige Unveränderlichkeit",
+          "Eine zwingend gleichförmige Entwicklung aller Arten",
+          "Zeitliche Veränderung der Artengemeinschaft"
+        ],
+        "answers": [
+          "Zeitliche Veränderung der Artengemeinschaft"
+        ],
+        "feedback": "Sukzession beschreibt Veränderungen der Gemeinschaft im Zeitverlauf.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-materials-composite",
+    "subject": 110,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Materialvergleich im Modelllabor",
+    "context": "Ein Konstruktionsmodell verlangt geringe Masse und hohe Steifigkeit entlang einer Hauptbelastungsrichtung. Zur Auswahl stehen ein homogenes Material und ein Faserverbund aus Fasern und Matrix. Reale Bauteilfreigaben sind nicht Teil des Szenarios.",
+    "evidence": [
+      "Fasern bilden die Verstärkung",
+      "Matrix verbindet und schützt die Fasern",
+      "Eigenschaften können richtungsabhängig sein"
+    ],
+    "objectives": [
+      "Matrix, Verstärkung und Anisotropie erklären."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-materials-composite-1",
+        "type": "choice",
+        "prompt": "Welche Komponente verbindet im Faserverbund die Fasern?",
+        "options": [
+          "Matrix",
+          "Korngrenze",
+          "Luftspalt"
+        ],
+        "answers": [
+          "Matrix"
+        ],
+        "feedback": "Die Matrix umgibt die Fasern und überträgt Lasten zwischen ihnen.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-materials-composite-2",
+        "type": "choice",
+        "prompt": "Warum ist die Belastungsrichtung für einen Faserverbund wichtig?",
+        "options": [
+          "Fasern haben in jeder Richtung zwingend dieselbe Wirkung.",
+          "Die wirksamen Eigenschaften können von der Faserausrichtung abhängen.",
+          "Die Richtung ändert stets die chemische Elementzahl."
+        ],
+        "answers": [
+          "Die wirksamen Eigenschaften können von der Faserausrichtung abhängen."
+        ],
+        "feedback": "Faserverstärkung kann richtungsabhängige mechanische Eigenschaften erzeugen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-materials-composite",
+    "subject": 110,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Werkstoffe: mechanische Eigenschaften",
+    "objectives": [
+      "Kornstruktur, Duktilität und Zähigkeit auseinanderhalten."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-materials-composite-1",
+        "type": "choice",
+        "prompt": "Was ist eine Korngrenze?",
+        "options": [
+          "Grenze zwischen unterschiedlich orientierten Kristallkörnern",
+          "Immer ein makroskopischer Riss",
+          "Ein ausschließlich flüssiger Bereich"
+        ],
+        "answers": [
+          "Grenze zwischen unterschiedlich orientierten Kristallkörnern"
+        ],
+        "feedback": "Korngrenzen trennen Kristallbereiche verschiedener Orientierung.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-materials-composite-2",
+        "type": "choice",
+        "prompt": "Was beschreibt Duktilität?",
+        "options": [
+          "Elektrische Leitfähigkeit",
+          "Fähigkeit zu plastischer Verformung vor dem Bruch",
+          "Ausschließlich die Dichte"
+        ],
+        "answers": [
+          "Fähigkeit zu plastischer Verformung vor dem Bruch"
+        ],
+        "feedback": "Duktile Werkstoffe können sich vor dem Bruch plastisch verformen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-materials-composite-3",
+        "type": "choice",
+        "prompt": "Was gehört zur Bedeutung der Zähigkeit?",
+        "options": [
+          "Nur der Schmelzpunkt",
+          "Nur der Elastizitätsmodul",
+          "Aufnahme von Verformungsenergie bis zum Bruch"
+        ],
+        "answers": [
+          "Aufnahme von Verformungsenergie bis zum Bruch"
+        ],
+        "feedback": "Zähigkeit verbindet Widerstand gegen Bruch mit Energieaufnahme.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-urban-access",
+    "subject": 111,
+    "kind": "case",
+    "version": 1,
+    "title": "Ein fiktives Stadtquartier",
+    "context": "Ein Quartier mit 2400 Bewohnern umfasst 0,6 km². Ein Entwurf sieht nahe gelegene Einkaufsmöglichkeiten, eine Schule und Wohnungen vor. Ein alternatives Modell trennt sämtliche Nutzungen räumlich.",
+    "evidence": [
+      "2400 Bewohner",
+      "Fläche: 0,6 km²",
+      "Gemischte Nutzung als Planungsvariante"
+    ],
+    "objectives": [
+      "Einwohnerdichte berechnen und Nutzungsmischung beurteilen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-urban-access-1",
+        "type": "number",
+        "prompt": "Wie viele Bewohner pro km² hat das Modellquartier?",
+        "answers": [
+          "4000"
+        ],
+        "feedback": "2400 / 0,6 = 4000.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-urban-access-2",
+        "type": "choice",
+        "prompt": "Was ist ein mögliches, nicht garantiertes Ziel gemischter Nutzungen?",
+        "options": [
+          "Längere Wege für alle Bewohner erzwingen",
+          "Alltagsziele näher zusammenbringen",
+          "Jede städtische Belastung ausschließen"
+        ],
+        "answers": [
+          "Alltagsziele näher zusammenbringen"
+        ],
+        "feedback": "Nutzungsmischung kann Wege verkürzen, hat aber auch Zielkonflikte.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-urban-access",
+    "subject": 111,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Stadtplanung: Dichte und Erreichbarkeit",
+    "objectives": [
+      "Flächenkennzahlen, Mobilität und Zugang unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-urban-access-1",
+        "type": "choice",
+        "prompt": "Was beschreibt Erreichbarkeit im planerischen Sinn?",
+        "options": [
+          "Nur die Höchstgeschwindigkeit eines Autos",
+          "Wie gut relevante Ziele unter bestimmten Bedingungen erreichbar sind",
+          "Nur die Anzahl geparkter Fahrzeuge"
+        ],
+        "answers": [
+          "Wie gut relevante Ziele unter bestimmten Bedingungen erreichbar sind"
+        ],
+        "feedback": "Erreichbarkeit berücksichtigt Ziele, Zeit, Verkehrsmittel und Zugangsbedingungen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-urban-access-2",
+        "type": "choice",
+        "prompt": "Welche Größe wird für die Einwohnerdichte benötigt?",
+        "options": [
+          "Einwohnerzahl und Bezugsfläche",
+          "Nur Gebäudehöhe",
+          "Nur Straßenlänge"
+        ],
+        "answers": [
+          "Einwohnerzahl und Bezugsfläche"
+        ],
+        "feedback": "Einwohner pro Fläche ist die Definition.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-urban-access-3",
+        "type": "choice",
+        "prompt": "Warum muss ein Planungsentwurf mehrere Kriterien berücksichtigen?",
+        "options": [
+          "Es gibt stets genau ein konfliktfreies Ziel.",
+          "Alle Bewohner haben identische Bedürfnisse.",
+          "Verkehr, Wohnraum, Umwelt und soziale Ziele können in Konflikt stehen."
+        ],
+        "answers": [
+          "Verkehr, Wohnraum, Umwelt und soziale Ziele können in Konflikt stehen."
+        ],
+        "feedback": "Planung wägt unterschiedliche Ziele und Auswirkungen ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-numeric-bisection",
+    "subject": 117,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Nullstelle im Modellintervall",
+    "context": "Ein Rechenprogramm sucht die positive Nullstelle von f(x)=x²−2. Das Startintervall ist [1;2]. Die Funktion ist dort stetig; die Randwerte haben entgegengesetzte Vorzeichen.",
+    "evidence": [
+      "f(1) = −1",
+      "f(2) = 2",
+      "f(1,5) = 0,25"
+    ],
+    "objectives": [
+      "Bisektionsschritt durchführen und Intervallgarantie verstehen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-numeric-bisection-1",
+        "type": "choice",
+        "prompt": "Welche Hälfte behält das Bisektionsverfahren nach dem ersten Schritt?",
+        "options": [
+          "[1,5; 2]",
+          "[1; 1,5]",
+          "[2; 3]"
+        ],
+        "answers": [
+          "[1; 1,5]"
+        ],
+        "feedback": "Zwischen 1 und 1,5 wechseln die Funktionswerte das Vorzeichen.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-numeric-bisection-2",
+        "type": "number",
+        "prompt": "Wie breit ist das neue Intervall?",
+        "answers": [
+          "0.5"
+        ],
+        "feedback": "1,5 − 1 = 0,5.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-numeric-bisection",
+    "subject": 117,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Numerik: Näherungsfehler und Verfahren",
+    "objectives": [
+      "Fehlermaße und Voraussetzungen numerischer Verfahren erkennen."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-numeric-bisection-1",
+        "type": "number",
+        "prompt": "Wie groß ist der absolute Fehler bei Referenzwert 10 und Näherung 9,7?",
+        "answers": [
+          "0.3"
+        ],
+        "feedback": "Der Betrag der Differenz ist 0,3.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-numeric-bisection-2",
+        "type": "number",
+        "prompt": "Wie lautet der relative Fehler bezogen auf den Referenzwert 10 bei absolutem Fehler 0,3?",
+        "answers": [
+          "0.03"
+        ],
+        "feedback": "0,3/10 = 0,03, also 3 %.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-numeric-bisection-3",
+        "type": "choice",
+        "prompt": "Welche zusätzliche Größe nutzt das Newton-Verfahren typischerweise?",
+        "options": [
+          "Die Ableitung der Funktion",
+          "Nur die Beschriftung der Achsen",
+          "Immer den exakten Zielwert"
+        ],
+        "answers": [
+          "Die Ableitung der Funktion"
+        ],
+        "feedback": "Der Newton-Schritt nutzt die lokale Tangentensteigung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-hydrology-budget",
+    "subject": 119,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Modell-Wasserbilanz",
+    "context": "Für ein fiktives Einzugsgebiet sind alle Größen als äquivalente Wasserhöhe in Millimetern angegeben. Niederschlag 900, Verdunstung 500, Abfluss 350. Weitere Zu- oder Abflüsse werden im Modell vernachlässigt.",
+    "evidence": [
+      "P = 900 mm",
+      "ET = 500 mm",
+      "Q = 350 mm"
+    ],
+    "objectives": [
+      "Speicheränderung aus einer vereinfachten Wasserbilanz berechnen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-hydrology-budget-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Speicheränderung in mm?",
+        "answers": [
+          "50"
+        ],
+        "feedback": "ΔS = P − ET − Q = 50.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-hydrology-budget-2",
+        "type": "choice",
+        "prompt": "Wie ist das Vorzeichen der Speicheränderung zu deuten?",
+        "options": [
+          "Das Modell weist einen Speicherzuwachs aus.",
+          "Der Speicher nimmt zwingend ab.",
+          "Es existiert keine Wasserbilanz."
+        ],
+        "answers": [
+          "Das Modell weist einen Speicherzuwachs aus."
+        ],
+        "feedback": "Bei positivem ΔS nimmt der gespeicherte Wasservorrat im Modell zu.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-hydrology-budget",
+    "subject": 119,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Hydrologie: Abfluss und Wahrscheinlichkeiten",
+    "objectives": [
+      "Abflussganglinie, Abflussbeiwert und jährliche Überschreitungswahrscheinlichkeit unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-hydrology-budget-1",
+        "type": "choice",
+        "prompt": "Was beschreibt eine Abflussganglinie?",
+        "options": [
+          "Die Zeitreihe des Abflusses an einem Messquerschnitt",
+          "Nur die Form eines Berges",
+          "Eine Liste von Bodenfarben"
+        ],
+        "answers": [
+          "Die Zeitreihe des Abflusses an einem Messquerschnitt"
+        ],
+        "feedback": "Eine Ganglinie stellt Abflusswerte über die Zeit dar.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-hydrology-budget-2",
+        "type": "choice",
+        "prompt": "Was bedeutet ein vereinfachter Abflussbeiwert von 0,4?",
+        "options": [
+          "40 % des berücksichtigten Niederschlagsvolumens werden im Modell zu Abfluss.",
+          "Die Hälfte jeder Wolke verschwindet.",
+          "Das Modell enthält keinen Niederschlag."
+        ],
+        "answers": [
+          "40 % des berücksichtigten Niederschlagsvolumens werden im Modell zu Abfluss."
+        ],
+        "feedback": "Der dimensionslose Beiwert bezieht das Abflussvolumen auf das Niederschlagsvolumen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-hydrology-budget-3",
+        "type": "choice",
+        "prompt": "Welche Aussage ist bei 1 % jährlicher Überschreitungswahrscheinlichkeit unter konstanten Bedingungen korrekt?",
+        "options": [
+          "Das Ereignis tritt exakt alle 100 Jahre ein.",
+          "Jedes Jahr hat modellhaft eine Wahrscheinlichkeit von 1 %; es gibt keinen festen Turnus.",
+          "Nach einem Ereignis ist es für 99 Jahre ausgeschlossen."
+        ],
+        "answers": [
+          "Jedes Jahr hat modellhaft eine Wahrscheinlichkeit von 1 %; es gibt keinen festen Turnus."
+        ],
+        "feedback": "Eine statistische Wiederkehrzeit ist kein periodischer Termin.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-hci-focus",
+    "subject": 120,
+    "kind": "case",
+    "version": 1,
+    "title": "Der Bedienbarkeitstest eines Formulars",
+    "context": "Ein fiktives Lernformular speichert beim Klick. Die Rückmeldung erscheint erst unsichtbar in einem Statusfeld. Ein Tastaturnutzer kann den nächsten Button nicht erkennen, weil der Fokusindikator fehlt.",
+    "evidence": [
+      "Klick löst Speichervorgang aus",
+      "Keine sichtbare Bestätigung",
+      "Kein erkennbarer Tastaturfokus"
+    ],
+    "objectives": [
+      "Rückmeldung und sichtbaren Fokus als unterschiedliche Anforderungen erklären."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-hci-focus-1",
+        "type": "choice",
+        "prompt": "Welche Verbesserung adressiert die Unsicherheit nach dem Speichern?",
+        "options": [
+          "Sichtbare und assistiv zugängliche Statusmeldung",
+          "Alle Beschriftungen entfernen",
+          "Jeden Button zufällig umsortieren"
+        ],
+        "answers": [
+          "Sichtbare und assistiv zugängliche Statusmeldung"
+        ],
+        "feedback": "Rückmeldung macht die Wirkung einer Aktion nachvollziehbar.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-hci-focus-2",
+        "type": "choice",
+        "prompt": "Welche Verbesserung unterstützt die Tastaturbedienung unmittelbar?",
+        "options": [
+          "Den Fokus verstecken",
+          "Einen deutlich sichtbaren Fokusindikator bereitstellen",
+          "Die Enter-Taste grundsätzlich blockieren"
+        ],
+        "answers": [
+          "Einen deutlich sichtbaren Fokusindikator bereitstellen"
+        ],
+        "feedback": "Der sichtbare Fokus zeigt, welches Element als Nächstes aktiviert wird.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-hci-focus",
+    "subject": 120,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "HCI: Bedienkonzepte",
+    "objectives": [
+      "Mentales Modell, Signifier und Fehlertoleranz unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-hci-focus-1",
+        "type": "choice",
+        "prompt": "Was ist ein mentales Modell einer Benutzeroberfläche?",
+        "options": [
+          "Die Erwartung des Nutzers, wie das System funktioniert",
+          "Nur der Quellcode des Systems",
+          "Ein zwingend identisches Verständnis aller Nutzer"
+        ],
+        "answers": [
+          "Die Erwartung des Nutzers, wie das System funktioniert"
+        ],
+        "feedback": "Mentale Modelle können sich vom tatsächlichen Systemverhalten unterscheiden.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-hci-focus-2",
+        "type": "choice",
+        "prompt": "Was ist ein Signifier in der Interaktionsgestaltung?",
+        "options": [
+          "Ein Hinweis, der eine mögliche Handlung erkennbar macht",
+          "Eine zufällig versteckte Funktion",
+          "Nur der Prozessor eines Geräts"
+        ],
+        "answers": [
+          "Ein Hinweis, der eine mögliche Handlung erkennbar macht"
+        ],
+        "feedback": "Sichtbare Merkmale können Handlungsmöglichkeiten vermitteln.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-hci-focus-3",
+        "type": "choice",
+        "prompt": "Warum ist Rückgängig eine sinnvolle Fehlertoleranzfunktion?",
+        "options": [
+          "Sie beweist die Fehlerfreiheit aller Aktionen.",
+          "Sie macht bestimmte Handlungen reversibel.",
+          "Sie verhindert grundsätzlich jede falsche Entscheidung."
+        ],
+        "answers": [
+          "Sie macht bestimmte Handlungen reversibel."
+        ],
+        "feedback": "Reversible Aktionen verringern die Konsequenzen korrigierbarer Fehlhandlungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-archaeology-strata",
+    "subject": 121,
+    "kind": "case",
+    "version": 1,
+    "title": "Das fiktive Ausgrabungsprofil",
+    "context": "Ein dokumentiertes, ungestörtes Profil zeigt drei übereinanderliegende Ablagerungen A unten, B in der Mitte und C oben. Ein späterer Schnitt D durchtrennt A und B und ist mit eigenem Material verfüllt.",
+    "evidence": [
+      "A liegt unter B",
+      "B liegt unter C",
+      "D schneidet A und B"
+    ],
+    "objectives": [
+      "Relative Chronologie aus Überlagerung und Schnittbeziehung ableiten."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-archaeology-strata-1",
+        "type": "choice",
+        "prompt": "Welche Ablagerung ist nach dem Modell der ungestörten Überlagerung die älteste?",
+        "options": [
+          "C",
+          "A",
+          "B"
+        ],
+        "answers": [
+          "A"
+        ],
+        "feedback": "In der ungestörten Folge liegt die älteste Ablagerung unten.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-archaeology-strata-2",
+        "type": "choice",
+        "prompt": "Was folgt aus der Schnittbeziehung für D?",
+        "options": [
+          "D ist jünger als die von ihm geschnittenen Schichten A und B.",
+          "D muss älter als A sein.",
+          "D liefert automatisch ein exaktes Kalenderdatum."
+        ],
+        "answers": [
+          "D ist jünger als die von ihm geschnittenen Schichten A und B."
+        ],
+        "feedback": "Ein Schnitt ist jünger als die Strukturen, die er durchtrennt.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-archaeology-strata",
+    "subject": 121,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Archäologie: Kontext und Ordnung",
+    "objectives": [
+      "Fundkontext, relative Datierung und Seriation unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-archaeology-strata-1",
+        "type": "choice",
+        "prompt": "Warum wird die genaue Fundlage dokumentiert?",
+        "options": [
+          "Weil sie Beziehungen zu Schichten und anderen Funden erschließt",
+          "Weil sie jedes Material automatisch datiert",
+          "Weil sie den historischen Kontext überflüssig macht"
+        ],
+        "answers": [
+          "Weil sie Beziehungen zu Schichten und anderen Funden erschließt"
+        ],
+        "feedback": "Der Fundkontext trägt zur Interpretation bei.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-archaeology-strata-2",
+        "type": "choice",
+        "prompt": "Was ist relative Chronologie?",
+        "options": [
+          "Die genaue Uhrzeit der Herstellung jedes Objekts",
+          "Eine begründete Reihenfolge älterer und jüngerer Befunde",
+          "Eine alphabetische Sortierung von Objektnamen"
+        ],
+        "answers": [
+          "Eine begründete Reihenfolge älterer und jüngerer Befunde"
+        ],
+        "feedback": "Relative Datierung ordnet Befunde zeitlich, ohne zwingend ein Kalenderdatum zu liefern.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-archaeology-strata-3",
+        "type": "choice",
+        "prompt": "Was kann archäologische Seriation nutzen?",
+        "options": [
+          "Veränderungen in der Häufigkeit von Artefakttypen",
+          "Nur das Gewicht eines einzelnen Steins",
+          "Eine zufällige Reihenfolge ohne Vergleich"
+        ],
+        "answers": [
+          "Veränderungen in der Häufigkeit von Artefakttypen"
+        ],
+        "feedback": "Seriation nutzt systematische Muster zur relativen Anordnung.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-logistics-flow",
+    "subject": 122,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Modell-Buchausgabe",
+    "context": "Ein stabil betriebenes Ausleihsystem verarbeitet im Mittel 12 Bücher je Stunde. Im Prozess befinden sich durchschnittlich 18 Bücher, vom Eingang bis zur Bereitstellung. Das Modell nimmt langfristig stabile Flüsse an.",
+    "evidence": [
+      "Durchsatz 12 Bücher/Stunde",
+      "Mittlerer Bestand im Prozess 18 Bücher",
+      "Stationäre Modellbedingungen"
+    ],
+    "objectives": [
+      "Little-Gesetz zur mittleren Durchlaufzeit anwenden."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-logistics-flow-1",
+        "type": "number",
+        "prompt": "Wie groß ist die mittlere Durchlaufzeit in Stunden?",
+        "answers": [
+          "1.5"
+        ],
+        "feedback": "W = L/λ = 18/12 = 1,5 h.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-logistics-flow-2",
+        "type": "choice",
+        "prompt": "Welche Aussage folgt bei unverändertem Durchsatz und doppelt so großem mittlerem Bestand?",
+        "options": [
+          "Die mittlere Durchlaufzeit halbiert sich.",
+          "Sie verdoppelt sich unter denselben stabilen Bedingungen.",
+          "Sie ist definitionsgemäß null."
+        ],
+        "answers": [
+          "Sie verdoppelt sich unter denselben stabilen Bedingungen."
+        ],
+        "feedback": "W = L/λ; bei festem λ wächst W proportional zu L.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-logistics-flow",
+    "subject": 122,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Logistik: Bestands- und Zeitgrößen",
+    "objectives": [
+      "Wiederbeschaffungszeit, Meldebestand und Durchsatz unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-logistics-flow-1",
+        "type": "choice",
+        "prompt": "Was ist die Wiederbeschaffungszeit?",
+        "options": [
+          "Zeitraum vom Bestellauslösen bis zur Verfügbarkeit",
+          "Anzahl aller Artikel im Katalog",
+          "Immer die Lagerdauer des ältesten Artikels"
+        ],
+        "answers": [
+          "Zeitraum vom Bestellauslösen bis zur Verfügbarkeit"
+        ],
+        "feedback": "Die Wiederbeschaffungszeit beschreibt die Wartezeit bis zur Nachlieferung.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-logistics-flow-2",
+        "type": "number",
+        "prompt": "Wie hoch ist der vereinfachte Meldebestand bei 5 Stück Tagesbedarf, 4 Tagen Lieferzeit und 3 Stück Sicherheitsbestand?",
+        "answers": [
+          "23"
+        ],
+        "feedback": "5 · 4 + 3 = 23 Stück.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-logistics-flow-3",
+        "type": "choice",
+        "prompt": "Welche Einheit passt zu einem Durchsatz?",
+        "options": [
+          "Stück pro Stunde",
+          "Stunde pro Stückfläche",
+          "Nur Quadratmeter"
+        ],
+        "answers": [
+          "Stück pro Stunde"
+        ],
+        "feedback": "Durchsatz gibt eine Menge pro Zeit an.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-information-search",
+    "subject": 124,
+    "kind": "case",
+    "version": 1,
+    "title": "Die fiktive Katalogsuche",
+    "context": "Ein Referenzkorpus enthält 25 relevante Dokumente. Die Suche liefert 20 Treffer, von denen 15 tatsächlich relevant sind. Relevanz wurde vor der Auswertung definiert.",
+    "evidence": [
+      "25 relevante Dokumente insgesamt",
+      "20 gefundene Dokumente",
+      "15 relevante Treffer"
+    ],
+    "objectives": [
+      "Precision und Recall aus einer Trefferliste berechnen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-information-search-1",
+        "type": "number",
+        "prompt": "Wie hoch ist die Precision in Prozent?",
+        "answers": [
+          "75"
+        ],
+        "feedback": "15/20 · 100 = 75.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-information-search-2",
+        "type": "number",
+        "prompt": "Wie hoch ist der Recall in Prozent?",
+        "answers": [
+          "60"
+        ],
+        "feedback": "15/25 · 100 = 60.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-information-search",
+    "subject": 124,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Informationswissenschaft: Suche und Metadaten",
+    "objectives": [
+      "Boolesche Operatoren, kontrolliertes Vokabular und invertierte Indizes unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-information-search-1",
+        "type": "choice",
+        "prompt": "Was bewirkt A AND B bei einer booleschen Suche?",
+        "options": [
+          "Nur Dokumente, die beide Bedingungen erfüllen",
+          "Alle Dokumente, die keine Bedingung erfüllen",
+          "Immer sämtliche Dokumente"
+        ],
+        "answers": [
+          "Nur Dokumente, die beide Bedingungen erfüllen"
+        ],
+        "feedback": "AND bildet die Schnittmenge der Treffer.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-information-search-2",
+        "type": "choice",
+        "prompt": "Wozu dient ein kontrolliertes Vokabular?",
+        "options": [
+          "Zur zufälligen Erzeugung neuer Begriffe",
+          "Zur konsistenten Erschließung mit definierten Benennungen",
+          "Zum Löschen aller Metadaten"
+        ],
+        "answers": [
+          "Zur konsistenten Erschließung mit definierten Benennungen"
+        ],
+        "feedback": "Definierte Benennungen erleichtern eine einheitliche Erschließung.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-information-search-3",
+        "type": "choice",
+        "prompt": "Was enthält ein invertierter Index typischerweise?",
+        "options": [
+          "Eine Zuordnung von Suchbegriffen zu Dokumentlisten",
+          "Nur die Darstellung eines Buchcovers",
+          "Ausschließlich die Benutzerpasswörter"
+        ],
+        "answers": [
+          "Eine Zuordnung von Suchbegriffen zu Dokumentlisten"
+        ],
+        "feedback": "Der Index ordnet Terme den Dokumenten zu, in denen sie vorkommen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-trig-circle",
+    "subject": 125,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Drehung im Einheitskreis",
+    "context": "Ein Punkt P bewegt sich auf einem Einheitskreis. Der Winkel wird von der positiven x-Achse gegen den Uhrzeigersinn gemessen. In diesem Modell beträgt der Winkel 90 Grad.",
+    "evidence": [
+      "Radius r = 1",
+      "Winkel 90°",
+      "P = (cos α, sin α)"
+    ],
+    "objectives": [
+      "Sinus und Kosinus als Koordinaten interpretieren."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-trig-circle-1",
+        "type": "number",
+        "prompt": "Welche x-Koordinate hat der Punkt bei 90°?",
+        "answers": [
+          "0"
+        ],
+        "feedback": "cos(90°) = 0.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-trig-circle-2",
+        "type": "number",
+        "prompt": "Welche y-Koordinate hat der Punkt bei 90°?",
+        "answers": [
+          "1"
+        ],
+        "feedback": "sin(90°) = 1.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-trig-circle",
+    "subject": 125,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Trigonometrie: Bogenmaß und Dreiecke",
+    "objectives": [
+      "Winkelumrechnung, Quadranten und Kosinussatz anwenden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-trig-circle-1",
+        "type": "number",
+        "prompt": "Wie viele Grad entsprechen π/3 Radiant?",
+        "answers": [
+          "60"
+        ],
+        "feedback": "π Radiant entsprechen 180°, also π/3 = 60°.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-trig-circle-2",
+        "type": "choice",
+        "prompt": "Welches Vorzeichen hat cos(120°)?",
+        "options": [
+          "Positiv",
+          "Negativ",
+          "Exakt null"
+        ],
+        "answers": [
+          "Negativ"
+        ],
+        "feedback": "120° liegt im zweiten Quadranten, in dem x bzw. Kosinus negativ ist.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-trig-circle-3",
+        "type": "choice",
+        "prompt": "Welche Formel ist der Kosinussatz für c gegenüber γ?",
+        "options": [
+          "c² = a²+b²−2ab cos γ",
+          "c = a+b+γ",
+          "c² = a²−b²+2ab sin γ"
+        ],
+        "answers": [
+          "c² = a²+b²−2ab cos γ"
+        ],
+        "feedback": "Der Kosinussatz verallgemeinert den Satz des Pythagoras.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-metrology-offset",
+    "subject": 128,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Kalibrierung eines Modellinstruments",
+    "context": "Ein fiktives Messinstrument zeigt für einen Referenzwert 0 stets 0,4 an und für den Referenzwert 10 stets 10,4. Die Skalensteigung ist im Modell genau eins; alle Zahlen haben dieselbe Einheit.",
+    "evidence": [
+      "Referenz 0 → Anzeige 0,4",
+      "Referenz 10 → Anzeige 10,4",
+      "Ein konstanter Nullpunktversatz"
+    ],
+    "objectives": [
+      "Systematischen Offset erkennen und eine Modellanzeige korrigieren."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-metrology-offset-1",
+        "type": "number",
+        "prompt": "Wie groß ist der konstante positive Anzeigeversatz?",
+        "answers": [
+          "0.4"
+        ],
+        "feedback": "Beide Anzeigen liegen um 0,4 über den Referenzwerten.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-metrology-offset-2",
+        "type": "number",
+        "prompt": "Welcher korrigierte Wert gehört zur Modellanzeige 7,9?",
+        "answers": [
+          "7.5"
+        ],
+        "feedback": "7,9 − 0,4 = 7,5.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-metrology-offset",
+    "subject": 128,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Messtechnik: Wiederholbarkeit und Unsicherheit",
+    "objectives": [
+      "Streuung, systematische Abweichung und Messunsicherheit unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-metrology-offset-1",
+        "type": "choice",
+        "prompt": "Was beschreibt gute Wiederholbarkeit?",
+        "options": [
+          "Geringe Streuung bei wiederholten Messungen unter gleichen Bedingungen",
+          "Automatisch exakt richtige Messwerte",
+          "Eine grundsätzlich fehlende Messunsicherheit"
+        ],
+        "answers": [
+          "Geringe Streuung bei wiederholten Messungen unter gleichen Bedingungen"
+        ],
+        "feedback": "Wiederholbarkeit betrifft die Präzision unter definierten Bedingungen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-metrology-offset-2",
+        "type": "choice",
+        "prompt": "Was kann eine systematische Abweichung verursachen?",
+        "options": [
+          "Einen reproduzierbaren Offset",
+          "Immer exakt symmetrische zufällige Schwankungen",
+          "Das völlige Fehlen eines Messsignals in jedem Fall"
+        ],
+        "answers": [
+          "Einen reproduzierbaren Offset"
+        ],
+        "feedback": "Systematische Effekte verschieben Messwerte unter bestimmten Bedingungen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-metrology-offset-3",
+        "type": "choice",
+        "prompt": "Warum ist bei einer berechneten Messgröße die Unsicherheitsfortpflanzung relevant?",
+        "options": [
+          "Sie berücksichtigt den Einfluss unsicherer Eingangsgrößen auf das Resultat.",
+          "Sie ersetzt alle Einheiten durch Prozent.",
+          "Sie garantiert eine fehlerfreie Messung."
+        ],
+        "answers": [
+          "Sie berücksichtigt den Einfluss unsicherer Eingangsgrößen auf das Resultat."
+        ],
+        "feedback": "Die resultierende Unsicherheit hängt von Eingangsun­sicherheiten und Modellabhängigkeiten ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-acoustic-beats",
+    "subject": 129,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei Töne im virtuellen Klanglabor",
+    "context": "Ein digitales Modell überlagert zwei Sinustöne mit 440 Hz und 444 Hz bei ähnlicher Amplitude. Es betrachtet die resultierende Schwebung; es wird kein realer Schallpegel vorgegeben.",
+    "evidence": [
+      "f₁ = 440 Hz",
+      "f₂ = 444 Hz",
+      "Ähnliche Amplituden"
+    ],
+    "objectives": [
+      "Schwebungsfrequenz bestimmen und von Tonfrequenz trennen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-acoustic-beats-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Schwebungsfrequenz in Hz?",
+        "answers": [
+          "4"
+        ],
+        "feedback": "Der Betrag der Frequenzdifferenz ist 4 Hz.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-acoustic-beats-2",
+        "type": "choice",
+        "prompt": "Was wird bei der Schwebung periodisch verändert?",
+        "options": [
+          "Die Amplitudenhülle der Überlagerung",
+          "Die Lichtgeschwindigkeit",
+          "Die Dauer einer Sekunde"
+        ],
+        "answers": [
+          "Die Amplitudenhülle der Überlagerung"
+        ],
+        "feedback": "Die wechselnde konstruktive und destruktive Überlagerung verändert die Hüllkurve.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-acoustic-beats",
+    "subject": 129,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Akustik: Wellen und Resonanz",
+    "objectives": [
+      "Frequenz, Wellenlänge und Moden unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-acoustic-beats-1",
+        "type": "number",
+        "prompt": "Wie lang ist eine Schallwelle bei 340 m/s und 170 Hz im Modell?",
+        "answers": [
+          "2"
+        ],
+        "feedback": "λ = v/f = 340/170 = 2 m.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-acoustic-beats-2",
+        "type": "choice",
+        "prompt": "Was bezeichnet einen Knoten einer idealen stehenden Welle?",
+        "options": [
+          "Einen Ort ohne Schwingungsauslenkung",
+          "Immer den lautesten Ort",
+          "Die Frequenz eines Signals"
+        ],
+        "answers": [
+          "Einen Ort ohne Schwingungsauslenkung"
+        ],
+        "feedback": "Am Knoten ist die Auslenkungsamplitude null.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-acoustic-beats-3",
+        "type": "choice",
+        "prompt": "Welche Beobachtung erklärt der Dopplereffekt?",
+        "options": [
+          "Frequenzverschiebung durch relative Bewegung entlang der Ausbreitungsrichtung",
+          "Veränderung des Materials durch bloßes Hören",
+          "Eine Verdopplung aller Frequenzen unabhängig von Bewegung"
+        ],
+        "answers": [
+          "Frequenzverschiebung durch relative Bewegung entlang der Ausbreitungsrichtung"
+        ],
+        "feedback": "Relative Bewegung kann die wahrgenommene Frequenz verändern.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-optical-lens",
+    "subject": 130,
+    "kind": "case",
+    "version": 1,
+    "title": "Das virtuelle Linsenbild",
+    "context": "Ein ideales dünnes Sammellinsenmodell verwendet f=10 cm und Gegenstandsweite g=30 cm. Die positive Bildweite b folgt aus 1/f = 1/g + 1/b. Die Näherung gilt für kleine Strahlenwinkel.",
+    "evidence": [
+      "f = 10 cm",
+      "g = 30 cm",
+      "1/f = 1/g + 1/b"
+    ],
+    "objectives": [
+      "Bildweite und Abbildungsmaßstab aus dem Linsenmodell bestimmen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-optical-lens-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Bildweite b in cm?",
+        "answers": [
+          "15"
+        ],
+        "feedback": "1/b = 1/10−1/30 = 1/15.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-optical-lens-2",
+        "type": "number",
+        "prompt": "Wie groß ist der Betrag des Abbildungsmaßstabs b/g?",
+        "answers": [
+          "0.5"
+        ],
+        "feedback": "15/30 = 0,5.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-optical-lens",
+    "subject": 130,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Optische Physik: Linsen und Brechung",
+    "objectives": [
+      "Bildorientierung und Bedingungen der Totalreflexion unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-optical-lens-1",
+        "type": "choice",
+        "prompt": "Welche Orientierung hat das reelle Bild einer idealen Sammellinse bei g > f?",
+        "options": [
+          "Umgekehrt",
+          "Immer aufrecht",
+          "Definitionsgemäß nicht darstellbar"
+        ],
+        "answers": [
+          "Umgekehrt"
+        ],
+        "feedback": "Das reelle Bild ist im einfachen dünnen Linsenmodell umgekehrt.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-optical-lens-2",
+        "type": "choice",
+        "prompt": "Was ist eine notwendige Bedingung für Totalreflexion?",
+        "options": [
+          "Übergang vom optisch dichteren zum optisch dünneren Medium und hinreichend großer Einfallswinkel",
+          "Jeder Übergang von Luft in Glas",
+          "Einfallswinkel exakt null"
+        ],
+        "answers": [
+          "Übergang vom optisch dichteren zum optisch dünneren Medium und hinreichend großer Einfallswinkel"
+        ],
+        "feedback": "Totalreflexion kann oberhalb des Grenzwinkels vom höheren zum niedrigeren Brechungsindex auftreten.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-optical-lens-3",
+        "type": "choice",
+        "prompt": "Welche Größe beschreibt der Brechungsindex n=c/v?",
+        "options": [
+          "Verhältnis von Vakuumlichtgeschwindigkeit zur Phasengeschwindigkeit im Medium",
+          "Die Farbe jedes Körpers ohne Licht",
+          "Nur die Linsengröße"
+        ],
+        "answers": [
+          "Verhältnis von Vakuumlichtgeschwindigkeit zur Phasengeschwindigkeit im Medium"
+        ],
+        "feedback": "Der Brechungsindex hängt mit der Lichtausbreitung im Medium zusammen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-thermo-balance",
+    "subject": 131,
+    "kind": "case",
+    "version": 1,
+    "title": "Das virtuelle Energiekonto",
+    "context": "Ein Modell eines geschlossenen Systems verwendet ΔU=Q−W, wobei Q die zugeführte Wärme und W die vom System verrichtete Arbeit bezeichnet. Das System nimmt 120 J Wärme auf und verrichtet 45 J Arbeit.",
+    "evidence": [
+      "Q = +120 J",
+      "W = +45 J",
+      "Vorzeichenkonvention: ΔU = Q − W"
+    ],
+    "objectives": [
+      "Ersten Hauptsatz mit ausdrücklich definierter Vorzeichenkonvention anwenden."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-thermo-balance-1",
+        "type": "number",
+        "prompt": "Wie groß ist die Änderung der inneren Energie in Joule?",
+        "answers": [
+          "75"
+        ],
+        "feedback": "120−45 = 75 J.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-thermo-balance-2",
+        "type": "choice",
+        "prompt": "Welche Aussage gilt für die innere Energie im Modell?",
+        "options": [
+          "Sie steigt um 75 J.",
+          "Sie fällt um 120 J.",
+          "Sie ist stets unabhängig von Energieübertragungen."
+        ],
+        "answers": [
+          "Sie steigt um 75 J."
+        ],
+        "feedback": "Ein positiver Bilanzwert kennzeichnet eine Zunahme.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-thermo-balance",
+    "subject": 131,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Thermodynamik: Zustandsgrößen",
+    "objectives": [
+      "Isotherme Änderung, Wärme und innere Energie trennen."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-thermo-balance-1",
+        "type": "choice",
+        "prompt": "Welche Zustandsgröße bleibt bei einer isothermen Änderung konstant?",
+        "options": [
+          "Temperatur",
+          "Immer der Druck",
+          "Immer das Volumen"
+        ],
+        "answers": [
+          "Temperatur"
+        ],
+        "feedback": "Isotherm bedeutet konstante Temperatur.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-thermo-balance-2",
+        "type": "choice",
+        "prompt": "Wie ändert sich bei einem idealen Gas mit konstanter Temperatur die innere Energie?",
+        "options": [
+          "Sie ändert sich im idealen Modell nicht.",
+          "Sie verdoppelt sich zwingend.",
+          "Sie ist immer negativ."
+        ],
+        "answers": [
+          "Sie ändert sich im idealen Modell nicht."
+        ],
+        "feedback": "Beim idealen Gas hängt die innere Energie nur von der Temperatur ab.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-thermo-balance-3",
+        "type": "choice",
+        "prompt": "Warum muss die Vorzeichenkonvention für Arbeit angegeben werden?",
+        "options": [
+          "Verschiedene Konventionen zählen Systemarbeit mit unterschiedlichem Vorzeichen.",
+          "Joule haben in jeder Formel eine andere Dimension.",
+          "Die Energieerhaltung hängt von der Sprache ab."
+        ],
+        "answers": [
+          "Verschiedene Konventionen zählen Systemarbeit mit unterschiedlichem Vorzeichen."
+        ],
+        "feedback": "Die physikalische Bilanz bleibt gleich, aber die Definition von W entscheidet über das Vorzeichen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-demography-balance",
+    "subject": 138,
+    "kind": "case",
+    "version": 1,
+    "title": "Die fiktive Gemeindebilanz",
+    "context": "Eine Gemeinde startet ein Jahr mit 20.000 Einwohnern. Im Jahresverlauf werden 160 Geburten, 200 Sterbefälle, 350 Zuzüge und 270 Fortzüge registriert. Weitere Bestandskorrekturen werden nicht betrachtet.",
+    "evidence": [
+      "Geburten 160, Sterbefälle 200",
+      "Zuzüge 350, Fortzüge 270",
+      "Anfangsbestand 20.000"
+    ],
+    "objectives": [
+      "Natürliche und räumliche Bevölkerungsbewegung bilanzieren."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-demography-balance-1",
+        "type": "number",
+        "prompt": "Wie hoch ist der Wanderungssaldo?",
+        "answers": [
+          "80"
+        ],
+        "feedback": "350−270 = 80.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-demography-balance-2",
+        "type": "number",
+        "prompt": "Wie groß ist der Bevölkerungsbestand am Jahresende?",
+        "answers": [
+          "20040"
+        ],
+        "feedback": "20.000+160−200+350−270 = 20.040.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-demography-balance",
+    "subject": 138,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Demografie: Struktur und Vergleich",
+    "objectives": [
+      "Bevölkerungsbestand, Quotienten und Standardisierung verstehen."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-demography-balance-1",
+        "type": "choice",
+        "prompt": "Was ist die natürliche Bevölkerungsbilanz?",
+        "options": [
+          "Geburten minus Sterbefälle",
+          "Zuzüge plus Fortzüge",
+          "Fläche geteilt durch Einkommen"
+        ],
+        "answers": [
+          "Geburten minus Sterbefälle"
+        ],
+        "feedback": "Die natürliche Bewegung umfasst Geburten und Sterbefälle.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-demography-balance-2",
+        "type": "number",
+        "prompt": "Wie viele ältere Personen pro 100 Personen im Bezugsalter ergeben 3000 ältere und 6000 Personen im Bezugsalter?",
+        "answers": [
+          "50"
+        ],
+        "feedback": "3000/6000 · 100 = 50.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-demography-balance-3",
+        "type": "choice",
+        "prompt": "Wozu dient Altersstandardisierung beim Vergleich von Raten?",
+        "options": [
+          "Zur Verringerung des Einflusses unterschiedlicher Altersstrukturen auf den Vergleich",
+          "Zum automatischen Ausgleich sämtlicher gesellschaftlicher Unterschiede",
+          "Zum vollständigen Löschen der Altersdaten"
+        ],
+        "answers": [
+          "Zur Verringerung des Einflusses unterschiedlicher Altersstrukturen auf den Vergleich"
+        ],
+        "feedback": "Standardisierung verwendet gemeinsame Altersgewichte; andere Einflussfaktoren bleiben bestehen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-graphics-alpha",
+    "subject": 141,
+    "kind": "case",
+    "version": 1,
+    "title": "Zwei digitale Farbschichten",
+    "context": "In einem vereinfachten linearen Farbmodell liegt eine rote Vordergrundschicht mit Wert 1 über einem Hintergrund mit Wert 0. Die Deckkraft α beträgt 0,25. Für den Kanal gilt C = α·V+(1−α)·H.",
+    "evidence": [
+      "Vordergrund V = 1",
+      "Hintergrund H = 0",
+      "Deckkraft α = 0,25"
+    ],
+    "objectives": [
+      "Alpha-Komposition in einem explizit linearen Modell berechnen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-graphics-alpha-1",
+        "type": "number",
+        "prompt": "Welcher Kanalwert entsteht im Modell?",
+        "answers": [
+          "0.25"
+        ],
+        "feedback": "0,25·1+0,75·0 = 0,25.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-graphics-alpha-2",
+        "type": "number",
+        "prompt": "Welcher Wert entstünde bei vollständiger Deckkraft α=1?",
+        "answers": [
+          "1"
+        ],
+        "feedback": "Dann trägt nur der Vordergrund zum Ergebnis bei.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-graphics-alpha",
+    "subject": 141,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Computergraphik: Pixel und Farbräume",
+    "objectives": [
+      "Raster, Vektoren und lineares Licht unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-graphics-alpha-1",
+        "type": "choice",
+        "prompt": "Woraus besteht ein Rasterbild?",
+        "options": [
+          "Aus einem Gitter diskreter Bildpunkte",
+          "Ausschließlich aus mathematischen Kurven ohne Abtastung",
+          "Nur aus Schriftmetadaten"
+        ],
+        "answers": [
+          "Aus einem Gitter diskreter Bildpunkte"
+        ],
+        "feedback": "Rasterdaten speichern Werte pro Pixel.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-graphics-alpha-2",
+        "type": "choice",
+        "prompt": "Warum wird Antialiasing eingesetzt?",
+        "options": [
+          "Zur Verringerung sichtbarer Abtastartefakte an Kanten",
+          "Zur absichtlichen Zerstörung aller Bilddetails",
+          "Um jede Grafik unabhängig von Auflösung exakt zu machen"
+        ],
+        "answers": [
+          "Zur Verringerung sichtbarer Abtastartefakte an Kanten"
+        ],
+        "feedback": "Antialiasing nähert die Pixelabdeckung an und reduziert Treppenartefakte.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-graphics-alpha-3",
+        "type": "choice",
+        "prompt": "Warum können sRGB-Kanalwerte nicht allgemein direkt als lineare Lichtwerte behandelt werden?",
+        "options": [
+          "sRGB verwendet eine nichtlineare Übertragungsfunktion.",
+          "sRGB besteht nur aus Vektordaten.",
+          "sRGB besitzt niemals Farbkanäle."
+        ],
+        "answers": [
+          "sRGB verwendet eine nichtlineare Übertragungsfunktion."
+        ],
+        "feedback": "Die kodierten Werte müssen für lineare Lichtrechnung entsprechend umgerechnet werden.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-type-layout",
+    "subject": 163,
+    "kind": "case",
+    "version": 1,
+    "title": "Die Ausstellungstafel",
+    "context": "Eine fiktive Ausstellungstafel enthält Titel, Zwischentitel und Fließtext. Alle Texte haben zunächst dieselbe Größe und Gewichtung. Der Entwurf soll Besuchern erlauben, zuerst Thema und dann Details zu erkennen.",
+    "evidence": [
+      "Titel, Zwischenüberschriften, Fließtext",
+      "Derzeit identische visuelle Gewichtung",
+      "Leser sollen Informationen schnell erfassen"
+    ],
+    "objectives": [
+      "Typografische Hierarchie und Leseführung anhand eines Entwurfs verbessern."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-type-layout-1",
+        "type": "choice",
+        "prompt": "Welche Änderung unterstützt die gewünschte Hierarchie?",
+        "options": [
+          "Titel deutlich hervorheben und Zwischenüberschriften konsistent gestalten",
+          "Alle Abstände entfernen",
+          "Fließtext und Titel in zufällige Reihenfolge bringen"
+        ],
+        "answers": [
+          "Titel deutlich hervorheben und Zwischenüberschriften konsistent gestalten"
+        ],
+        "feedback": "Unterschiedliche, konsistente visuelle Gewichtung schafft Orientierung.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-type-layout-2",
+        "type": "choice",
+        "prompt": "Was ist bei der Beurteilung einer geeigneten Zeilenlänge zu berücksichtigen?",
+        "options": [
+          "Nur der Name der Schrift",
+          "Schriftgröße, Medium, Layout und Zielgruppe",
+          "Ausschließlich die Zahl der Farben"
+        ],
+        "answers": [
+          "Schriftgröße, Medium, Layout und Zielgruppe"
+        ],
+        "feedback": "Lesefluss hängt vom Zusammenspiel der typografischen Bedingungen ab.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-type-layout",
+    "subject": 163,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Typografie: Abstand und Lesefluss",
+    "objectives": [
+      "Kerning, Laufweite und Zeilenabstand unterscheiden."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-type-layout-1",
+        "type": "choice",
+        "prompt": "Was bezeichnet Kerning?",
+        "options": [
+          "Anpassung des Abstands bestimmter Buchstabenpaare",
+          "Die Anzahl der Seiten",
+          "Einheitliche Veränderung aller Zeilenhöhen"
+        ],
+        "answers": [
+          "Anpassung des Abstands bestimmter Buchstabenpaare"
+        ],
+        "feedback": "Kerning korrigiert optische Abstände einzelner Zeichenpaare.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-type-layout-2",
+        "type": "choice",
+        "prompt": "Was bezeichnet Laufweite im typografischen Kontext?",
+        "options": [
+          "Allgemeine Zeichenabstandseinstellung eines Textbereichs",
+          "Ausschließlich den Abstand zwischen Absätzen",
+          "Nur die Höhe der Großbuchstaben"
+        ],
+        "answers": [
+          "Allgemeine Zeichenabstandseinstellung eines Textbereichs"
+        ],
+        "feedback": "Die Laufweite verändert den allgemeinen Abstand zwischen Zeichen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-type-layout-3",
+        "type": "choice",
+        "prompt": "Welcher Begriff betrifft den vertikalen Abstand aufeinanderfolgender Textzeilen?",
+        "options": [
+          "Beschnitt",
+          "Zeilenabstand",
+          "Kerning"
+        ],
+        "answers": [
+          "Zeilenabstand"
+        ],
+        "feedback": "Zeilenabstand beschreibt die vertikale Anordnung der Zeilen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "case-spec20-translation-context",
+    "subject": 165,
+    "kind": "case",
+    "version": 1,
+    "title": "Die mehrdeutige Reiseinformation",
+    "context": "Ein fiktiver englischer Text lautet: “The bank is closed on Sundays. The path along the river bank stays open.” Derselbe englische Ausdruck bank erscheint mit zwei verschiedenen Kontexten.",
+    "evidence": [
+      "bank is closed on Sundays",
+      "path along the river bank",
+      "Zwei unterschiedliche Referenten"
+    ],
+    "objectives": [
+      "Lexikalische Mehrdeutigkeit anhand des Satzkontexts auflösen."
+    ],
+    "questions": [
+      {
+        "id": "case-spec20-translation-context-1",
+        "type": "choice",
+        "prompt": "Wie ist bank im ersten Satz in diesem Kontext am plausibelsten zu übersetzen?",
+        "options": [
+          "Bank als Finanzinstitution",
+          "Flussufer",
+          "Sitzbank im Fluss"
+        ],
+        "answers": [
+          "Bank als Finanzinstitution"
+        ],
+        "feedback": "Öffnungszeiten am Sonntag sprechen hier für eine Institution.",
+        "points": 1
+      },
+      {
+        "id": "case-spec20-translation-context-2",
+        "type": "choice",
+        "prompt": "Wie ist river bank im zweiten Satz zu übersetzen?",
+        "options": [
+          "Geldinstitut",
+          "Flussufer",
+          "Schreibtisch"
+        ],
+        "answers": [
+          "Flussufer"
+        ],
+        "feedback": "River bank bezeichnet das Ufer eines Flusses.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "test-spec20-translation-context",
+    "subject": 165,
+    "kind": "knowledge",
+    "version": 1,
+    "title": "Übersetzungswissenschaft: Funktion und Terminologie",
+    "objectives": [
+      "Kontext, Zieltextfunktion und Terminologiekonsistenz erklären."
+    ],
+    "questions": [
+      {
+        "id": "test-spec20-translation-context-1",
+        "type": "choice",
+        "prompt": "Was berücksichtigt eine funktionale Übersetzungsentscheidung besonders?",
+        "options": [
+          "Zweck, Adressaten und Verwendung des Zieltexts",
+          "Nur die Buchstabenanzahl des Ausgangswortes",
+          "Ausschließlich die Schriftfarbe"
+        ],
+        "answers": [
+          "Zweck, Adressaten und Verwendung des Zieltexts"
+        ],
+        "feedback": "Die Übersetzungsfunktion kann beeinflussen, welche Formulierung angemessen ist.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-translation-context-2",
+        "type": "choice",
+        "prompt": "Wozu dient eine Terminologiedatenbank?",
+        "options": [
+          "Zur konsistenten Verwaltung fachlicher Begriffe und ihrer Benennungen",
+          "Zum zufälligen Ersetzen jedes Wortes",
+          "Zum Überspringen jeder fachlichen Prüfung"
+        ],
+        "answers": [
+          "Zur konsistenten Verwaltung fachlicher Begriffe und ihrer Benennungen"
+        ],
+        "feedback": "Terminologiedatenbanken dokumentieren Begriffe, Benennungen und Kontextinformationen.",
+        "points": 1
+      },
+      {
+        "id": "test-spec20-translation-context-3",
+        "type": "choice",
+        "prompt": "Warum kann eine Wort-für-Wort-Übertragung fehlerhaft sein?",
+        "options": [
+          "Wortbedeutungen und grammatische Strukturen hängen vom Kontext und der Zielsprache ab.",
+          "Alle Wörter sind in allen Sprachen eindeutig.",
+          "Übersetzungen benötigen niemals Satzkontext."
+        ],
+        "answers": [
+          "Wortbedeutungen und grammatische Strukturen hängen vom Kontext und der Zielsprache ab."
+        ],
+        "feedback": "Mehrdeutigkeit und unterschiedliche Sprachstrukturen erfordern Kontextentscheidungen.",
+        "points": 1
+      }
+    ],
+    "status": "draft"
   }
 ];
 if(typeof module!=='undefined')module.exports=NOVA_ASSESSMENTS;
