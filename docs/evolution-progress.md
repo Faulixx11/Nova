@@ -65,3 +65,6 @@ Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeeleme
 
 ## Aktive Selbstchecks
 Geführte Abschnitte erlauben freiwillige freie Antworten vor dem Musterlösungsvergleich, Rückkehr zum Abschnitt mit erhaltener Antwort und erneuten Versuch. Keine automatisierte Bewertung, kein XP, keine Änderung an FSRS oder Kompetenznachweisen. Browser-Smoke-Test für Eingabe, Lösung, Abschnittwechsel, Reset und unveränderte Lernstatistik ergänzt. CI noch ausstehend.
+
+### Selbstcheck-Integration
+CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhandenen Eingabefeld, weil die aktuelle infinityView weiterhin das alte Details-Element renderte. Aktive infinityView auf guideCheck umgestellt; Eingabe wird wie reguläre Antwort im Sitzungs-Backup gesichert. Erneute CI erforderlich.
