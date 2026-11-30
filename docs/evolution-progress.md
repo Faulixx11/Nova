@@ -71,3 +71,6 @@ CI 46405571108: Daten und Build bestanden; Browser scheiterte am nicht vorhanden
 
 ## Evolution-Batch 07
 12 zusätzliche eigenständige Module (Sprachen und Mathematik), 48 Aufgaben und 6 zusätzliche Selbstchecks. Fachliche Freigabe offen. Adaptive Vorschau unterstützt einen gewählten Fachbereich und nennt geplante Themen, Zeitbedarf und Aufgabenanzahl. Rotation berücksichtigt unbearbeitete und ältere Aufgabenfamilien und verteilt die Übungsauswahl auf Lernknoten; keine Änderung am FSRS-Modell. Node- und Browser-Fixtures ergänzt. CI erforderlich.
+
+## Evolution-Batch 08
+8 weitere Lernmodule in Physik, Chemie, Biologie, Astronomie, Geowissenschaften, Meteorologie, Klimawissenschaft und Neurowissenschaften. 32 zusätzliche gespeicherte Aufgaben und 8 Selbstchecks. Inhalte sind redaktionelle Entwürfe. CI offen.
