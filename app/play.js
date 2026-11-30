@@ -10,7 +10,9 @@ function planPlay(mode,nodes,state,subject,count=8,now=Date.now(),random=Math.ra
  if(mode==='mixed')pool=pool.filter(x=>x.type!=='open');
  const rank=x=>{let a=last.get(x.node+'\0'+x.item);return ['boss','scenario'].includes(mode)?x.dimension==='Transfer'?0:x.dimension==='Anwendung'?1:2:a?.score===0?0:!a?1:2};
  pool=pool.map(x=>({...x,rank:rank(x),tie:random()}));const chosen=[],families=new Set(),perNode=new Map(),perSubject=new Map();
- while(chosen.length<Math.max(1,Math.min(20,Number(count)||8))){let eligible=pool.filter(x=>!families.has(x.family));if(!eligible.length)break;eligible.sort((a,b)=>(perSubject.get(a.subject)||0)-(perSubject.get(b.subject)||0)||(perNode.get(a.node)||0)-(perNode.get(b.node)||0)||a.rank-b.rank||a.tie-b.tie);let x=eligible[0];chosen.push(x);families.add(x.family);perNode.set(x.node,(perNode.get(x.node)||0)+1);perSubject.set(x.subject,(perSubject.get(x.subject)||0)+1)}
+ const compare=(a,b)=>(perSubject.get(a.subject)||0)-(perSubject.get(b.subject)||0)||(perNode.get(a.node)||0)-(perNode.get(b.node)||0)||a.rank-b.rank||a.tie-b.tie;
+ // Stable linear selection avoids sorting the full candidate pool for every task.
+ while(chosen.length<Math.max(1,Math.min(20,Number(count)||8))){let x=null;for(const candidate of pool){if(families.has(candidate.family))continue;if(x===null||compare(candidate,x)<0)x=candidate;}if(x===null)break;chosen.push(x);families.add(x.family);perNode.set(x.node,(perNode.get(x.node)||0)+1);perSubject.set(x.subject,(perSubject.get(x.subject)||0)+1)}
  if(['boss','detective','scenario'].includes(mode)&&chosen.length&&!chosen.some(x=>x.dimension==='Transfer')){let t=pool.find(x=>x.dimension==='Transfer'&&!families.has(x.family));if(t)chosen[chosen.length-1]=t}
  return {node:chosen[0]?.node,tasks:chosen.map(({node,item})=>({node,item}))};
 }
@@ -687,6 +689,371 @@ const LEARNING_ADVENTURES=[
      "Vier passt nicht ganzzahlig in 14; die Regel ist nicht umkehrbar.",
      "14 ist ein Gegenbeispiel zur behaupteten allgemeinen Umkehrung.",
      "Die notwendige Bedingung Geradheit ist nicht automatisch hinreichend."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "map-library",
+  "icon": "🗺️",
+  "field": "Geoinformatik · Daten",
+  "title": "Die Bibliothekskarte",
+  "goal": "Räumliche Zuordnung und Erreichbarkeit unterscheiden.",
+  "stages": [
+   [
+    "Daten verbinden",
+    "Bibliotheken liegen als Punkte vor, Stadtteile als Flächen.",
+    "Welche Beziehung verknüpft die Datensätze fachlich?",
+    [
+     "Alphabetische Reihenfolge",
+     "Lage der Punkte in den Flächen",
+     "Zeilennummern"
+    ],
+    1,
+    [
+     "Namen geben keine notwendige Lagebeziehung an.",
+     "Die räumliche Verknüpfung nutzt die Lage der Einrichtungen.",
+     "Unabhängige Tabellen müssen nicht dieselbe Reihenfolge besitzen."
+    ]
+   ],
+   [
+    "Grenzfälle",
+    "Ein Punkt liegt genau auf einer gemeinsamen Stadtteilgrenze.",
+    "Was muss vor der Zählung festgelegt werden?",
+    [
+     "Eine dokumentierte Zuordnungsregel",
+     "Immer doppelt zählen",
+     "Immer löschen"
+    ],
+    0,
+    [
+     "Eine klare Regel verhindert willkürliche Zuordnung.",
+     "Doppelte Zählung kann die Gesamtsumme verfälschen.",
+     "Grenzlage bedeutet nicht, dass die Einrichtung fehlt."
+    ]
+   ],
+   [
+    "Bezugsgrößen",
+    "A hat vier Bibliotheken für 10.000 Menschen, B sechs für 30.000.",
+    "Wo ist die Rate je 10.000 Einwohner größer?",
+    [
+     "B mit sechs",
+     "Beide mit vier",
+     "A mit vier gegenüber zwei"
+    ],
+    2,
+    [
+     "Sechs ist die absolute Anzahl, nicht die Rate.",
+     "In B ergibt sechs geteilt durch drei den Wert zwei.",
+     "Die Rate berücksichtigt die unterschiedliche Einwohnerzahl."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine Karte soll zeigen, ob Einwohner ihre Bibliothek gut erreichen.",
+    "Welche Zusatzdaten sind am hilfreichsten?",
+    [
+     "Fußwege und Wohnorte",
+     "Dateinamen der Karten",
+     "Farben der Stadtteilgrenzen"
+    ],
+    0,
+    [
+     "Erreichbarkeit hängt von Wegen und räumlicher Bevölkerungsverteilung ab.",
+     "Dateinamen liefern keine Information zu den Wegen.",
+     "Grenzfarben verändern die Darstellung, nicht den Zugang."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "sound-studio",
+  "icon": "🎼",
+  "field": "Musik · Akustik",
+  "title": "Das Klangstudio",
+  "goal": "Frequenz, Amplitude und Klangfarbe auseinanderhalten.",
+  "stages": [
+   [
+    "Schwingung",
+    "Ein Signal wiederholt sich 440-mal pro Sekunde.",
+    "Welche Frequenz hat es?",
+    [
+     "220 Hz",
+     "440 Hz",
+     "880 Hz"
+    ],
+    1,
+    [
+     "220 Hz bedeutet 220 Perioden pro Sekunde.",
+     "Hertz gibt die Zahl der Perioden pro Sekunde an.",
+     "880 Hz wären doppelt so viele Perioden."
+    ]
+   ],
+   [
+    "Amplitude",
+    "Zwei Sinustöne haben dieselbe Frequenz, aber der zweite eine größere Amplitude.",
+    "Welche Eigenschaft ändert sich?",
+    [
+     "Periodendauer halbiert sich",
+     "Tonhöhe steigt eine Oktave",
+     "Auslenkung steigt, Frequenz bleibt gleich"
+    ],
+    2,
+    [
+     "Die Periodendauer ist der Kehrwert der Frequenz.",
+     "Eine Oktave würde doppelte Frequenz erfordern.",
+     "Amplitude und Frequenz sind unabhängige Schwingungseigenschaften."
+    ]
+   ],
+   [
+    "Intervall",
+    "Ein Ton steigt von 330 auf 660 Hz.",
+    "Welches Intervall entspricht diesem Verhältnis?",
+    [
+     "Oktave",
+     "Reine Quinte",
+     "Halbton"
+    ],
+    0,
+    [
+     "Das Verhältnis zwei zu eins kennzeichnet eine Oktave.",
+     "Eine reine Quinte besitzt das Verhältnis drei zu zwei.",
+     "Ein Halbton hat ein wesentlich kleineres Frequenzverhältnis."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei Instrumente spielen dieselbe Tonhöhe, klingen aber unterschiedlich.",
+    "Was kann den Unterschied erklären?",
+    [
+     "Grundfrequenzen müssen verschieden sein",
+     "Obertöne und zeitliche Klangentwicklung",
+     "Tonhöhe bestimmt alle Klangeigenschaften"
+    ],
+    1,
+    [
+     "Unterschiedliche Klangfarben können dieselbe Tonhöhe besitzen.",
+     "Spektrum und zeitlicher Verlauf tragen zur Klangfarbe bei.",
+     "Tonhöhe ist nur eine Dimension der Klangwahrnehmung."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "debug-library",
+  "icon": "💻",
+  "field": "Informatik · Testen",
+  "title": "Der verschwundene Suchtreffer",
+  "goal": "Fehler reproduzieren und Regressionstests entwerfen.",
+  "stages": [
+   [
+    "Fehlerbericht",
+    "Eine Suche findet Haus, aber nicht haus.",
+    "Welcher erste Schritt grenzt das Problem ein?",
+    [
+     "Alles neu schreiben",
+     "Beide Eingaben mit gleichen Daten reproduzieren",
+     "Bericht löschen"
+    ],
+    1,
+    [
+     "Ein lokaler Fehler rechtfertigt keinen vollständigen Neubau.",
+     "Der kontrollierte Vergleich isoliert die unterschiedliche Schreibweise.",
+     "Eine funktionierende Variante widerlegt den Fehler nicht."
+    ]
+   ],
+   [
+    "Ursache",
+    "Die Suche soll Groß- und Kleinschreibung ignorieren, vergleicht aber exakt.",
+    "Welche Änderung passt?",
+    [
+     "Nur Suchbegriff normalisieren",
+     "Index löschen",
+     "Suchbegriff und Vergleichstext gleich normalisieren"
+    ],
+    2,
+    [
+     "Einseitige Normalisierung kann weiterhin unterschiedliche Werte erzeugen.",
+     "Ohne Daten kann die Suche nicht funktionieren.",
+     "Beide Seiten brauchen dieselbe Vergleichsregel."
+    ]
+   ],
+   [
+    "Testfall",
+    "Nun sollen Haus, haus und ein nicht vorhandener Begriff geprüft werden.",
+    "Welches Ergebnis ist zu erwarten?",
+    [
+     "Beide Schreibweisen treffen, fremder Begriff nicht",
+     "Alles trifft",
+     "Nur Haus trifft"
+    ],
+    0,
+    [
+     "Positive und negative Fälle prüfen Korrektur und Abgrenzung.",
+     "Beliebige Treffer würden falsche Ergebnisse verdecken.",
+     "Das widerspricht der gewünschten Schreibweisenunabhängigkeit."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Später sollen Akzente bei der Suche berücksichtigt werden.",
+    "Wie schützt du bestehende Funktionen?",
+    [
+     "Alle alten Tests löschen",
+     "Alte Tests erhalten und neue Sprachfälle ergänzen",
+     "Nur das Aussehen prüfen"
+    ],
+    1,
+    [
+     "Vorher funktionierende Fälle könnten unbemerkt ausfallen.",
+     "Regressionstests schützen bestehendes Verhalten; neue Fälle prüfen die Erweiterung.",
+     "Die Darstellung allein prüft keine Suchlogik."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "policy-workshop",
+  "icon": "🏫",
+  "field": "Politik · Evaluation",
+  "title": "Die offene Schulbibliothek",
+  "goal": "Leistungen und Wirkungen eines fiktiven Programms unterscheiden.",
+  "stages": [
+   [
+    "Ziel",
+    "Eine Schule erweitert die Öffnungszeiten, um Lernmaterial besser zugänglich zu machen.",
+    "Was beschreibt unmittelbar eine angebotene Leistung?",
+    [
+     "Zusätzliche Öffnungsstunden",
+     "Spätere Lernkompetenz",
+     "Ursprüngliche Zahl der Klassen"
+    ],
+    0,
+    [
+     "Öffnungsstunden sind eine unmittelbar bereitgestellte Leistung.",
+     "Kompetenzentwicklung wäre eine mögliche Wirkung.",
+     "Die Klassenzahl ist eine Rahmenbedingung."
+    ]
+   ],
+   [
+    "Nutzung",
+    "Die Besucherzahl steigt, Lernfortschritte wurden nicht erfasst.",
+    "Welche Aussage ist belegt?",
+    [
+     "Alle haben bessere Noten",
+     "Nutzung steigt; Lernwirkung bleibt unklar",
+     "Keine Wirkung möglich"
+    ],
+    1,
+    [
+     "Dafür fehlen Messungen zur Lernentwicklung.",
+     "Die Daten zeigen Nutzung, nicht automatisch Lernerfolg.",
+     "Nicht gemessene Wirkungen sind weder belegt noch widerlegt."
+    ]
+   ],
+   [
+    "Zugang",
+    "Ein Teil der Schüler kann die neuen Zeiten wegen Busverbindungen nicht nutzen.",
+    "Welche Auswertung macht die Hürde sichtbar?",
+    [
+     "Nur die Gesamtsumme veröffentlichen",
+     "Nichtbesucher als uninteressiert einstufen",
+     "Zugangsbedingungen verschiedener Gruppen prüfen"
+    ],
+    2,
+    [
+     "Gesamtsummen können Unterschiede verdecken.",
+     "Äußere Hindernisse können die Nutzung begrenzen.",
+     "Die Auswertung prüft, für wen das Angebot erreichbar ist."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein anderer Standort meldet bessere Lernresultate, hatte aber gleichzeitig zusätzliche Nachhilfe.",
+    "Was ist bei der Bewertung wichtig?",
+    [
+     "Nachhilfe als möglichen Einfluss berücksichtigen",
+     "Alles den Öffnungszeiten zurechnen",
+     "Messungen ignorieren"
+    ],
+    0,
+    [
+     "Gleichzeitige Änderungen erschweren eine eindeutige kausale Zuordnung.",
+     "Die Daten trennen die beiden Einflüsse nicht automatisch.",
+     "Die Messungen sind informativ, auch wenn ihre Interpretation begrenzt ist."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "fraction-kitchen",
+  "icon": "🥣",
+  "field": "Mathematik · Alltagskompetenz",
+  "title": "Das Rezeptlabor",
+  "goal": "Verhältnisse und Einheiten in fiktiven Rezeptmengen anwenden.",
+  "stages": [
+   [
+    "Verhältnis",
+    "Ein Rezeptmodell enthält 300 g Mehl für sechs Portionen.",
+    "Wie viel Mehl entspricht drei Portionen?",
+    [
+     "100 g",
+     "150 g",
+     "200 g"
+    ],
+    1,
+    [
+     "100 g sind ein Drittel der Ausgangsmenge.",
+     "Drei ist die Hälfte von sechs; entsprechend halbiert sich die Menge.",
+     "200 g entsprechen zwei Dritteln der Ausgangsmenge."
+    ]
+   ],
+   [
+    "Skalierung",
+    "Das Verhältnis Wasser zu Mehl ist 180:300.",
+    "Wie viel Wasser entspricht 500 g Mehl?",
+    [
+     "180 g",
+     "320 g",
+     "300 g"
+    ],
+    2,
+    [
+     "180 g gehört zur ursprünglichen Mehlmenge.",
+     "320 g entsprechen einem anderen Verhältnis.",
+     "180 geteilt durch 300 mal 500 ergibt 300."
+    ]
+   ],
+   [
+    "Einheiten",
+    "Eine weitere Zutat ist mit 0,25 kg angegeben.",
+    "Wie viele Gramm sind das?",
+    [
+     "250 g",
+     "25 g",
+     "2.500 g"
+    ],
+    0,
+    [
+     "Ein Viertel von tausend Gramm sind 250 Gramm.",
+     "25 g entsprechen 0,025 kg.",
+     "2.500 g entsprechen 2,5 kg."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Das Rezept wird verdoppelt, die Schüssel bleibt gleich groß.",
+    "Welche Aussage unterscheidet Rechnung und Praxis?",
+    [
+     "Schüsselvolumen verdoppelt sich",
+     "Mengen skalieren proportional; Gefäßkapazität gesondert prüfen",
+     "Alle Randbedingungen skalieren linear"
+    ],
+    1,
+    [
+     "Das Gefäß behält sein Volumen.",
+     "Die Mengenrechnung garantiert keine passende Gefäßgröße.",
+     "Nicht jede praktische Eigenschaft wächst proportional."
     ]
    ]
   ]
