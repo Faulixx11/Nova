@@ -5,7 +5,7 @@ const errors=A.validate(entries,catalog);assert.deepEqual(errors,[]);
 const counts=A.counts(entries,catalog);assert.ok(counts.caseStudies>=38);assert.ok(counts.standaloneKnowledgeTests>=38);
 assert.equal(new Set(entries.map(a=>a.subject)).size,87);
 assert.equal(counts.assessmentQuestions,435);
-assert.equal(counts.caseStudies,58);assert.equal(counts.standaloneKnowledgeTests,58);
+assert.equal(counts.caseStudies,87);assert.equal(counts.standaloneKnowledgeTests,87);
 for(const a of entries){
  const all=a.questions.map(q=>q.answers[0]),r=A.result(a,all);
  assert.equal(r.score,a.questions.length);assert.equal(r.skipped,0);

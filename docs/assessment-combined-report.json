@@ -18,8 +18,7 @@
   "counts": {
     "caseStudies": 87,
     "standaloneKnowledgeTests": 87,
-    "assessmentQuestions": 435,
-    "finalExams": 0
+    "assessmentQuestions": 435
   },
   "distinctSubjects": 87,
   "decisions": [
