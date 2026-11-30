@@ -28,7 +28,9 @@ const server=http.createServer(async(req,res)=>{
    const fields=page.locator('[data-structured]');
    if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
-   else for(let i=0;i<q.solution.length;i++)await fields.nth(i).selectOption(String(q.solution[i]));
+   else if(q.type==='order'){for(const i of q.solution)await page.locator('[data-action="activeOrder"][data-id="'+i+'"]').click()}
+   else if(q.type==='match'){for(let i=0;i<q.solution.length;i++){await page.locator('[data-action="activeMatchLeft"][data-id="'+i+'"]').click();await page.locator('[data-action="activeMatchRight"][data-id="'+q.solution[i]+'"]').click()}}
+   else throw Error('Unsupported structured type '+q.type);
   };
   await nav('entdecken');
   await page.locator('#search').waitFor();
@@ -150,10 +152,38 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.locator('[data-action="playLaunch"]').count(),9);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile page overflows');
   await nav('heute');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile dashboard overflows');
+  const beforeCards=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
+  await page.locator('[data-action="nav"][data-id="karten"]').click();
+  await page.locator('#cardsSubject').selectOption('125');
+  assert.ok(await page.evaluate(()=>bySubject(125).some(n=>n.id==='s125-10x02-addition')));
+  await page.locator('[data-action="cardsStart"]').click();
+  assert.equal(await page.locator('#flashAnswer').count(),0);
+  await page.locator('[data-action="cardsReveal"]').click();await page.locator('#flashAnswer').waitFor();
+  await page.locator('[data-action="cardsRate"][data-id="again"]').click();
+  assert.equal(await page.locator('#flashAnswer').count(),0);
+  await page.locator('[data-action="cardsReveal"]').click();await page.locator('[data-action="cardsRate"][data-id="good"]').click();
+  assert.match(await page.locator('#app').textContent(),/1 von 2 als gewusst bewertet/);
+  await page.waitForFunction(()=>Object.keys(state.flashcardReviews).length===2);
+  assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),beforeCards);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Flashcard page overflows');
+  await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
+  await page.waitForFunction(()=>Object.keys(state.flashcardReviews||{}).length===2);
+  assert.equal(await page.evaluate(()=>Object.values(state.flashcardReviews).filter(r=>r.lastResult==='Again').length),1);
+  await nav('heute');
   for(const type of ['multi','order','match','cloze']){
    const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);
    await solveStructured(q);await page.locator('[data-action="submit"]').click();await page.waitForFunction(()=>session.stage==='feedback');assert.equal(await page.evaluate(()=>session.result),1);
   }
+  const prediction=await page.evaluate(()=>{const n=nodes.find(n=>n.infinityVisual&&ACTIVE_PREDICTIONS[n.infinityVisual]);if(!n)throw Error('Missing prediction model node');const c=ACTIVE_PREDICTIONS[n.infinityVisual];start(n.id,'learn');return {mode:n.infinityVisual,target:c.target,answer:c.answer}});
+  const beforePrediction=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
+  await page.locator('#activePredictionAnswer').fill(String(prediction.answer));
+  await page.locator('[data-action="activePredictionSubmit"]').click();
+  assert.match(await page.locator('.active-prediction .feedback').textContent(),/Vorhersage stimmt/);
+  assert.equal(Number(await page.locator('#infinityRange').inputValue()),prediction.target);
+  assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),beforePrediction);
+  await page.locator('[data-action="activePredictionReset"]').click();
+  assert.equal(await page.locator('#activePredictionAnswer').inputValue(),'');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile prediction overflows');
   const before=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
   await page.evaluate(()=>{const n=nodes.find(n=>n.id==='s68-evo05-cue');start(n.id,'learn')});
   await page.locator('#guideCheckAnswer').fill('Abrufhinweis');

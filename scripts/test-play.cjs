@@ -7,3 +7,19 @@ const {LEARNING_ADVENTURES}=require('../app/play.js');
 assert.equal(new Set(LEARNING_ADVENTURES.map(a=>a.id)).size,LEARNING_ADVENTURES.length);
 for(const a of LEARNING_ADVENTURES){assert.ok(a.goal&&a.stages.length>=4);assert.match(a.stages.at(-1)[0],/Abschluss/);for(const s of a.stages){assert.equal(s[3].length,s[5].length);assert.ok(Number.isInteger(s[4])&&s[4]>=0&&s[4]<s[3].length);assert.ok(s[5].every(x=>typeof x==='string'&&x.length>15));}}
 console.log('Curated adventure structure fixtures passed');
+
+const {activeSelection,ACTIVE_PREDICTIONS,evaluatePrediction}=require('../app/active.js');
+let order={type:'order',options:['C','A','B']},a=[];
+for(const i of [1,2,0])a=activeSelection(order,JSON.stringify(a),'add',i);
+assert.deepEqual(a,[1,2,0]);assert.deepEqual(activeSelection(order,JSON.stringify(a),'add',1),a);
+assert.deepEqual(activeSelection(order,JSON.stringify(a),'undo'),[1,2]);
+assert.deepEqual(activeSelection(order,JSON.stringify(a),'reset'),[]);
+let match={type:'match',left:['a','b'],options:['1','2']};
+let m=activeSelection(match,'','pair',[1,0]);assert.deepEqual(m,[null,0]);
+m=activeSelection(match,JSON.stringify(m),'pair',[0,1]);assert.deepEqual(m,[1,0]);
+assert.deepEqual(activeSelection(match,JSON.stringify(m),'pair',[0,0]),[0,0]);
+assert.deepEqual(activeSelection(match,JSON.stringify(m),'reset'),[null,null]);
+assert.equal(Object.keys(ACTIVE_PREDICTIONS).length,14);
+for(const c of Object.values(ACTIVE_PREDICTIONS)){assert.equal(evaluatePrediction(c,String(c.answer)),true);assert.equal(evaluatePrediction(c,String(c.answer+1)),false);assert.equal(evaluatePrediction(c,''),null);}
+assert.equal(evaluatePrediction(ACTIVE_PREDICTIONS.alphaBlend,'0,5'),true);
+console.log('Active sequence, matching and prediction fixtures passed');

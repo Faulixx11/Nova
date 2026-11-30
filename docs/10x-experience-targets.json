@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "8af2caa0ad01c92746071344371228b0e88ea745",
+  "definitionsFrozenAt": "7d95a003c941c243661cc29155f2f4823bc4114c",
+  "policy": "These supplementary targets extend the masterprompt without changing any existing 10X baseline or core target. Null baseline means no independently established count; it must not be interpreted as zero. Overlap between categories is allowed and must never be summed into a global content count.",
+  "rows": {
+    "vocabulary": {
+      "baseline": null,
+      "target": 3300,
+      "measurement": "Dedicated, distinct language/lemma/sense entries with translations and reachable review; 100 per 33 language fields at definition time.",
+      "implemented": false
+    },
+    "simulations": {
+      "baseline": null,
+      "target": 200,
+      "measurement": "Distinct executable scenario or model with meaningful parameters, outcomes and explanation; not identical reskins.",
+      "implemented": false
+    },
+    "adventures": {
+      "baseline": 0,
+      "target": 50,
+      "measurement": "Distinct authored and reachable Learning Adventures with valid stages.",
+      "implemented": true
+    },
+    "adventureDecisions": {
+      "baseline": 0,
+      "target": 200,
+      "measurement": "Distinct decision prompts within authored Learning Adventures; not raw choice options.",
+      "implemented": true
+    },
+    "staticVisualizations": {
+      "baseline": null,
+      "target": 400,
+      "measurement": "Distinct accessible educational diagrams with explicit caption and pedagogical purpose, excluding the existing interactive model metric.",
+      "implemented": false
+    },
+    "caseStudies": {
+      "baseline": null,
+      "target": 222,
+      "measurement": "Standalone cases with context, question, evidence, and assessed solution; initial target one per 222 fields where appropriate.",
+      "implemented": false
+    },
+    "standaloneKnowledgeTests": {
+      "baseline": null,
+      "target": 222,
+      "measurement": "Explicit grouped tests with multiple independently scored tasks, distinct from section self-checks.",
+      "implemented": false
+    },
+    "finalExams": {
+      "baseline": null,
+      "target": 222,
+      "measurement": "Explicit course-level assessment with objectives, rubric and coverage; not a single self-check.",
+      "implemented": false
+    }
+  }
+}
