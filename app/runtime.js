@@ -1393,6 +1393,882 @@ const LEARNING_ADVENTURES=[
     ]
    ]
   ]
+ },
+ {
+  "id": "planetarium",
+  "field": "Astronomie",
+  "icon": "🌙",
+  "title": "Nachts im Planetarium",
+  "goal": "Beleuchtung, Mondphasen und Beobachtungsperspektiven unterscheiden.",
+  "stages": [
+   [
+    "Modell",
+    "Eine Lampe beleuchtet eine Kugel im dunklen Raum.",
+    "Wie viel der Kugeloberfläche wird idealisiert direkt beleuchtet?",
+    [
+     "Ungefähr die Hälfte",
+     "Nur der von dir sichtbare Teil",
+     "Die ganze Kugel"
+    ],
+    0,
+    [
+     "Eine Lichtquelle beleuchtet die zugewandte Hälfte.",
+     "Sichtbarkeit hängt von deiner Blickrichtung ab, Beleuchtung von der Lichtquelle.",
+     "Die Rückseite erhält kein direktes Licht."
+    ]
+   ],
+   [
+    "Perspektive",
+    "Du gehst um die beleuchtete Kugel herum.",
+    "Was verändert sich für dich?",
+    [
+     "Der Durchmesser der Kugel",
+     "Der sichtbare Anteil der beleuchteten Hälfte",
+     "Die Leistung der Lampe"
+    ],
+    1,
+    [
+     "Die Kugel bleibt gleich groß.",
+     "Die Blickrichtung bestimmt, wie viel der hellen Hälfte sichtbar ist.",
+     "Die Lampe bleibt bei diesem Modell unverändert."
+    ]
+   ],
+   [
+    "Erklärung",
+    "Ein Besucher meint, jede Mondphase sei der Erdschatten.",
+    "Wie korrigierst du das?",
+    [
+     "Die Sonne verändert täglich ihre Größe.",
+     "Der Mond erzeugt wechselnd eigenes Licht.",
+     "Die Phasen entstehen durch wechselnde Beleuchtungsansicht; Erdschatten verursacht Mondfinsternisse."
+    ],
+    2,
+    [
+     "Die Sonne muss ihre Größe nicht ändern.",
+     "Der Mond reflektiert vor allem Sonnenlicht.",
+     "Mondphase und Finsternis sind unterschiedliche geometrische Situationen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Bei Vollmond ist die erdzugewandte Mondseite fast vollständig hell.",
+    "Warum findet nicht jeden Vollmond eine Finsternis statt?",
+    [
+     "Die Mondbahn ist gegen die Erdbahnebene geneigt.",
+     "Die Erde wirft nie einen Schatten.",
+     "Vollmond tritt nur bei Neumond auf."
+    ],
+    0,
+    [
+     "Meist verläuft der Mond oberhalb oder unterhalb des Erdschattens.",
+     "Die Erde wirft einen Schatten, der bei einer Finsternis relevant ist.",
+     "Vollmond und Neumond sind verschiedene Phasen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "survey-room",
+  "field": "Statistik",
+  "icon": "📊",
+  "title": "Die Schulumfrage",
+  "goal": "Stichprobenverzerrung, Bezugsgrößen und Schlussfolgerungen erkennen.",
+  "stages": [
+   [
+    "Auswahl",
+    "Eine Schule möchte die Zufriedenheit aller Jahrgänge untersuchen.",
+    "Welche Stichprobe ist eher geeignet?",
+    [
+     "Nur Mitglieder der Schülervertretung",
+     "Zufällig ausgewählte Personen aus allen Jahrgängen",
+     "Nur freiwillige besonders unzufriedene Personen"
+    ],
+    1,
+    [
+     "Die Schülervertretung kann andere Erfahrungen als die übrigen Schüler haben.",
+     "Die geschichtete Zufallsauswahl verbessert die Abdeckung der Jahrgänge.",
+     "Selbstselektion kann die Ergebnisse systematisch verzerren."
+    ]
+   ],
+   [
+    "Rücklauf",
+    "Von 100 eingeladenen Personen antworten 40.",
+    "Was ist die Rücklaufquote?",
+    [
+     "100 %",
+     "60 %",
+     "40 %"
+    ],
+    2,
+    [
+     "Nicht alle eingeladenen Personen haben geantwortet.",
+     "60 Prozent ist der Anteil ohne Antwort.",
+     "40 geteilt durch 100 entspricht 40 Prozent."
+    ]
+   ],
+   [
+    "Auswertung",
+    "30 von 40 Antwortenden sind zufrieden.",
+    "Welche Aussage ist direkt durch die Daten gedeckt?",
+    [
+     "75 % der Antwortenden sind zufrieden.",
+     "75 % der gesamten Schule sind sicher zufrieden.",
+     "30 % der Antwortenden sind zufrieden."
+    ],
+    0,
+    [
+     "30 von 40 entspricht 75 Prozent; die Bezugsgruppe ist entscheidend.",
+     "Die Übertragung auf die ganze Schule erfordert zusätzliche Annahmen.",
+     "Die Prozentzahl bezieht sich auf 40 Antworten, nicht 100 Einladungen."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "In einem Jahrgang antworten besonders wenige Personen.",
+    "Wie berichtest du das?",
+    [
+     "Den Jahrgang ohne Hinweis entfernen",
+     "Unsicherheit und unterschiedliche Rückläufe offenlegen",
+     "Fehlende Antworten als zufrieden zählen"
+    ],
+    1,
+    [
+     "Eine stille Entfernung verändert die Grundgesamtheit.",
+     "Die unterschiedliche Beteiligung begrenzt die Aussagekraft des Vergleichs.",
+     "Fehlende Werte sind keine beobachteten positiven Antworten."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "heat-house",
+  "field": "Physik · Wärmelehre",
+  "icon": "🏠",
+  "title": "Das Modellhaus",
+  "goal": "Wärmeübertragung und faire Experimente beurteilen.",
+  "stages": [
+   [
+    "Vergleich",
+    "Zwei gleich warme Modellhäuser stehen in einem kühleren Raum; eines ist gedämmt.",
+    "Was bewirkt eine geeignete Dämmung?",
+    [
+     "Sie erzeugt selbst dauerhaft Energie.",
+     "Sie verhindert jeden Wärmeaustausch.",
+     "Sie verringert die Rate des Wärmeverlustes."
+    ],
+    2,
+    [
+     "Dämmung ist keine Energiequelle.",
+     "Reale Dämmung verhindert Wärmeübertragung nicht vollständig.",
+     "Die Temperatur des gedämmten Modells fällt unter gleichen Bedingungen langsamer."
+    ]
+   ],
+   [
+    "Messung",
+    "Beide Modelle sollen verglichen werden.",
+    "Welche Startbedingung ist sinnvoll?",
+    [
+     "Gleiche Ausgangstemperatur und gleicher Raum",
+     "Unterschiedliche Starttemperaturen ohne Korrektur",
+     "Ein Modell in einen anderen Raum stellen"
+    ],
+    0,
+    [
+     "Vergleichbare Bedingungen isolieren die Wirkung der Dämmung.",
+     "Unterschiede am Anfang erschweren die Zuordnung.",
+     "Eine andere Umgebung führt zusätzliche Einflussgrößen ein."
+    ]
+   ],
+   [
+    "Bilanz",
+    "Ein Sensor meldet nach zehn Minuten 24 statt 20 Grad im gedämmten Modell.",
+    "Was folgt aus der Messung allein?",
+    [
+     "Die Dämmung spart exakt 50 % Heizenergie.",
+     "Das gedämmte Modell ist zu diesem Zeitpunkt wärmer.",
+     "Das Ergebnis gilt für jedes reale Haus."
+    ],
+    1,
+    [
+     "Für Energieeinsparung fehlen Energieflüsse und weitere Daten.",
+     "Die gemessenen Temperaturen erlauben genau diesen Vergleich.",
+     "Maßstab und Randbedingungen begrenzen die Übertragbarkeit."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Haus verliert zusätzlich Wärme durch Luftaustausch.",
+    "Welche Modellgrenze sollte untersucht werden?",
+    [
+     "Nur die Farbe des Sensors",
+     "Ob Celsius in Minuten umgerechnet werden kann",
+     "Der Beitrag von Luftwechsel zusätzlich zur Wärmeleitung"
+    ],
+    2,
+    [
+     "Die Sensorfarbe beschreibt den Luftwechsel nicht.",
+     "Temperatur und Zeit sind verschiedene Größen.",
+     "Wärmeleitung und Luftaustausch sind getrennte Verlustmechanismen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "water-lab",
+  "field": "Chemie · Stoffe",
+  "icon": "🧪",
+  "title": "Das Wasserprotokoll",
+  "goal": "Lösen, Stoffmenge und Trennprinzipien verstehen.",
+  "stages": [
+   [
+    "Lösung",
+    "In einem Gedankenexperiment lösen sich 5 g Salz in Wasser.",
+    "Wo befindet sich das gelöste Salz?",
+    [
+     "Als verteilte Ionen in der Lösung",
+     "Es ist aus dem Stoffsystem verschwunden.",
+     "Nur als sichtbare Körner am Boden"
+    ],
+    0,
+    [
+     "Bei Natriumchlorid verteilen sich hydratisierte Ionen im Wasser.",
+     "Lösen beseitigt die Stoffmenge nicht.",
+     "Eine homogene Lösung enthält keine sichtbaren Salzkörner."
+    ]
+   ],
+   [
+    "Konzentration",
+    "Die 5 g befinden sich in 0,5 L fertiger Lösung.",
+    "Wie groß ist die Massenkonzentration?",
+    [
+     "2,5 g/L",
+     "10 g/L",
+     "0,1 g/L"
+    ],
+    1,
+    [
+     "Masse mal Volumen liefert nicht die Massenkonzentration.",
+     "5 g geteilt durch 0,5 L ergibt 10 g/L.",
+     "Die richtige Einheit entsteht durch Masse geteilt durch Volumen."
+    ]
+   ],
+   [
+    "Trennung",
+    "Eine Probe enthält gelöstes Salz und sichtbare Sandkörner.",
+    "Was kann ein gewöhnlicher Papierfilter trennen?",
+    [
+     "Salzionen aus der Lösung",
+     "Wasser in Wasserstoff und Sauerstoff",
+     "Die ausreichend großen Sandpartikel"
+    ],
+    2,
+    [
+     "Gelöste Ionen passieren üblicherweise einen solchen Filter.",
+     "Filtration trennt keine chemischen Elemente aus Wasser.",
+     "Suspensionspartikel können im Filter zurückbleiben."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei klare Proben sehen gleich aus, enthalten aber verschieden viel gelöstes Salz.",
+    "Welche Aussage trifft zu?",
+    [
+     "Klarheit allein beweist gleiche Zusammensetzung nicht.",
+     "Gleiche Farbe beweist gleiche Konzentration.",
+     "Klare Flüssigkeiten sind stets reines Wasser."
+    ],
+    0,
+    [
+     "Optische Beobachtung allein reicht für die Bestimmung gelöster Stoffe nicht.",
+     "Farblose Lösungen können verschiedene Konzentrationen haben.",
+     "Auch Lösungen vieler Stoffe sind durchsichtig."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "gene-library",
+  "field": "Biologie · Genetik",
+  "icon": "🧬",
+  "title": "Die Bibliothek der Zelle",
+  "goal": "DNA, RNA und Proteine funktional unterscheiden.",
+  "stages": [
+   [
+    "Information",
+    "Eine Körperzelle besitzt DNA, RNA und Proteine.",
+    "Welche Rolle hat DNA im Grundmodell?",
+    [
+     "Sie ist ausschließlich Brennstoff.",
+     "Sie speichert genetische Information.",
+     "Sie ist identisch mit jedem Protein."
+    ],
+    1,
+    [
+     "DNA erfüllt primär eine Informationsfunktion.",
+     "Die Basenfolge trägt genetische Information.",
+     "Proteine bestehen aus Aminosäuren, DNA aus Nukleotiden."
+    ]
+   ],
+   [
+    "Abschrift",
+    "Ein proteinkodierender Abschnitt wird transkribiert.",
+    "Was entsteht zunächst?",
+    [
+     "Ein vollständiger neuer Zellkern",
+     "Ein fertiges Protein unmittelbar aus DNA",
+     "Ein RNA-Transkript"
+    ],
+    2,
+    [
+     "Transkription kopiert einen Informationsabschnitt.",
+     "Die Proteinherstellung benötigt einen weiteren Übersetzungsschritt.",
+     "Die RNA wird anhand der DNA-Vorlage synthetisiert."
+    ]
+   ],
+   [
+    "Übersetzung",
+    "Ein Ribosom liest eine reife Boten-RNA.",
+    "Welche Bausteine werden bei der Translation verknüpft?",
+    [
+     "Aminosäuren",
+     "DNA-Doppelstränge",
+     "Fettsäuren als notwendige Proteinbausteine"
+    ],
+    0,
+    [
+     "Aminosäuren bilden die Polypeptidkette.",
+     "DNA wird bei der Translation nicht als Produkt verknüpft.",
+     "Fettsäuren sind keine normalen Proteinbausteine."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei Zelltypen besitzen weitgehend dieselbe DNA, produzieren aber unterschiedliche Proteine.",
+    "Welche Erklärung ist möglich?",
+    [
+     "Jede Zelle besitzt zwingend völlig andere Gene.",
+     "Unterschiedliche Gene werden unterschiedlich stark exprimiert.",
+     "DNA hat mit der Proteinproduktion nichts zu tun."
+    ],
+    1,
+    [
+     "Verschiedene Zelltypen können dasselbe Genom besitzen.",
+     "Regulation der Genexpression ermöglicht unterschiedliche Zellfunktionen.",
+     "Die Information der Gene beeinflusst die Proteinbildung."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "translation-desk",
+  "field": "Englisch",
+  "icon": "🇬🇧",
+  "title": "Der englische Reiseführer",
+  "goal": "Zeitbezüge, Anweisungen und Bedeutungsunterschiede im Kontext erkennen.",
+  "stages": [
+   [
+    "Ankunft",
+    "Ein Hinweis lautet: The museum opens at nine.",
+    "Welche Information steht dort?",
+    [
+     "Das Museum schließt um neun.",
+     "Das Museum ist seit neun Jahren geöffnet.",
+     "Das Museum öffnet um neun."
+    ],
+    2,
+    [
+     "Opens bedeutet öffnet, nicht schließt.",
+     "At nine bezeichnet hier eine Uhrzeit.",
+     "Das Simple Present beschreibt hier einen Öffnungszeitpunkt."
+    ]
+   ],
+   [
+    "Rückblick",
+    "Im Reisebericht steht: We visited the gallery yesterday.",
+    "Welche Zeitform ist das?",
+    [
+     "Simple Past",
+     "Present Progressive",
+     "Future mit will"
+    ],
+    0,
+    [
+     "Visited und yesterday markieren einen abgeschlossenen vergangenen Vorgang.",
+     "Die Form be visiting fehlt.",
+     "Es steht kein will im Satz."
+    ]
+   ],
+   [
+    "Bitte",
+    "Du brauchst einen Stadtplan am Informationsschalter.",
+    "Welche höfliche Frage ist idiomatisch?",
+    [
+     "I am a map, please.",
+     "Could I have a map, please?",
+     "Where yesterday a map?"
+    ],
+    1,
+    [
+     "I am beschreibt, was jemand ist.",
+     "Could I have bittet höflich um etwas.",
+     "Die dritte Wortfolge bildet keine sinnvolle Frage."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Schild sagt: The gallery is closed until Monday.",
+    "Was ist die passende Interpretation?",
+    [
+     "Die Galerie ist nur montags geschlossen.",
+     "Die Galerie schließt erst am Montag.",
+     "Bis Montag ist die Galerie geschlossen."
+    ],
+    2,
+    [
+     "Until beschreibt hier das Ende eines Zeitraums.",
+     "Is closed bezeichnet den bestehenden Zustand.",
+     "Der geschlossene Zeitraum reicht bis Montag."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "logic-circuit",
+  "field": "Informatik · Boolesche Logik",
+  "icon": "💡",
+  "title": "Die digitale Ausstellung",
+  "goal": "Bedingungen, Wahrheitstabellen und Testfälle modellieren.",
+  "stages": [
+   [
+    "Regel",
+    "Ein Informationsbildschirm soll nur leuchten, wenn A und B wahr sind.",
+    "Welcher Operator passt?",
+    [
+     "AND",
+     "OR",
+     "NOT A"
+    ],
+    0,
+    [
+     "AND ist nur bei zwei wahren Eingaben wahr.",
+     "OR genügt bereits eine wahre Eingabe.",
+     "NOT A ignoriert B vollständig."
+    ]
+   ],
+   [
+    "Testfall",
+    "A ist wahr, B ist falsch.",
+    "Welchen Wert hat A AND B?",
+    [
+     "Wahr",
+     "Falsch",
+     "Nicht definiert"
+    ],
+    1,
+    [
+     "Eine wahre Eingabe allein reicht nicht aus.",
+     "Mindestens eine falsche Eingabe macht AND falsch.",
+     "Boolesche Operatoren sind hier vollständig definiert."
+    ]
+   ],
+   [
+    "Alternative",
+    "Ein Hinweis soll erscheinen, wenn mindestens einer der Sensorwerte wahr ist.",
+    "Welche Bedingung passt?",
+    [
+     "A AND B",
+     "NOT (A OR B)",
+     "A OR B"
+    ],
+    2,
+    [
+     "AND verlangt beide Eingaben.",
+     "Die Negation von OR ist nur bei beiden falschen Eingaben wahr.",
+     "Das inklusive OR umfasst auch zwei wahre Eingaben."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Du willst eine Regel mit zwei booleschen Eingaben vollständig testen.",
+    "Wie viele verschiedene Eingabekombinationen gibt es?",
+    [
+     "Vier",
+     "Zwei",
+     "Acht"
+    ],
+    0,
+    [
+     "Zwei unabhängige binäre Eingaben ergeben 2² Kombinationen.",
+     "Zwei Kombinationen decken nicht die gesamte Wahrheitstabelle.",
+     "Acht Kombinationen wären für drei binäre Eingaben passend."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "museum-time",
+  "field": "Geschichte · Chronologie",
+  "icon": "🏛️",
+  "title": "Die Zeitleiste im Museum",
+  "goal": "Zeitabstände, Periodisierung und Kausalität unterscheiden.",
+  "stages": [
+   [
+    "Ordnung",
+    "Eine Ausstellung zeigt Dokumente von 1848, 1871 und 1919.",
+    "Welche Reihenfolge ist chronologisch?",
+    [
+     "1919, 1848, 1871",
+     "1848, 1871, 1919",
+     "1871, 1919, 1848"
+    ],
+    1,
+    [
+     "1919 ist das jüngste genannte Jahr.",
+     "Die Jahreszahlen steigen in dieser Reihenfolge.",
+     "1848 muss am Beginn der Zeitleiste stehen."
+    ]
+   ],
+   [
+    "Abstand",
+    "Die Kuratorin vergleicht 1848 mit 1871.",
+    "Wie viele Jahre liegen zwischen den Jahreszahlen?",
+    [
+     "13",
+     "33",
+     "23"
+    ],
+    2,
+    [
+     "1871 minus 1848 ist nicht 13.",
+     "Die Differenz beträgt weniger als drei Jahrzehnte.",
+     "1871 − 1848 ergibt 23 Jahre."
+    ]
+   ],
+   [
+    "Quelle",
+    "Eine rückblickende Erinnerung von 1970 schildert ein Ereignis aus 1919.",
+    "Was ist bei der Datierung wichtig?",
+    [
+     "Ereigniszeit und Entstehungszeit unterscheiden.",
+     "Die Quelle ist automatisch 1919 entstanden.",
+     "Rückblicke sind grundsätzlich wertlos."
+    ],
+    0,
+    [
+     "Entstehungszeit und berichtete Zeit erfüllen verschiedene Funktionen.",
+     "Die Erinnerung wurde erst 1970 aufgezeichnet.",
+     "Rückblicke können wertvoll sein, müssen aber kontextualisiert werden."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein Ereignis A liegt zeitlich vor B.",
+    "Welche Schlussfolgerung ist allein daraus zulässig?",
+    [
+     "A hat B definitiv verursacht.",
+     "A geht B zeitlich voraus; die Kausalität bleibt zu prüfen.",
+     "B hat immer dieselbe Ursache wie A."
+    ],
+    1,
+    [
+     "Zeitliche Reihenfolge allein belegt keine Ursache.",
+     "Für Kausalität sind weitere Belege und Mechanismen nötig.",
+     "Eine Reihenfolge beweist keine gemeinsame Ursache."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "market-budget",
+  "field": "Wirtschaft · Kosten",
+  "icon": "🧾",
+  "title": "Der Messestand",
+  "goal": "Fixkosten, variable Kosten und Kostendeckung berechnen.",
+  "stages": [
+   [
+    "Stand",
+    "Ein fiktiver Messestand kostet 60 Euro, jedes Produkt weitere 2 Euro.",
+    "Welche Kostenfunktion gilt bei x Stück?",
+    [
+     "2 + 60x",
+     "60 + x",
+     "60 + 2x"
+    ],
+    2,
+    [
+     "Hier wären die variablen und fixen Kosten vertauscht.",
+     "Pro Stück fallen zwei statt eines Euro an.",
+     "Die Fixkosten bleiben konstant, die Stückkosten wachsen linear."
+    ]
+   ],
+   [
+    "Menge",
+    "Es werden 20 Stück hergestellt.",
+    "Wie hoch sind die Gesamtkosten?",
+    [
+     "100 Euro",
+     "40 Euro",
+     "120 Euro"
+    ],
+    0,
+    [
+     "60 + 2 mal 20 ergibt 100 Euro.",
+     "40 Euro sind nur die variablen Kosten.",
+     "Die Fixkosten betragen 60 Euro; hinzu kommen 40 Euro."
+    ]
+   ],
+   [
+    "Erlös",
+    "Der Verkaufspreis beträgt 5 Euro pro Stück; jedes Stück wird verkauft.",
+    "Wie viel trägt ein zusätzliches Stück nach variablen Kosten zur Fixkostendeckung bei?",
+    [
+     "5 Euro",
+     "3 Euro",
+     "7 Euro"
+    ],
+    1,
+    [
+     "Der Erlös allein ignoriert die variablen Kosten.",
+     "5 minus 2 ergibt einen Stückdeckungsbeitrag von 3 Euro.",
+     "Variable Kosten werden abgezogen und nicht addiert."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Alle Annahmen bleiben gleich.",
+    "Bei welcher verkauften Stückzahl sind Erlös und Gesamtkosten gleich?",
+    [
+     "12",
+     "30",
+     "20"
+    ],
+    2,
+    [
+     "12 Stück decken bei 3 Euro Beitrag nur 36 Euro Fixkosten.",
+     "30 Stück ergeben bereits einen positiven Überschuss.",
+     "60 geteilt durch 3 ergibt 20 Stück."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "library-debate",
+  "field": "Philosophie · Argumentation",
+  "icon": "💬",
+  "title": "Das Argumentationsforum",
+  "goal": "Behauptungen, Gründe und Einwände auseinanderhalten.",
+  "stages": [
+   [
+    "These",
+    "In einer Debatte heißt es: Die Bibliothek sollte länger öffnen.",
+    "Welche Formulierung ist ein möglicher Grund?",
+    [
+     "Viele Lernende können sie erst am späten Nachmittag nutzen.",
+     "Die Bibliothek sollte länger öffnen, weil sie länger öffnen sollte.",
+     "Die Bibliothek hat ein Dach."
+    ],
+    0,
+    [
+     "Der Grund stellt einen Bezug zum Zugang der Lernenden her.",
+     "Die Begründung wiederholt die These zirkulär.",
+     "Die Dachinformation stützt die Öffnungsforderung nicht ohne weitere Verbindung."
+    ]
+   ],
+   [
+    "Einwand",
+    "Längere Öffnung erfordert zusätzliches Personal.",
+    "Welche Reaktion nimmt den Einwand ernst?",
+    [
+     "Personal spielt niemals eine Rolle.",
+     "Kosten und Nutzen verschiedener Öffnungszeiten vergleichen.",
+     "Die Person, die den Einwand nennt, abwerten."
+    ],
+    1,
+    [
+     "Die Ressourcenfrage ist für die Umsetzung relevant.",
+     "Der Vergleich macht den Zielkonflikt überprüfbar.",
+     "Ein Angriff auf die Person beantwortet das Argument nicht."
+    ]
+   ],
+   [
+    "Beleg",
+    "Eine Umfrage zeigt, dass viele Teilnehmer längere Öffnung wünschen.",
+    "Was stützt der Befund unmittelbar?",
+    [
+     "Die Kosten sind garantiert null.",
+     "Jede einzelne Person befürwortet die Änderung.",
+     "Unter den Befragten besteht entsprechendes Interesse."
+    ],
+    2,
+    [
+     "Eine Präferenzumfrage misst keine Personalkosten.",
+     "Die Aussage über viele gilt nicht automatisch für alle.",
+     "Die Reichweite des Belegs entspricht zunächst der befragten Gruppe."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine neue Regel erlaubt zwei zusätzliche Stunden an einem Wochentag.",
+    "Wie lässt sich der Vorschlag fair bewerten?",
+    [
+     "Vorab Kriterien festlegen und tatsächliche Nutzung sowie Aufwand prüfen.",
+     "Erfolg einfach voraussetzen.",
+     "Jede Änderung wegen eines möglichen Einwands ausschließen."
+    ],
+    0,
+    [
+     "Vorab festgelegte Kriterien verbinden Ziele, Daten und Umsetzung.",
+     "Eine Annahme ersetzt keine Auswertung.",
+     "Ein Einwand kann auch durch eine begrenzte Alternative berücksichtigt werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "color-gallery",
+  "field": "Kunst · Farbgestaltung",
+  "icon": "🎨",
+  "title": "Das Farbarchiv",
+  "goal": "Farbton, Helligkeit und Kontrast als Gestaltungsmittel unterscheiden.",
+  "stages": [
+   [
+    "Auswahl",
+    "Zwei Farbflächen sind gleich hell, erscheinen aber blau und orange.",
+    "Welche Eigenschaft unterscheidet sie unmittelbar?",
+    [
+     "Das Papierformat",
+     "Der Farbton",
+     "Die Pixelanzahl"
+    ],
+    1,
+    [
+     "Das Format erklärt die unterschiedlichen Farben nicht.",
+     "Blau und Orange sind verschiedene Farbtöne.",
+     "Die Anzahl der Pixel bestimmt nicht allein den Farbton."
+    ]
+   ],
+   [
+    "Lesbarkeit",
+    "Eine Infotafel hat sehr ähnlichen Text- und Hintergrundhelligkeitswert.",
+    "Welche Änderung kann die Lesbarkeit verbessern?",
+    [
+     "Textgröße halbieren",
+     "Nur den Dateinamen ändern",
+     "Deutlicheren Helligkeitskontrast herstellen"
+    ],
+    2,
+    [
+     "Kleinerer Text kann die Lesbarkeit weiter reduzieren.",
+     "Der Dateiname beeinflusst die visuelle Darstellung nicht.",
+     "Helligkeitsunterschiede helfen, Schrift und Hintergrund zu trennen."
+    ]
+   ],
+   [
+    "Signal",
+    "Eine Legende verwendet nur Rot und Grün als Unterscheidung.",
+    "Welche Ergänzung ist zugänglicher?",
+    [
+     "Symbole oder Textbezeichnungen zusätzlich verwenden.",
+     "Alle Beschriftungen entfernen.",
+     "Nur noch ähnlichere Farben verwenden."
+    ],
+    0,
+    [
+     "Mehrere Kodierungen vermitteln Bedeutung auch ohne Farberkennung.",
+     "Ohne Beschriftung fehlen alternative Hinweise.",
+     "Ähnlichere Farben erschweren eine Unterscheidung weiter."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Dasselbe Plakat wirkt auf einem anderen Bildschirm anders.",
+    "Was sollte bei der Beurteilung geprüft werden?",
+    [
+     "Nur der Dateiname",
+     "Darstellung, Lichtbedingungen und Kontrast auf mehreren Geräten",
+     "Ob alle Bildschirme dieselbe Größe haben"
+    ],
+    1,
+    [
+     "Der Name sagt nichts über Farbwiedergabe aus.",
+     "Geräteeigenschaften und Umgebung können die wahrgenommene Darstellung beeinflussen.",
+     "Die Bildschirmgröße allein erfasst keine Farbabweichungen."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "transport-grid",
+  "field": "Mathematik · Netzwerke",
+  "icon": "🚉",
+  "title": "Das fiktive Liniennetz",
+  "goal": "Wege, Kantengewichte und Erreichbarkeit unterscheiden.",
+  "stages": [
+   [
+    "Netz",
+    "A ist mit B verbunden, B mit C; direkte Verbindung A–C fehlt.",
+    "Wie erreicht man C von A?",
+    [
+     "Gar nicht",
+     "Nur über C selbst",
+     "Über B"
+    ],
+    2,
+    [
+     "Die zwei vorhandenen Kanten bilden einen Weg.",
+     "C ist das Ziel, nicht der notwendige Zwischenpunkt.",
+     "A–B–C ist ein Weg mit zwei Kanten."
+    ]
+   ],
+   [
+    "Gewichte",
+    "A–B dauert 4 Minuten, B–C 7 Minuten.",
+    "Wie lang dauert der Weg ohne Wartezeit?",
+    [
+     "11 Minuten",
+     "28 Minuten",
+     "3 Minuten"
+    ],
+    0,
+    [
+     "Die Kantengewichte werden entlang des Weges addiert.",
+     "Multiplikation beschreibt nicht die Gesamtzeit eines Weges.",
+     "Die Differenz der Gewichte ist nicht die Wegdauer."
+    ]
+   ],
+   [
+    "Alternative",
+    "Eine direkte Verbindung A–C benötigt 15 Minuten.",
+    "Welche Verbindung ist unter den Annahmen schneller?",
+    [
+     "Die direkte, weil sie nur eine Kante hat.",
+     "Die Verbindung über B mit 11 Minuten.",
+     "Beide sind gleich schnell."
+    ],
+    1,
+    [
+     "Weniger Kanten bedeuten bei unterschiedlichen Gewichten nicht weniger Zeit.",
+     "11 Minuten sind kürzer als 15 Minuten.",
+     "Die beiden Wegzeiten unterscheiden sich um vier Minuten."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "An B entstehen zusätzlich 6 Minuten Wartezeit.",
+    "Welche Wahl ist nun schneller?",
+    [
+     "Immer noch über B mit 11 Minuten",
+     "Beide dauern 15 Minuten.",
+     "Direkt A–C mit 15 statt 17 Minuten"
+    ],
+    2,
+    [
+     "Die Wartezeit muss zur ursprünglichen Wegdauer addiert werden.",
+     "Über B entstehen 11 + 6 = 17 Minuten.",
+     "Mit der zusätzlichen Wartezeit ist der direkte Weg kürzer."
+    ]
+   ]
+  ]
  }
 ];
 let adventureOpenId=null;
