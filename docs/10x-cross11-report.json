@@ -1,6 +1,6 @@
 {
   "batch": "10x-cross11",
-  "baseCommit": "384d4a81cc5c7fddd0fb42fa8819402657c2e97a",
+  "baseCommit": "23101594a346b37487e547d9f5ffce23f8527ce1",
   "nodes": 4,
   "tasks": 16,
   "studySections": 20,
@@ -8,5 +8,5 @@
   "flashcards": 8,
   "sourceStatus": "unreviewed",
   "status": "pending_ci",
-  "notes": "Replayed against newest main snapshot; catalog references and old final chunk preservation checked; full historical importer replay and browser/build CI pending. Entry uses explicit version key matching preceding main integration convention."
+  "notes": "Replayed against newest main snapshot. Previous CI passed data and build, failed a fixed two-card expectation in mobile smoke test. Test now covers every card in the selected five-card session, rating summary and persisted outcomes. Full CI pending."
 }

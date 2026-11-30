@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "10x-cross11",
-  "baseCommit": "384d4a81cc5c7fddd0fb42fa8819402657c2e97a",
+  "baseCommit": "23101594a346b37487e547d9f5ffce23f8527ce1",
   "nodes": [
     {
       "id": "s116-10x-cross11-bipartite",
