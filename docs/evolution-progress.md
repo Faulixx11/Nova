@@ -151,6 +151,9 @@ Das Paket wurde nach der parallelen NOVA-10X-Foundation-Änderung integriert; ak
 ## NOVA 10X – Tiefenausbau 07
 Zwölf eigenständige Lektionen in Trigonometrie, Differentialgleichungen, Messtechnik, Akustik, Optik, Thermodynamik, Strömungsmechanik, Elektrotechnik, Energietechnik, Verkehrswissenschaft, Operations Research und Finanzmathematik. 48 gespeicherte Aufgaben, 48 Lernabschnitte, 24 getrennte Selbstchecks; fachbezogene Voraussetzungen und Kursintegration. Entwürfe ohne unabhängige Quellenprüfung. 10X-Ziele unverändert; CI erforderlich.
 
+## NOVA 10X – Inhaltspaket 08: schwach ausgebaute Fächer
+Acht eigenständige Vertiefungsmodule mit 32 Aufgaben, 32 Lernabschnitten, acht Selbstchecks und konkreten Quellenhinweisen. Aufgabenformate umfassen Freitext, numerische Aufgaben, Single Choice, Multiple Choice, Reihenfolge, Zuordnung, Lückentext und offenen Transfer. Voraussetzungen verweisen auf vorhandene Einführungsknoten. Alle Module bleiben Entwürfe. Der Replay-Test prüft die tatsächlichen Knoten mit dem redaktionellen Batch-Import gegen den unveränderlichen Ausgangsstand. Keine künstliche Vervielfachung oder unabhängige fachliche Freigabe.
 
-## NOVA 10X – Tiefenausbau 08
-27 eigenständige Lektionen in allen zuvor nur mit einer Lektion vertretenen Fächern des Standes 7c4b48c. 108 gespeicherte Aufgaben (darunter 27 Mehrfachauswahl-Aufgaben), 108 Lernabschnitte und 27 separate Selbstchecks. Fachbezogene Voraussetzungen und Kursintegration, jeweils mindestens 100 unterschiedliche Lehrwörter in den Abschnitten. Sechs thematisch passende Referenzlinks, die im Rahmen der Bearbeitung recherchiert wurden; keine unabhängige Fachprüfung. Entwürfe. Der parallel entwickelte Batch-Importer und die redaktionelle Warteschlange bleiben unverändert. CI erforderlich.
+
+## NOVA 10X – Tiefenausbau 08 (konfliktbereinigt)
+11 eigenständige Lektionen in schwach ausgebauten Fächern, 44 Aufgaben, 44 Lernabschnitte, 11 Selbstchecks, 11 Mehrfachauswahl-Aufgaben, 5 konkrete Quellenverweise. PR #37 vollständig erhalten, paralleles Karteikartenpaket #36 berücksichtigt. 16 konzeptionell überschneidende Themen wurden bewusst nicht als neue Knoten übernommen; die Originalfassung bleibt in der Git-Historie von PR #38 erhalten. Unabhängige Quellen-/Fachprüfung offen. 10X-Ziele unverändert. CI erforderlich.
