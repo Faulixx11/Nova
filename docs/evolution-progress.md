@@ -59,3 +59,6 @@ Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeeleme
 
 ## Evolution-Batch 05
 20 eigenständige Module in Fächern 61–80, 60 Aufgaben und 60 Selbstchecks. Anwendungsaufgaben erhalten fallbezogenes Feedback; offene Transferfragen sind Selbstbewertung. Alle Inhalte bleiben Entwürfe. Keine Varianten als neue Aufgaben gezählt. Quellenprüfung und CI ausstehend.
+
+## Evolution-Batch 06
+20 weitere Module in Fächern 81–100, 60 Aufgaben und 60 Selbstchecks. Damit sind alle 100 Fächer in dieser Evolution-Ausbaurunde berücksichtigt. Keine fachliche Freigabe und keine Erfüllung aller Ziele behauptet.
