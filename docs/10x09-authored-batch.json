@@ -1,0 +1,1939 @@
+{
+  "schemaVersion": 1,
+  "id": "10x09",
+  "nodes": [
+    {
+      "id": "s141-10x09-antialiasing",
+      "subject": 141,
+      "topic": "s141-10x09-antialiasing-t",
+      "title": "Antialiasing und Pixelabdeckung",
+      "goal": "Verstehen, warum schräge Kanten im Raster Treppen bilden und wie Flächenabdeckung sie glättet.",
+      "explanation": "Eine Rastergrafik stellt eine kontinuierliche Form durch diskrete Pixel dar. Eine harte Entscheidung, ob das Pixelzentrum innerhalb der Form liegt, erzeugt an schrägen Konturen sichtbare Sprünge. Bei flächenbasiertem Antialiasing bestimmt der Anteil der Pixelfläche, den die Form bedeckt, einen Zwischenwert. Die Kante wird dadurch nicht geometrisch verschoben, sondern ihre Darstellung erhält zusätzliche Abstufungen.",
+      "example": "Ein schwarzer Strich bedeckt 25 Prozent eines ansonsten weißen Pixels. Bei linearer Mischung und normierter Helligkeit ergibt sich 0,75. Ein Nachbarpixel mit 75 Prozent Abdeckung erhält 0,25. Zwischenwerte vermitteln den Verlauf der Kante.",
+      "trap": "Eine gewöhnliche Unschärfe filtert möglicherweise auch Details fernab der Kante. Flächenabdeckung dagegen schätzt gezielt den Beitrag der Form innerhalb jedes Pixels. Für eine korrekte Helligkeitsmischung muss beachtet werden, ob die Farbwerte linear oder nichtlinear kodiert sind.",
+      "method": "Zeichne eine schräge Kante auf ein grobes quadratisches Gitter. Vergleiche die Belegung nach Pixelzentrum mit einer Schätzung der bedeckten Flächen. Wiederhole die Untersuchung bei höherer Auflösung und beschreibe den Unterschied zwischen tatsächlicher Geometrie und gerasterter Darstellung.",
+      "deepening": "Supersampling berechnet mehrere Stichproben innerhalb eines Pixels und mittelt sie. Die Qualität hängt unter anderem von Stichprobenpositionen und Filtern ab; die Rechenkosten steigen mit der Anzahl der Proben.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine Rastergrafik stellt eine kontinuierliche Form durch diskrete Pixel dar. Eine harte Entscheidung, ob das Pixelzentrum innerhalb der Form liegt, erzeugt an schrägen Konturen sichtbare Sprünge. Bei flächenbasiertem Antialiasing bestimmt der Anteil der Pixelfläche, den die Form bedeckt, einen Zwischenwert. Die Kante wird dadurch nicht geometrisch verschoben, sondern ihre Darstellung erhält zusätzliche Abstufungen."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Ein schwarzer Strich bedeckt 25 Prozent eines ansonsten weißen Pixels. Bei linearer Mischung und normierter Helligkeit ergibt sich 0,75. Ein Nachbarpixel mit 75 Prozent Abdeckung erhält 0,25. Zwischenwerte vermitteln den Verlauf der Kante."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Eine gewöhnliche Unschärfe filtert möglicherweise auch Details fernab der Kante. Flächenabdeckung dagegen schätzt gezielt den Beitrag der Form innerhalb jedes Pixels. Für eine korrekte Helligkeitsmischung muss beachtet werden, ob die Farbwerte linear oder nichtlinear kodiert sind."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Zeichne eine schräge Kante auf ein grobes quadratisches Gitter. Vergleiche die Belegung nach Pixelzentrum mit einer Schätzung der bedeckten Flächen. Wiederhole die Untersuchung bei höherer Auflösung und beschreibe den Unterschied zwischen tatsächlicher Geometrie und gerasterter Darstellung.",
+          "check": [
+            "Wie groß ist die lineare Helligkeit eines zu 40 Prozent schwarz bedeckten weißen Pixels?",
+            "0,6."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Supersampling berechnet mehrere Stichproben innerhalb eines Pixels und mittelt sie. Die Qualität hängt unter anderem von Stichprobenpositionen und Filtern ab; die Rechenkosten steigen mit der Anzahl der Proben.",
+          "check": [
+            "Warum bleibt trotz Glättung die Auflösung begrenzt?",
+            "Feine Geometriedetails können unterhalb der Pixelauflösung liegen; Glättung stellt sie nicht vollständig wieder her."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s141-10x09-antialiasing-card1",
+          "front": "Was approximiert Supersampling bei der Rasterung?",
+          "back": "Den Beitrag mehrerer Teilpixel-Stichproben zu einem Pixel."
+        },
+        {
+          "id": "s141-10x09-antialiasing-card2",
+          "front": "Worin unterscheidet sich Rasterauflösung von Kantenglättung?",
+          "back": "Auflösung bestimmt die Abtastdichte; Kantenglättung reduziert sichtbare Abtastartefakte."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s141-2x04-raster-vector"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s141-10x09-antialiasing-q1",
+          "family": "s141-10x09-antialiasing-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welcher Begriff bezeichnet die Reduktion sichtbarer Rastertreppen an Kanten?",
+          "answers": [
+            "Antialiasing"
+          ],
+          "feedback": "Lösung: Antialiasing. Eine Rastergrafik stellt eine kontinuierliche Form durch diskrete Pixel dar. Eine harte Entscheidung, ob das Pixelzentrum innerhalb der Form liegt, erzeugt an schrägen Konturen sichtbare Sprünge. Bei flächenbasiertem Antialiasing bestimmt der Anteil der Pixelfläche, den die Form bedeckt, einen Zwischenwert. Die Kante wird dadurch nicht geometrisch verschoben, sondern ihre Darstellung erhält zusätzliche Abstufungen.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s141-10x09-antialiasing-q2",
+          "family": "s141-10x09-antialiasing-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Aussagen zu flächenbasiertem Antialiasing stimmen?",
+          "answers": [
+            "Teilweise bedeckte Pixel können Zwischenwerte erhalten",
+            "Farbmischung hängt von der Kodierung ab"
+          ],
+          "feedback": "Teilweise bedeckte Pixel können Zwischenwerte erhalten; Farbmischung hängt von der Kodierung ab. Eine gewöhnliche Unschärfe filtert möglicherweise auch Details fernab der Kante. Flächenabdeckung dagegen schätzt gezielt den Beitrag der Form innerhalb jedes Pixels. Für eine korrekte Helligkeitsmischung muss beachtet werden, ob die Farbwerte linear oder nichtlinear kodiert sind.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Teilweise bedeckte Pixel können Zwischenwerte erhalten",
+            "Farbmischung hängt von der Kodierung ab",
+            "Jede geglättete Kante besitzt unendliche Auflösung",
+            "Es verschiebt grundsätzlich jede Kante"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s141-10x09-antialiasing-q3",
+          "family": "s141-10x09-antialiasing-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte einer vereinfachten Abdeckungsberechnung.",
+          "answers": [
+            "Form auf das Pixelraster beziehen",
+            "Bedeckten Flächenanteil schätzen",
+            "Pixelfarbe bestimmen"
+          ],
+          "feedback": "Form auf das Pixelraster beziehen → Bedeckten Flächenanteil schätzen → Pixelfarbe bestimmen. Zeichne eine schräge Kante auf ein grobes quadratisches Gitter. Vergleiche die Belegung nach Pixelzentrum mit einer Schätzung der bedeckten Flächen. Wiederhole die Untersuchung bei höherer Auflösung und beschreibe den Unterschied zwischen tatsächlicher Geometrie und gerasterter Darstellung.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Pixelfarbe bestimmen",
+            "Form auf das Pixelraster beziehen",
+            "Bedeckten Flächenanteil schätzen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s141-10x09-antialiasing-q4",
+          "family": "s141-10x09-antialiasing-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann eine geglättete kleine Schrift dennoch schlecht lesbar sein?",
+          "answers": [
+            "Die Strichdetails sind möglicherweise zu fein für das Raster; Zwischenwerte verbessern Konturen, ersetzen aber keine ausreichende Auflösung."
+          ],
+          "feedback": "Die Strichdetails sind möglicherweise zu fein für das Raster; Zwischenwerte verbessern Konturen, ersetzen aber keine ausreichende Auflösung.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s155-10x09-lake-zones",
+      "subject": 155,
+      "topic": "s155-10x09-lake-zones-t",
+      "title": "Litoral, Pelagial und Benthal",
+      "goal": "Lebensräume eines Sees räumlich unterscheiden und Beobachtungen zuordnen.",
+      "explanation": "Seen lassen sich nach räumlichen Lebensbereichen gliedern. Das Litoral umfasst den Uferbereich, in dem bei geeigneten Lichtverhältnissen bodengebundene Pflanzen vorkommen können. Das Pelagial bezeichnet den freien Wasserkörper, das Benthal den Gewässerboden mit seinen Lebensgemeinschaften. Die Zonen bilden keine einheitlichen Schichten mit unveränderlichen Grenzen; ihre Eigenschaften hängen von Tiefe, Licht und Substrat ab.",
+      "example": "An einer flachen Uferstelle wachsen Wasserpflanzen. Im freien Wasser treiben mikroskopische Algen, während am Boden Zersetzungsprozesse organisches Material abbauen. Die drei Beobachtungen beschreiben unterschiedliche ökologische Räume desselben Sees.",
+      "trap": "Litoral ist nicht mit der warmen oberen Wasserschicht gleichzusetzen. Die Einteilung nach Lebensraum unterscheidet sich von der thermischen Schichtung und von der Unterscheidung zwischen lichtreichen und lichtarmen Bereichen.",
+      "method": "Skizziere einen Querschnitt vom flachen Ufer bis zur tiefen Seemitte. Markiere freie Wassersäule und Boden. Ordne Organismen anhand ihres typischen Aufenthaltsortes zu und untersuche Übergangsbereiche, statt harte Grenzen für sämtliche Arten anzunehmen.",
+      "deepening": "Zwischen den Zonen findet Stoffaustausch statt. Abgestorbene Organismen aus dem Pelagial können absinken und am Boden zersetzt werden. Mobilität und saisonale Änderungen erschweren eine starre Zuordnung einzelner Arten.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Seen lassen sich nach räumlichen Lebensbereichen gliedern. Das Litoral umfasst den Uferbereich, in dem bei geeigneten Lichtverhältnissen bodengebundene Pflanzen vorkommen können. Das Pelagial bezeichnet den freien Wasserkörper, das Benthal den Gewässerboden mit seinen Lebensgemeinschaften. Die Zonen bilden keine einheitlichen Schichten mit unveränderlichen Grenzen; ihre Eigenschaften hängen von Tiefe, Licht und Substrat ab."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "An einer flachen Uferstelle wachsen Wasserpflanzen. Im freien Wasser treiben mikroskopische Algen, während am Boden Zersetzungsprozesse organisches Material abbauen. Die drei Beobachtungen beschreiben unterschiedliche ökologische Räume desselben Sees."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Litoral ist nicht mit der warmen oberen Wasserschicht gleichzusetzen. Die Einteilung nach Lebensraum unterscheidet sich von der thermischen Schichtung und von der Unterscheidung zwischen lichtreichen und lichtarmen Bereichen."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Skizziere einen Querschnitt vom flachen Ufer bis zur tiefen Seemitte. Markiere freie Wassersäule und Boden. Ordne Organismen anhand ihres typischen Aufenthaltsortes zu und untersuche Übergangsbereiche, statt harte Grenzen für sämtliche Arten anzunehmen.",
+          "check": [
+            "Welcher Bereich bezeichnet den freien Wasserkörper?",
+            "Das Pelagial."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Zwischen den Zonen findet Stoffaustausch statt. Abgestorbene Organismen aus dem Pelagial können absinken und am Boden zersetzt werden. Mobilität und saisonale Änderungen erschweren eine starre Zuordnung einzelner Arten.",
+          "check": [
+            "Warum können Nährstoffe aus dem freien Wasser später am Boden auftreten?",
+            "Partikel können absinken und dort zersetzt werden."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s155-10x09-lake-zones-card1",
+          "front": "Wie unterscheidet sich das Litoral vom Pelagial?",
+          "back": "Das Litoral ist der Uferbereich; das Pelagial ist der freie Wasserkörper."
+        },
+        {
+          "id": "s155-10x09-lake-zones-card2",
+          "front": "Was verbindet Pelagial und Benthal ökologisch?",
+          "back": "Unter anderem absinkendes organisches Material und Stoffaustausch."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s155-2x04-eutrophication"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s155-10x09-lake-zones-q1",
+          "family": "s155-10x09-lake-zones-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt der Gewässerboden als Lebensraum?",
+          "answers": [
+            "Benthal"
+          ],
+          "feedback": "Lösung: Benthal. Seen lassen sich nach räumlichen Lebensbereichen gliedern. Das Litoral umfasst den Uferbereich, in dem bei geeigneten Lichtverhältnissen bodengebundene Pflanzen vorkommen können. Das Pelagial bezeichnet den freien Wasserkörper, das Benthal den Gewässerboden mit seinen Lebensgemeinschaften. Die Zonen bilden keine einheitlichen Schichten mit unveränderlichen Grenzen; ihre Eigenschaften hängen von Tiefe, Licht und Substrat ab.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s155-10x09-lake-zones-q2",
+          "family": "s155-10x09-lake-zones-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen über Lebensraumzonen eines Sees sind richtig?",
+          "answers": [
+            "Das Pelagial ist freies Wasser",
+            "Das Benthal umfasst den Gewässerboden"
+          ],
+          "feedback": "Das Pelagial ist freies Wasser; Das Benthal umfasst den Gewässerboden. Litoral ist nicht mit der warmen oberen Wasserschicht gleichzusetzen. Die Einteilung nach Lebensraum unterscheidet sich von der thermischen Schichtung und von der Unterscheidung zwischen lichtreichen und lichtarmen Bereichen.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Das Pelagial ist freies Wasser",
+            "Das Benthal umfasst den Gewässerboden",
+            "Litoral bedeutet immer Tiefenwasser",
+            "Alle Organismen bleiben lebenslang in genau einer Zone"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s155-10x09-lake-zones-q3",
+          "family": "s155-10x09-lake-zones-f3",
+          "type": "match",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Begriffe den Beispielen zu.",
+          "answers": [
+            "Litoral",
+            "Pelagial",
+            "Benthal"
+          ],
+          "feedback": "Uferpflanzen: Litoral; treibendes Plankton: Pelagial; bodenlebende Larven: Benthal.",
+          "hint": "Achte auf den typischen Lebensraum.",
+          "points": 1,
+          "left": [
+            "Uferpflanzen",
+            "Treibendes Plankton",
+            "Bodenlebende Larven"
+          ],
+          "options": [
+            "Benthal",
+            "Litoral",
+            "Pelagial"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s155-10x09-lake-zones-q4",
+          "family": "s155-10x09-lake-zones-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum wäre eine Untersuchung ausschließlich in der Seemitte unzureichend, um die gesamte Artenvielfalt zu erfassen?",
+          "answers": [
+            "Ufer- und Bodengemeinschaften sowie räumliche Übergänge würden fehlen."
+          ],
+          "feedback": "Ufer- und Bodengemeinschaften sowie räumliche Übergänge würden fehlen.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s162-10x09-load-path",
+      "subject": 162,
+      "topic": "s162-10x09-load-path-t",
+      "title": "Lastpfade als architektonisches Konzept",
+      "goal": "Lastpfade in schematischen Tragwerksdarstellungen nachvollziehen.",
+      "explanation": "Ein Lastpfad beschreibt, über welche Bauteile Kräfte im Tragwerk weitergeleitet werden. Eine Flächenlast auf einer Decke kann beispielsweise über Träger und Stützen zu den Fundamenten und von dort in den Boden gelangen. Die konkrete Kraftverteilung hängt von Geometrie, Steifigkeit, Lagerung und Lastart ab. Die schematische Darstellung dient der Verständigung über Tragwerksprinzipien, nicht dem Nachweis einer sicheren Konstruktion.",
+      "example": "In einem abstrakten Gebäudeschnitt liegt eine Deckenfläche auf einem Träger, der seinerseits auf zwei Stützen ruht. Pfeile zeigen die gedachte Weiterleitung der Schwerkraft über die Stützen nach unten. Bei einer anderen Tragwerksform kann die Kraftübertragung ganz anders aussehen.",
+      "trap": "Nicht jede Wand ist tragend, und nicht jede Kraft verläuft senkrecht. Seitliche Einwirkungen und räumliche Stabilität können zusätzliche Systeme erfordern. Aus einem vereinfachten Pfeildiagramm lassen sich keine zulässigen Spannweiten oder Bauteilabmessungen ableiten.",
+      "method": "Lies eine schematische Tragwerkszeichnung und identifiziere die dargestellten Auflager. Verfolge die Kraftübertragung vom eingezeichneten Lastangriff bis zum Untergrund. Benenne Stellen, an denen die Skizze keine eindeutige Aussage über die tatsächliche Kraftverteilung erlaubt.",
+      "deepening": "Tragwerk und Raumorganisation beeinflussen sich gegenseitig. Stützen können Wege oder Nutzflächen unterteilen; umgekehrt führen gewünschte freie Räume zu bestimmten konstruktiven Anforderungen, die Fachplanende überprüfen.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Ein Lastpfad beschreibt, über welche Bauteile Kräfte im Tragwerk weitergeleitet werden. Eine Flächenlast auf einer Decke kann beispielsweise über Träger und Stützen zu den Fundamenten und von dort in den Boden gelangen. Die konkrete Kraftverteilung hängt von Geometrie, Steifigkeit, Lagerung und Lastart ab. Die schematische Darstellung dient der Verständigung über Tragwerksprinzipien, nicht dem Nachweis einer sicheren Konstruktion."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "In einem abstrakten Gebäudeschnitt liegt eine Deckenfläche auf einem Träger, der seinerseits auf zwei Stützen ruht. Pfeile zeigen die gedachte Weiterleitung der Schwerkraft über die Stützen nach unten. Bei einer anderen Tragwerksform kann die Kraftübertragung ganz anders aussehen."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Nicht jede Wand ist tragend, und nicht jede Kraft verläuft senkrecht. Seitliche Einwirkungen und räumliche Stabilität können zusätzliche Systeme erfordern. Aus einem vereinfachten Pfeildiagramm lassen sich keine zulässigen Spannweiten oder Bauteilabmessungen ableiten."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Lies eine schematische Tragwerkszeichnung und identifiziere die dargestellten Auflager. Verfolge die Kraftübertragung vom eingezeichneten Lastangriff bis zum Untergrund. Benenne Stellen, an denen die Skizze keine eindeutige Aussage über die tatsächliche Kraftverteilung erlaubt.",
+          "check": [
+            "Was ist der Zweck eines Lastpfaddiagramms?",
+            "Es veranschaulicht die gedachte Kraftweiterleitung."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Tragwerk und Raumorganisation beeinflussen sich gegenseitig. Stützen können Wege oder Nutzflächen unterteilen; umgekehrt führen gewünschte freie Räume zu bestimmten konstruktiven Anforderungen, die Fachplanende überprüfen.",
+          "check": [
+            "Kann ein Lastpfadmodell einen statischen Sicherheitsnachweis ersetzen?",
+            "Nein."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s162-10x09-load-path-card1",
+          "front": "Welche Faktoren beeinflussen die Kraftverteilung außer der Last selbst?",
+          "back": "Geometrie, Steifigkeit und Lagerung."
+        },
+        {
+          "id": "s162-10x09-load-path-card2",
+          "front": "Warum kann eine Stütze für die Raumorganisation bedeutsam sein?",
+          "back": "Ihre Lage kann Nutzflächen und Wege beeinflussen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s162-2x04-circulation"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s162-10x09-load-path-q1",
+          "family": "s162-10x09-load-path-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die schematische Kette der Kraftweiterleitung durch ein Tragwerk?",
+          "answers": [
+            "Lastpfad"
+          ],
+          "feedback": "Lösung: Lastpfad. Ein Lastpfad beschreibt, über welche Bauteile Kräfte im Tragwerk weitergeleitet werden. Eine Flächenlast auf einer Decke kann beispielsweise über Träger und Stützen zu den Fundamenten und von dort in den Boden gelangen. Die konkrete Kraftverteilung hängt von Geometrie, Steifigkeit, Lagerung und Lastart ab. Die schematische Darstellung dient der Verständigung über Tragwerksprinzipien, nicht dem Nachweis einer sicheren Konstruktion.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s162-10x09-load-path-q2",
+          "family": "s162-10x09-load-path-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen gelten für ein vereinfachtes Lastpfadmodell?",
+          "answers": [
+            "Es kann Kraftübertragungswege erklären",
+            "Die Kraftverteilung hängt auch von Lagerung und Steifigkeit ab"
+          ],
+          "feedback": "Es kann Kraftübertragungswege erklären; Die Kraftverteilung hängt auch von Lagerung und Steifigkeit ab. Nicht jede Wand ist tragend, und nicht jede Kraft verläuft senkrecht. Seitliche Einwirkungen und räumliche Stabilität können zusätzliche Systeme erfordern. Aus einem vereinfachten Pfeildiagramm lassen sich keine zulässigen Spannweiten oder Bauteilabmessungen ableiten.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Es kann Kraftübertragungswege erklären",
+            "Die Kraftverteilung hängt auch von Lagerung und Steifigkeit ab",
+            "Alle Wände sind zwingend tragend",
+            "Ein Pfeildiagramm garantiert Standsicherheit"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s162-10x09-load-path-q3",
+          "family": "s162-10x09-load-path-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne den Lastpfad im beschriebenen Decken-Träger-Stützen-Modell.",
+          "answers": [
+            "Decke",
+            "Träger",
+            "Stütze",
+            "Fundament"
+          ],
+          "feedback": "Decke → Träger → Stütze → Fundament. Lies eine schematische Tragwerkszeichnung und identifiziere die dargestellten Auflager. Verfolge die Kraftübertragung vom eingezeichneten Lastangriff bis zum Untergrund. Benenne Stellen, an denen die Skizze keine eindeutige Aussage über die tatsächliche Kraftverteilung erlaubt.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Fundament",
+            "Decke",
+            "Stütze",
+            "Träger"
+          ],
+          "solution": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s162-10x09-load-path-q4",
+          "family": "s162-10x09-load-path-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum genügt ein Grundriss allein nicht, um die tatsächliche Kraftübertragung eines Gebäudes zu beurteilen?",
+          "answers": [
+            "Lagerungen, Tragwerksdetails, Materialien, vertikale und horizontale Einwirkungen sowie fachliche Nachweise fehlen möglicherweise."
+          ],
+          "feedback": "Lagerungen, Tragwerksdetails, Materialien, vertikale und horizontale Einwirkungen sowie fachliche Nachweise fehlen möglicherweise.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s166-10x09-acceptance",
+      "subject": 166,
+      "topic": "s166-10x09-acceptance-t",
+      "title": "Abnahmekriterien und Änderungsmanagement",
+      "goal": "Projektanforderungen in prüfbare Abnahmekriterien übersetzen.",
+      "explanation": "Eine Anforderung beschreibt einen gewünschten Zustand oder eine benötigte Eigenschaft. Ein Abnahmekriterium legt fest, unter welchen überprüfbaren Bedingungen die Anforderung als erfüllt gilt. Ändert sich der vereinbarte Umfang, hilft Änderungsmanagement dabei, Auswirkungen auf Aufwand, Termine, Qualität und Abhängigkeiten transparent zu machen. Eine Änderung ist weder automatisch abzulehnen noch ohne Folgen anzunehmen.",
+      "example": "Für eine Lernanwendung lautet eine Anforderung: Nutzende sollen ihren Fortschritt behalten. Ein Kriterium könnte für eine lokale Version vorsehen, dass der gespeicherte Fortschritt nach einem Neuladen unverändert angezeigt wird. Eine zusätzliche Synchronisierung über mehrere Geräte wäre eine gesondert zu bewertende Erweiterung.",
+      "trap": "Formulierungen wie modern, schnell oder intuitiv sind ohne Prüfkriterien mehrdeutig. Ein bestandener Einzeltest beweist außerdem nicht die vollständige Erfüllung sämtlicher Anforderungen. Änderungsmanagement sollte keine unnötigen Hürden für kleine Korrekturen schaffen.",
+      "method": "Definiere den Ausgangszustand, die konkrete Handlung und das erwartete Ergebnis. Weise jedem Kriterium eine geeignete Prüfmethode zu. Bei einer Änderung dokumentiere den Grund, prüfe die Auswirkungen, entscheide über die Priorität und aktualisiere die betroffenen Vereinbarungen.",
+      "deepening": "Eine nachvollziehbare Verbindung zwischen Anforderungen, Testfällen und Entscheidungen unterstützt die Abnahme. Dadurch lässt sich erkennen, welche Prüfergebnisse nach einer Änderung erneut benötigt werden.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine Anforderung beschreibt einen gewünschten Zustand oder eine benötigte Eigenschaft. Ein Abnahmekriterium legt fest, unter welchen überprüfbaren Bedingungen die Anforderung als erfüllt gilt. Ändert sich der vereinbarte Umfang, hilft Änderungsmanagement dabei, Auswirkungen auf Aufwand, Termine, Qualität und Abhängigkeiten transparent zu machen. Eine Änderung ist weder automatisch abzulehnen noch ohne Folgen anzunehmen."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Für eine Lernanwendung lautet eine Anforderung: Nutzende sollen ihren Fortschritt behalten. Ein Kriterium könnte für eine lokale Version vorsehen, dass der gespeicherte Fortschritt nach einem Neuladen unverändert angezeigt wird. Eine zusätzliche Synchronisierung über mehrere Geräte wäre eine gesondert zu bewertende Erweiterung."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Formulierungen wie modern, schnell oder intuitiv sind ohne Prüfkriterien mehrdeutig. Ein bestandener Einzeltest beweist außerdem nicht die vollständige Erfüllung sämtlicher Anforderungen. Änderungsmanagement sollte keine unnötigen Hürden für kleine Korrekturen schaffen."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Definiere den Ausgangszustand, die konkrete Handlung und das erwartete Ergebnis. Weise jedem Kriterium eine geeignete Prüfmethode zu. Bei einer Änderung dokumentiere den Grund, prüfe die Auswirkungen, entscheide über die Priorität und aktualisiere die betroffenen Vereinbarungen.",
+          "check": [
+            "Warum ist 'die App soll gut sein' als Abnahmekriterium unzureichend?",
+            "Es fehlen beobachtbare Bedingungen für die Erfüllung."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Eine nachvollziehbare Verbindung zwischen Anforderungen, Testfällen und Entscheidungen unterstützt die Abnahme. Dadurch lässt sich erkennen, welche Prüfergebnisse nach einer Änderung erneut benötigt werden.",
+          "check": [
+            "Was sollte bei einer Umfangsänderung geprüft werden?",
+            "Auswirkungen auf Aufwand, Termine, Qualität und Abhängigkeiten."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s166-10x09-acceptance-card1",
+          "front": "Was bedeutet Anforderungsnachverfolgbarkeit?",
+          "back": "Die nachvollziehbare Verbindung einer Anforderung mit Entscheidungen, Umsetzung und Tests."
+        },
+        {
+          "id": "s166-10x09-acceptance-card2",
+          "front": "Warum ist eine Änderung nicht zwangsläufig ein Fehler?",
+          "back": "Neue Erkenntnisse oder Bedürfnisse können eine Anpassung sinnvoll machen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s166-2x04-risk-register"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s166-10x09-acceptance-q1",
+          "family": "s166-10x09-acceptance-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt ein überprüfbarer Maßstab für die Erfüllung einer Anforderung?",
+          "answers": [
+            "Abnahmekriterium"
+          ],
+          "feedback": "Lösung: Abnahmekriterium. Eine Anforderung beschreibt einen gewünschten Zustand oder eine benötigte Eigenschaft. Ein Abnahmekriterium legt fest, unter welchen überprüfbaren Bedingungen die Anforderung als erfüllt gilt. Ändert sich der vereinbarte Umfang, hilft Änderungsmanagement dabei, Auswirkungen auf Aufwand, Termine, Qualität und Abhängigkeiten transparent zu machen. Eine Änderung ist weder automatisch abzulehnen noch ohne Folgen anzunehmen.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s166-10x09-acceptance-q2",
+          "family": "s166-10x09-acceptance-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Merkmale gehören zu einem brauchbaren Abnahmekriterium?",
+          "answers": [
+            "Beobachtbares Ergebnis",
+            "Nachvollziehbare Prüfmethode"
+          ],
+          "feedback": "Beobachtbares Ergebnis; Nachvollziehbare Prüfmethode. Formulierungen wie modern, schnell oder intuitiv sind ohne Prüfkriterien mehrdeutig. Ein bestandener Einzeltest beweist außerdem nicht die vollständige Erfüllung sämtlicher Anforderungen. Änderungsmanagement sollte keine unnötigen Hürden für kleine Korrekturen schaffen.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Beobachtbares Ergebnis",
+            "Nachvollziehbare Prüfmethode",
+            "Unbegrenzter Funktionsumfang",
+            "Ausschließlich subjektives Lob"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s166-10x09-acceptance-q3",
+          "family": "s166-10x09-acceptance-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne ein einfaches Vorgehen bei einer beantragten Umfangsänderung.",
+          "answers": [
+            "Änderungswunsch erfassen",
+            "Auswirkungen untersuchen",
+            "Entscheidung dokumentieren",
+            "Betroffene Anforderungen aktualisieren"
+          ],
+          "feedback": "Änderungswunsch erfassen → Auswirkungen untersuchen → Entscheidung dokumentieren → Betroffene Anforderungen aktualisieren. Definiere den Ausgangszustand, die konkrete Handlung und das erwartete Ergebnis. Weise jedem Kriterium eine geeignete Prüfmethode zu. Bei einer Änderung dokumentiere den Grund, prüfe die Auswirkungen, entscheide über die Priorität und aktualisiere die betroffenen Vereinbarungen.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Entscheidung dokumentieren",
+            "Auswirkungen untersuchen",
+            "Änderungswunsch erfassen",
+            "Betroffene Anforderungen aktualisieren"
+          ],
+          "solution": [
+            2,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "id": "s166-10x09-acceptance-q4",
+          "family": "s166-10x09-acceptance-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Ein Kunde möchte kurz vor der Veröffentlichung eine neue Suchfunktion. Wie bewertest du die Anfrage?",
+          "answers": [
+            "Ziel und Nutzen klären, Auswirkungen auf Abhängigkeiten, Tests und Termin prüfen, Priorität entscheiden und den Umfang transparent aktualisieren."
+          ],
+          "feedback": "Ziel und Nutzen klären, Auswirkungen auf Abhängigkeiten, Tests und Termin prüfen, Priorität entscheiden und den Umfang transparent aktualisieren.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s176-10x09-compactness",
+      "subject": 176,
+      "topic": "s176-10x09-compactness-t",
+      "title": "Kompaktheit und offene Überdeckungen",
+      "goal": "Die Überdeckungsdefinition verstehen und kompakte Intervalle von offenen unterscheiden.",
+      "explanation": "Ein topologischer Raum ist kompakt, wenn jede offene Überdeckung eine endliche Teilüberdeckung besitzt. Eine Überdeckung ist eine Familie offener Mengen, deren Vereinigung den gesamten betrachteten Raum enthält. Entscheidend ist nicht, dass der Raum selbst endlich wäre, sondern dass aus jeder solchen Familie endlich viele Mengen genügen. Für Teilmengen des euklidischen Raums gilt der Satz von Heine-Borel: Kompaktheit ist gleichbedeutend mit Abgeschlossenheit und Beschränktheit.",
+      "example": "Das Intervall [0,1] ist in der reellen Zahlengeraden kompakt. Für (0,1) liefert die Familie (1/n,1), n mindestens 2, eine offene Überdeckung im Teilraum, aber jede endliche Auswahl lässt hinreichend kleine positive Zahlen unbedeckt.",
+      "trap": "Kompakt und abgeschlossen sind in allgemeinen topologischen Räumen nicht automatisch identisch. Die Heine-Borel-Charakterisierung darf nicht ohne Prüfung auf beliebige Räume übertragen werden. Eine einzelne endliche Überdeckung genügt nicht zum Beweis der Kompaktheit.",
+      "method": "Prüfe zuerst, in welchem Raum und welcher Topologie die betrachtete Menge liegt. Bei reellen Intervallen untersuche Abgeschlossenheit und Beschränktheit. Für ein Gegenbeispiel zur Kompaktheit konstruiere eine offene Überdeckung und zeige, dass jede endliche Auswahl eine Lücke lässt.",
+      "deepening": "Kompaktheit ist unter stetigen Abbildungen erhalten. Insbesondere nimmt eine stetige reellwertige Funktion auf einem nichtleeren kompakten Raum ein Maximum und ein Minimum an.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Ein topologischer Raum ist kompakt, wenn jede offene Überdeckung eine endliche Teilüberdeckung besitzt. Eine Überdeckung ist eine Familie offener Mengen, deren Vereinigung den gesamten betrachteten Raum enthält. Entscheidend ist nicht, dass der Raum selbst endlich wäre, sondern dass aus jeder solchen Familie endlich viele Mengen genügen. Für Teilmengen des euklidischen Raums gilt der Satz von Heine-Borel: Kompaktheit ist gleichbedeutend mit Abgeschlossenheit und Beschränktheit."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Das Intervall [0,1] ist in der reellen Zahlengeraden kompakt. Für (0,1) liefert die Familie (1/n,1), n mindestens 2, eine offene Überdeckung im Teilraum, aber jede endliche Auswahl lässt hinreichend kleine positive Zahlen unbedeckt."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Kompakt und abgeschlossen sind in allgemeinen topologischen Räumen nicht automatisch identisch. Die Heine-Borel-Charakterisierung darf nicht ohne Prüfung auf beliebige Räume übertragen werden. Eine einzelne endliche Überdeckung genügt nicht zum Beweis der Kompaktheit."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Prüfe zuerst, in welchem Raum und welcher Topologie die betrachtete Menge liegt. Bei reellen Intervallen untersuche Abgeschlossenheit und Beschränktheit. Für ein Gegenbeispiel zur Kompaktheit konstruiere eine offene Überdeckung und zeige, dass jede endliche Auswahl eine Lücke lässt.",
+          "check": [
+            "Warum kann eine endliche Auswahl aus den Intervallen (1/n,1) nicht ganz (0,1) bedecken?",
+            "Die kleinste linke Grenze der ausgewählten Intervalle bleibt positiv."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Kompaktheit ist unter stetigen Abbildungen erhalten. Insbesondere nimmt eine stetige reellwertige Funktion auf einem nichtleeren kompakten Raum ein Maximum und ein Minimum an.",
+          "check": [
+            "Ist eine unendliche Menge grundsätzlich nicht kompakt?",
+            "Nein."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s176-10x09-compactness-card1",
+          "front": "Was fordert die Überdeckungsdefinition der Kompaktheit?",
+          "back": "Jede offene Überdeckung besitzt eine endliche Teilüberdeckung."
+        },
+        {
+          "id": "s176-10x09-compactness-card2",
+          "front": "Was bleibt bei stetigen Abbildungen kompakter Räume erhalten?",
+          "back": "Die Kompaktheit des Bildes."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s176-2x05-homeomorphism"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s176-10x09-compactness-q1",
+          "family": "s176-10x09-compactness-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welcher Satz charakterisiert kompakte Teilmengen des euklidischen Raums als abgeschlossen und beschränkt?",
+          "answers": [
+            "Heine-Borel"
+          ],
+          "feedback": "Lösung: Heine-Borel. Ein topologischer Raum ist kompakt, wenn jede offene Überdeckung eine endliche Teilüberdeckung besitzt. Eine Überdeckung ist eine Familie offener Mengen, deren Vereinigung den gesamten betrachteten Raum enthält. Entscheidend ist nicht, dass der Raum selbst endlich wäre, sondern dass aus jeder solchen Familie endlich viele Mengen genügen. Für Teilmengen des euklidischen Raums gilt der Satz von Heine-Borel: Kompaktheit ist gleichbedeutend mit Abgeschlossenheit und Beschränktheit.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s176-10x09-compactness-q2",
+          "family": "s176-10x09-compactness-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen gelten für reelle Intervalle mit der üblichen Topologie?",
+          "answers": [
+            "[0,1] ist kompakt",
+            "(0,1) ist nicht kompakt"
+          ],
+          "feedback": "[0,1] ist kompakt; (0,1) ist nicht kompakt. Kompakt und abgeschlossen sind in allgemeinen topologischen Räumen nicht automatisch identisch. Die Heine-Borel-Charakterisierung darf nicht ohne Prüfung auf beliebige Räume übertragen werden. Eine einzelne endliche Überdeckung genügt nicht zum Beweis der Kompaktheit.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "[0,1] ist kompakt",
+            "(0,1) ist nicht kompakt",
+            "Jede beschränkte Menge ist kompakt",
+            "Nur endliche Mengen können kompakt sein"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s176-10x09-compactness-q3",
+          "family": "s176-10x09-compactness-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte eines Gegenbeweises mittels Überdeckung.",
+          "answers": [
+            "Eine offene Überdeckung angeben",
+            "Eine beliebige endliche Teilfamilie betrachten",
+            "Eine verbleibende Lücke nachweisen"
+          ],
+          "feedback": "Eine offene Überdeckung angeben → Eine beliebige endliche Teilfamilie betrachten → Eine verbleibende Lücke nachweisen. Prüfe zuerst, in welchem Raum und welcher Topologie die betrachtete Menge liegt. Bei reellen Intervallen untersuche Abgeschlossenheit und Beschränktheit. Für ein Gegenbeispiel zur Kompaktheit konstruiere eine offene Überdeckung und zeige, dass jede endliche Auswahl eine Lücke lässt.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Eine verbleibende Lücke nachweisen",
+            "Eine offene Überdeckung angeben",
+            "Eine beliebige endliche Teilfamilie betrachten"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s176-10x09-compactness-q4",
+          "family": "s176-10x09-compactness-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum lässt sich aus der Kompaktheit des Intervalls [0,1] eine Aussage über das Maximum einer stetigen Funktion ableiten?",
+          "answers": [
+            "Das stetige Bild ist eine nichtleere kompakte Teilmenge von R, also abgeschlossen und beschränkt; es enthält sein Supremum."
+          ],
+          "feedback": "Das stetige Bild ist eine nichtleere kompakte Teilmenge von R, also abgeschlossen und beschränkt; es enthält sein Supremum.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s178-10x09-conditional-entropy",
+      "subject": 178,
+      "topic": "s178-10x09-conditional-entropy-t",
+      "title": "Bedingte Entropie und Zusatzinformation",
+      "goal": "Bedingte Entropie von unbedingter Entropie unterscheiden.",
+      "explanation": "Die Shannon-Entropie einer diskreten Zufallsvariable beschreibt die mittlere Unsicherheit ihrer Ergebnisse. Bedingte Entropie H(X|Y) ist der über mögliche Werte von Y gewichtete Mittelwert der Entropien der jeweiligen bedingten Verteilungen von X. Sie beschreibt die verbleibende Unsicherheit über X, wenn Y bekannt ist. Bei Logarithmen zur Basis zwei wird sie in Bit angegeben.",
+      "example": "Sind X und Y dieselbe faire binäre Variable, beträgt H(X)=1 Bit, aber H(X|Y)=0 Bit. Sind zwei faire binäre Variablen unabhängig, verrät Y nichts über X; die bedingte Entropie bleibt 1 Bit.",
+      "trap": "Ein einzelnes seltenes Ereignis kann die bedingte Verteilung verändern und sogar deren Entropie erhöhen. Die Aussage H(X|Y) höchstens H(X) bezieht sich auf den Durchschnitt über Y. Bedingte Entropie ist auch nicht dasselbe wie die Entropie von Y.",
+      "method": "Liste die möglichen Beobachtungen von Y und ihre Wahrscheinlichkeiten auf. Bestimme für jede Beobachtung die bedingte Verteilung von X, berechne deren Entropie und bilde das gewichtete Mittel. Vergleiche das Resultat mit der ursprünglichen Entropie.",
+      "deepening": "Die Kettenregel lautet H(X,Y)=H(Y)+H(X|Y). Die gegenseitige Information I(X;Y)=H(X)−H(X|Y) beschreibt, wie viel Unsicherheit durch Kenntnis von Y durchschnittlich entfällt.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Die Shannon-Entropie einer diskreten Zufallsvariable beschreibt die mittlere Unsicherheit ihrer Ergebnisse. Bedingte Entropie H(X|Y) ist der über mögliche Werte von Y gewichtete Mittelwert der Entropien der jeweiligen bedingten Verteilungen von X. Sie beschreibt die verbleibende Unsicherheit über X, wenn Y bekannt ist. Bei Logarithmen zur Basis zwei wird sie in Bit angegeben."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Sind X und Y dieselbe faire binäre Variable, beträgt H(X)=1 Bit, aber H(X|Y)=0 Bit. Sind zwei faire binäre Variablen unabhängig, verrät Y nichts über X; die bedingte Entropie bleibt 1 Bit."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Ein einzelnes seltenes Ereignis kann die bedingte Verteilung verändern und sogar deren Entropie erhöhen. Die Aussage H(X|Y) höchstens H(X) bezieht sich auf den Durchschnitt über Y. Bedingte Entropie ist auch nicht dasselbe wie die Entropie von Y."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Liste die möglichen Beobachtungen von Y und ihre Wahrscheinlichkeiten auf. Bestimme für jede Beobachtung die bedingte Verteilung von X, berechne deren Entropie und bilde das gewichtete Mittel. Vergleiche das Resultat mit der ursprünglichen Entropie.",
+          "check": [
+            "Was gilt bei X=Y für die verbleibende Entropie von X?",
+            "Sie ist null."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Kettenregel lautet H(X,Y)=H(Y)+H(X|Y). Die gegenseitige Information I(X;Y)=H(X)−H(X|Y) beschreibt, wie viel Unsicherheit durch Kenntnis von Y durchschnittlich entfällt.",
+          "check": [
+            "Was passiert bei unabhängigen X und Y?",
+            "Die bedingte Entropie H(X|Y) entspricht H(X)."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s178-10x09-conditional-entropy-card1",
+          "front": "Was misst die gegenseitige Information?",
+          "back": "Die durchschnittliche Verringerung der Unsicherheit über eine Variable durch Kenntnis der anderen."
+        },
+        {
+          "id": "s178-10x09-conditional-entropy-card2",
+          "front": "Warum ist die bedingte Entropie ein gewichteter Mittelwert?",
+          "back": "Die möglichen Beobachtungen besitzen unterschiedliche Wahrscheinlichkeiten."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s178-2x05-entropy"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s178-10x09-conditional-entropy-q1",
+          "family": "s178-10x09-conditional-entropy-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "In welcher Einheit wird Entropie bei Logarithmusbasis zwei angegeben?",
+          "answers": [
+            "Bit"
+          ],
+          "feedback": "Lösung: Bit. Die Shannon-Entropie einer diskreten Zufallsvariable beschreibt die mittlere Unsicherheit ihrer Ergebnisse. Bedingte Entropie H(X|Y) ist der über mögliche Werte von Y gewichtete Mittelwert der Entropien der jeweiligen bedingten Verteilungen von X. Sie beschreibt die verbleibende Unsicherheit über X, wenn Y bekannt ist. Bei Logarithmen zur Basis zwei wird sie in Bit angegeben.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s178-10x09-conditional-entropy-q2",
+          "family": "s178-10x09-conditional-entropy-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Gleichungen sind für diskrete Variablen mit endlicher Entropie korrekt?",
+          "answers": [
+            "H(X,Y)=H(Y)+H(X|Y)",
+            "I(X;Y)=H(X)−H(X|Y)"
+          ],
+          "feedback": "H(X,Y)=H(Y)+H(X|Y); I(X;Y)=H(X)−H(X|Y). Ein einzelnes seltenes Ereignis kann die bedingte Verteilung verändern und sogar deren Entropie erhöhen. Die Aussage H(X|Y) höchstens H(X) bezieht sich auf den Durchschnitt über Y. Bedingte Entropie ist auch nicht dasselbe wie die Entropie von Y.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "H(X,Y)=H(Y)+H(X|Y)",
+            "I(X;Y)=H(X)−H(X|Y)",
+            "H(X|Y)=H(Y) in jedem Fall",
+            "H(X|Y) ist grundsätzlich größer als H(X)"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s178-10x09-conditional-entropy-q3",
+          "family": "s178-10x09-conditional-entropy-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Berechnung bedingter Entropie.",
+          "answers": [
+            "Werte und Wahrscheinlichkeiten von Y bestimmen",
+            "Bedingte Verteilungen von X bestimmen",
+            "Entropie jeder bedingten Verteilung berechnen",
+            "Gewichtetes Mittel bilden"
+          ],
+          "feedback": "Werte und Wahrscheinlichkeiten von Y bestimmen → Bedingte Verteilungen von X bestimmen → Entropie jeder bedingten Verteilung berechnen → Gewichtetes Mittel bilden. Liste die möglichen Beobachtungen von Y und ihre Wahrscheinlichkeiten auf. Bestimme für jede Beobachtung die bedingte Verteilung von X, berechne deren Entropie und bilde das gewichtete Mittel. Vergleiche das Resultat mit der ursprünglichen Entropie.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Gewichtetes Mittel bilden",
+            "Werte und Wahrscheinlichkeiten von Y bestimmen",
+            "Entropie jeder bedingten Verteilung berechnen",
+            "Bedingte Verteilungen von X bestimmen"
+          ],
+          "solution": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s178-10x09-conditional-entropy-q4",
+          "family": "s178-10x09-conditional-entropy-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Ein Sensor liefert zusätzliche Information, bestimmt den gesuchten Zustand aber nicht eindeutig. Warum kann bedingte Entropie dennoch positiv bleiben?",
+          "answers": [
+            "Die Beobachtung grenzt mögliche Zustände ein, aber die bedingten Verteilungen können weiterhin mehrere Ergebnisse mit positiver Wahrscheinlichkeit enthalten."
+          ],
+          "feedback": "Die Beobachtung grenzt mögliche Zustände ein, aber die bedingten Verteilungen können weiterhin mehrere Ergebnisse mit positiver Wahrscheinlichkeit enthalten.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s192-10x09-branch-prediction",
+      "subject": 192,
+      "topic": "s192-10x09-branch-prediction-t",
+      "title": "Sprungvorhersage und Pipeline-Unterbrechungen",
+      "goal": "Erklären, wie bedingte Sprünge den Befehlsfluss beeinflussen.",
+      "explanation": "Eine Instruktionspipeline verarbeitet unterschiedliche Phasen mehrerer Befehle gleichzeitig. Ein bedingter Sprung kann den nächsten auszuführenden Befehl verändern, bevor seine Bedingung ausgewertet ist. Sprungvorhersage schätzt die wahrscheinliche Fortsetzung des Befehlsflusses. Stimmen Vorhersage und Ergebnis überein, können vorbereitete Befehle weiterverwendet werden. Andernfalls müssen falsch vorbereitete Befehle verworfen und die richtige Fortsetzung geladen werden.",
+      "example": "In einer Schleife mit zehn Durchläufen ist der Rücksprung häufig genommen und beim Verlassen der Schleife nicht genommen. Ein vereinfachter Vorhersager, der sich am letzten Ergebnis orientiert, kann viele Rücksprünge richtig einschätzen, aber beim Wechsel falsch liegen.",
+      "trap": "Sprungvorhersage ändert nicht die beabsichtigte Programmlogik. Spekulativ vorbereitete Befehle dürfen bei falscher Vorhersage keine falschen architektonischen Ergebnisse hinterlassen. Die tatsächlichen Kosten hängen von der jeweiligen Prozessorarchitektur ab.",
+      "method": "Schreibe eine kurze Folge von Sprungergebnissen als genommen oder nicht genommen auf. Simuliere einen Vorhersager, der das letzte Ergebnis speichert. Vergleiche Vorhersage und tatsächliches Ergebnis für jeden Schritt und zähle Fehlvorhersagen.",
+      "deepening": "Ein Zwei-Bit-Zustandsmodell kann erst nach mehreren widersprechenden Beobachtungen zwischen starken Vorhersagen wechseln. Dadurch bleibt es gegenüber einzelnen Ausnahmen in regelmäßig wiederkehrenden Mustern robuster.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine Instruktionspipeline verarbeitet unterschiedliche Phasen mehrerer Befehle gleichzeitig. Ein bedingter Sprung kann den nächsten auszuführenden Befehl verändern, bevor seine Bedingung ausgewertet ist. Sprungvorhersage schätzt die wahrscheinliche Fortsetzung des Befehlsflusses. Stimmen Vorhersage und Ergebnis überein, können vorbereitete Befehle weiterverwendet werden. Andernfalls müssen falsch vorbereitete Befehle verworfen und die richtige Fortsetzung geladen werden."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "In einer Schleife mit zehn Durchläufen ist der Rücksprung häufig genommen und beim Verlassen der Schleife nicht genommen. Ein vereinfachter Vorhersager, der sich am letzten Ergebnis orientiert, kann viele Rücksprünge richtig einschätzen, aber beim Wechsel falsch liegen."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Sprungvorhersage ändert nicht die beabsichtigte Programmlogik. Spekulativ vorbereitete Befehle dürfen bei falscher Vorhersage keine falschen architektonischen Ergebnisse hinterlassen. Die tatsächlichen Kosten hängen von der jeweiligen Prozessorarchitektur ab."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Schreibe eine kurze Folge von Sprungergebnissen als genommen oder nicht genommen auf. Simuliere einen Vorhersager, der das letzte Ergebnis speichert. Vergleiche Vorhersage und tatsächliches Ergebnis für jeden Schritt und zähle Fehlvorhersagen.",
+          "check": [
+            "Wann wird ein falsch vorbereiteter Befehlsweg verworfen?",
+            "Wenn die tatsächliche Sprungrichtung von der Vorhersage abweicht."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Ein Zwei-Bit-Zustandsmodell kann erst nach mehreren widersprechenden Beobachtungen zwischen starken Vorhersagen wechseln. Dadurch bleibt es gegenüber einzelnen Ausnahmen in regelmäßig wiederkehrenden Mustern robuster.",
+          "check": [
+            "Warum ist eine Pipeline trotz guter Vorhersage nicht immer ohne Wartezeit?",
+            "Datenabhängigkeiten, Speicherzugriffe und andere Ressourcen können ebenfalls Wartezeiten verursachen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s192-10x09-branch-prediction-card1",
+          "front": "Was ist eine Kontrollflussabhängigkeit?",
+          "back": "Der nächste Befehlsweg hängt etwa vom Ergebnis einer Sprungbedingung ab."
+        },
+        {
+          "id": "s192-10x09-branch-prediction-card2",
+          "front": "Welchen Vorteil kann ein Zwei-Bit-Vorhersager haben?",
+          "back": "Ein einzelner Ausreißer ändert eine starke Vorhersage nicht sofort."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s192-2x05-pipeline"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s192-10x09-branch-prediction-q1",
+          "family": "s192-10x09-branch-prediction-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Schätzung der wahrscheinlichen Fortsetzung bei bedingten Sprüngen?",
+          "answers": [
+            "Sprungvorhersage"
+          ],
+          "feedback": "Lösung: Sprungvorhersage. Eine Instruktionspipeline verarbeitet unterschiedliche Phasen mehrerer Befehle gleichzeitig. Ein bedingter Sprung kann den nächsten auszuführenden Befehl verändern, bevor seine Bedingung ausgewertet ist. Sprungvorhersage schätzt die wahrscheinliche Fortsetzung des Befehlsflusses. Stimmen Vorhersage und Ergebnis überein, können vorbereitete Befehle weiterverwendet werden. Andernfalls müssen falsch vorbereitete Befehle verworfen und die richtige Fortsetzung geladen werden.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s192-10x09-branch-prediction-q2",
+          "family": "s192-10x09-branch-prediction-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen zur Sprungvorhersage sind richtig?",
+          "answers": [
+            "Sie kann Pipeline-Leerlauf reduzieren",
+            "Fehlvorhersagen können zusätzliche Arbeit verursachen"
+          ],
+          "feedback": "Sie kann Pipeline-Leerlauf reduzieren; Fehlvorhersagen können zusätzliche Arbeit verursachen. Sprungvorhersage ändert nicht die beabsichtigte Programmlogik. Spekulativ vorbereitete Befehle dürfen bei falscher Vorhersage keine falschen architektonischen Ergebnisse hinterlassen. Die tatsächlichen Kosten hängen von der jeweiligen Prozessorarchitektur ab.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Sie kann Pipeline-Leerlauf reduzieren",
+            "Fehlvorhersagen können zusätzliche Arbeit verursachen",
+            "Sie ändert das korrekte Ergebnis eines Programms absichtlich",
+            "Jeder Sprung wird sicher richtig vorhergesagt"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s192-10x09-branch-prediction-q3",
+          "family": "s192-10x09-branch-prediction-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Behandlung einer Fehlvorhersage im vereinfachten Modell.",
+          "answers": [
+            "Vorhersage treffen und Befehle vorbereiten",
+            "Bedingung auswerten",
+            "Falsch vorbereiteten Pfad verwerfen",
+            "Korrekte Fortsetzung laden"
+          ],
+          "feedback": "Vorhersage treffen und Befehle vorbereiten → Bedingung auswerten → Falsch vorbereiteten Pfad verwerfen → Korrekte Fortsetzung laden. Schreibe eine kurze Folge von Sprungergebnissen als genommen oder nicht genommen auf. Simuliere einen Vorhersager, der das letzte Ergebnis speichert. Vergleiche Vorhersage und tatsächliches Ergebnis für jeden Schritt und zähle Fehlvorhersagen.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Falsch vorbereiteten Pfad verwerfen",
+            "Bedingung auswerten",
+            "Vorhersage treffen und Befehle vorbereiten",
+            "Korrekte Fortsetzung laden"
+          ],
+          "solution": [
+            2,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "id": "s192-10x09-branch-prediction-q4",
+          "family": "s192-10x09-branch-prediction-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum ist ein Vorhersager auf Basis des letzten Ergebnisses bei strikt abwechselnden Sprüngen schwach?",
+          "answers": [
+            "Jedes Ergebnis unterscheidet sich vom vorherigen, sodass die Annahme der Wiederholung regelmäßig fehlschlägt."
+          ],
+          "feedback": "Jedes Ergebnis unterscheidet sich vom vorherigen, sodass die Annahme der Wiederholung regelmäßig fehlschlägt.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s207-10x09-cosets",
+      "subject": 207,
+      "topic": "s207-10x09-cosets-t",
+      "title": "Nebenklassen und Lagrange-Satz",
+      "goal": "Nebenklassen bilden und den Lagrange-Satz in endlichen Gruppen anwenden.",
+      "explanation": "Sei H eine Untergruppe einer Gruppe G. Für ein Element g aus G heißt gH={gh | h aus H} linke Nebenklasse. Zwei linke Nebenklassen sind entweder gleich oder disjunkt; zusammen zerlegen sie G. Jede Nebenklasse besitzt dieselbe Mächtigkeit wie H, weil die Multiplikation mit g eine bijektive Abbildung von H auf gH ist. In einer endlichen Gruppe teilt deshalb die Ordnung jeder Untergruppe die Gruppenordnung.",
+      "example": "In der additiven Gruppe Z modulo 6 ist H={0,3} eine Untergruppe. Die Nebenklassen sind {0,3}, {1,4} und {2,5}. Drei Klassen mit je zwei Elementen enthalten sämtliche sechs Gruppenelemente.",
+      "trap": "Eine Teilmenge mit passender Anzahl von Elementen ist nicht allein deshalb eine Untergruppe. Der Lagrange-Satz liefert eine notwendige Teilbarkeitsbedingung, aber nicht für jede Gruppe die Existenz einer Untergruppe zu jedem Teiler. Linke und rechte Nebenklassen können sich in nichtkommutativen Gruppen unterscheiden.",
+      "method": "Bestimme zuerst eine konkrete Untergruppe. Bilde für ein Element g alle Produkte gh. Wähle anschließend ein Element außerhalb bereits gefundener Klassen und wiederhole den Vorgang, bis die Gruppe vollständig zerlegt ist.",
+      "deepening": "Der Index [G:H] ist die Anzahl der linken Nebenklassen. Für endliche Gruppen gilt |G|=[G:H]·|H|. Normale Untergruppen sind diejenigen, für die linke und rechte Nebenklassen übereinstimmen.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Sei H eine Untergruppe einer Gruppe G. Für ein Element g aus G heißt gH={gh | h aus H} linke Nebenklasse. Zwei linke Nebenklassen sind entweder gleich oder disjunkt; zusammen zerlegen sie G. Jede Nebenklasse besitzt dieselbe Mächtigkeit wie H, weil die Multiplikation mit g eine bijektive Abbildung von H auf gH ist. In einer endlichen Gruppe teilt deshalb die Ordnung jeder Untergruppe die Gruppenordnung."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "In der additiven Gruppe Z modulo 6 ist H={0,3} eine Untergruppe. Die Nebenklassen sind {0,3}, {1,4} und {2,5}. Drei Klassen mit je zwei Elementen enthalten sämtliche sechs Gruppenelemente."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Eine Teilmenge mit passender Anzahl von Elementen ist nicht allein deshalb eine Untergruppe. Der Lagrange-Satz liefert eine notwendige Teilbarkeitsbedingung, aber nicht für jede Gruppe die Existenz einer Untergruppe zu jedem Teiler. Linke und rechte Nebenklassen können sich in nichtkommutativen Gruppen unterscheiden."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bestimme zuerst eine konkrete Untergruppe. Bilde für ein Element g alle Produkte gh. Wähle anschließend ein Element außerhalb bereits gefundener Klassen und wiederhole den Vorgang, bis die Gruppe vollständig zerlegt ist.",
+          "check": [
+            "Wie viele Nebenklassen besitzt eine Untergruppe der Ordnung 4 in einer Gruppe der Ordnung 20?",
+            "5."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Der Index [G:H] ist die Anzahl der linken Nebenklassen. Für endliche Gruppen gilt |G|=[G:H]·|H|. Normale Untergruppen sind diejenigen, für die linke und rechte Nebenklassen übereinstimmen.",
+          "check": [
+            "Können zwei verschiedene linke Nebenklassen derselben Untergruppe ein Element gemeinsam haben?",
+            "Nein; bei Überschneidung sind sie gleich."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s207-10x09-cosets-card1",
+          "front": "Was bezeichnet der Index einer Untergruppe?",
+          "back": "Die Anzahl ihrer linken Nebenklassen."
+        },
+        {
+          "id": "s207-10x09-cosets-card2",
+          "front": "Welche Bedingung kennzeichnet eine normale Untergruppe?",
+          "back": "Linke und rechte Nebenklassen stimmen für jedes Gruppenelement überein."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s207-2x05-homomorphism"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s207-10x09-cosets-q1",
+          "family": "s207-10x09-cosets-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt der Satz, nach dem die Ordnung einer Untergruppe die Ordnung einer endlichen Gruppe teilt?",
+          "answers": [
+            "Lagrange-Satz"
+          ],
+          "feedback": "Lösung: Lagrange-Satz. Sei H eine Untergruppe einer Gruppe G. Für ein Element g aus G heißt gH={gh | h aus H} linke Nebenklasse. Zwei linke Nebenklassen sind entweder gleich oder disjunkt; zusammen zerlegen sie G. Jede Nebenklasse besitzt dieselbe Mächtigkeit wie H, weil die Multiplikation mit g eine bijektive Abbildung von H auf gH ist. In einer endlichen Gruppe teilt deshalb die Ordnung jeder Untergruppe die Gruppenordnung.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s207-10x09-cosets-q2",
+          "family": "s207-10x09-cosets-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Aussagen über linke Nebenklassen stimmen?",
+          "answers": [
+            "Sie zerlegen die Gruppe",
+            "Sie haben dieselbe Mächtigkeit wie die Untergruppe"
+          ],
+          "feedback": "Sie zerlegen die Gruppe; Sie haben dieselbe Mächtigkeit wie die Untergruppe. Eine Teilmenge mit passender Anzahl von Elementen ist nicht allein deshalb eine Untergruppe. Der Lagrange-Satz liefert eine notwendige Teilbarkeitsbedingung, aber nicht für jede Gruppe die Existenz einer Untergruppe zu jedem Teiler. Linke und rechte Nebenklassen können sich in nichtkommutativen Gruppen unterscheiden.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Sie zerlegen die Gruppe",
+            "Sie haben dieselbe Mächtigkeit wie die Untergruppe",
+            "Sie sind stets selbst Untergruppen",
+            "Jede Teilmenge passender Größe ist eine Untergruppe"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s207-10x09-cosets-q3",
+          "family": "s207-10x09-cosets-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne eine Konstruktion der Nebenklassen einer endlichen Gruppe.",
+          "answers": [
+            "Untergruppe festlegen",
+            "Erste Nebenklasse berechnen",
+            "Nächstes noch unbedecktes Element wählen",
+            "Alle Klassen bis zur vollständigen Überdeckung bilden"
+          ],
+          "feedback": "Untergruppe festlegen → Erste Nebenklasse berechnen → Nächstes noch unbedecktes Element wählen → Alle Klassen bis zur vollständigen Überdeckung bilden. Bestimme zuerst eine konkrete Untergruppe. Bilde für ein Element g alle Produkte gh. Wähle anschließend ein Element außerhalb bereits gefundener Klassen und wiederhole den Vorgang, bis die Gruppe vollständig zerlegt ist.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Nächstes noch unbedecktes Element wählen",
+            "Untergruppe festlegen",
+            "Alle Klassen bis zur vollständigen Überdeckung bilden",
+            "Erste Nebenklasse berechnen"
+          ],
+          "solution": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s207-10x09-cosets-q4",
+          "family": "s207-10x09-cosets-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann eine Gruppe mit 15 Elementen keine Untergruppe mit vier Elementen besitzen?",
+          "answers": [
+            "Vier teilt 15 nicht; dies widerspricht dem Lagrange-Satz."
+          ],
+          "feedback": "Vier teilt 15 nicht; dies widerspricht dem Lagrange-Satz.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s209-10x09-drainage-basin",
+      "subject": 209,
+      "topic": "s209-10x09-drainage-basin-t",
+      "title": "Einzugsgebiete und Wasserscheiden",
+      "goal": "Topografische Einzugsgebiete in Karten erkennen und ihre Grenzen erläutern.",
+      "explanation": "Ein topografisches Einzugsgebiet umfasst die Landfläche, deren oberirdischer Abfluss einen bestimmten Auslass erreicht. Die Grenze zwischen benachbarten Einzugsgebieten heißt Wasserscheide. Sie verläuft häufig entlang höher gelegener Geländeteile, nicht entlang der Fließgewässer selbst. Ein Fluss besitzt zahlreiche verschachtelte Teileinzugsgebiete, wenn mehrere Nebenflüsse zusammenlaufen.",
+      "example": "Auf einer vereinfachten Höhenkarte fließen zwei Bäche von einem Rücken in entgegengesetzte Täler. Der Rücken bildet die Wasserscheide. Vereinigen sich zwei Bäche weiter flussabwärts, liegt der gemeinsame Auslass unterhalb des Zusammenflusses.",
+      "trap": "Unterirdische Fließwege können von der oberirdischen Topografie abweichen, beispielsweise bei durchlässigem Untergrund. Kanäle, Entwässerungsanlagen und Senken können die reale Abflussverteilung verändern. Das topografische Gebiet ist daher eine Modellabgrenzung.",
+      "method": "Markiere einen Auslass auf einer Höhenkarte. Verfolge zunächst die zufließenden Täler flussaufwärts. Suche anschließend die Höhenrücken, welche diese Abflüsse von benachbarten Systemen trennen. Prüfe, ob die eingezeichnete Grenze den Auslass sinnvoll umschließt.",
+      "deepening": "Die Größe eines Einzugsgebiets beeinflusst die potenziell zufließende Wassermenge. Niederschlag, Speicherung, Verdunstung, Böden und Landnutzung bestimmen mit, wie viel davon tatsächlich am Auslass ankommt.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Ein topografisches Einzugsgebiet umfasst die Landfläche, deren oberirdischer Abfluss einen bestimmten Auslass erreicht. Die Grenze zwischen benachbarten Einzugsgebieten heißt Wasserscheide. Sie verläuft häufig entlang höher gelegener Geländeteile, nicht entlang der Fließgewässer selbst. Ein Fluss besitzt zahlreiche verschachtelte Teileinzugsgebiete, wenn mehrere Nebenflüsse zusammenlaufen."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Auf einer vereinfachten Höhenkarte fließen zwei Bäche von einem Rücken in entgegengesetzte Täler. Der Rücken bildet die Wasserscheide. Vereinigen sich zwei Bäche weiter flussabwärts, liegt der gemeinsame Auslass unterhalb des Zusammenflusses."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Unterirdische Fließwege können von der oberirdischen Topografie abweichen, beispielsweise bei durchlässigem Untergrund. Kanäle, Entwässerungsanlagen und Senken können die reale Abflussverteilung verändern. Das topografische Gebiet ist daher eine Modellabgrenzung."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Markiere einen Auslass auf einer Höhenkarte. Verfolge zunächst die zufließenden Täler flussaufwärts. Suche anschließend die Höhenrücken, welche diese Abflüsse von benachbarten Systemen trennen. Prüfe, ob die eingezeichnete Grenze den Auslass sinnvoll umschließt.",
+          "check": [
+            "Was trennt benachbarte topografische Einzugsgebiete?",
+            "Eine Wasserscheide."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Größe eines Einzugsgebiets beeinflusst die potenziell zufließende Wassermenge. Niederschlag, Speicherung, Verdunstung, Böden und Landnutzung bestimmen mit, wie viel davon tatsächlich am Auslass ankommt.",
+          "check": [
+            "Warum folgt eine Wasserscheide normalerweise nicht dem Hauptfluss?",
+            "Sie trennt Abflussrichtungen und liegt häufig auf Höhenrücken."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s209-10x09-drainage-basin-card1",
+          "front": "Was ist ein Teileinzugsgebiet?",
+          "back": "Ein Gebiet innerhalb eines größeren Einzugsgebiets mit eigenem betrachteten Auslass."
+        },
+        {
+          "id": "s209-10x09-drainage-basin-card2",
+          "front": "Warum können unterirdische Wasserscheiden abweichen?",
+          "back": "Grundwasserbewegung hängt auch von Geologie und hydraulischen Eigenschaften ab."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s209-2x05-terraces"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s209-10x09-drainage-basin-q1",
+          "family": "s209-10x09-drainage-basin-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Fläche, deren oberirdischer Abfluss einen gemeinsamen Auslass erreicht?",
+          "answers": [
+            "Einzugsgebiet"
+          ],
+          "feedback": "Lösung: Einzugsgebiet. Ein topografisches Einzugsgebiet umfasst die Landfläche, deren oberirdischer Abfluss einen bestimmten Auslass erreicht. Die Grenze zwischen benachbarten Einzugsgebieten heißt Wasserscheide. Sie verläuft häufig entlang höher gelegener Geländeteile, nicht entlang der Fließgewässer selbst. Ein Fluss besitzt zahlreiche verschachtelte Teileinzugsgebiete, wenn mehrere Nebenflüsse zusammenlaufen.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s209-10x09-drainage-basin-q2",
+          "family": "s209-10x09-drainage-basin-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Faktoren können die tatsächliche Abflussmenge beeinflussen?",
+          "answers": [
+            "Niederschlag",
+            "Verdunstung"
+          ],
+          "feedback": "Niederschlag; Verdunstung. Unterirdische Fließwege können von der oberirdischen Topografie abweichen, beispielsweise bei durchlässigem Untergrund. Kanäle, Entwässerungsanlagen und Senken können die reale Abflussverteilung verändern. Das topografische Gebiet ist daher eine Modellabgrenzung.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Niederschlag",
+            "Verdunstung",
+            "Die Farbe der eingezeichneten Grenze",
+            "Der Name des Flusses"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s209-10x09-drainage-basin-q3",
+          "family": "s209-10x09-drainage-basin-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Abgrenzung eines topografischen Einzugsgebiets.",
+          "answers": [
+            "Auslass bestimmen",
+            "Zufließende Täler verfolgen",
+            "Trennende Höhenrücken markieren",
+            "Grenze auf Plausibilität prüfen"
+          ],
+          "feedback": "Auslass bestimmen → Zufließende Täler verfolgen → Trennende Höhenrücken markieren → Grenze auf Plausibilität prüfen. Markiere einen Auslass auf einer Höhenkarte. Verfolge zunächst die zufließenden Täler flussaufwärts. Suche anschließend die Höhenrücken, welche diese Abflüsse von benachbarten Systemen trennen. Prüfe, ob die eingezeichnete Grenze den Auslass sinnvoll umschließt.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Grenze auf Plausibilität prüfen",
+            "Auslass bestimmen",
+            "Zufließende Täler verfolgen",
+            "Trennende Höhenrücken markieren"
+          ],
+          "solution": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s209-10x09-drainage-basin-q4",
+          "family": "s209-10x09-drainage-basin-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum können zwei Einzugsgebiete gleicher Größe unterschiedlich viel Wasser abführen?",
+          "answers": [
+            "Niederschlag, Verdunstung, Speicherung, Bodeneigenschaften und Landnutzung können sich unterscheiden."
+          ],
+          "feedback": "Niederschlag, Verdunstung, Speicherung, Bodeneigenschaften und Landnutzung können sich unterscheiden.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s215-10x09-spatial-join",
+      "subject": 215,
+      "topic": "s215-10x09-spatial-join-t",
+      "title": "Räumliche Verknüpfungen in GIS",
+      "goal": "Objekte anhand räumlicher Beziehungen statt gemeinsamer Schlüssel verbinden.",
+      "explanation": "Eine räumliche Verknüpfung verbindet Informationen aus geografischen Datensätzen anhand einer räumlichen Beziehung. Beispielsweise können Punkte den Polygonen zugeordnet werden, in denen sie liegen. Andere Beziehungen betreffen Überschneidung, Berührung oder Entfernung. Die richtige Auswahl hängt von Geometrietyp, Fragestellung und gewünschter Behandlung von Mehrfachtreffern ab.",
+      "example": "Eine Tabelle enthält Bibliotheken als Punkte; eine zweite enthält Stadtteile als Polygone. Durch eine räumliche Verknüpfung kann jeder Bibliothek ein Stadtteilname zugeordnet werden, sofern der Punkt eindeutig innerhalb eines Stadtteilpolygons liegt.",
+      "trap": "Ein Punkt auf einer Polygongrenze kann je nach gewähltem Prädikat anders behandelt werden als ein Punkt im Inneren. Überlappende Polygone können mehrere Treffer erzeugen. Unterschiedliche Koordinatenreferenzsysteme müssen vor einer sinnvollen räumlichen Auswertung berücksichtigt werden.",
+      "method": "Prüfe die Geometrietypen und Koordinatenreferenzsysteme beider Ebenen. Definiere die gesuchte räumliche Beziehung. Lege fest, ob unzugeordnete Objekte erhalten bleiben und wie mehrere Treffer behandelt werden. Kontrolliere Stichproben und Grenzfälle auf der Karte.",
+      "deepening": "Eine anschließende Aggregation kann zum Beispiel die Anzahl von Bibliotheken je Stadtteil berechnen. Dabei müssen Mehrfachzuordnungen und fehlende Punkte bewusst behandelt werden, damit die Zählung nicht verzerrt wird.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine räumliche Verknüpfung verbindet Informationen aus geografischen Datensätzen anhand einer räumlichen Beziehung. Beispielsweise können Punkte den Polygonen zugeordnet werden, in denen sie liegen. Andere Beziehungen betreffen Überschneidung, Berührung oder Entfernung. Die richtige Auswahl hängt von Geometrietyp, Fragestellung und gewünschter Behandlung von Mehrfachtreffern ab."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Eine Tabelle enthält Bibliotheken als Punkte; eine zweite enthält Stadtteile als Polygone. Durch eine räumliche Verknüpfung kann jeder Bibliothek ein Stadtteilname zugeordnet werden, sofern der Punkt eindeutig innerhalb eines Stadtteilpolygons liegt."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Ein Punkt auf einer Polygongrenze kann je nach gewähltem Prädikat anders behandelt werden als ein Punkt im Inneren. Überlappende Polygone können mehrere Treffer erzeugen. Unterschiedliche Koordinatenreferenzsysteme müssen vor einer sinnvollen räumlichen Auswertung berücksichtigt werden."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Prüfe die Geometrietypen und Koordinatenreferenzsysteme beider Ebenen. Definiere die gesuchte räumliche Beziehung. Lege fest, ob unzugeordnete Objekte erhalten bleiben und wie mehrere Treffer behandelt werden. Kontrolliere Stichproben und Grenzfälle auf der Karte.",
+          "check": [
+            "Was ersetzt bei einem Spatial Join den üblichen gemeinsamen Tabellenschlüssel?",
+            "Eine räumliche Beziehung."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Eine anschließende Aggregation kann zum Beispiel die Anzahl von Bibliotheken je Stadtteil berechnen. Dabei müssen Mehrfachzuordnungen und fehlende Punkte bewusst behandelt werden, damit die Zählung nicht verzerrt wird.",
+          "check": [
+            "Warum sind überlappende Polygone bei der Verknüpfung bedeutsam?",
+            "Ein Punkt kann mehrere räumliche Treffer besitzen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s215-10x09-spatial-join-card1",
+          "front": "Was beschreibt ein räumliches Prädikat?",
+          "back": "Eine Beziehung zwischen Geometrien, etwa innerhalb, berührend oder überschneidend."
+        },
+        {
+          "id": "s215-10x09-spatial-join-card2",
+          "front": "Wann ist eine Aggregation nach der räumlichen Verknüpfung sinnvoll?",
+          "back": "Wenn Einzelobjekte zu Kennzahlen je räumlicher Einheit zusammengefasst werden sollen."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s215-2x05-crs"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s215-10x09-spatial-join-q1",
+          "family": "s215-10x09-spatial-join-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Verknüpfung von GIS-Attributen über räumliche Beziehungen?",
+          "answers": [
+            "Spatial Join"
+          ],
+          "feedback": "Lösung: Spatial Join. Eine räumliche Verknüpfung verbindet Informationen aus geografischen Datensätzen anhand einer räumlichen Beziehung. Beispielsweise können Punkte den Polygonen zugeordnet werden, in denen sie liegen. Andere Beziehungen betreffen Überschneidung, Berührung oder Entfernung. Die richtige Auswahl hängt von Geometrietyp, Fragestellung und gewünschter Behandlung von Mehrfachtreffern ab.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s215-10x09-spatial-join-q2",
+          "family": "s215-10x09-spatial-join-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Prüfungen sind vor einer räumlichen Verknüpfung wichtig?",
+          "answers": [
+            "Koordinatenreferenzsysteme vergleichen",
+            "Räumliches Prädikat festlegen"
+          ],
+          "feedback": "Koordinatenreferenzsysteme vergleichen; Räumliches Prädikat festlegen. Ein Punkt auf einer Polygongrenze kann je nach gewähltem Prädikat anders behandelt werden als ein Punkt im Inneren. Überlappende Polygone können mehrere Treffer erzeugen. Unterschiedliche Koordinatenreferenzsysteme müssen vor einer sinnvollen räumlichen Auswertung berücksichtigt werden.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Koordinatenreferenzsysteme vergleichen",
+            "Räumliches Prädikat festlegen",
+            "Datensätze grundsätzlich zufällig anordnen",
+            "Grenzfälle immer ohne Prüfung löschen"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s215-10x09-spatial-join-q3",
+          "family": "s215-10x09-spatial-join-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne ein Verfahren zur räumlichen Zuordnung von Punkten zu Gebieten.",
+          "answers": [
+            "Koordinatenreferenzsysteme prüfen",
+            "Räumliches Prädikat wählen",
+            "Regeln für Mehrfachtreffer festlegen und Verknüpfung durchführen",
+            "Ergebnis und Grenzfälle prüfen"
+          ],
+          "feedback": "Koordinatenreferenzsysteme prüfen → Räumliches Prädikat wählen → Regeln für Mehrfachtreffer festlegen und Verknüpfung durchführen → Ergebnis und Grenzfälle prüfen. Prüfe die Geometrietypen und Koordinatenreferenzsysteme beider Ebenen. Definiere die gesuchte räumliche Beziehung. Lege fest, ob unzugeordnete Objekte erhalten bleiben und wie mehrere Treffer behandelt werden. Kontrolliere Stichproben und Grenzfälle auf der Karte.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Ergebnis und Grenzfälle prüfen",
+            "Koordinatenreferenzsysteme prüfen",
+            "Räumliches Prädikat wählen",
+            "Regeln für Mehrfachtreffer festlegen und Verknüpfung durchführen"
+          ],
+          "solution": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s215-10x09-spatial-join-q4",
+          "family": "s215-10x09-spatial-join-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Wie verhinderst du eine Doppelzählung von Einrichtungen in überlappenden Gebieten?",
+          "answers": [
+            "Definiere vor der Aggregation eine nachvollziehbare Regel für Mehrfachtreffer, etwa eine eindeutige Gebietszuordnung oder getrennte Zählung mit klarer Kennzeichnung."
+          ],
+          "feedback": "Definiere vor der Aggregation eine nachvollziehbare Regel für Mehrfachtreffer, etwa eine eindeutige Gebietszuordnung oder getrennte Zählung mit klarer Kennzeichnung.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s218-10x09-cadence",
+      "subject": 218,
+      "topic": "s218-10x09-cadence-t",
+      "title": "Harmonische Kadenzen und Phrasenabschlüsse",
+      "goal": "Harmonische Schlusswirkungen in einem tonalen Kontext unterscheiden.",
+      "explanation": "In tonaler Musik bezeichnet eine Kadenz eine harmonische Schlusswendung, die einen musikalischen Abschnitt gliedert. Die Folge Dominante–Tonika (V–I) erzeugt häufig eine deutliche Auflösungswirkung. Ein Halbschluss endet dagegen auf der Dominante und kann eine Fortsetzung erwarten lassen. Die Wirkung einer Kadenz hängt auch von Melodie, Rhythmus, Bassführung und musikalischem Zusammenhang ab.",
+      "example": "In C-Dur kann G-Dur nach C-Dur als einfache Dominant-Tonika-Wendung dienen. Endet eine Phrase dagegen auf G-Dur, kann der Abschluss offen wirken. Zwei Phrasen lassen sich so als Frage und Antwort gestalten.",
+      "trap": "Nicht jeder Wechsel von V zu I ist automatisch ein vollständiger Phrasenschluss. Ein harmonischer Wechsel innerhalb einer laufenden melodischen Bewegung kann anders wirken als dieselbe Folge am Ende eines längeren Abschnitts. Nichttonale Musik verwendet zudem andere Gliederungsprinzipien.",
+      "method": "Bestimme zunächst die Tonart und markiere den melodischen Phrasenabschluss. Benenne die harmonischen Funktionen der letzten Akkorde. Vergleiche die Schlusswirkung mit einem alternativen Ende auf der Dominante und beschreibe auch den Einfluss von Rhythmus und Melodieführung.",
+      "deepening": "Ein authentischer Ganzschluss besitzt in der klassischen Harmonielehre typischerweise eine klare Dominant-Tonika-Auflösung; besonders starke Formen verwenden Grundstellungen und einen Tonikagrundton in der Oberstimme. Terminologie variiert zwischen Lehrsystemen.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "In tonaler Musik bezeichnet eine Kadenz eine harmonische Schlusswendung, die einen musikalischen Abschnitt gliedert. Die Folge Dominante–Tonika (V–I) erzeugt häufig eine deutliche Auflösungswirkung. Ein Halbschluss endet dagegen auf der Dominante und kann eine Fortsetzung erwarten lassen. Die Wirkung einer Kadenz hängt auch von Melodie, Rhythmus, Bassführung und musikalischem Zusammenhang ab."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "In C-Dur kann G-Dur nach C-Dur als einfache Dominant-Tonika-Wendung dienen. Endet eine Phrase dagegen auf G-Dur, kann der Abschluss offen wirken. Zwei Phrasen lassen sich so als Frage und Antwort gestalten."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Nicht jeder Wechsel von V zu I ist automatisch ein vollständiger Phrasenschluss. Ein harmonischer Wechsel innerhalb einer laufenden melodischen Bewegung kann anders wirken als dieselbe Folge am Ende eines längeren Abschnitts. Nichttonale Musik verwendet zudem andere Gliederungsprinzipien."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Bestimme zunächst die Tonart und markiere den melodischen Phrasenabschluss. Benenne die harmonischen Funktionen der letzten Akkorde. Vergleiche die Schlusswirkung mit einem alternativen Ende auf der Dominante und beschreibe auch den Einfluss von Rhythmus und Melodieführung.",
+          "check": [
+            "Wie heißt ein Phrasenabschluss auf der Dominante?",
+            "Halbschluss."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Ein authentischer Ganzschluss besitzt in der klassischen Harmonielehre typischerweise eine klare Dominant-Tonika-Auflösung; besonders starke Formen verwenden Grundstellungen und einen Tonikagrundton in der Oberstimme. Terminologie variiert zwischen Lehrsystemen.",
+          "check": [
+            "Warum kann dieselbe Akkordfolge unterschiedliche Schlusswirkung entfalten?",
+            "Melodie, Rhythmus, Bassführung und Kontext beeinflussen ihre Wahrnehmung."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s218-10x09-cadence-card1",
+          "front": "Welche Funktion besitzt die Tonika?",
+          "back": "Sie ist das tonale Zentrum beziehungsweise der Ruhepunkt der Tonart."
+        },
+        {
+          "id": "s218-10x09-cadence-card2",
+          "front": "Was macht eine Kadenz zu mehr als einer bloßen Akkordfolge?",
+          "back": "Ihre gliedernde Funktion und Schlusswirkung im musikalischen Kontext."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s218-2x05-phrase"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s218-10x09-cadence-q1",
+          "family": "s218-10x09-cadence-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche Stufe ist in Dur typischerweise die Dominante?",
+          "answers": [
+            "V"
+          ],
+          "feedback": "Lösung: V. In tonaler Musik bezeichnet eine Kadenz eine harmonische Schlusswendung, die einen musikalischen Abschnitt gliedert. Die Folge Dominante–Tonika (V–I) erzeugt häufig eine deutliche Auflösungswirkung. Ein Halbschluss endet dagegen auf der Dominante und kann eine Fortsetzung erwarten lassen. Die Wirkung einer Kadenz hängt auch von Melodie, Rhythmus, Bassführung und musikalischem Zusammenhang ab.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s218-10x09-cadence-q2",
+          "family": "s218-10x09-cadence-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche zwei Aussagen über tonale Kadenzen sind richtig?",
+          "answers": [
+            "V–I kann eine Auflösung vermitteln",
+            "Ein Halbschluss kann offen wirken"
+          ],
+          "feedback": "V–I kann eine Auflösung vermitteln; Ein Halbschluss kann offen wirken. Nicht jeder Wechsel von V zu I ist automatisch ein vollständiger Phrasenschluss. Ein harmonischer Wechsel innerhalb einer laufenden melodischen Bewegung kann anders wirken als dieselbe Folge am Ende eines längeren Abschnitts. Nichttonale Musik verwendet zudem andere Gliederungsprinzipien.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "V–I kann eine Auflösung vermitteln",
+            "Ein Halbschluss kann offen wirken",
+            "Jedes V–I innerhalb eines Stücks beendet eine Phrase",
+            "Kadenzen sind unabhängig vom musikalischen Kontext"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s218-10x09-cadence-q3",
+          "family": "s218-10x09-cadence-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne eine Analyse einer harmonischen Schlusswendung.",
+          "answers": [
+            "Tonart bestimmen",
+            "Phrasenende identifizieren",
+            "Akkordfunktionen benennen",
+            "Schlusswirkung im Kontext bewerten"
+          ],
+          "feedback": "Tonart bestimmen → Phrasenende identifizieren → Akkordfunktionen benennen → Schlusswirkung im Kontext bewerten. Bestimme zunächst die Tonart und markiere den melodischen Phrasenabschluss. Benenne die harmonischen Funktionen der letzten Akkorde. Vergleiche die Schlusswirkung mit einem alternativen Ende auf der Dominante und beschreibe auch den Einfluss von Rhythmus und Melodieführung.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Schlusswirkung im Kontext bewerten",
+            "Tonart bestimmen",
+            "Akkordfunktionen benennen",
+            "Phrasenende identifizieren"
+          ],
+          "solution": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "s218-10x09-cadence-q4",
+          "family": "s218-10x09-cadence-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Wie könntest du eine kurze zweiteilige Melodie harmonisch als Frage und Antwort gestalten?",
+          "answers": [
+            "Die erste Phrase kann auf der Dominante enden; die zweite kann über Dominante zur Tonika führen, ergänzt durch geeignete Melodie und Rhythmik."
+          ],
+          "feedback": "Die erste Phrase kann auf der Dominante enden; die zweite kann über Dominante zur Tonika führen, ergänzt durch geeignete Melodie und Rhythmik.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s221-10x09-process-variation",
+      "subject": 221,
+      "topic": "s221-10x09-process-variation-t",
+      "title": "Prozessvariation und Regelkarten",
+      "goal": "Natürliche Streuung von Hinweisen auf besondere Prozessänderungen unterscheiden.",
+      "explanation": "Eine Prozesskennzahl variiert selbst unter relativ stabilen Bedingungen. Statistische Prozesskontrolle versucht, gewöhnliche Variation von Signalen zu unterscheiden, die auf eine besondere Veränderung hindeuten können. Eine Regelkarte zeigt Messwerte in zeitlicher Reihenfolge mit einer Mittellinie und modellabhängigen Eingriffsgrenzen. Diese Grenzen dienen der Beurteilung statistischer Stabilität, nicht unmittelbar der Bewertung von Kundenanforderungen.",
+      "example": "Eine Bearbeitungszeit schwankt über mehrere Wochen um einen Mittelwert. Ein einzelner ungewöhnlich hoher Wert kann auf eine Störung hindeuten. Eine längere Folge oberhalb der Mittellinie kann ebenfalls auffällig sein, selbst wenn kein Wert eine Eingriffsgrenze überschreitet.",
+      "trap": "Spezifikationsgrenzen beschreiben geforderte Eigenschaften eines Produkts oder Prozesses. Eingriffsgrenzen werden dagegen anhand eines statistischen Prozessmodells bestimmt. Ein stabiler Prozess kann außerhalb von Spezifikationen liegen und ein instabiler Prozess kann zeitweise akzeptable Ergebnisse liefern.",
+      "method": "Definiere die Kennzahl und eine konsistente Erhebungsmethode. Trage die Werte in tatsächlicher Reihenfolge auf. Wähle eine geeignete Regelkartenart und prüfe auffällige Werte oder Muster im betrieblichen Kontext, bevor du die Ursache behauptest.",
+      "deepening": "Wahllose Eingriffe nach jeder gewöhnlichen Schwankung können die Variation sogar verstärken. Eine Ursachenanalyse sollte daher zwischen zufälliger Streuung, Messproblemen und nachvollziehbaren Prozessänderungen unterscheiden.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Eine Prozesskennzahl variiert selbst unter relativ stabilen Bedingungen. Statistische Prozesskontrolle versucht, gewöhnliche Variation von Signalen zu unterscheiden, die auf eine besondere Veränderung hindeuten können. Eine Regelkarte zeigt Messwerte in zeitlicher Reihenfolge mit einer Mittellinie und modellabhängigen Eingriffsgrenzen. Diese Grenzen dienen der Beurteilung statistischer Stabilität, nicht unmittelbar der Bewertung von Kundenanforderungen."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Eine Bearbeitungszeit schwankt über mehrere Wochen um einen Mittelwert. Ein einzelner ungewöhnlich hoher Wert kann auf eine Störung hindeuten. Eine längere Folge oberhalb der Mittellinie kann ebenfalls auffällig sein, selbst wenn kein Wert eine Eingriffsgrenze überschreitet."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Spezifikationsgrenzen beschreiben geforderte Eigenschaften eines Produkts oder Prozesses. Eingriffsgrenzen werden dagegen anhand eines statistischen Prozessmodells bestimmt. Ein stabiler Prozess kann außerhalb von Spezifikationen liegen und ein instabiler Prozess kann zeitweise akzeptable Ergebnisse liefern."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Definiere die Kennzahl und eine konsistente Erhebungsmethode. Trage die Werte in tatsächlicher Reihenfolge auf. Wähle eine geeignete Regelkartenart und prüfe auffällige Werte oder Muster im betrieblichen Kontext, bevor du die Ursache behauptest.",
+          "check": [
+            "Was unterscheidet Eingriffsgrenzen von Spezifikationsgrenzen?",
+            "Erstere beschreiben statistische Prozessvariation, letztere geforderte Eigenschaften."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Wahllose Eingriffe nach jeder gewöhnlichen Schwankung können die Variation sogar verstärken. Eine Ursachenanalyse sollte daher zwischen zufälliger Streuung, Messproblemen und nachvollziehbaren Prozessänderungen unterscheiden.",
+          "check": [
+            "Kann ein stabiler Prozess schlechte Ergebnisse liefern?",
+            "Ja, wenn seine Lage oder Streuung nicht zu den Anforderungen passt."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s221-10x09-process-variation-card1",
+          "front": "Was bedeutet statistische Stabilität in diesem Kontext?",
+          "back": "Die beobachtete Variation ist mit dem zugrunde gelegten stabilen Prozessmodell vereinbar."
+        },
+        {
+          "id": "s221-10x09-process-variation-card2",
+          "front": "Wozu dienen Spezifikationsgrenzen?",
+          "back": "Sie legen geforderte oder akzeptable Eigenschaften fest."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s221-2x05-pdca"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s221-10x09-process-variation-q1",
+          "family": "s221-10x09-process-variation-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt das zeitlich geordnete Diagramm mit Mittellinie und Eingriffsgrenzen?",
+          "answers": [
+            "Regelkarte"
+          ],
+          "feedback": "Lösung: Regelkarte. Eine Prozesskennzahl variiert selbst unter relativ stabilen Bedingungen. Statistische Prozesskontrolle versucht, gewöhnliche Variation von Signalen zu unterscheiden, die auf eine besondere Veränderung hindeuten können. Eine Regelkarte zeigt Messwerte in zeitlicher Reihenfolge mit einer Mittellinie und modellabhängigen Eingriffsgrenzen. Diese Grenzen dienen der Beurteilung statistischer Stabilität, nicht unmittelbar der Bewertung von Kundenanforderungen.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s221-10x09-process-variation-q2",
+          "family": "s221-10x09-process-variation-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Aussagen über Regelkarten stimmen?",
+          "answers": [
+            "Zeitliche Reihenfolge ist wichtig",
+            "Auffällige Muster können auf Änderungen hinweisen"
+          ],
+          "feedback": "Zeitliche Reihenfolge ist wichtig; Auffällige Muster können auf Änderungen hinweisen. Spezifikationsgrenzen beschreiben geforderte Eigenschaften eines Produkts oder Prozesses. Eingriffsgrenzen werden dagegen anhand eines statistischen Prozessmodells bestimmt. Ein stabiler Prozess kann außerhalb von Spezifikationen liegen und ein instabiler Prozess kann zeitweise akzeptable Ergebnisse liefern.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Zeitliche Reihenfolge ist wichtig",
+            "Auffällige Muster können auf Änderungen hinweisen",
+            "Sie garantieren die Einhaltung aller Kundenanforderungen",
+            "Jede einzelne Schwankung erfordert einen Eingriff"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s221-10x09-process-variation-q3",
+          "family": "s221-10x09-process-variation-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne ein Vorgehen zur Untersuchung von Prozessvariation.",
+          "answers": [
+            "Kennzahl und Messmethode definieren",
+            "Werte zeitlich erfassen",
+            "Geeignete Regelkarte erstellen",
+            "Auffällige Muster und Kontext untersuchen"
+          ],
+          "feedback": "Kennzahl und Messmethode definieren → Werte zeitlich erfassen → Geeignete Regelkarte erstellen → Auffällige Muster und Kontext untersuchen. Definiere die Kennzahl und eine konsistente Erhebungsmethode. Trage die Werte in tatsächlicher Reihenfolge auf. Wähle eine geeignete Regelkartenart und prüfe auffällige Werte oder Muster im betrieblichen Kontext, bevor du die Ursache behauptest.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Auffällige Muster und Kontext untersuchen",
+            "Kennzahl und Messmethode definieren",
+            "Werte zeitlich erfassen",
+            "Geeignete Regelkarte erstellen"
+          ],
+          "solution": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "s221-10x09-process-variation-q4",
+          "family": "s221-10x09-process-variation-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum sollte eine Organisation nicht automatisch auf jeden schlechteren Tageswert reagieren?",
+          "answers": [
+            "Gewöhnliche Schwankung ist möglich; ungeprüfte Eingriffe können den Prozess destabilisieren. Zuerst sollten Muster und Ursachen geprüft werden."
+          ],
+          "feedback": "Gewöhnliche Schwankung ist möglich; ungeprüfte Eingriffe können den Prozess destabilisieren. Zuerst sollten Muster und Ursachen geprüft werden.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s222-10x09-reliability",
+      "subject": 222,
+      "topic": "s222-10x09-reliability-t",
+      "title": "Reliabilität und Validität von Lernstandstests",
+      "goal": "Messzuverlässigkeit und angemessene Interpretation von Testergebnissen trennen.",
+      "explanation": "Reliabilität beschreibt die Zuverlässigkeit beziehungsweise Präzision einer Messung unter bestimmten Bedingungen. Validität betrifft die Begründbarkeit der vorgesehenen Interpretation und Nutzung von Testergebnissen. Ein Test kann sehr konsistente Werte erzeugen, ohne die tatsächlich interessierende Fähigkeit angemessen abzubilden. Beide Eigenschaften hängen von Testgestaltung, Zielgruppe, Durchführung und Zweck ab.",
+      "example": "Ein kurzer Französischtest enthält ausschließlich Aufgaben zum Erkennen bekannter Wortformen. Er liefert möglicherweise sehr konsistente Ergebnisse, erlaubt aber allein keine belastbare Aussage darüber, wie gut Lernende frei sprechen können. Dafür wären zusätzliche geeignete Aufgaben und Bewertungskriterien nötig.",
+      "trap": "Reliabilität ist keine universelle Eigenschaft unabhängig von Population und Bedingungen. Auch hohe interne Konsistenz beweist nicht automatisch eine einzige zugrunde liegende Fähigkeit oder umfassende Validität. Testergebnisse sollten nicht als vollständige Beschreibung einer Person verstanden werden.",
+      "method": "Definiere zuerst, welche Fähigkeit für welchen Zweck beurteilt werden soll. Prüfe die Passung der Aufgaben, standardisiere die Durchführung und untersuche Messunsicherheit. Sammle anschließend weitere Belege für die beabsichtigte Interpretation, etwa durch unterschiedliche geeignete Aufgabenformate.",
+      "deepening": "Die Folgen einer Verwendung sind bedeutsam: Ein grober Selbstcheck kann für persönliche Lernplanung ausreichend sein, während weitreichende Entscheidungen wesentlich stärkere Belege und transparente Grenzen erfordern.",
+      "studySections": [
+        {
+          "title": "Grundprinzip",
+          "kind": "understand",
+          "text": "Reliabilität beschreibt die Zuverlässigkeit beziehungsweise Präzision einer Messung unter bestimmten Bedingungen. Validität betrifft die Begründbarkeit der vorgesehenen Interpretation und Nutzung von Testergebnissen. Ein Test kann sehr konsistente Werte erzeugen, ohne die tatsächlich interessierende Fähigkeit angemessen abzubilden. Beide Eigenschaften hängen von Testgestaltung, Zielgruppe, Durchführung und Zweck ab."
+        },
+        {
+          "title": "Konkretes Beispiel",
+          "kind": "example",
+          "text": "Ein kurzer Französischtest enthält ausschließlich Aufgaben zum Erkennen bekannter Wortformen. Er liefert möglicherweise sehr konsistente Ergebnisse, erlaubt aber allein keine belastbare Aussage darüber, wie gut Lernende frei sprechen können. Dafür wären zusätzliche geeignete Aufgaben und Bewertungskriterien nötig."
+        },
+        {
+          "title": "Grenzen und Fehler",
+          "kind": "understand",
+          "text": "Reliabilität ist keine universelle Eigenschaft unabhängig von Population und Bedingungen. Auch hohe interne Konsistenz beweist nicht automatisch eine einzige zugrunde liegende Fähigkeit oder umfassende Validität. Testergebnisse sollten nicht als vollständige Beschreibung einer Person verstanden werden."
+        },
+        {
+          "title": "Vorgehensweise",
+          "kind": "method",
+          "text": "Definiere zuerst, welche Fähigkeit für welchen Zweck beurteilt werden soll. Prüfe die Passung der Aufgaben, standardisiere die Durchführung und untersuche Messunsicherheit. Sammle anschließend weitere Belege für die beabsichtigte Interpretation, etwa durch unterschiedliche geeignete Aufgabenformate.",
+          "check": [
+            "Warum kann ein zuverlässiger Test dennoch eine ungeeignete Aussage liefern?",
+            "Er kann konsistent eine andere Fähigkeit erfassen als die interessierende."
+          ]
+        },
+        {
+          "title": "Vertiefung",
+          "kind": "understand",
+          "text": "Die Folgen einer Verwendung sind bedeutsam: Ein grober Selbstcheck kann für persönliche Lernplanung ausreichend sein, während weitreichende Entscheidungen wesentlich stärkere Belege und transparente Grenzen erfordern.",
+          "check": [
+            "Warum sollte ein Worterkennungstest nicht allein die Sprechfähigkeit bestimmen?",
+            "Er erhebt keine direkte Evidenz für freies mündliches Produzieren."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s222-10x09-reliability-card1",
+          "front": "Was bedeutet Validität bei einem Testergebnis?",
+          "back": "Die Begründbarkeit seiner vorgesehenen Interpretation und Verwendung."
+        },
+        {
+          "id": "s222-10x09-reliability-card2",
+          "front": "Warum hängt die benötigte Evidenz vom Verwendungszweck ab?",
+          "back": "Entscheidungen mit größeren Folgen erfordern stärkere und genauer abgesicherte Messbelege."
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 2,
+      "minutes": 12,
+      "source": "Redaktioneller Entwurf; Einzelquellenprüfung ausstehend.",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s222-2x05-criterion-reference"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s222-10x09-reliability-q1",
+          "family": "s222-10x09-reliability-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Zuverlässigkeit einer Messung in der Testtheorie?",
+          "answers": [
+            "Reliabilität"
+          ],
+          "feedback": "Lösung: Reliabilität. Reliabilität beschreibt die Zuverlässigkeit beziehungsweise Präzision einer Messung unter bestimmten Bedingungen. Validität betrifft die Begründbarkeit der vorgesehenen Interpretation und Nutzung von Testergebnissen. Ein Test kann sehr konsistente Werte erzeugen, ohne die tatsächlich interessierende Fähigkeit angemessen abzubilden. Beide Eigenschaften hängen von Testgestaltung, Zielgruppe, Durchführung und Zweck ab.",
+          "hint": "Rufe den gesuchten Fachbegriff oder die Regel ab.",
+          "points": 1
+        },
+        {
+          "id": "s222-10x09-reliability-q2",
+          "family": "s222-10x09-reliability-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche beiden Aussagen über pädagogische Tests sind richtig?",
+          "answers": [
+            "Validität betrifft die begründete Interpretation",
+            "Messunsicherheit sollte berücksichtigt werden"
+          ],
+          "feedback": "Validität betrifft die begründete Interpretation; Messunsicherheit sollte berücksichtigt werden. Reliabilität ist keine universelle Eigenschaft unabhängig von Population und Bedingungen. Auch hohe interne Konsistenz beweist nicht automatisch eine einzige zugrunde liegende Fähigkeit oder umfassende Validität. Testergebnisse sollten nicht als vollständige Beschreibung einer Person verstanden werden.",
+          "hint": "Prüfe jede Aussage einzeln am Grundprinzip.",
+          "points": 1,
+          "options": [
+            "Validität betrifft die begründete Interpretation",
+            "Messunsicherheit sollte berücksichtigt werden",
+            "Hohe Reliabilität beweist automatisch vollständige Validität",
+            "Ein einzelner Test beschreibt eine Person vollständig"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s222-10x09-reliability-q3",
+          "family": "s222-10x09-reliability-f3",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Planung einer Lernstandsdiagnostik.",
+          "answers": [
+            "Zweck und Fähigkeit definieren",
+            "Geeignete Aufgaben und Kriterien auswählen",
+            "Durchführung und Bewertung standardisieren",
+            "Ergebnisse mit Unsicherheit interpretieren"
+          ],
+          "feedback": "Zweck und Fähigkeit definieren → Geeignete Aufgaben und Kriterien auswählen → Durchführung und Bewertung standardisieren → Ergebnisse mit Unsicherheit interpretieren. Definiere zuerst, welche Fähigkeit für welchen Zweck beurteilt werden soll. Prüfe die Passung der Aufgaben, standardisiere die Durchführung und untersuche Messunsicherheit. Sammle anschließend weitere Belege für die beabsichtigte Interpretation, etwa durch unterschiedliche geeignete Aufgabenformate.",
+          "hint": "Beginne beim Ausgangszustand und prüfe die Abhängigkeiten.",
+          "points": 1,
+          "options": [
+            "Geeignete Aufgaben und Kriterien auswählen",
+            "Zweck und Fähigkeit definieren",
+            "Ergebnisse mit Unsicherheit interpretieren",
+            "Durchführung und Bewertung standardisieren"
+          ],
+          "solution": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "s222-10x09-reliability-q4",
+          "family": "s222-10x09-reliability-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Wie würdest du prüfen, ob eine schriftliche Französischprüfung die Zielkompetenz mündliche Kommunikation angemessen erfasst?",
+          "answers": [
+            "Die Aufgaben mit dem Ziel abgleichen und direkte mündliche Aufgaben sowie nachvollziehbare Bewertungskriterien ergänzen; Aussagen auf tatsächlich erhobene Fähigkeiten begrenzen."
+          ],
+          "feedback": "Die Aufgaben mit dem Ziel abgleichen und direkte mündliche Aufgaben sowie nachvollziehbare Bewertungskriterien ergänzen; Aussagen auf tatsächlich erhobene Fähigkeiten begrenzen.",
+          "hint": "Begründe deine Antwort mit dem fachlichen Zusammenhang.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
