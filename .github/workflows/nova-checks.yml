@@ -27,9 +27,10 @@ jobs:
           node scripts/test-adaptive.cjs
           node scripts/test-memory.cjs
           node scripts/test-structured.cjs
+          node scripts/test-import-batch.cjs
           node scripts/test-flashcards.cjs
-          node scripts/audit.cjs
           node scripts/audit-10x.cjs
+          node scripts/audit.cjs
       - name: Check generated build
         run: |
           python scripts/build.py

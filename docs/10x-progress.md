@@ -22,3 +22,5 @@ The immutable baseline is commit `8af2caa0ad01c92746071344371228b0e88ea745`; see
 - CI now runs the supplemental audit against the pinned historical commit and current tree, rather than redefining targets. Structural counts and draft content are not independent review.
 - Tests cover queue, scheduling, retention settings, backup validation, deduplication, desktop/mobile browser flow and persistence. Results must be verified before merge.
 - Outstanding: independently verify the new text and previous corpus; reach the 10X numerical goals and all formats; further scalability, broader content batches and pedagogical quality. No completion claimed.
+
+Concurrent main integration: seven overlapping draft concepts were replaced with different follow-up lessons (logistic growth, uncertainty propagation, heat capacities, Reynolds number, capacity factor, shadow prices and annuity present values). All previously merged IDs and the editorial importer remain unchanged. The batch still adds 39 new topics and 78 cards.

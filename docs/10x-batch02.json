@@ -52,17 +52,17 @@
   ],
   "nodeIds": [
     "s125-10x02-addition",
-    "s126-10x02-equilibrium",
-    "s128-10x02-uncertainty",
+    "s126-10x02-logistic",
+    "s128-10x02-propagation",
     "s129-10x02-interference",
     "s130-10x02-refraction",
-    "s131-10x02-first-law",
-    "s132-10x02-bernoulli",
+    "s131-10x02-heat-capacity",
+    "s132-10x02-reynolds",
     "s133-10x02-kirchhoff",
-    "s134-10x02-efficiency",
+    "s134-10x02-capacity-factor",
     "s135-10x02-capacity",
-    "s136-10x02-objective",
-    "s137-10x02-discount",
+    "s136-10x02-shadow",
+    "s137-10x02-annuity",
     "s139-10x02-spectral",
     "s140-10x02-filters",
     "s142-10x02-integral",
@@ -92,5 +92,43 @@
     "s205-10x02-counterexample"
   ],
   "status": "39 authored draft nodes and 78 reachable cards; automated checks pending; independent content review not performed",
-  "flashcardMemory": "FSRS-6 shared equations, separate self-assessment schedule, stored in the local profile; no mastery evidence"
+  "flashcardMemory": "FSRS-6 shared equations, separate self-assessment schedule, stored in the local profile; no mastery evidence",
+  "integratedMain": "7c4b48c9bec0fd9719a03bdb4378262e917191de",
+  "overlapReplacements": [
+    {
+      "subject": 126,
+      "node": "s126-10x02-logistic",
+      "title": "Logistisches Wachstum und Tragfähigkeit"
+    },
+    {
+      "subject": 128,
+      "node": "s128-10x02-propagation",
+      "title": "Unsicherheitsfortpflanzung bei berechneten Messgrößen"
+    },
+    {
+      "subject": 131,
+      "node": "s131-10x02-heat-capacity",
+      "title": "Wärmekapazität bei konstantem Volumen und konstantem Druck"
+    },
+    {
+      "subject": 132,
+      "node": "s132-10x02-reynolds",
+      "title": "Reynolds-Zahl und Strömungsregime"
+    },
+    {
+      "subject": 134,
+      "node": "s134-10x02-capacity-factor",
+      "title": "Kapazitätsfaktor und zeitliche Energieproduktion"
+    },
+    {
+      "subject": 136,
+      "node": "s136-10x02-shadow",
+      "title": "Bindende Nebenbedingungen und marginaler Ressourcenwert"
+    },
+    {
+      "subject": 137,
+      "node": "s137-10x02-annuity",
+      "title": "Barwert gleich hoher periodischer Zahlungen"
+    }
+  ]
 }
