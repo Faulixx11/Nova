@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "baselineCommit": "685e4ee43fece81d39d3157b2be6e9e9175e3d57",
-  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46453952208",
+  "baselineCommit": "95b753e69e9121cbb6e7826d3d61958dae936ce4",
+  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46459546109",
   "metrics": {
     "subjects": {
       "actual": 100,
-      "target": 100
+      "target": 200
     },
     "nodes": {
-      "actual": 1815,
-      "target": 2250
+      "actual": 1949,
+      "target": 4500
     },
     "tasks": {
-      "actual": 6245,
-      "target": 7200
+      "actual": 6636,
+      "target": 14400
     },
     "mainTopics": {
-      "actual": 1584,
-      "target": 1900
+      "actual": 1718,
+      "target": 3800
     },
     "uniqueWords": {
-      "actual": 217220,
-      "target": 250000
+      "actual": 230843,
+      "target": 500000
     },
     "reviewedNodes": 0
   },
@@ -39,12 +39,18 @@
     "play": "partial",
     "deployment": "baseline_verified"
   },
-  "measurement": "Baseline CI audit; rerun scripts/audit.cjs for current counts. Stored tasks are not certified semantically unique. Drafts are not factual reviews.",
+  "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly.",
   "nextBatch": {
-    "nodes": 25,
-    "tasks": 75,
-    "status": "pending_ci",
-    "parallelMerge": "e845ce70666c81e25523e7ce13d4aa32063d4ddb",
-    "skipped": []
+    "subjects": 12,
+    "nodes": 24,
+    "tasks": 72,
+    "selfChecks": 24,
+    "status": "pending_ci"
+  },
+  "goalRevision": {
+    "date": "2026-11-30",
+    "factor": 2,
+    "basis": "previous agreed minimum targets",
+    "quality": "No duplicate or placeholder subjects, nodes, topics or tasks count as intentional expansion."
   }
 }
