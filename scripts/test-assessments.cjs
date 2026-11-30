@@ -3,9 +3,10 @@ const assert=require('node:assert/strict'),A=require('../app/assessments.js'),en
 const {catalog}=readAtlas();
 const errors=A.validate(entries,catalog);assert.deepEqual(errors,[]);
 const counts=A.counts(entries,catalog);assert.ok(counts.caseStudies>=38);assert.ok(counts.standaloneKnowledgeTests>=38);
-assert.ok(new Set(entries.map(a=>a.subject)).size>=58);
+assert.ok(new Set(entries.map(a=>a.subject)).size>=78);
 const depth14=entries.filter(a=>a.id.includes('-depth14-'));assert.equal(depth14.length,40);assert.equal(new Set(depth14.map(a=>a.subject)).size,20);assert.equal(depth14.reduce((n,a)=>n+a.questions.length,0),100);
-assert.ok(counts.assessmentQuestions>=290);
+assert.ok(counts.assessmentQuestions>=390);
+assert.equal(counts.caseStudies,58);assert.equal(counts.standaloneKnowledgeTests,58);
 for(const a of entries){
  const all=a.questions.map(q=>q.answers[0]),r=A.result(a,all);
  assert.equal(r.score,a.questions.length);assert.equal(r.skipped,0);

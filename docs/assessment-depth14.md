@@ -24,3 +24,5 @@
 - Bildungsdiagnostik: Die differenzierte Sprachdiagnostik
 
 Reconciled with 38d671ec8f9771e92b7c8067806b684bf4fadcf8: preserved the independent course-final implementation and all its tests. The 40 new authored entries are still separate from course-final blueprints. No reused question is counted as newly authored.
+
+Reconciled with d2425c4c6996da1854a30314fea319fecb0504f8: retained the concurrent 20-subject breadth package. Combined registry contains 78 cases, 78 knowledge tests, 390 separately scored questions and 78 subjects. Full exact-prompt uniqueness verified.

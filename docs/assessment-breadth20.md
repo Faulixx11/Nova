@@ -1,0 +1,3 @@
+# NOVA – Assessment breadth batch 20
+
+20 additional subject-specific fictional case studies and 20 independent knowledge tests, each with explicit objectives, question-specific explanatory feedback and stable IDs. 100 new independently scored questions (40 case, 60 knowledge). Existing 76 records and profile results preserved. Exact normalized question deduplication and schema checks performed before writing. Independent factual and linguistic review, semantic deduplication and complete CI remain necessary. The 222 case and knowledge-test targets are unchanged. No atlas metrics or XP artificially incremented.
