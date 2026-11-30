@@ -211,7 +211,8 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('[data-action="cardsRate"][data-id="good"]').click();
   assert.equal(await page.evaluate(()=>state.flashcardReviews['s101-vocab10-cidade-v01'].lastResult),'Good');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Vocabulary deck overflows');
-  assert.equal(await page.evaluate(()=>E.vocabularyMetrics(CAT,DATA).count),360);
+  assert.ok(await page.evaluate(()=>{const v=E.vocabularyMetrics(CAT,DATA);return v.count>=360&&v.invalid===0;}),'Vocabulary audit must retain the original 360 entries and reject invalid metadata');
+  assert.ok(await page.evaluate(()=>{const v=E.vocabularyMetrics(CAT,DATA);return ['Swahili','Hebräisch','Vietnamesisch','Persisch'].every(language=>(v.byLanguage[language]||0)>=8);}),'New language vocabulary must be reachable in the live audit');
   await nav('heute');
   for(const type of ['multi','order','match','cloze']){
    const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);
