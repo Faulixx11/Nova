@@ -46,6 +46,8 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.evaluate(()=>session.result),1);
   // Restore the clean fixture state before the existing learning-flow checks.
   await page.evaluate(()=>{state.attempts=[];state.reviews={};persist()});
+  // Every new interactive model must render actual finite values at all supported slider positions.
+  await page.evaluate((modes)=>{for(const mode of modes){const c=modelConfigs[mode];if(!c)throw Error('Missing model '+mode);const outputs=new Set();for(let x=c[2];x<=c[3]+1e-8;x+=c[4]){const html=modelMarkup(mode,Math.min(x,c[3]));if(!html.includes('<svg')||!html.includes('model-caption')||/NaN|Infinity|undefined/.test(html))throw Error('Invalid visualization '+mode);outputs.add(html)}if(outputs.size<2)throw Error('Static model '+mode);if(!DATA.nodes.some(n=>n.infinityVisual===mode))throw Error('Model not linked '+mode);}},["unitCircle","decayCurve","quadraticOpt","calibration","acousticWave","thinLens","gasLaw","flowArea","parallelR","energyDuration","headway","capacity","compoundGrowth","ageRatio","rasterPixels","sampling","alphaBlend","proportional","effectiveStress","bezier"]);
   await nav('analyse');
   const metrics=await page.evaluate(()=>Engine.auditMetrics(CAT,DATA).quality);
   const auditCard=page.locator('[data-audit-counted-tasks]');
