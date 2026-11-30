@@ -104,3 +104,6 @@ Manifest, eigenes SVG-App-Icon und versionsgebundener Service Worker für statis
 24 zusätzliche Französisch- und Englischmodule mit Grammatik, Satzbildung, Vergleich, Register und Kontext; 72 Aufgaben, 24 Selbstchecks, fachbezogene Voraussetzungen und explizite Antwortalternativen. Redaktionelle Entwürfe. CI offen.
 
 Die 49 Module wurden ohne Überschreiben des parallel gemergten Next-Generation-Stands 01–03 integriert. Der Service-Worker-Cache erhält die neue Version und entdeckt den zusätzlichen Chunk über den Entry Point.
+
+## Evolution-Batch 15
+22 zusätzliche Module in Deutscher Politik, Verfassungs-, Zivil-, Straf-, Verwaltungsrecht und Menschenrechten. 66 Aufgaben, 22 Selbstchecks, 22 Links zu im November 2026 geöffneten amtlichen Normtexten. Paraphrasierte Lernentwürfe mit abstrakten Fällen, keine Einzelfallberatung oder unabhängige fachliche Freigabe. CI offen.
