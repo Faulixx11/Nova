@@ -14,3 +14,5 @@ Ten newly authored static educational diagrams linked to existing course nodes; 
 - Gleitender Mittelwert und kurzer Impuls (s140-10x02-filters)
 
 Full audit, build and browser CI required before merge.
+
+Integration update: PR #57 was merged concurrently; its RNA splicing diagram is retained rather than duplicated. This branch adds nine distinct diagrams on top of the existing 16. The combined count is 25. Previous isolated test suite passed; combined suite required before merge.
