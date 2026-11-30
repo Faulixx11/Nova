@@ -73,6 +73,21 @@ const server=http.createServer(async(req,res)=>{
    const q=await page.evaluate(type=>{const n=nodes.find(n=>n.items.some(q=>q.type===type));const q=n.items.find(q=>q.type===type);start(n.id,'practice',q.id);return q},type);
    await solveStructured(q);await page.locator('[data-action="submit"]').click();await page.waitForFunction(()=>session.stage==='feedback');assert.equal(await page.evaluate(()=>session.result),1);
   }
+  const before=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
+  await page.evaluate(()=>{const n=nodes.find(n=>n.id==='s68-evo05-cue');start(n.id,'learn')});
+  await page.locator('#guideCheckAnswer').fill('Abrufhinweis');
+  assert.equal(await page.locator('#guideCheckSolution').count(),0);
+  await page.locator('[data-action="guideReveal"]').click();
+  assert.match(await page.locator('#guideCheckSolution').textContent(),/Abrufhinweis/);
+  await page.locator('[data-action="guideNext"]').click();
+  await page.locator('[data-action="guidePrev"]').click();
+  assert.equal(await page.locator('#guideCheckAnswer').inputValue(),'Abrufhinweis');
+  assert.equal(await page.locator('#guideCheckSolution').count(),1);
+  await page.locator('[data-action="guideReset"]').click();
+  assert.equal(await page.locator('#guideCheckAnswer').inputValue(),'');
+  assert.equal(await page.locator('#guideCheckSolution').count(),0);
+  assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),before);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile selfcheck overflows');
   assert.deepEqual(errors,[]);
   console.log('Desktop/mobile NOVA browser smoke test passed');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}

@@ -62,3 +62,6 @@ Mehrfachauswahl, Reihenfolge, Zuordnung und Lückentext mit nativen Eingabeeleme
 
 ## Evolution-Batch 06
 20 weitere Module in Fächern 81–100, 60 Aufgaben und 60 Selbstchecks. Damit sind alle 100 Fächer in dieser Evolution-Ausbaurunde berücksichtigt. Keine fachliche Freigabe und keine Erfüllung aller Ziele behauptet.
+
+## Aktive Selbstchecks
+Geführte Abschnitte erlauben freiwillige freie Antworten vor dem Musterlösungsvergleich, Rückkehr zum Abschnitt mit erhaltener Antwort und erneuten Versuch. Keine automatisierte Bewertung, kein XP, keine Änderung an FSRS oder Kompetenznachweisen. Browser-Smoke-Test für Eingabe, Lösung, Abschnittwechsel, Reset und unveränderte Lernstatistik ergänzt. CI noch ausstehend.
