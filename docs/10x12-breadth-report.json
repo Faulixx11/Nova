@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "base": "23101594a346b37487e547d9f5ffce23f8527ce1",
+  "batch": "10x12-breadth",
+  "authored": {
+    "nodes": 9,
+    "mainTopics": 9,
+    "tasks": 36,
+    "studySections": 36,
+    "selfChecks": 9,
+    "flashcards": 18,
+    "sectionWords": 1307
+  },
+  "status": "draft",
+  "independentReview": false,
+  "notes": "Original lessons with identified external references. Local structural prechecks only; full CI, semantic deduplication and independent editorial review pending. Fixed 10X targets unchanged."
+}
