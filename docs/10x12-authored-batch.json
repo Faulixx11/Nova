@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "id": "10x12",
+  "nodes": [
+    {
+      "id": "s191-10x12-precision-recall",
+      "subject": 191,
+      "topic": "s191-10x12-precision-recall-t",
+      "title": "Precision und Recall bei der Textklassifikation",
+      "goal": "Präzision und Trefferquote anhand einer annotierten Textmenge unterscheiden.",
+      "explanation": "Ein Textklassifikator markiert Texte als zu einer Zielkategorie gehörig. Precision misst, welcher Anteil der markierten Texte tatsächlich relevant ist. Recall misst, welcher Anteil aller relevanten Texte gefunden wurde. Beide Kennzahlen benötigen einen Vergleich mit einer zuvor festgelegten Referenzannotation.",
+      "example": "Ein fiktiver Korpus enthält 20 relevante Texte. Ein System markiert zwölf Texte, darunter neun tatsächlich relevante. Seine Precision beträgt 9/12 = 75 Prozent. Der Recall beträgt 9/20 = 45 Prozent. Drei Markierungen sind falsch und elf relevante Texte fehlen.",
+      "method": "Zähle zunächst die korrekten positiven Zuordnungen TP, die falschen positiven Zuordnungen FP und die übersehenen positiven Zuordnungen FN. Berechne dann TP/(TP+FP) und TP/(TP+FN). Bei einem Nenner von null muss die Auswertungsregel ausdrücklich festgelegt werden.",
+      "trap": "Eine hohe Precision bedeutet nicht automatisch, dass viele der relevanten Texte erkannt wurden. Ein sehr zurückhaltendes System kann fast ausschließlich richtige Markierungen liefern und dennoch einen großen Teil der relevanten Texte übersehen. Der geeignete Kompromiss hängt von der Aufgabe ab.",
+      "deepening": "Für eine spätere Modellbewertung sollten Annotationen, Testdaten und Entscheidungsschwellen dokumentiert sein. Testbeispiele dürfen nicht zur nachträglichen Anpassung und gleichzeitig als unabhängige Prüfung derselben Anpassung verwendet werden. Die hier betrachteten Kennzahlen allein messen weder Sprachverständnis noch allgemeine Modellqualität.",
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Grundprinzip",
+          "text": "Ein Textklassifikator markiert Texte als zu einer Zielkategorie gehörig. Precision misst, welcher Anteil der markierten Texte tatsächlich relevant ist. Recall misst, welcher Anteil aller relevanten Texte gefunden wurde. Beide Kennzahlen benötigen einen Vergleich mit einer zuvor festgelegten Referenzannotation."
+        },
+        {
+          "kind": "example",
+          "title": "Beispiel",
+          "text": "Ein fiktiver Korpus enthält 20 relevante Texte. Ein System markiert zwölf Texte, darunter neun tatsächlich relevante. Seine Precision beträgt 9/12 = 75 Prozent. Der Recall beträgt 9/20 = 45 Prozent. Drei Markierungen sind falsch und elf relevante Texte fehlen."
+        },
+        {
+          "kind": "method",
+          "title": "Vorgehensweise",
+          "text": "Zähle zunächst die korrekten positiven Zuordnungen TP, die falschen positiven Zuordnungen FP und die übersehenen positiven Zuordnungen FN. Berechne dann TP/(TP+FP) und TP/(TP+FN). Bei einem Nenner von null muss die Auswertungsregel ausdrücklich festgelegt werden."
+        },
+        {
+          "kind": "method",
+          "title": "Typische Fehler",
+          "text": "Eine hohe Precision bedeutet nicht automatisch, dass viele der relevanten Texte erkannt wurden. Ein sehr zurückhaltendes System kann fast ausschließlich richtige Markierungen liefern und dennoch einen großen Teil der relevanten Texte übersehen. Der geeignete Kompromiss hängt von der Aufgabe ab."
+        },
+        {
+          "kind": "recall",
+          "title": "Vertiefung",
+          "text": "Für eine spätere Modellbewertung sollten Annotationen, Testdaten und Entscheidungsschwellen dokumentiert sein. Testbeispiele dürfen nicht zur nachträglichen Anpassung und gleichzeitig als unabhängige Prüfung derselben Anpassung verwendet werden. Die hier betrachteten Kennzahlen allein messen weder Sprachverständnis noch allgemeine Modellqualität.",
+          "check": [
+            "Was bezeichnet FN?",
+            "Einen tatsächlich positiven, aber nicht erkannten Fall."
+          ]
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 1,
+      "minutes": 15,
+      "source": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s191-2x05-ambiguity"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s191-10x12-precision-recall-q1",
+          "family": "s191-10x12-precision-recall-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche Kennzahl misst den Anteil tatsächlich relevanter Dokumente unter den gefundenen?",
+          "answers": [
+            "Precision"
+          ],
+          "hint": "Erinnere dich an die Definition.",
+          "feedback": "Precision",
+          "points": 1
+        },
+        {
+          "id": "s191-10x12-precision-recall-q2",
+          "family": "s191-10x12-precision-recall-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Ein System markiert 10 Texte, davon sind 8 relevant. Insgesamt existieren 16 relevante Texte. Welche Werte stimmen?",
+          "answers": [
+            "Precision 80 %",
+            "Recall 50 %"
+          ],
+          "hint": "Prüfe jede Aussage einzeln.",
+          "feedback": "8/10 ergibt 80 %, 8/16 ergibt 50 %.",
+          "points": 1,
+          "options": [
+            "Precision 80 %",
+            "Recall 50 %",
+            "Recall 80 %"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s191-10x12-precision-recall-q3",
+          "family": "s191-10x12-precision-recall-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Wie viele relevante Texte wurden im zweiten Beispiel übersehen?",
+          "answers": [
+            "8"
+          ],
+          "hint": "Nutze das Modell oder Beispiel.",
+          "feedback": "8",
+          "points": 1
+        },
+        {
+          "id": "s191-10x12-precision-recall-q4",
+          "family": "s191-10x12-precision-recall-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum kann eine sehr hohe Precision bei der Suche nach allen relevanten Texten unzureichend sein?",
+          "answers": [
+            "Eine hohe Precision schließt viele übersehene relevante Texte und damit niedrigen Recall nicht aus."
+          ],
+          "hint": "Begründe mit eigenen Worten.",
+          "feedback": "Eine hohe Precision schließt viele übersehene relevante Texte und damit niedrigen Recall nicht aus.",
+          "points": 1
+        },
+        {
+          "id": "s191-10x12-precision-recall-q5",
+          "family": "s191-10x12-precision-recall-f5",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte einer Klassifikationsauswertung.",
+          "answers": [
+            "Referenz und Vorhersage vergleichen",
+            "TP, FP und FN zählen",
+            "Kennzahlen berechnen"
+          ],
+          "hint": "Beachte die logische Reihenfolge.",
+          "feedback": "Referenz und Vorhersage vergleichen → TP, FP und FN zählen → Kennzahlen berechnen",
+          "points": 1,
+          "options": [
+            "Kennzahlen berechnen",
+            "Referenz und Vorhersage vergleichen",
+            "TP, FP und FN zählen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s191-10x12-precision-recall-card1",
+          "front": "Wie wird Precision berechnet?",
+          "back": "TP/(TP+FP)."
+        },
+        {
+          "id": "s191-10x12-precision-recall-card2",
+          "front": "Wie wird Recall berechnet?",
+          "back": "TP/(TP+FN)."
+        }
+      ]
+    },
+    {
+      "id": "s204-10x12-accession",
+      "subject": 204,
+      "topic": "s204-10x12-accession-t",
+      "title": "Inventarisierung und dauerhafte Objektidentifikation im Museum",
+      "goal": "Den Unterschied zwischen Aufnahme in eine Sammlung, Objektidentifikation und wechselnden Standortangaben erklären.",
+      "explanation": "Museen müssen Gegenstände, ihre Dokumentation und zugehörige Informationen zuverlässig miteinander verbinden. Eine Inventarnummer beziehungsweise Accession Number wird im jeweiligen Sammlungssystem nach festgelegten Regeln vergeben. Sie dient als stabile Referenz; ein aktueller Standort oder eine Ausstellung ist dagegen eine veränderliche Eigenschaft.",
+      "example": "Ein historischer Becher wird nach einer geregelten Aufnahme in die Dauersammlung unter einer fiktiven Nummer registriert. Später wird er vom Depot in eine Ausstellung verlegt. Seine Standortangabe ändert sich, während die Objektidentität und ihre dokumentierte Verknüpfung erhalten bleiben.",
+      "method": "Bei einer Datenerfassung müssen Aufnahmeentscheidung, Identität, Beschreibung, Herkunftsangaben und aktuelle Standortinformation voneinander unterscheidbar bleiben. Bestehende Datensätze werden geprüft, bevor eine neue Nummer vergeben wird. Änderungen werden nachvollziehbar dokumentiert, statt frühere Informationen stillschweigend zu ersetzen.",
+      "trap": "Nicht jeder kurzfristig eingelieferte oder ausgeliehene Gegenstand gehört automatisch zur Dauersammlung. Der Erfassungsstatus ist von der bloßen Anwesenheit im Museum zu unterscheiden. Auch gleiche Gegenstandsbezeichnungen belegen keine Identität zweier Objekte.",
+      "deepening": "Ein stabiler Identifikator erleichtert die Verbindung zwischen Objektdaten, Zustandsberichten und Fotografien. Er ist jedoch keine Garantie für fehlerfreie Dokumentation. Bei Unklarheiten sind physische Zuordnung und Datensatzhistorie gemeinsam zu prüfen; konkrete Nummerierungssysteme unterscheiden sich zwischen Institutionen.",
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Grundprinzip",
+          "text": "Museen müssen Gegenstände, ihre Dokumentation und zugehörige Informationen zuverlässig miteinander verbinden. Eine Inventarnummer beziehungsweise Accession Number wird im jeweiligen Sammlungssystem nach festgelegten Regeln vergeben. Sie dient als stabile Referenz; ein aktueller Standort oder eine Ausstellung ist dagegen eine veränderliche Eigenschaft."
+        },
+        {
+          "kind": "example",
+          "title": "Beispiel",
+          "text": "Ein historischer Becher wird nach einer geregelten Aufnahme in die Dauersammlung unter einer fiktiven Nummer registriert. Später wird er vom Depot in eine Ausstellung verlegt. Seine Standortangabe ändert sich, während die Objektidentität und ihre dokumentierte Verknüpfung erhalten bleiben."
+        },
+        {
+          "kind": "method",
+          "title": "Vorgehensweise",
+          "text": "Bei einer Datenerfassung müssen Aufnahmeentscheidung, Identität, Beschreibung, Herkunftsangaben und aktuelle Standortinformation voneinander unterscheidbar bleiben. Bestehende Datensätze werden geprüft, bevor eine neue Nummer vergeben wird. Änderungen werden nachvollziehbar dokumentiert, statt frühere Informationen stillschweigend zu ersetzen."
+        },
+        {
+          "kind": "method",
+          "title": "Typische Fehler",
+          "text": "Nicht jeder kurzfristig eingelieferte oder ausgeliehene Gegenstand gehört automatisch zur Dauersammlung. Der Erfassungsstatus ist von der bloßen Anwesenheit im Museum zu unterscheiden. Auch gleiche Gegenstandsbezeichnungen belegen keine Identität zweier Objekte."
+        },
+        {
+          "kind": "recall",
+          "title": "Vertiefung",
+          "text": "Ein stabiler Identifikator erleichtert die Verbindung zwischen Objektdaten, Zustandsberichten und Fotografien. Er ist jedoch keine Garantie für fehlerfreie Dokumentation. Bei Unklarheiten sind physische Zuordnung und Datensatzhistorie gemeinsam zu prüfen; konkrete Nummerierungssysteme unterscheiden sich zwischen Institutionen.",
+          "check": [
+            "Ist ein vorübergehend entliehenes Objekt automatisch Teil der Dauersammlung?",
+            "Nein."
+          ]
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 1,
+      "minutes": 15,
+      "source": "https://collectionstrust.org.uk/resource/numbering/",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s204-2x05-provenance"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s204-10x12-accession-q1",
+          "family": "s204-10x12-accession-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Was verbindet ein Museumsobjekt mit seinem dauerhaften Sammlungsdatensatz?",
+          "answers": [
+            "Inventarnummer"
+          ],
+          "hint": "Erinnere dich an die Definition.",
+          "feedback": "Inventarnummer",
+          "points": 1
+        },
+        {
+          "id": "s204-10x12-accession-q2",
+          "family": "s204-10x12-accession-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Angaben sollten getrennt dokumentiert werden?",
+          "answers": [
+            "Stabile Objektidentifikation",
+            "Aktueller Standort"
+          ],
+          "hint": "Prüfe jede Aussage einzeln.",
+          "feedback": "Identität bleibt stabil, der Standort kann sich ändern.",
+          "points": 1,
+          "options": [
+            "Stabile Objektidentifikation",
+            "Aktueller Standort",
+            "Ein willkürlich für alle Objekte identischer Name als einziger Schlüssel"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s204-10x12-accession-q3",
+          "family": "s204-10x12-accession-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Ein Objekt wird vom Depot in die Ausstellung gebracht. Muss allein deshalb seine stabile Identifikationsnummer geändert werden?",
+          "answers": [
+            "Nein"
+          ],
+          "hint": "Nutze das Modell oder Beispiel.",
+          "feedback": "Nein",
+          "points": 1
+        },
+        {
+          "id": "s204-10x12-accession-q4",
+          "family": "s204-10x12-accession-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum reicht die Beschreibung 'historischer Becher' nicht zur eindeutigen Identifikation?",
+          "answers": [
+            "Mehrere Gegenstände können dieselbe Beschreibung besitzen. Eine eindeutige Referenz verbindet das konkrete Objekt mit seiner Dokumentation."
+          ],
+          "hint": "Begründe mit eigenen Worten.",
+          "feedback": "Mehrere Gegenstände können dieselbe Beschreibung besitzen. Eine eindeutige Referenz verbindet das konkrete Objekt mit seiner Dokumentation.",
+          "points": 1
+        },
+        {
+          "id": "s204-10x12-accession-q5",
+          "family": "s204-10x12-accession-f5",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die vereinfachten Schritte einer geregelten Aufnahme.",
+          "answers": [
+            "Aufnahmestatus klären und vorhandene Datensätze prüfen",
+            "Eindeutige Referenz nach Sammlungsregeln vergeben",
+            "Zugehörige Dokumentation verknüpfen"
+          ],
+          "hint": "Beachte die logische Reihenfolge.",
+          "feedback": "Aufnahmestatus klären und vorhandene Datensätze prüfen → Eindeutige Referenz nach Sammlungsregeln vergeben → Zugehörige Dokumentation verknüpfen",
+          "points": 1,
+          "options": [
+            "Zugehörige Dokumentation verknüpfen",
+            "Aufnahmestatus klären und vorhandene Datensätze prüfen",
+            "Eindeutige Referenz nach Sammlungsregeln vergeben"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s204-10x12-accession-card1",
+          "front": "Was ist eine veränderliche Eigenschaft eines Museumsobjekts im Verwaltungssystem?",
+          "back": "Sein aktueller Standort."
+        },
+        {
+          "id": "s204-10x12-accession-card2",
+          "front": "Wofür dient eine stabile Objektkennung?",
+          "back": "Sie verbindet das konkrete Objekt mit seiner Dokumentation."
+        }
+      ]
+    },
+    {
+      "id": "s210-10x12-deposition",
+      "subject": 210,
+      "topic": "s210-10x12-deposition-t",
+      "title": "Nasse und trockene atmosphärische Deposition",
+      "goal": "Zwei Wege des Stofftransfers aus der Atmosphäre auf Oberflächen unterscheiden.",
+      "explanation": "Atmosphärische Deposition bezeichnet die Übertragung von Stoffen aus der Luft auf die Erdoberfläche. Bei nasser Deposition gelangen Stoffe etwa mit Regen oder Schnee auf Oberflächen. Bei trockener Deposition werden Gase oder Partikel ohne Niederschlag an Oberflächen übertragen. Beide Wege tragen zur Entfernung von Stoffen aus der Atmosphäre bei.",
+      "example": "Eine hypothetische Messstation ermittelt in einem Zeitraum einen nassen Stoffeintrag von 3 Einheiten pro Quadratmeter und einen trockenen Eintrag von 2 Einheiten pro Quadratmeter. Werden dieselbe Stoffgröße, Fläche und Periode betrachtet, ergibt sich ein Gesamteintrag von 5 Einheiten pro Quadratmeter.",
+      "method": "Unterscheide bei einer Bilanz zunächst Konzentration und Stofffluss. Ein Niederschlagsmesswert beschreibt nicht automatisch die gesamte trockene Deposition. Für einen Gesamtvergleich müssen die Eintragsmengen auf dieselbe Fläche, Stoffeinheit und Zeitspanne bezogen sein.",
+      "trap": "Trockene Deposition bedeutet nicht, dass die abgelagerten Stoffe ausschließlich feste Partikel sind. Auch Gase können an Oberflächen übergehen. Die Beschreibung der Transportwege liefert noch keine vollständige Erklärung der atmosphärischen Umwandlung oder ökologischen Wirkung.",
+      "deepening": "Die Stärke der trockenen Deposition hängt unter anderem von Stoffeigenschaften, Oberfläche und meteorologischen Bedingungen ab. Nasse Deposition hängt zusätzlich mit Niederschlagsprozessen zusammen. Die getrennte Betrachtung hilft zu verstehen, warum die Menge des Niederschlags nicht allein den gesamten Stoffeintrag erklärt.",
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Grundprinzip",
+          "text": "Atmosphärische Deposition bezeichnet die Übertragung von Stoffen aus der Luft auf die Erdoberfläche. Bei nasser Deposition gelangen Stoffe etwa mit Regen oder Schnee auf Oberflächen. Bei trockener Deposition werden Gase oder Partikel ohne Niederschlag an Oberflächen übertragen. Beide Wege tragen zur Entfernung von Stoffen aus der Atmosphäre bei."
+        },
+        {
+          "kind": "example",
+          "title": "Beispiel",
+          "text": "Eine hypothetische Messstation ermittelt in einem Zeitraum einen nassen Stoffeintrag von 3 Einheiten pro Quadratmeter und einen trockenen Eintrag von 2 Einheiten pro Quadratmeter. Werden dieselbe Stoffgröße, Fläche und Periode betrachtet, ergibt sich ein Gesamteintrag von 5 Einheiten pro Quadratmeter."
+        },
+        {
+          "kind": "method",
+          "title": "Vorgehensweise",
+          "text": "Unterscheide bei einer Bilanz zunächst Konzentration und Stofffluss. Ein Niederschlagsmesswert beschreibt nicht automatisch die gesamte trockene Deposition. Für einen Gesamtvergleich müssen die Eintragsmengen auf dieselbe Fläche, Stoffeinheit und Zeitspanne bezogen sein."
+        },
+        {
+          "kind": "method",
+          "title": "Typische Fehler",
+          "text": "Trockene Deposition bedeutet nicht, dass die abgelagerten Stoffe ausschließlich feste Partikel sind. Auch Gase können an Oberflächen übergehen. Die Beschreibung der Transportwege liefert noch keine vollständige Erklärung der atmosphärischen Umwandlung oder ökologischen Wirkung."
+        },
+        {
+          "kind": "recall",
+          "title": "Vertiefung",
+          "text": "Die Stärke der trockenen Deposition hängt unter anderem von Stoffeigenschaften, Oberfläche und meteorologischen Bedingungen ab. Nasse Deposition hängt zusätzlich mit Niederschlagsprozessen zusammen. Die getrennte Betrachtung hilft zu verstehen, warum die Menge des Niederschlags nicht allein den gesamten Stoffeintrag erklärt.",
+          "check": [
+            "Kann trockene Deposition gasförmige Stoffe umfassen?",
+            "Ja."
+          ]
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 1,
+      "minutes": 15,
+      "source": "https://www.epa.gov/cmaq/air-surface-exchange-process-overview",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s210-2x05-ozone"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s210-10x12-deposition-q1",
+          "family": "s210-10x12-deposition-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt der Stofftransfer aus der Luft auf Oberflächen?",
+          "answers": [
+            "Deposition"
+          ],
+          "hint": "Erinnere dich an die Definition.",
+          "feedback": "Deposition",
+          "points": 1
+        },
+        {
+          "id": "s210-10x12-deposition-q2",
+          "family": "s210-10x12-deposition-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Beispiele gehören zur atmosphärischen Deposition?",
+          "answers": [
+            "Eintrag eines gelösten Stoffes mit Regen",
+            "Ablagerung von Partikeln bei trockenem Wetter"
+          ],
+          "hint": "Prüfe jede Aussage einzeln.",
+          "feedback": "Nasse und trockene Deposition übertragen Stoffe an Oberflächen.",
+          "points": 1,
+          "options": [
+            "Eintrag eines gelösten Stoffes mit Regen",
+            "Ablagerung von Partikeln bei trockenem Wetter",
+            "Ausschließlich Umverteilung eines Stoffes innerhalb einer geschlossenen Luftmasse ohne Oberflächenkontakt"
+          ],
+          "solution": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "s210-10x12-deposition-q3",
+          "family": "s210-10x12-deposition-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Nasser Eintrag 4 und trockener Eintrag 3 bei gleicher Bezugsfläche und Periode: Wie groß ist die Summe?",
+          "answers": [
+            "7"
+          ],
+          "hint": "Nutze das Modell oder Beispiel.",
+          "feedback": "7",
+          "points": 1
+        },
+        {
+          "id": "s210-10x12-deposition-q4",
+          "family": "s210-10x12-deposition-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum genügt eine Messung des Regenwassers nicht zur Bestimmung des gesamten atmosphärischen Stoffeintrags?",
+          "answers": [
+            "Sie erfasst nicht automatisch den trockenen Eintrag und benötigt für Mengenangaben passende Bezugsgrößen."
+          ],
+          "hint": "Begründe mit eigenen Worten.",
+          "feedback": "Sie erfasst nicht automatisch den trockenen Eintrag und benötigt für Mengenangaben passende Bezugsgrößen.",
+          "points": 1
+        },
+        {
+          "id": "s210-10x12-deposition-q5",
+          "family": "s210-10x12-deposition-f5",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte einer vereinfachten Depositionsbilanz.",
+          "answers": [
+            "Stoff, Fläche und Zeitraum festlegen",
+            "Nassen und trockenen Eintrag bestimmen",
+            "Vergleichbare Einträge addieren"
+          ],
+          "hint": "Beachte die logische Reihenfolge.",
+          "feedback": "Stoff, Fläche und Zeitraum festlegen → Nassen und trockenen Eintrag bestimmen → Vergleichbare Einträge addieren",
+          "points": 1,
+          "options": [
+            "Vergleichbare Einträge addieren",
+            "Stoff, Fläche und Zeitraum festlegen",
+            "Nassen und trockenen Eintrag bestimmen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s210-10x12-deposition-card1",
+          "front": "Welche Rolle spielt Niederschlag bei nasser Deposition?",
+          "back": "Er transportiert Stoffe aus der Atmosphäre auf Oberflächen."
+        },
+        {
+          "id": "s210-10x12-deposition-card2",
+          "front": "Was muss für die Addition zweier Depositionswerte übereinstimmen?",
+          "back": "Stoffgröße, Einheiten, Fläche und Zeitraum."
+        }
+      ]
+    },
+    {
+      "id": "s211-10x12-conditioning",
+      "subject": 211,
+      "topic": "s211-10x12-conditioning-t",
+      "title": "Klassische Konditionierung und erworbene Reizbedeutung",
+      "goal": "Assoziatives Lernen von nichtassoziativer Gewöhnung unterscheiden.",
+      "explanation": "Bei klassischer Konditionierung kann ein ursprünglich neutraler Reiz durch eine vorhergehende Erfahrung mit einem bedeutsamen Reiz eine neue Signalfunktion erhalten. Die Reaktion auf diesen erworbenen Hinweisreiz wird konditionierte Reaktion genannt. Entscheidend ist eine erlernte Beziehung zwischen Reizen, nicht bloß eine wiederholte Präsentation eines einzelnen Signals.",
+      "example": "In einer fiktiven Beobachtung folgt auf ein zuvor bedeutungsloses kurzes Tonsignal regelmäßig die übliche Fütterung eines Tieres. Nach mehreren Begegnungen kann bereits der Ton eine Erwartungsreaktion hervorrufen. Das Beispiel dient nur zur Analyse eines Lernprozesses, nicht als Anleitung zur Durchführung eines Tierversuchs.",
+      "method": "Bei der Analyse wird unterschieden, welche Reaktion vor dem Lernen auf den bedeutsamen Reiz folgt und ob der zunächst neutrale Reiz später eine Reaktion auslöst. Beobachtungen müssen von Alternativerklärungen wie einer allgemeinen Veränderung der Aktivität getrennt werden.",
+      "trap": "Habituation ist eine verringerte Reaktion auf einen wiederholten Reiz und erfordert nicht dieselbe erlernte Beziehung zwischen zwei Reizen. Operante Konditionierung betrachtet dagegen die Beziehung zwischen Verhalten und seinen Folgen. Die drei Begriffe dürfen nicht allein anhand einer beobachteten Verhaltensänderung gleichgesetzt werden.",
+      "deepening": "Eine konditionierte Reaktion kann nach wiederholten Begegnungen mit dem Hinweisreiz ohne das erwartete Ereignis schwächer werden. Dieses Phänomen heißt Extinktion. Es bedeutet nicht zwingend eine vollständige Löschung früherer Lerninhalte; der Kontext und spätere Erfahrungen können die beobachtbare Reaktion beeinflussen.",
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Grundprinzip",
+          "text": "Bei klassischer Konditionierung kann ein ursprünglich neutraler Reiz durch eine vorhergehende Erfahrung mit einem bedeutsamen Reiz eine neue Signalfunktion erhalten. Die Reaktion auf diesen erworbenen Hinweisreiz wird konditionierte Reaktion genannt. Entscheidend ist eine erlernte Beziehung zwischen Reizen, nicht bloß eine wiederholte Präsentation eines einzelnen Signals."
+        },
+        {
+          "kind": "example",
+          "title": "Beispiel",
+          "text": "In einer fiktiven Beobachtung folgt auf ein zuvor bedeutungsloses kurzes Tonsignal regelmäßig die übliche Fütterung eines Tieres. Nach mehreren Begegnungen kann bereits der Ton eine Erwartungsreaktion hervorrufen. Das Beispiel dient nur zur Analyse eines Lernprozesses, nicht als Anleitung zur Durchführung eines Tierversuchs."
+        },
+        {
+          "kind": "method",
+          "title": "Vorgehensweise",
+          "text": "Bei der Analyse wird unterschieden, welche Reaktion vor dem Lernen auf den bedeutsamen Reiz folgt und ob der zunächst neutrale Reiz später eine Reaktion auslöst. Beobachtungen müssen von Alternativerklärungen wie einer allgemeinen Veränderung der Aktivität getrennt werden."
+        },
+        {
+          "kind": "method",
+          "title": "Typische Fehler",
+          "text": "Habituation ist eine verringerte Reaktion auf einen wiederholten Reiz und erfordert nicht dieselbe erlernte Beziehung zwischen zwei Reizen. Operante Konditionierung betrachtet dagegen die Beziehung zwischen Verhalten und seinen Folgen. Die drei Begriffe dürfen nicht allein anhand einer beobachteten Verhaltensänderung gleichgesetzt werden."
+        },
+        {
+          "kind": "recall",
+          "title": "Vertiefung",
+          "text": "Eine konditionierte Reaktion kann nach wiederholten Begegnungen mit dem Hinweisreiz ohne das erwartete Ereignis schwächer werden. Dieses Phänomen heißt Extinktion. Es bedeutet nicht zwingend eine vollständige Löschung früherer Lerninhalte; der Kontext und spätere Erfahrungen können die beobachtbare Reaktion beeinflussen.",
+          "check": [
+            "Ist Extinktion zwangsläufig vollständige Gedächtnislöschung?",
+            "Nein."
+          ]
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 1,
+      "minutes": 15,
+      "source": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s211-2x05-ethogram"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s211-10x12-conditioning-q1",
+          "family": "s211-10x12-conditioning-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt eine Reaktion auf einen erlernten Hinweisreiz?",
+          "answers": [
+            "Konditionierte Reaktion"
+          ],
+          "hint": "Erinnere dich an die Definition.",
+          "feedback": "Konditionierte Reaktion",
+          "points": 1
+        },
+        {
+          "id": "s211-10x12-conditioning-q2",
+          "family": "s211-10x12-conditioning-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen treffen auf klassische Konditionierung zu?",
+          "answers": [
+            "Sie betrifft erlernte Beziehungen zwischen Reizen.",
+            "Ein vorher neutraler Reiz kann eine Signalfunktion erwerben."
+          ],
+          "hint": "Prüfe jede Aussage einzeln.",
+          "feedback": "Die Reizbeziehung unterscheidet klassische Konditionierung von bloßer Habituation.",
+          "points": 1,
+          "options": [
+            "Sie betrifft erlernte Beziehungen zwischen Reizen.",
+            "Sie ist definitionsgemäß identisch mit Gewöhnung an einen einzelnen Reiz.",
+            "Ein vorher neutraler Reiz kann eine Signalfunktion erwerben."
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s211-10x12-conditioning-q3",
+          "family": "s211-10x12-conditioning-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Wie heißt das Schwächerwerden einer konditionierten Reaktion bei ausbleibendem erwarteten Ereignis?",
+          "answers": [
+            "Extinktion"
+          ],
+          "hint": "Nutze das Modell oder Beispiel.",
+          "feedback": "Extinktion",
+          "points": 1
+        },
+        {
+          "id": "s211-10x12-conditioning-q4",
+          "family": "s211-10x12-conditioning-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum reicht eine Verhaltensänderung nach wiederholtem Ton allein nicht zum Beleg klassischer Konditionierung?",
+          "answers": [
+            "Sie kann auch durch Gewöhnung oder andere Prozesse entstehen. Es muss eine erlernte Reizbeziehung belegt werden."
+          ],
+          "hint": "Begründe mit eigenen Worten.",
+          "feedback": "Sie kann auch durch Gewöhnung oder andere Prozesse entstehen. Es muss eine erlernte Reizbeziehung belegt werden.",
+          "points": 1
+        },
+        {
+          "id": "s211-10x12-conditioning-q5",
+          "family": "s211-10x12-conditioning-f5",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Begriffe im vereinfachten Erwerbsmodell.",
+          "answers": [
+            "Zunächst neutraler Reiz",
+            "Erfahrung einer Beziehung zum bedeutsamen Reiz",
+            "Erworbene Reaktion auf den Hinweisreiz"
+          ],
+          "hint": "Beachte die logische Reihenfolge.",
+          "feedback": "Zunächst neutraler Reiz → Erfahrung einer Beziehung zum bedeutsamen Reiz → Erworbene Reaktion auf den Hinweisreiz",
+          "points": 1,
+          "options": [
+            "Erworbene Reaktion auf den Hinweisreiz",
+            "Zunächst neutraler Reiz",
+            "Erfahrung einer Beziehung zum bedeutsamen Reiz"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s211-10x12-conditioning-card1",
+          "front": "Was unterscheidet klassisches von operantem Lernen?",
+          "back": "Klassisch: Reizbeziehungen; operant: Verhalten und seine Folgen."
+        },
+        {
+          "id": "s211-10x12-conditioning-card2",
+          "front": "Was bedeutet Habituation?",
+          "back": "Eine abnehmende Reaktion auf wiederholte Reizdarbietung."
+        }
+      ]
+    },
+    {
+      "id": "s217-10x12-public-goods",
+      "subject": 217,
+      "topic": "s217-10x12-public-goods-t",
+      "title": "Öffentliche Güter: Rivalität und Ausschließbarkeit",
+      "goal": "Güter anhand zweier ökonomischer Kriterien klassifizieren und Trittbrettfahren erklären.",
+      "explanation": "In der ökonomischen Analyse bezeichnet Rivalität die Einschränkung anderer Nutzungsmöglichkeiten durch den Konsum eines Gutes. Ausschließbarkeit beschreibt, ob Personen von der Nutzung ausgeschlossen werden können. Ein reines öffentliches Gut ist in diesem Modell nicht rival und nicht ausschließbar. Diese Definition betrifft Eigenschaften der Nutzung, nicht den Eigentümer.",
+      "example": "Ein hypothetisches frei empfangbares Warnsignal kann viele Personen gleichzeitig informieren, ohne dass der Empfang einer Person den Empfang anderer vermindert. Wenn einzelne Empfänger praktisch nicht ausgeschlossen werden können, entspricht das Beispiel dem Modell eines öffentlichen Gutes.",
+      "method": "Prüfe bei einer Zuordnung zuerst, ob zusätzliche Nutzung die Nutzung anderer beeinträchtigt. Prüfe danach, ob Zugang beschränkt werden kann. Beide Antworten müssen getrennt begründet werden. Je nach Technologie, Kapazität und institutionellen Regeln kann sich die Einstufung realer Güter ändern.",
+      "trap": "Nicht jede staatlich bereitgestellte Leistung ist ein reines öffentliches Gut. Ein einzelner Sitzplatz in einem öffentlichen Gebäude ist bei belegter Kapazität rival. Umgekehrt bedeutet freie Nutzung nicht zwingend fehlende Rivalität, etwa bei begrenzten gemeinsam genutzten Ressourcen.",
+      "deepening": "Bei Nichtausschließbarkeit können Personen von einer bereitgestellten Leistung profitieren, ohne freiwillig zu ihrer Finanzierung beizutragen. Das kann die Bereitstellung erschweren und heißt Trittbrettfahrerproblem. Unterschiedliche Finanzierungs- und Organisationsmodelle müssen deshalb anhand der jeweiligen Gütereigenschaften bewertet werden.",
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Grundprinzip",
+          "text": "In der ökonomischen Analyse bezeichnet Rivalität die Einschränkung anderer Nutzungsmöglichkeiten durch den Konsum eines Gutes. Ausschließbarkeit beschreibt, ob Personen von der Nutzung ausgeschlossen werden können. Ein reines öffentliches Gut ist in diesem Modell nicht rival und nicht ausschließbar. Diese Definition betrifft Eigenschaften der Nutzung, nicht den Eigentümer."
+        },
+        {
+          "kind": "example",
+          "title": "Beispiel",
+          "text": "Ein hypothetisches frei empfangbares Warnsignal kann viele Personen gleichzeitig informieren, ohne dass der Empfang einer Person den Empfang anderer vermindert. Wenn einzelne Empfänger praktisch nicht ausgeschlossen werden können, entspricht das Beispiel dem Modell eines öffentlichen Gutes."
+        },
+        {
+          "kind": "method",
+          "title": "Vorgehensweise",
+          "text": "Prüfe bei einer Zuordnung zuerst, ob zusätzliche Nutzung die Nutzung anderer beeinträchtigt. Prüfe danach, ob Zugang beschränkt werden kann. Beide Antworten müssen getrennt begründet werden. Je nach Technologie, Kapazität und institutionellen Regeln kann sich die Einstufung realer Güter ändern."
+        },
+        {
+          "kind": "method",
+          "title": "Typische Fehler",
+          "text": "Nicht jede staatlich bereitgestellte Leistung ist ein reines öffentliches Gut. Ein einzelner Sitzplatz in einem öffentlichen Gebäude ist bei belegter Kapazität rival. Umgekehrt bedeutet freie Nutzung nicht zwingend fehlende Rivalität, etwa bei begrenzten gemeinsam genutzten Ressourcen."
+        },
+        {
+          "kind": "recall",
+          "title": "Vertiefung",
+          "text": "Bei Nichtausschließbarkeit können Personen von einer bereitgestellten Leistung profitieren, ohne freiwillig zu ihrer Finanzierung beizutragen. Das kann die Bereitstellung erschweren und heißt Trittbrettfahrerproblem. Unterschiedliche Finanzierungs- und Organisationsmodelle müssen deshalb anhand der jeweiligen Gütereigenschaften bewertet werden.",
+          "check": [
+            "Kann ein frei zugängliches Gut trotzdem rival sein?",
+            "Ja."
+          ]
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "level": 1,
+      "minutes": 15,
+      "source": "https://openstax.org/books/principles-economics-3e/pages/13-3-public-goods",
+      "sourceStatus": "unreviewed",
+      "prerequisites": [
+        "s217-2x05-tax-incidence"
+      ],
+      "related": [],
+      "items": [
+        {
+          "id": "s217-10x12-public-goods-q1",
+          "family": "s217-10x12-public-goods-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche zwei Eigenschaften definieren ein reines öffentliches Gut?",
+          "answers": [
+            "Nichtausschließbarkeit und Nichtrivalität"
+          ],
+          "hint": "Erinnere dich an die Definition.",
+          "feedback": "Nichtausschließbarkeit und Nichtrivalität",
+          "points": 1
+        },
+        {
+          "id": "s217-10x12-public-goods-q2",
+          "family": "s217-10x12-public-goods-f2",
+          "type": "multi",
+          "dimension": "Verständnis",
+          "prompt": "Welche Aussagen sind mit der ökonomischen Güterklassifikation vereinbar?",
+          "answers": [
+            "Staatliches Eigentum allein beweist kein reines öffentliches Gut.",
+            "Ein zusätzlicher Nutzer kann bei Nichtrivalität andere Nutzungsmöglichkeiten unverändert lassen."
+          ],
+          "hint": "Prüfe jede Aussage einzeln.",
+          "feedback": "Die Gütereigenschaften beziehen sich auf Nutzungsbedingungen, nicht allein auf Eigentum.",
+          "points": 1,
+          "options": [
+            "Staatliches Eigentum allein beweist kein reines öffentliches Gut.",
+            "Ein Gut muss in jedem technischen Kontext dieselbe Klassifikation behalten.",
+            "Ein zusätzlicher Nutzer kann bei Nichtrivalität andere Nutzungsmöglichkeiten unverändert lassen."
+          ],
+          "solution": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "s217-10x12-public-goods-q3",
+          "family": "s217-10x12-public-goods-f3",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Wie heißt das Finanzierungsproblem, wenn jemand ohne eigenen Beitrag von einem nicht ausschließbaren Gut profitiert?",
+          "answers": [
+            "Trittbrettfahrerproblem"
+          ],
+          "hint": "Nutze das Modell oder Beispiel.",
+          "feedback": "Trittbrettfahrerproblem",
+          "points": 1
+        },
+        {
+          "id": "s217-10x12-public-goods-q4",
+          "family": "s217-10x12-public-goods-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Warum ist ein öffentlich zugänglicher, belegter Sitzplatz nicht automatisch ein reines öffentliches Gut?",
+          "answers": [
+            "Seine Nutzung durch eine Person verhindert bei begrenzter Kapazität die gleichzeitige Nutzung durch eine andere Person."
+          ],
+          "hint": "Begründe mit eigenen Worten.",
+          "feedback": "Seine Nutzung durch eine Person verhindert bei begrenzter Kapazität die gleichzeitige Nutzung durch eine andere Person.",
+          "points": 1
+        },
+        {
+          "id": "s217-10x12-public-goods-q5",
+          "family": "s217-10x12-public-goods-f5",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Schritte einer begründeten Güterklassifikation.",
+          "answers": [
+            "Nutzungskontext und Kapazität definieren",
+            "Rivalität und Ausschließbarkeit prüfen",
+            "Klassifikation und Grenzen begründen"
+          ],
+          "hint": "Beachte die logische Reihenfolge.",
+          "feedback": "Nutzungskontext und Kapazität definieren → Rivalität und Ausschließbarkeit prüfen → Klassifikation und Grenzen begründen",
+          "points": 1,
+          "options": [
+            "Klassifikation und Grenzen begründen",
+            "Nutzungskontext und Kapazität definieren",
+            "Rivalität und Ausschließbarkeit prüfen"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s217-10x12-public-goods-card1",
+          "front": "Was bedeutet Nichtrivalität?",
+          "back": "Zusätzlicher Konsum vermindert im Modell die Nutzungsmöglichkeiten anderer nicht."
+        },
+        {
+          "id": "s217-10x12-public-goods-card2",
+          "front": "Was bedeutet Ausschließbarkeit?",
+          "back": "Die Möglichkeit, Personen von der Nutzung auszuschließen."
+        }
+      ]
+    }
+  ]
+}

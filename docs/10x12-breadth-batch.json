@@ -179,7 +179,7 @@
       "version": 1,
       "level": 2,
       "minutes": 12,
-      "source": "https://doi.org/10.1007/S10462-025-11321-8",
+      "source": "https://huggingface.co/docs/transformers/tasks/token_classification",
       "sourceStatus": "unreviewed",
       "prerequisites": [
         "s191-10x02-tokenization"
@@ -494,52 +494,52 @@
       ]
     },
     {
-      "id": "s204-10x12-breadth-inventory-control",
+      "id": "s204-10x12-breadth-loan-condition",
       "subject": 204,
-      "topic": "s204-10x12-breadth-inventory-control-t",
-      "title": "Inventarisierung und Standortkontrolle im Museum",
-      "goal": "Inventarnummer, Beschreibung und Standort eines Museumsobjekts unterscheiden.",
-      "explanation": "Eine Sammlung benötigt nachvollziehbare Identifikatoren, um ein Objekt zuverlässig von anderen zu unterscheiden. Zwei ähnliche Keramikgefäße können dieselbe Farbe und Form besitzen, aber unterschiedliche Erwerbsgeschichten haben. Eine eindeutige Inventarnummer verbindet das konkrete Objekt mit seinen Unterlagen.",
-      "example": "Das Gefäß M-042 zieht von Depot A, Regal 3 in eine Sonderausstellung. Die Inventarnummer bleibt erhalten. Der neue Standort und die Bewegung werden dokumentiert. Das Objekt erhält nicht allein wegen seines Umzugs eine neue dauerhafte Identität.",
-      "trap": "Beim Abgleich werden physische Objekte und ihre Datensätze miteinander verglichen. Eine nicht übereinstimmende Standortangabe erfordert Nachforschung und eine nachvollziehbare Korrektur. Ein Datensatz wird nicht gelöscht, nur weil ein Objekt am erwarteten Ort fehlt. Inventarisierung ersetzt keine vollständige Provenienzforschung.",
-      "method": "Beim Abgleich werden physische Objekte und ihre Datensätze miteinander verglichen. Eine nicht übereinstimmende Standortangabe erfordert Nachforschung und eine nachvollziehbare Korrektur. Ein Datensatz wird nicht gelöscht, nur weil ein Objekt am erwarteten Ort fehlt. Inventarisierung ersetzt keine vollständige Provenienzforschung.",
-      "deepening": "Der Standort ist eine veränderliche Information. Ein Objekt kann im Depot, in einer Ausstellung oder vorübergehend in einer Restaurierungswerkstatt liegen. Eine aktuelle Standortangabe sollte den tatsächlichen Aufenthaltsort beschreiben und nicht mit seiner Identität verwechselt werden.",
+      "topic": "s204-10x12-breadth-loan-condition-t",
+      "title": "Leihverkehr und Zustandsübergabe im Museum",
+      "goal": "Den Unterschied zwischen einer temporären Leihgabe und einer dauerhaften Aufnahme erklären und Übergaben nachvollziehbar dokumentieren.",
+      "explanation": "Bei einer Leihgabe übernimmt ein Museum für einen vereinbarten Zeitraum Verantwortung für ein Objekt, ohne es allein dadurch in sein Eigentum oder seine Dauersammlung zu übernehmen. Leihgeber und entleihende Institution müssen Umfang und Bedingungen ihrer jeweiligen Verantwortung nachvollziehbar festhalten.",
+      "example": "Ein Stadtmuseum erhält eine Keramikschale für eine dreimonatige Ausstellung. Der Leihvertrag beschreibt Zeitraum, Ausstellungskontext und Rückgabe. Bei Ankunft hält ein Zustandsbericht bereits vorhandene Absplitterungen fest. Dieser Bericht schafft eine Vergleichsgrundlage für die spätere Rückgabe.",
+      "trap": "Ein dokumentierter Schaden zum Zeitpunkt der Rückgabe belegt nicht automatisch, wann er entstanden ist. Ohne Ausgangsbefund kann eine zeitliche Zuordnung schwierig sein. Leihbedingungen können Anforderungen an Aufbewahrung, Präsentation, Transport und Versicherung festlegen. Verfahren hängen von Objektart und Institution ab.",
+      "method": "Beim vereinbarten Übergabezeitpunkt wird die Identität des Gegenstandes anhand der Unterlagen abgeglichen. Der Zustand wird mit geeigneten Beschreibungen und gegebenenfalls Fotografien dokumentiert. Bei der Rückgabe wird der aktuelle Befund mit dem Ausgangszustand verglichen.",
+      "deepening": "Ein dokumentierter Schaden zum Zeitpunkt der Rückgabe belegt nicht automatisch, wann er entstanden ist. Ohne Ausgangsbefund kann eine zeitliche Zuordnung schwierig sein. Leihbedingungen können Anforderungen an Aufbewahrung, Präsentation, Transport und Versicherung festlegen. Verfahren hängen von Objektart und Institution ab.",
       "studySections": [
         {
-          "title": "Objektidentität",
+          "title": "Leihgabe als befristete Verantwortung",
           "kind": "understand",
-          "text": "Eine Sammlung benötigt nachvollziehbare Identifikatoren, um ein Objekt zuverlässig von anderen zu unterscheiden. Zwei ähnliche Keramikgefäße können dieselbe Farbe und Form besitzen, aber unterschiedliche Erwerbsgeschichten haben. Eine eindeutige Inventarnummer verbindet das konkrete Objekt mit seinen Unterlagen."
+          "text": "Bei einer Leihgabe übernimmt ein Museum für einen vereinbarten Zeitraum Verantwortung für ein Objekt, ohne es allein dadurch in sein Eigentum oder seine Dauersammlung zu übernehmen. Leihgeber und entleihende Institution müssen Umfang und Bedingungen ihrer jeweiligen Verantwortung nachvollziehbar festhalten."
         },
         {
-          "title": "Standort",
-          "kind": "understand",
-          "text": "Der Standort ist eine veränderliche Information. Ein Objekt kann im Depot, in einer Ausstellung oder vorübergehend in einer Restaurierungswerkstatt liegen. Eine aktuelle Standortangabe sollte den tatsächlichen Aufenthaltsort beschreiben und nicht mit seiner Identität verwechselt werden."
-        },
-        {
-          "title": "Fiktives Beispiel",
+          "title": "Fiktive Ausstellung",
           "kind": "example",
-          "text": "Das Gefäß M-042 zieht von Depot A, Regal 3 in eine Sonderausstellung. Die Inventarnummer bleibt erhalten. Der neue Standort und die Bewegung werden dokumentiert. Das Objekt erhält nicht allein wegen seines Umzugs eine neue dauerhafte Identität."
+          "text": "Ein Stadtmuseum erhält eine Keramikschale für eine dreimonatige Ausstellung. Der Leihvertrag beschreibt Zeitraum, Ausstellungskontext und Rückgabe. Bei Ankunft hält ein Zustandsbericht bereits vorhandene Absplitterungen fest. Dieser Bericht schafft eine Vergleichsgrundlage für die spätere Rückgabe."
         },
         {
-          "title": "Kontrolle",
+          "title": "Dokumentation der Übergabe",
           "kind": "method",
-          "text": "Beim Abgleich werden physische Objekte und ihre Datensätze miteinander verglichen. Eine nicht übereinstimmende Standortangabe erfordert Nachforschung und eine nachvollziehbare Korrektur. Ein Datensatz wird nicht gelöscht, nur weil ein Objekt am erwarteten Ort fehlt. Inventarisierung ersetzt keine vollständige Provenienzforschung.",
+          "text": "Beim vereinbarten Übergabezeitpunkt wird die Identität des Gegenstandes anhand der Unterlagen abgeglichen. Der Zustand wird mit geeigneten Beschreibungen und gegebenenfalls Fotografien dokumentiert. Bei der Rückgabe wird der aktuelle Befund mit dem Ausgangszustand verglichen."
+        },
+        {
+          "title": "Grenzen und Verantwortung",
+          "kind": "understand",
+          "text": "Ein dokumentierter Schaden zum Zeitpunkt der Rückgabe belegt nicht automatisch, wann er entstanden ist. Ohne Ausgangsbefund kann eine zeitliche Zuordnung schwierig sein. Leihbedingungen können Anforderungen an Aufbewahrung, Präsentation, Transport und Versicherung festlegen. Verfahren hängen von Objektart und Institution ab.",
           "check": [
-            "Welche Information bleibt beim gewöhnlichen Standortwechsel eines inventarisierten Objekts unverändert?",
-            "Seine Inventarnummer."
+            "Wozu dient der Vergleich eines Zustandsberichts bei Ankunft mit dem Bericht bei Rückgabe?",
+            "Er hilft, dokumentierte Zustandsänderungen während des Leihzeitraums zu erkennen."
           ]
         }
       ],
       "flashcards": [
         {
-          "id": "s204-10x12-breadth-inventory-control-card1",
-          "front": "Was unterscheidet Standort und Inventarnummer?",
-          "back": "Der Standort kann sich ändern, die Inventarnummer identifiziert das Objekt."
+          "id": "s204-10x12-breadth-loan-condition-card1",
+          "front": "Warum ist eine Leihgabe nicht automatisch Teil der Dauersammlung?",
+          "back": "Die befristete Überlassung begründet für sich keine dauerhafte Aufnahme oder Eigentumsübertragung."
         },
         {
-          "id": "s204-10x12-breadth-inventory-control-card2",
-          "front": "Was leistet eine Inventur?",
-          "back": "Sie gleicht vorhandene Objekte und ihre dokumentierten Informationen ab."
+          "id": "s204-10x12-breadth-loan-condition-card2",
+          "front": "Warum werden Zustandsberichte zu unterschiedlichen Übergabezeitpunkten erstellt?",
+          "back": "Damit dokumentierte Veränderungen anhand vergleichbarer Befunde nachvollzogen werden können."
         }
       ],
       "status": "draft",
@@ -554,66 +554,73 @@
       "related": [],
       "items": [
         {
-          "id": "s204-10x12-breadth-inventory-control-q1",
-          "family": "s204-10x12-breadth-inventory-control-f1",
+          "id": "s204-10x12-breadth-loan-condition-q1",
+          "family": "s204-10x12-breadth-loan-condition-f1",
+          "points": 1,
           "type": "free",
           "dimension": "Abruf",
-          "prompt": "Welches Merkmal verbindet ein konkretes Museumsobjekt dauerhaft mit seinem Datensatz?",
+          "prompt": "Welches Dokument beschreibt den beobachteten physischen Zustand einer Leihgabe zum Übergabezeitpunkt?",
           "answers": [
-            "Inventarnummer"
+            "Zustandsbericht"
           ],
-          "hint": "Rufe den Fachbegriff aus dem Lernabschnitt ab.",
-          "feedback": "Lösung: Inventarnummer",
-          "points": 1
+          "hint": "Gesucht ist eine objektbezogene Bestandsaufnahme.",
+          "feedback": "Ein Zustandsbericht hält den beobachteten Erhaltungszustand fest."
         },
         {
-          "id": "s204-10x12-breadth-inventory-control-q2",
-          "family": "s204-10x12-breadth-inventory-control-f2",
+          "id": "s204-10x12-breadth-loan-condition-q2",
+          "family": "s204-10x12-breadth-loan-condition-f2",
+          "points": 1,
           "type": "choice",
           "dimension": "Verständnis",
-          "prompt": "Zwei ähnliche Gefäße besitzen unterschiedliche Inventarnummern. Was bedeutet dies?",
+          "prompt": "Eine Schale bleibt Eigentum der verleihenden Sammlung und soll nach drei Monaten zurückgegeben werden. Wie wird die zeitweilige Bereitstellung bezeichnet?",
           "answers": [
-            "Sie sind als unterschiedliche Sammlungseinheiten erfasst."
+            "Leihgabe"
           ],
-          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
-          "feedback": "Lösung: Sie sind als unterschiedliche Sammlungseinheiten erfasst.",
-          "points": 1,
           "options": [
-            "Eines muss eine Fälschung sein.",
-            "Sie müssen immer am selben Ort stehen.",
-            "Sie sind als unterschiedliche Sammlungseinheiten erfasst."
-          ]
+            "Dauerhafte Aufnahme",
+            "Leihgabe",
+            "Eigentumsübertragung"
+          ],
+          "hint": "Es liegt keine dauerhafte Aufnahme vor.",
+          "feedback": "Eine Leihgabe ist eine zeitlich befristete Überlassung."
         },
         {
-          "id": "s204-10x12-breadth-inventory-control-q3",
-          "family": "s204-10x12-breadth-inventory-control-f3",
-          "type": "choice",
+          "id": "s204-10x12-breadth-loan-condition-q3",
+          "family": "s204-10x12-breadth-loan-condition-f3",
+          "points": 1,
+          "type": "order",
           "dimension": "Anwendung",
-          "prompt": "Ein Exponat wechselt vorübergehend vom Depot in eine Ausstellung. Welche Information ist zu aktualisieren?",
-          "answers": [
-            "Der aktuelle Standort und die dokumentierte Bewegung."
-          ],
-          "hint": "Nutze das Grundprinzip oder das Rechenbeispiel aus dem Modul.",
-          "feedback": "Lösung: Der aktuelle Standort und die dokumentierte Bewegung.",
-          "points": 1,
+          "prompt": "Ordne drei Schritte der dokumentierten Objektübergabe bei einer Museumsleihgabe.",
           "options": [
-            "Die dauerhafte Inventarnummer durch eine zufällige Nummer.",
-            "Der aktuelle Standort und die dokumentierte Bewegung.",
-            "Allein die Farbe des Objekts."
-          ]
+            "Rückgabezustand mit dem Ausgangsbefund vergleichen",
+            "Leihzeitraum und Bedingungen vereinbaren",
+            "Übernahmezustand festhalten"
+          ],
+          "solution": [
+            1,
+            2,
+            0
+          ],
+          "answers": [
+            "Leihzeitraum und Bedingungen vereinbaren",
+            "Übernahmezustand festhalten",
+            "Rückgabezustand mit dem Ausgangsbefund vergleichen"
+          ],
+          "hint": "Beginne mit der Vereinbarung vor der Übernahme.",
+          "feedback": "Vereinbarung, Ausgangsdokumentation und Rückgabevergleich bilden die logische Reihenfolge."
         },
         {
-          "id": "s204-10x12-breadth-inventory-control-q4",
-          "family": "s204-10x12-breadth-inventory-control-f4",
+          "id": "s204-10x12-breadth-loan-condition-q4",
+          "family": "s204-10x12-breadth-loan-condition-f4",
+          "points": 1,
           "type": "open",
           "dimension": "Transfer",
-          "prompt": "Weshalb sollte ein fehlendes Objekt nicht sofort aus der Datenbank gelöscht werden?",
+          "prompt": "Bei Rückgabe eines Leihobjekts fällt eine Kerbe auf, für die kein Ankunftsbericht existiert. Warum ist eine sichere zeitliche Zuordnung schwierig?",
           "answers": [
-            "Die Abweichung kann auf eine nicht dokumentierte Bewegung oder einen Fehler hinweisen; die Unterlagen werden zur Klärung benötigt."
+            "Ohne dokumentierten Ausgangszustand lässt sich nicht zuverlässig feststellen, ob die Kerbe schon bei Übernahme vorhanden war."
           ],
-          "hint": "Begründe mit dem Unterschied der im Modul behandelten Konzepte.",
-          "feedback": "Die Abweichung kann auf eine nicht dokumentierte Bewegung oder einen Fehler hinweisen; die Unterlagen werden zur Klärung benötigt.",
-          "points": 1
+          "hint": "Überlege, welche Vergleichsinformation fehlt.",
+          "feedback": "Ein fehlender Ausgangsbefund verhindert einen verlässlichen Vorher-Nachher-Vergleich."
         }
       ]
     },

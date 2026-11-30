@@ -14,6 +14,10 @@
   "status": "draft",
   "independentReview": false,
   "notes": "Original lessons with identified external references. Local structural prechecks only; full CI, semantic deduplication and independent editorial review pending. Fixed 10X targets unchanged.",
-  "integrationBase": "21e7c56a94c7980ecfe16c4550a6ef009865ed5b",
-  "integrationNotes": "Replay of unchanged authored batch onto current main. Preserves existing atlas chunk sequence, source and course data; dedicated new chunk. CI must rerun on integrated commit."
+  "integrationBase": "3d15aa3efbc3a0bb6e4586ab95854696d83bec8b",
+  "integrationNotes": "Replay of authored batch on current main. Museum inventory overlap with integrated PR 53 replaced by original museum loan and condition documentation lesson. NER reference corrected. Existing nodes and baseline retained. Full CI and independent review remain open.",
+  "replacedUnmergedNode": {
+    "previous": "s204-10x12-breadth-inventory-control",
+    "replacement": "s204-10x12-breadth-loan-condition"
+  }
 }
