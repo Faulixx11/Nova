@@ -5,5 +5,5 @@ assert.equal(planPlay('quest',sample,empty,1,8,now,rnd).tasks.length,2);assert.e
 
 const {LEARNING_ADVENTURES}=require('../app/play.js');
 assert.equal(new Set(LEARNING_ADVENTURES.map(a=>a.id)).size,LEARNING_ADVENTURES.length);
-for(const a of LEARNING_ADVENTURES){assert.ok(a.goal&&a.stages.length>=4);assert.match(a.stages.at(-1)[0],/Abschluss/);for(const s of a.stages){assert.equal(s[2].length,s[4].length);assert.ok(Number.isInteger(s[3])&&s[3]>=0&&s[3]<s[2].length);assert.ok(s[4].every(x=>typeof x==='string'&&x.length>15));}}
+for(const a of LEARNING_ADVENTURES){assert.ok(a.goal&&a.stages.length>=4);assert.match(a.stages.at(-1)[0],/Abschluss/);for(const s of a.stages){assert.equal(s[3].length,s[5].length);assert.ok(Number.isInteger(s[4])&&s[4]>=0&&s[4]<s[3].length);assert.ok(s[5].every(x=>typeof x==='string'&&x.length>15));}}
 console.log('Curated adventure structure fixtures passed');
