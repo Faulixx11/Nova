@@ -5,7 +5,7 @@ let learnListLimit=80;const categories=CAT.categories, subjects=CAT.subjects, no
 for(const n of nodes)subjectNodes.get(n.subject)?.push(n);
 const button=(text,action,cls='',id='')=>`<button type="button" class="${cls}" data-action="${esc(action)}" data-id="${esc(id)}">${esc(text)}</button>`;const heading=(k,t,desc)=>`<div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(desc)}</p>`;const banner=()=>`<div class="banner">Entwicklungsstand: Lerninhalte sind lokale Entwürfe. Übungsergebnisse sind keine fachlich freigegebenen Kompetenznachweise.</div>`;
 const sourceLink=n=>/^https?:\/\//.test(n.source||'')?`<a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${n.sourceStatus==='general_research_pointer'?'Allgemeiner Rechercheeinstieg (kein Einzelbeleg)':'Quellenhinweis (ungeprüft)'}</a>`:'<span class="muted">Fachquelle noch nicht recherchiert.</span>';
-const fmt=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}), nav=(p)=>{courseSelection=null;page=p;session=null;if(p!=='karten')flashRun=null;selected=null;query='';location.hash=p;render();window.scrollTo(0,0)};
+const fmt=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}), nav=(p)=>{courseSelection=null;page=p;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;selected=null;query='';location.hash=p;render();window.scrollTo(0,0)};
 function msg(s){$('notice').hidden=!s;$('notice').textContent=s||''}
 function readLocal(){try{const d=JSON.parse(localStorage.getItem('nova-os-v1'));if(E.validBackup(d)){state=d;durable=true;return true}return false}catch{return false}}
 async function openDB(){try{db=await new Promise((ok,no)=>{const r=indexedDB.open('nova-knowledge-os',1);r.onupgradeneeded=()=>r.result.createObjectStore('user');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('blocked'))});const d=await new Promise((ok,no)=>{let r=db.transaction('user').objectStore('user').get('profile');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(E.validBackup(d)){state=d;durable=true}else{readLocal();await persist()}}catch{db=null;readLocal();if(!durable)msg('Lokale Speicherung ist nicht verfügbar. Bitte exportiere dein Profil.')}}
@@ -52,8 +52,8 @@ function knowledgeResults(){let q=query.toLowerCase();let hits=nodes.filter(n=>!
 function knowledge(){return heading('ATLAS · Bibliothek','Wissen','Schlage Kernprinzipien nach, unabhängig von deinem Lernpfad.')+`<div class="toolbar"><input id="knowledgeSearch" aria-label="Wissen suchen" type="search" placeholder="Wissensknoten oder Begriff …" value="${esc(query)}"></div><div id="knowledgeResults" class="searchResults">${knowledgeResults()}</div><h2>Gemerktes Wissen</h2><div class="card">${(state.favorites||[]).map(id=>node(id)?nodeLine(node(id)):'').join('')||'<p>Noch keine gespeicherten Lerninhalte.</p>'}</div><h2>Private Notizen</h2><div class="card"><label for="noteTitle">Titel</label><input id="noteTitle" type="text"><label for="noteText">Notiz</label><textarea id="noteText" rows="3"></textarea><div class="actions">${button('Notiz speichern','note','primary')}</div>${state.notes.map((n,i)=>`<div class="line" id="private-note-${i}"><strong>${esc(n.title)}</strong><p>${esc(n.text)}</p>${button('Entfernen','deleteNote','ghost',i)}</div>`).join('')}</div>`}
 function profile(){let active=nodes.filter(n=>state.seen[n.id]||state.attempts.some(a=>a.node===n.id));return heading('KNOWLEDGE PASSPORT','Dein Wissensprofil','Private Lernhistorie und vorläufige Evidenz. Unbekanntes Wissen wird nicht als falsch gewertet.')+`<div class="grid">${metric('Entdeckte Lernknoten',active.length,'Gesehen oder bearbeitet')}${metric('Bewertete Versuche',state.attempts.filter(a=>a.score!==null).length,'Lokale Übungsnachweise')}${metric('Freigegebene Kompetenzen',0,'Entwürfe zählen nicht als Nachweis')}</div><h2>Kompetenzdimensionen</h2>${active.map(n=>{let e=E.evidence(state,n);return `<div class="card" style="margin-bottom:12px"><div class="row between"><h3>${esc(n.title)}</h3><span class="pill">${esc(E.stateLabel(state,n))}</span></div>${E.DIM.map(d=>`<div class="line"><div class="row between"><span>${esc(d)}</span><small>${e[d].count?`${Math.round(e[d].value*100)} % Modellwert · ${e[d].count} Versuche · ${e[d].independent} unabhängige Erfolge`:'Unbekannt'}</small></div>${e[d].count?`<div class="bar"><span style="width:${e[d].value*100}%"></span></div>`:''}</div>`).join('')}</div>`}).join('')||'<div class="card empty">Bearbeite eine Aufgabe, um erste Übungsnachweise zu sehen.</div>'}<h2>Lernhistorie</h2><div class="card tablewrap"><table><thead><tr><th>Zeitpunkt</th><th>Thema</th><th>Ergebnis</th><th>Gewicht</th></tr></thead><tbody>${state.attempts.slice(-30).reverse().map(a=>`<tr><td>${esc(fmt(a.at))}</td><td>${esc(node(a.node)?.title||a.node)}</td><td>${a.score===1?'Richtig':a.score===0?'Falsch':'Offen'}</td><td>${a.weight.toFixed(2)}</td></tr>`).join('')}</tbody></table>${state.attempts.length?'':'<p>Noch keine Versuche.</p>'}</div><h2>Daten & Einstellungen</h2><div class="card"><p>Speicher: ${db?'IndexedDB':durable?'LocalStorage':'Nur Sitzung'}. Keine externe Übertragung.</p><div class="actions">${button('JSON-Backup exportieren','export','primary')}${button('Backup importieren','import')}${button('Lokale Daten löschen','reset','danger')}</div><input id="backup" type="file" accept="application/json,.json" hidden><div id="importPreview"></div><p class="muted">Import ersetzt erst nach Bestätigung das Profil. Die Backup-Datei bleibt bei dir.</p></div>`+banner()}
 function render(){let views={heute:enhancedHome,play:playView,lab:labView,entdecken:()=>selected?detail():discover(),lernen:learning,wiederholen:reviews,karten:flashcardView,wissen:knowledge,profil:profile,training:training,atlas:atlas,analyse:()=>analytics()+universeCoverage(),settings:settings};$('nav').innerHTML=navs.filter(n=>n[0]!=='lab'&&n[0]!=='karten'&&(n[0]!=='play'||playEnabled())).map(([id,label,ico])=>`<button class="${page===id?'active':''}" data-action="nav" data-id="${id}" ${page===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${ico}</span>${label}</button>`).join('');$('crumb').textContent='Lernraum / '+(navs.find(n=>n[0]===page)?.[1]||'Heute');$('app').innerHTML=views[page]();applyPreferences();if(session){state.resume=session.stage==='done'?null:structuredClone(session);persist();}}
-function change(action,id){if(activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':{let ns=bySubject(Number(id));let tasks=ns.flatMap(n=>n.items.map(q=>({node:n.id,item:q.id}))).slice(0,12);if(tasks.length)start(tasks[0].node,'diagnostic',null,tasks);break}case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg('Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){state=pending;pending=null;persist();msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state=E.initial();persist();render()}break;}}
-document.addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;render()}});
+function change(action,id){if(activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':{let ns=bySubject(Number(id));let tasks=ns.flatMap(n=>n.items.map(q=>({node:n.id,item:q.id}))).slice(0,12);if(tasks.length)start(tasks[0].node,'diagnostic',null,tasks);break}case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg('Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){state=pending;pending=null;adventureOpenId=null;persist();msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state=E.initial();adventureOpenId=null;persist();render()}break;}}
+document.addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;render()}});
 /* Extended product surfaces; no network or private telemetry. */
 let libraryLimit=60, atlasSubject=1;
 function applyPreferences(){document.documentElement.dataset.theme=state.theme==='light'?'light':'dark';document.documentElement.dataset.motion=state.reduced?'reduced':'normal';}
@@ -732,12 +732,320 @@ const LEARNING_ADVENTURES=[
     ]
    ]
   ]
+ },
+ {
+  "id": "museum-label",
+  "icon": "🏛️",
+  "field": "Museologie · Quellenkritik",
+  "title": "Das Rätsel der Museumsvitrine",
+  "goal": "Objektgeschichte, Belege und Unsicherheit in einer Ausstellung unterscheiden.",
+  "stages": [
+   [
+    "Eine alte Karte",
+    "Ein Museum erhält eine Karte. Auf der Rückseite steht 1890; das Papier wurde noch nicht untersucht.",
+    "Welche Aussage ist derzeit am besten belegt?",
+    [
+     "Die Karte wurde sicher 1890 hergestellt.",
+     "Auf der Rückseite steht die Jahreszahl 1890.",
+     "Das Papier stammt sicher aus derselben Zeit."
+    ],
+    1,
+    [
+     "Die Aufschrift kann nachträglich hinzugefügt worden sein.",
+     "Das ist eine dokumentierbare Beobachtung ohne unbelegte Datierung.",
+     "Die Materialdatierung ist noch nicht erfolgt."
+    ]
+   ],
+   [
+    "Zwei Quellen",
+    "Ein Inventar von 1950 nennt die Karte. Eine jüngere Broschüre zitiert ausschließlich dieses Inventar.",
+    "Wie viele unabhängige Belege für den Inventareintrag liegen hier vor?",
+    [
+     "Ein ursprünglicher Beleg.",
+     "Zwei unabhängige Belege.",
+     "Kein Beleg, weil das Inventar alt ist."
+    ],
+    0,
+    [
+     "Die Broschüre hängt vom Inventar ab und bestätigt es nicht unabhängig.",
+     "Eine abgeleitete Quelle ist kein weiterer unabhängiger Ursprungsbeleg.",
+     "Das Alter allein macht ein Dokument nicht wertlos."
+    ]
+   ],
+   [
+    "Die Beschriftung",
+    "Die Herkunft vor 1950 ist unbekannt. Die Ausstellung soll trotzdem verständlich bleiben.",
+    "Welche Beschriftung ist angemessen?",
+    [
+     "Unbekannte Herkunft als erwiesene Fälschung bezeichnen.",
+     "Das fehlende Wissen verschweigen.",
+     "Seit 1950 dokumentiert; frühere Herkunft ungeklärt."
+    ],
+    2,
+    [
+     "Fehlende Provenienz ist kein automatischer Fälschungsnachweis.",
+     "Das würde die Beleglage unzutreffend darstellen.",
+     "Die Beschriftung trennt dokumentiertes Wissen von einer offenen Frage."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Bei einem anderen Exponat nennt ein Händler 1870 als Entstehungsjahr, ohne Unterlagen vorzulegen.",
+    "Wie gehst du mit dieser Angabe in der Ausstellung um?",
+    [
+     "Als Händlerangabe kennzeichnen und weitere Belege suchen.",
+     "Als gesicherte Datierung übernehmen.",
+     "Automatisch eine Datierung auf 1950 setzen."
+    ],
+    0,
+    [
+     "Die Quelle bleibt nachvollziehbar und die Unsicherheit sichtbar.",
+     "Eine unbestätigte Angabe ist noch keine gesicherte Datierung.",
+     "Eine andere willkürliche Jahreszahl verbessert die Beleglage nicht."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "chart-detective",
+  "icon": "📊",
+  "field": "Statistik · Datenkompetenz",
+  "title": "Das Diagramm-Detektivbüro",
+  "goal": "Bezugsgrößen, Diagrammskalen und voreilige Schlüsse prüfen.",
+  "stages": [
+   [
+    "Der Vergleich",
+    "Ein Schulprojekt zählt 20 Teilnehmende im Kurs A mit 40 Plätzen und 30 im Kurs B mit 100 Plätzen.",
+    "Welcher Kurs hat den höheren Teilnahmeanteil?",
+    [
+     "Kurs A mit 50 Prozent.",
+     "Kurs B mit 30 Prozent.",
+     "Beide haben 25 Prozent."
+    ],
+    0,
+    [
+     "20 von 40 sind 50 Prozent; 30 von 100 sind 30 Prozent.",
+     "Die absolute Zahl ist größer, aber der Anteil ist kleiner.",
+     "Die beiden unterschiedlichen Bezugsgrößen ergeben verschiedene Anteile."
+    ]
+   ],
+   [
+    "Das Balkendiagramm",
+    "Zwei Werte betragen 98 und 100. Ein Balkendiagramm beginnt bei 97.",
+    "Welches Problem entsteht?",
+    [
+     "Beide Werte werden mathematisch gleich.",
+     "Der sichtbare Längenvergleich übertreibt den Wertunterschied.",
+     "Die Werte sind wegen der Achse automatisch falsch gemessen."
+    ],
+    1,
+    [
+     "Die Werte bleiben unterschiedlich, auch wenn die Achse verändert wird.",
+     "Balkenlängen von eins und drei suggerieren ein Verhältnis, das für 98 und 100 nicht gilt.",
+     "Eine ungeeignete Visualisierung ändert nicht automatisch die Messdaten."
+    ]
+   ],
+   [
+    "Die Erklärung",
+    "In einer Beobachtung lernen Personen mit mehr Lernzeit im Mittel bessere Ergebnisse. Die Gruppen wurden nicht zufällig zugeteilt.",
+    "Was folgt aus den Daten allein?",
+    [
+     "Mehr Lernzeit verursacht in jedem Fall bessere Ergebnisse.",
+     "Alle anderen Einflussgrößen wurden ausgeschlossen.",
+     "Es besteht ein beobachteter Zusammenhang; Kausalität ist noch offen."
+    ],
+    2,
+    [
+     "Vorwissen und andere Faktoren können den Zusammenhang beeinflussen.",
+     "Ohne weitere Untersuchungen lassen sich Alternativerklärungen nicht ausschließen.",
+     "Die Formulierung unterscheidet beobachtete Assoziation von einer kausalen Erklärung."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "In zwei Bibliotheken steigen Ausleihen von 100 auf 120 und von 400 auf 440.",
+    "Welche Bibliothek hat relativ den größeren Zuwachs?",
+    [
+     "Die zweite, weil 40 größer als 20 ist.",
+     "Die erste, weil 20 Prozent größer als 10 Prozent sind.",
+     "Beide haben denselben prozentualen Zuwachs."
+    ],
+    1,
+    [
+     "Das verwechselt absoluten Zuwachs mit relativer Veränderung.",
+     "20 geteilt durch 100 und 40 geteilt durch 400 ergeben 20 und 10 Prozent.",
+     "Für den relativen Vergleich müssen die jeweiligen Ausgangswerte berücksichtigt werden."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "project-studio",
+  "icon": "🗂️",
+  "field": "Projektmanagement · Planung",
+  "title": "Eine Ausstellung entsteht",
+  "goal": "Abhängigkeiten, parallele Arbeit und überprüfbare Risiken erkennen.",
+  "stages": [
+   [
+    "Die Aufgaben",
+    "Texte dauern drei Tage, Bilder zwei Tage. Beides kann unabhängig beginnen; das Layout dauert danach einen Tag.",
+    "Was ist die frühestmögliche Gesamtdauer?",
+    [
+     "Sechs Tage.",
+     "Vier Tage.",
+     "Zwei Tage."
+    ],
+    1,
+    [
+     "Das addiert Aufgaben, die parallel laufen können.",
+     "Der längere parallele Weg dauert drei Tage, anschließend kommt ein Layouttag hinzu.",
+     "Das Layout muss auf beide Vorarbeiten warten."
+    ]
+   ],
+   [
+    "Der Engpass",
+    "Die Texte brauchen einen Tag länger. Alle übrigen Dauern und Abhängigkeiten bleiben gleich.",
+    "Wie verschiebt sich der frühestmögliche Abschluss?",
+    [
+     "Gar nicht.",
+     "Um drei Tage.",
+     "Um einen Tag."
+    ],
+    2,
+    [
+     "Texte liegen auf dem längsten abhängigen Weg und besitzen hier keinen Puffer.",
+     "Die Verzögerung beträgt einen Tag, nicht die ursprüngliche Textdauer.",
+     "Der Textweg wächst von drei auf vier Tage und verschiebt den Abschluss entsprechend."
+    ]
+   ],
+   [
+    "Das Risiko",
+    "Die Bilddateien könnten verspätet eintreffen. Das Team möchte rechtzeitig reagieren.",
+    "Welcher Eintrag ist am hilfreichsten?",
+    [
+     "Bilder fehlen eventuell; Status zwei Tage vor Übergabe prüfen, zuständige Person benennen.",
+     "Alles wird bestimmt rechtzeitig fertig.",
+     "Risiko ohne Verantwortlichkeit oder Prüftermin notieren."
+    ],
+    0,
+    [
+     "Ein konkreter Auslöser, Prüftermin und eine Verantwortung ermöglichen gezieltes Handeln.",
+     "Optimismus allein macht eine Verzögerung nicht überprüfbar.",
+     "Ohne Zuständigkeit und Prüftermin kann das Risiko unbemerkt bleiben."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein anderes Projekt hat zwei unabhängige Wege von zwei und fünf Tagen, danach folgt ein gemeinsamer Abschlusstag.",
+    "Wie viel Puffer hat der kürzere Weg im vereinfachten Plan?",
+    [
+     "Einen Tag.",
+     "Drei Tage.",
+     "Fünf Tage."
+    ],
+    1,
+    [
+     "Der Abschlusstag ist für beide Wege gleich und bestimmt nicht den Unterschied.",
+     "Der kurze Weg kann sich um fünf minus zwei Tage verzögern, bevor er den Abschluss verschiebt.",
+     "Fünf Tage sind die Dauer des längeren Weges, nicht der Puffer."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "logic-archive",
+  "icon": "🧩",
+  "field": "Logik · Argumentation",
+  "title": "Das Archiv der Schlussfolgerungen",
+  "goal": "Notwendige Bedingungen, gültige Schlüsse und Gegenmodelle unterscheiden.",
+  "stages": [
+   [
+    "Der Archivcode",
+    "Für jedes freigegebene Dokument gilt: Es besitzt eine Kennnummer. Ein Dokument besitzt eine Kennnummer.",
+    "Welche Aussage ist zwingend?",
+    [
+     "Das Dokument ist freigegeben.",
+     "Das Dokument ist gesperrt.",
+     "Aus der Kennnummer allein folgt die Freigabe nicht."
+    ],
+    2,
+    [
+     "Eine Kennnummer kann auch bei nicht freigegebenen Dokumenten vorhanden sein.",
+     "Die Regel erlaubt keinen Schluss auf eine Sperre.",
+     "Die Kennnummer ist in der Regel notwendig, aber nicht als hinreichend festgelegt."
+    ]
+   ],
+   [
+    "Die fehlende Nummer",
+    "Dieselbe Regel gilt. Ein Dokument besitzt keine Kennnummer.",
+    "Was folgt logisch?",
+    [
+     "Es ist nicht freigegeben.",
+     "Es ist freigegeben.",
+     "Die Regel sagt nichts darüber."
+    ],
+    0,
+    [
+     "Wenn Freigabe eine Nummer voraussetzt, schließt die fehlende Nummer Freigabe aus.",
+     "Das widerspricht der angegebenen notwendigen Bedingung.",
+     "Die Kontraposition der Regel erlaubt gerade diesen Schluss."
+    ]
+   ],
+   [
+    "Ein Gegenmodell",
+    "Jemand behauptet: Alle freigegebenen Dokumente haben eine Nummer, also sind alle nummerierten Dokumente freigegeben.",
+    "Welche Beobachtung widerlegt diese Schlussform?",
+    [
+     "Ein freigegebenes Dokument mit Nummer.",
+     "Ein nicht freigegebenes Dokument mit Nummer, während alle freigegebenen eine Nummer haben.",
+     "Ein Dokument ohne Nummer, über dessen Freigabe nichts bekannt ist."
+    ],
+    1,
+    [
+     "Das ist mit beiden Behauptungen vereinbar und widerlegt die Umkehrung nicht.",
+     "Die ursprüngliche Regel bleibt wahr, während ihre Umkehrung falsch ist.",
+     "Ohne Freigabestatus liefert die Beobachtung kein passendes Gegenmodell."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Wenn eine Zahl durch vier teilbar ist, ist sie gerade. Die Zahl 14 ist gerade.",
+    "Welche Schlussfolgerung ist korrekt?",
+    [
+     "14 ist durch vier teilbar.",
+     "Jede gerade Zahl ist durch vier teilbar.",
+     "Geradheit allein reicht nicht aus, um Teilbarkeit durch vier zu folgern."
+    ],
+    2,
+    [
+     "Vier passt nicht ganzzahlig in 14; die Regel ist nicht umkehrbar.",
+     "14 ist ein Gegenbeispiel zur behaupteten allgemeinen Umkehrung.",
+     "Die notwendige Bedingung Geradheit ist nicht automatisch hinreichend."
+    ]
+   ]
+  ]
  }
 ];
-let adventureRun=null;
-function adventureCards(){return '<section class="nova-adventures"><div class="eyebrow">NOVA · Learning Adventures</div><h2>Wissen erleben</h2><p>Entscheide in einer zusammenhängenden Situation und erhalte erklärendes Feedback. Ohne Zeitdruck.</p><div class="play-grid">'+LEARNING_ADVENTURES.map(a=>'<article class="card nova-adventure"><span class="adventure-icon" aria-hidden="true">'+esc(a.icon)+'</span><div class="eyebrow">'+esc(a.field)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p><small>'+a.stages.length+' Entscheidungen · Lernentwurf</small>'+button('Adventure starten','playAdventureStart','primary',a.id)+'</article>').join('')+'</div></section>';}
+let adventureOpenId=null;
+// Persist a separate local draft per scenario; never treat it as mastery.
+function checkedAdventureRun(run,a){
+ if(!run||!a||run.version!==(a.version||1)||!Array.isArray(run.answers)||run.answers.length>a.stages.length)return null;
+ const valid=(v,i)=>Number.isInteger(v)&&v>=0&&v<a.stages[i][3].length;
+ if(!run.answers.every((v,i)=>valid(v,i)))return null;
+ if(run.picked!==null&&(run.answers.length===a.stages.length||!valid(run.picked,run.answers.length)))return null;
+ return run;
+}
+const savedAdventure=a=>checkedAdventureRun(state.adventureRuns?.[a.id],a);
+function saveAdventure(a,run){state={...state,adventureRuns:{...state.adventureRuns,[a.id]:run}};persist();}
+function adventureButton(a){
+ const r=savedAdventure(a);
+ if(!r)return button('Adventure starten','playAdventureStart','primary',a.id);
+ const done=r.answers.length===a.stages.length;
+ return '<small>'+ (done?'Abgeschlossen · freiwillige Auswertung':r.answers.length+' / '+a.stages.length+' Entscheidungen abgeschlossen')+'</small>'+button(done?'Auswertung ansehen':'Adventure fortsetzen','playAdventureResume','primary',a.id);
+}
+function adventureCards(){return '<section class="nova-adventures"><div class="eyebrow">NOVA · Learning Adventures</div><h2>Wissen erleben</h2><p>Entscheide in einer zusammenhängenden Situation und erhalte erklärendes Feedback. Ohne Zeitdruck.</p><div class="play-grid">'+LEARNING_ADVENTURES.map(a=>'<article class="card nova-adventure"><span class="adventure-icon" aria-hidden="true">'+esc(a.icon)+'</span><div class="eyebrow">'+esc(a.field)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p><small>'+a.stages.length+' Entscheidungen · Lernentwurf</small>'+adventureButton(a)+'</article>').join('')+'</div></section>';}
 function adventureView(){
- const r=adventureRun,a=LEARNING_ADVENTURES.find(x=>x.id===r?.id);if(!a){adventureRun=null;return playView()}
+ const a=LEARNING_ADVENTURES.find(x=>x.id===adventureOpenId),r=a&&savedAdventure(a);if(!r){adventureOpenId=null;return playView()}
  const i=r.answers.length,total=a.stages.length;
  const back=button('‹ Alle Missionen','playAdventureBack','ghost');
  if(i===total){const right=r.answers.filter((v,j)=>v===a.stages[j][4]).length;return back+heading('Learning Adventure · Abschluss',a.title,right+' von '+total+' Entscheidungen richtig. Die Ergebnisse dienen deiner Selbstkontrolle.')+'<section class="card"><h2>Dein Rückblick</h2>'+a.stages.map((s,j)=>'<div class="line"><strong>'+esc(s[0])+'</strong><p>'+esc(s[5][r.answers[j]])+'</p><small>Passende Lösung: '+esc(s[3][s[4]])+'</small></div>').join('')+'<p class="muted">Keine XP und kein Langzeit-Kompetenznachweis für diese Auswahlaufgaben. Trainiere anschließend selbstständigen Abruf im Lernsystem.</p><div class="actions">'+button('Adventure wiederholen','playAdventureStart','primary',a.id)+button('Weitere Lerngebiete','nav','ghost','entdecken')+'</div></section>'}
@@ -745,17 +1053,23 @@ function adventureView(){
  return back+heading(a.field+' · Learning Adventure',a.title,a.goal)+'<section class="card adventure-stage"><div class="row between"><span class="eyebrow">Abschnitt '+(i+1)+' / '+total+'</span><span class="pill">'+esc(title)+'</span></div><div class="bar" role="progressbar" aria-label="Adventure-Fortschritt" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+i+'"><span style="width:'+100*i/total+'%"></span></div><p class="adventure-context">'+esc(context)+'</p><h2>'+esc(prompt)+'</h2>'+(r.picked===null?options.map((o,j)=>button(o,'playAdventureChoose','option',j)).join(''):'<div class="callout" id="adventureFeedback" role="status"><strong>'+ (r.picked===correct?'Passende Entscheidung':'Noch nicht passend')+'</strong><p>'+esc(feedback[r.picked])+'</p><p><strong>Passende Lösung:</strong> '+esc(options[correct])+'</p>'+button(i===total-1?'Auswertung ansehen':'Weiter','playAdventureNext','primary')+'</div>')+'</section><p class="muted">Freiwilliger Lernentwurf · keine automatische Kompetenzbewertung.</p>';
 }
 function adventureAction(action,id){
- if(action==='playAdventureStart'){if(LEARNING_ADVENTURES.some(a=>a.id===id)){adventureRun={id,answers:[],picked:null};render();window.scrollTo(0,0)}return true}
- if(action==='playAdventureBack'){adventureRun=null;render();return true}
  if(!action.startsWith('playAdventure'))return false;
- const r=adventureRun,a=LEARNING_ADVENTURES.find(x=>x.id===r?.id),s=a?.stages[r.answers.length];if(!s)return true;
- if(action==='playAdventureChoose'&&r.picked===null){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<s[3].length){r.picked=i;render()}}
- if(action==='playAdventureNext'&&r.picked!==null){r.answers.push(r.picked);r.picked=null;render()}
+ if(action==='playAdventureStart'||action==='playAdventureResume'){
+  const a=LEARNING_ADVENTURES.find(x=>x.id===id);
+  if(a){
+   if(action==='playAdventureStart')saveAdventure(a,{version:a.version||1,answers:[],picked:null});
+   if(savedAdventure(a)){adventureOpenId=a.id;render();window.scrollTo(0,0)}
+  }return true;
+ }
+ if(action==='playAdventureBack'){adventureOpenId=null;render();return true}
+ const a=LEARNING_ADVENTURES.find(x=>x.id===adventureOpenId),r=a&&savedAdventure(a),s=r&&a.stages[r.answers.length];if(!s)return true;
+ if(action==='playAdventureChoose'&&r.picked===null){const i=Number(id);if(Number.isInteger(i)&&i>=0&&i<s[3].length){saveAdventure(a,{...r,picked:i});render()}}
+ if(action==='playAdventureNext'&&r.picked!==null){saveAdventure(a,{...r,answers:[...r.answers,r.picked],picked:null});render()}
  return true;
 }
 function playView(){
  if(!playEnabled())return heading('NOVA PLAY','Spielmodus deaktiviert','Dein Lernfortschritt bleibt erhalten.')+button('Einstellungen','nav','primary','settings');
- if(adventureRun)return adventureView();
+ if(adventureOpenId)return adventureView();
  let p=playPoints(nodes,state);
  return heading('NOVA PLAY','Dein Wissensabenteuer','Freiwillige Missionen ohne Zeitdruck, Strafmechanismen oder tägliche Pflicht.')+
  '<section class="card play-hero"><div><div class="eyebrow">Entdecken · Anwenden · Meistern</div><h2>Level '+p.level+'</h2><p>'+p.xp+' XP aus '+p.count+' unterschiedlichen selbstständig richtig gelösten Aufgabenfamilien.</p><div class="bar" role="progressbar" aria-label="XP zum nächsten Level" aria-valuenow="'+p.progress+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p.progress+'%"></span></div><small>'+p.progress+' / 100 XP · '+p.subjects+' Wissensgebiete mit selbstständigen Lösungen</small></div><span class="play-orbit" aria-hidden="true">✦</span></section>'+
@@ -787,7 +1101,7 @@ function playSummary(s,top){
  let p=playPoints(nodes,state),right=s.answers.filter(x=>x===1).length,wrong=s.answers.filter(x=>x===0).length;
  return top+heading('NOVA PLAY',playName(s.mode)+' abgeschlossen','Deine Mission ist beendet. Nutze das Feedback oder lege eine Pause ein.')+'<div class="grid">'+metric('Richtig',right,'Automatisch bewertete Lösungen')+metric('Noch nicht richtig',wrong,'Gelegenheit zur Verbesserung')+metric('Offen / übersprungen',s.answers.length-right-wrong,'Keine automatische Bewertung')+'</div><div class="card"><h3>Dein Wissenslevel: '+p.level+'</h3><p>'+p.xp+' XP. Geeignete Wiederholungen wurden im Lernsystem eingeplant.</p><div class="actions">'+button('Missionen','nav','primary','play')+button('Wiederholungen','nav','ghost','wiederholen')+button('Zum Lernraum','nav','ghost','heute')+'</div></div></div>';
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={planPlay,playPoints,labModel,LEARNING_ADVENTURES};
+if(typeof module!=='undefined'&&module.exports)module.exports={planPlay,playPoints,labModel,LEARNING_ADVENTURES,checkedAdventureRun};
 
 /* Active learning components. Authored tasks retain their original IDs and Engine grading. */
 function activeSelection(q,answer,action,id){
