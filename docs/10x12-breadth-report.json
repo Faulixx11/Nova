@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "base": "23101594a346b37487e547d9f5ffce23f8527ce1",
+  "batch": "10x12-breadth",
+  "authored": {
+    "nodes": 9,
+    "mainTopics": 9,
+    "tasks": 36,
+    "studySections": 36,
+    "selfChecks": 9,
+    "flashcards": 18,
+    "sectionWords": 1307
+  },
+  "status": "draft",
+  "independentReview": false,
+  "notes": "Original lessons with identified external references. Local structural prechecks only; full CI, semantic deduplication and independent editorial review pending. Fixed 10X targets unchanged.",
+  "integrationBase": "35e24c635a1b4919d1164d73161af3cbfa12bb74",
+  "integrationNotes": "Replay of authored batch on current main. Museum inventory overlap with integrated PR 53 replaced by original museum loan and condition documentation lesson. NER reference corrected. Existing nodes and baseline retained. Full CI and independent review remain open. Rebuilt entry point after subsequent diagram release; main assets preserved.",
+  "replacedUnmergedNode": {
+    "previous": "s204-10x12-breadth-inventory-control",
+    "replacement": "s204-10x12-breadth-loan-condition"
+  }
+}
