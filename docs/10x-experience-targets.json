@@ -37,14 +37,14 @@
     "caseStudies": {
       "baseline": null,
       "target": 222,
-      "measurement": "Standalone cases with context, question, evidence, and assessed solution; initial target one per 222 fields where appropriate.",
-      "implemented": false
+      "measurement": "Distinct authored standalone fictional cases in the reachable training centre with situation, at least two evidence statements, at least two independently scored questions and explanatory feedback.",
+      "implemented": true
     },
     "standaloneKnowledgeTests": {
       "baseline": null,
       "target": 222,
-      "measurement": "Explicit grouped tests with multiple independently scored tasks, distinct from section self-checks.",
-      "implemented": false
+      "measurement": "Distinct authored grouped tests in the reachable training centre with explicit objectives, at least three independently scored questions and solutions shown after completion. Excludes section self-checks and case questions.",
+      "implemented": true
     },
     "finalExams": {
       "baseline": null,

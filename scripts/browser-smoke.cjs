@@ -32,6 +32,28 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='match'){for(let i=0;i<q.solution.length;i++){await page.locator('[data-action="activeMatchLeft"][data-id="'+i+'"]').click();await page.locator('[data-action="activeMatchRight"][data-id="'+q.solution[i]+'"]').click()}}
    else throw Error('Unsupported structured type '+q.type);
   };
+  await nav('training');
+  await page.locator('#assessmentSubject').selectOption('11');
+  await page.locator('[data-action="assessmentOpen"][data-id="case-budget"]').click();
+  assert.match(await page.locator('#app h1').textContent(),/Klassenfahrt/);
+  const assessmentBefore=await page.evaluate(()=>JSON.stringify([state.attempts,state.reviews]));
+  await page.locator('#assessmentAnswer').fill('432');await page.locator('[data-action="assessmentSubmit"]').click();
+  await page.locator('#assessmentAnswer').fill('1,75');await page.locator('[data-action="assessmentSubmit"]').click();
+  assert.match(await page.locator('#assessmentScore').textContent(),/2 \/ 2 richtig/);
+  assert.equal(await page.evaluate(()=>state.assessmentResults['case-budget'].score),2);
+  assert.equal(await page.evaluate(()=>JSON.stringify([state.attempts,state.reviews])),assessmentBefore);
+  await page.locator('[data-action="assessmentExit"]').first().click();
+  await page.locator('[data-action="assessmentKind"][data-id="knowledge"]').click();
+  await page.locator('#assessmentSubject').selectOption('12');
+  await page.locator('[data-action="assessmentOpen"][data-id="test-tariff"]').click();
+  await page.locator('#assessmentAnswer').fill('5');await page.locator('[data-action="assessmentSubmit"]').click();
+  await page.locator('[data-action="assessmentPick"]').filter({hasText:'7x−12'}).click();await page.locator('[data-action="assessmentSubmit"]').click();
+  await page.locator('[data-action="assessmentSkip"]').click();
+  assert.match(await page.locator('#assessmentScore').textContent(),/2 \/ 3 richtig/);
+  assert.equal(await page.evaluate(()=>state.assessmentResults['test-tariff'].skipped),1);
+  await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
+  await page.waitForFunction(()=>state.assessmentResults?.['test-tariff']?.score===2);
+  assert.equal(await page.evaluate(()=>Engine.validBackup(state)),true);
   await nav('entdecken');
   await page.locator('#search').waitFor();
   assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
