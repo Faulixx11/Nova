@@ -4725,6 +4725,87 @@ const NOVA_STATIC_DIAGRAMS=[
   "alt": "Vier Schritte als Kreis: Plan, Ziel und Hypothese; Do, begrenzt erproben; Check, Messwerte vergleichen; Act, anpassen oder standardisieren. Danach beginnt ein neuer Zyklus.",
   "caption": "Planen, umsetzen, prüfen und handeln: Die Prüfung verbindet die Maßnahme mit beobachteten Ergebnissen. Ein neuer Zyklus kann offene Ursachen weiter untersuchen.",
   "svg": "<rect x=\"150\" y=\"15\" width=\"140\" height=\"38\" rx=\"7\" stroke=\"currentColor\" fill=\"var(--card)\"/><text x=\"220\" y=\"38\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" >Plan · Ziel klären</text><rect x=\"304\" y=\"80\" width=\"130\" height=\"38\" rx=\"7\" stroke=\"currentColor\" fill=\"var(--card)\"/><text x=\"369\" y=\"103\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" >Do · erproben</text><rect x=\"150\" y=\"145\" width=\"140\" height=\"38\" rx=\"7\" stroke=\"currentColor\" fill=\"var(--card)\"/><text x=\"220\" y=\"168\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" >Check · messen</text><rect x=\"6\" y=\"80\" width=\"130\" height=\"38\" rx=\"7\" stroke=\"currentColor\" fill=\"var(--card)\"/><text x=\"71\" y=\"103\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" >Act · anpassen</text><path d=\"M290 34 L369 75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M361.00 74.77 L369 75 L364.21 68.59\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M369 118 L290 162\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M294.60 155.45 L290 162 L297.99 161.53\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M150 162 L71 122\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M79.00 122.15 L71 122 L75.85 128.36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M71 80 L150 34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M145.53 40.63 L150 34 L142.02 34.62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"220\" y=\"95\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" >Ergebnis prüfen</text><text x=\"220\" y=\"112\" fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\" >und weiterlernen</text>"
+ },
+ {
+  "id": "ndvi-bands",
+  "node": "s139-10x08-ndvi",
+  "title": "Rote und nahinfrarote Reflexion",
+  "purpose": "Zeigt den Kontrast zweier Reflexionswerte und die NDVI-Berechnung.",
+  "alt": "Zwei Balken auf einer Reflexionsskala von 0 bis 1: Rot 0,2 und nahes Infrarot 0,6. NDVI gleich 0,5.",
+  "caption": "Bei diesen beispielhaften Reflexionswerten beträgt (0,6 − 0,2) / (0,6 + 0,2) = 0,5. Der Index ist kein direkter Biomassenachweis.",
+  "svg": "<g stroke=\"currentColor\" fill=\"none\"><path d=\"M75 20V140H405 M75 80H405 M75 20H405\" opacity=\".5\"/></g><rect x=\"123\" y=\"116\" width=\"82\" height=\"24\" fill=\"#b84a50\"/><rect x=\"266\" y=\"68\" width=\"82\" height=\"72\" fill=\"var(--accent)\"/><g fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\"><text x=\"50\" y=\"144\">0</text><text x=\"50\" y=\"84\">0,5</text><text x=\"50\" y=\"24\">1</text><text x=\"164\" y=\"108\">0,2</text><text x=\"307\" y=\"60\">0,6</text><text x=\"164\" y=\"158\">Rot</text><text x=\"307\" y=\"158\">Nahes IR</text><text x=\"220\" y=\"189\">NDVI = 0,5</text></g>"
+ },
+ {
+  "id": "bezier-tangent",
+  "node": "s144-10x08-cubic-bezier",
+  "title": "Kontrollpunkte und Endtangenten",
+  "purpose": "Unterscheidet Kurvenendpunkte von den zwei inneren Kontrollpunkten.",
+  "alt": "Eine kubische Bézier-Kurve führt von P0 links unten zu P3 rechts unten. P1 und P2 liegen oben. Gestrichelte Segmente bilden das Kontrollpolygon; Endtangenten folgen P0–P1 und P2–P3.",
+  "caption": "Die Kurve verläuft durch P0 und P3, im Allgemeinen nicht durch P1 und P2. Die äußeren Segmente des Kontrollpolygons geben die Endtangentenrichtungen an.",
+  "svg": "<path d=\"M45 150 L125 25 L315 25 L395 150\" fill=\"none\" stroke=\"currentColor\" stroke-dasharray=\"5 5\" opacity=\".65\"/><path d=\"M45 150 C125 25 315 25 395 150\" stroke=\"var(--accent)\" stroke-width=\"4\" fill=\"none\"/><g fill=\"currentColor\"><circle cx=\"45\" cy=\"150\" r=\"5\"/><circle cx=\"125\" cy=\"25\" r=\"5\"/><circle cx=\"315\" cy=\"25\" r=\"5\"/><circle cx=\"395\" cy=\"150\" r=\"5\"/></g><g fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\"><text x=\"45\" y=\"171\">P0</text><text x=\"125\" y=\"15\">P1</text><text x=\"315\" y=\"15\">P2</text><text x=\"395\" y=\"171\">P3</text><text x=\"220\" y=\"115\">Bézier-Kurve</text><text x=\"220\" y=\"190\">Gestrichelt: Kontrollpolygon</text></g>"
+ },
+ {
+  "id": "markov-balance",
+  "node": "s180-10x08-stationary-distribution",
+  "title": "Stationäre Flüsse zwischen zwei Zuständen",
+  "purpose": "Veranschaulicht die Gleichheit der Übergangsflüsse im stationären Zweizustandsmodell.",
+  "alt": "Zustand A mit Anteil 0,6 wechselt mit Wahrscheinlichkeit 0,2 nach B. B mit Anteil 0,4 wechselt mit Wahrscheinlichkeit 0,3 nach A. Beide Übergangsflüsse sind 0,12. Selbstübergänge sind 0,8 und 0,7.",
+  "caption": "Die Verteilung (0,6; 0,4) bleibt erhalten, weil 0,6 × 0,2 = 0,4 × 0,3. Einzelne Pfade können weiterhin wechseln.",
+  "svg": "<g stroke=\"currentColor\" fill=\"var(--card)\" stroke-width=\"2\"><circle cx=\"92\" cy=\"92\" r=\"40\"/><circle cx=\"348\" cy=\"92\" r=\"40\"/></g><g fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.5\"><path d=\"M131 76H307 l-9 -5 m9 5 l-9 5 M309 108H133 l9 -5 m-9 5 l9 5\"/><path d=\"M68 60 Q10 0 110 18 L111 52 l-6 -9 m6 9 l5 -9 M324 60 Q270 0 365 18 L367 52 l-6 -9 m6 9 l5 -9\"/></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"92\" y=\"89\">A</text><text x=\"92\" y=\"104\">0,6</text><text x=\"348\" y=\"89\">B</text><text x=\"348\" y=\"104\">0,4</text><text x=\"220\" y=\"66\">0,2</text><text x=\"220\" y=\"126\">0,3</text><text x=\"59\" y=\"15\">0,8</text><text x=\"311\" y=\"15\">0,7</text><text x=\"220\" y=\"175\">Beide Flüsse: 0,12</text></g>"
+ },
+ {
+  "id": "area-species-curve",
+  "node": "s185-10x08-species-area",
+  "title": "Artenzahl und Fläche im Potenzmodell",
+  "purpose": "Zeigt das nichtlineare Wachstum der Artenzahl bei wachsender Fläche.",
+  "alt": "Schematischer Graph von S = 10 mal Quadratwurzel A. Markierte Punkte (1,10), (4,20), (9,30). Die Kurve steigt mit abnehmender Steigung.",
+  "caption": "Die dargestellte Arten-Areal-Kurve ist ein Modellbeispiel, keine Vorhersage realer Artenzahlen für ein beliebiges Gebiet.",
+  "svg": "<g fill=\"none\" stroke=\"currentColor\"><path d=\"M65 15V155H405\"/><path d=\"M65 115H405 M65 75H405 M65 35H405\" opacity=\".25\"/></g><path d=\"M65 155 Q65 135 103 115 Q154 89 216 75 Q300 50 405 35\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/><g fill=\"var(--accent)\"><circle cx=\"103\" cy=\"115\" r=\"5\"/><circle cx=\"216\" cy=\"75\" r=\"5\"/><circle cx=\"405\" cy=\"35\" r=\"5\"/></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"103\" y=\"171\">1</text><text x=\"216\" y=\"171\">4</text><text x=\"405\" y=\"171\">9</text><text x=\"45\" y=\"119\">10</text><text x=\"45\" y=\"79\">20</text><text x=\"45\" y=\"39\">30</text><text x=\"23\" y=\"13\">S</text><text x=\"235\" y=\"192\">Fläche A</text><text x=\"292\" y=\"25\">S = 10√A</text></g>"
+ },
+ {
+  "id": "merge-sort-tree",
+  "node": "s193-10x08-merge-sort",
+  "title": "Teilen und sortiert zusammenführen",
+  "purpose": "Zeigt die zwei unterschiedlichen Phasen von Mergesort am Beispiel von vier Werten.",
+  "alt": "Oben 7, 2, 5, 1. Aufgeteilt in 7,2 und 5,1. Sortierte Teilfolgen 2,7 und 1,5. Zusammengeführt ergibt 1,2,5,7.",
+  "caption": "Die Teilfolgen werden rekursiv sortiert und anschließend in sortierter Reihenfolge zusammengeführt. Teilung allein sortiert nicht.",
+  "svg": "<g fill=\"none\" stroke=\"currentColor\" opacity=\".7\"><path d=\"M220 33L110 52 M220 33L330 52 M110 75V108 M330 75V108 M110 132L220 153 M330 132L220 153\"/></g><g stroke=\"currentColor\" fill=\"var(--card)\"><rect x=\"155\" y=\"9\" width=\"130\" height=\"24\" rx=\"5\"/><rect x=\"65\" y=\"52\" width=\"90\" height=\"24\" rx=\"5\"/><rect x=\"285\" y=\"52\" width=\"90\" height=\"24\" rx=\"5\"/><rect x=\"65\" y=\"108\" width=\"90\" height=\"24\" rx=\"5\"/><rect x=\"285\" y=\"108\" width=\"90\" height=\"24\" rx=\"5\"/><rect x=\"155\" y=\"153\" width=\"130\" height=\"25\" rx=\"5\" stroke=\"var(--accent)\" stroke-width=\"2\"/></g><g fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\"><text x=\"220\" y=\"25\">7, 2, 5, 1</text><text x=\"110\" y=\"68\">7, 2</text><text x=\"330\" y=\"68\">5, 1</text><text x=\"110\" y=\"124\">2, 7</text><text x=\"330\" y=\"124\">1, 5</text><text x=\"220\" y=\"170\">1, 2, 5, 7</text><text x=\"220\" y=\"95\">rekursiv sortieren</text><text x=\"220\" y=\"193\">sortiert zusammenführen</text></g>"
+ },
+ {
+  "id": "cosets-mod6",
+  "node": "s207-10x09-cosets",
+  "title": "Drei Nebenklassen in Z modulo 6",
+  "purpose": "Zeigt die Zerlegung einer endlichen Gruppe in disjunkte gleich große Nebenklassen.",
+  "alt": "Drei Kästen enthalten jeweils 0 und 3, 1 und 4, sowie 2 und 5. Alle sechs Restklassen erscheinen genau einmal.",
+  "caption": "Die Untergruppe H = {0, 3} hat Ordnung 2. Die drei Nebenklassen haben jeweils zwei Elemente; 6 = 3 × 2.",
+  "svg": "<g stroke=\"currentColor\" fill=\"var(--card)\" stroke-width=\"2\"><rect x=\"22\" y=\"50\" width=\"120\" height=\"105\" rx=\"10\"/><rect x=\"160\" y=\"50\" width=\"120\" height=\"105\" rx=\"10\"/><rect x=\"298\" y=\"50\" width=\"120\" height=\"105\" rx=\"10\"/></g><g fill=\"var(--accent)\" opacity=\".55\"><circle cx=\"60\" cy=\"108\" r=\"20\"/><circle cx=\"104\" cy=\"108\" r=\"20\"/><circle cx=\"198\" cy=\"108\" r=\"20\"/><circle cx=\"242\" cy=\"108\" r=\"20\"/><circle cx=\"336\" cy=\"108\" r=\"20\"/><circle cx=\"380\" cy=\"108\" r=\"20\"/></g><g fill=\"currentColor\" font-size=\"14\" text-anchor=\"middle\"><text x=\"82\" y=\"76\">H</text><text x=\"220\" y=\"76\">1 + H</text><text x=\"358\" y=\"76\">2 + H</text><text x=\"60\" y=\"113\">0</text><text x=\"104\" y=\"113\">3</text><text x=\"198\" y=\"113\">1</text><text x=\"242\" y=\"113\">4</text><text x=\"336\" y=\"113\">2</text><text x=\"380\" y=\"113\">5</text><text x=\"220\" y=\"184\">3 Nebenklassen × 2 Elemente</text></g>"
+ },
+ {
+  "id": "entropy-tree",
+  "node": "s178-10x09-conditional-entropy",
+  "title": "Zwei Bit werden zu einem Bit",
+  "purpose": "Veranschaulicht, wie Gruppeninformation die verbleibende Unsicherheit verringert.",
+  "alt": "Vier gleich wahrscheinliche Nachrichten A, B, C, D. Ein Signal unterscheidet die Gruppen AB und CD. In jeder Gruppe bleiben zwei gleich wahrscheinliche Nachrichten.",
+  "caption": "Vorher H(X) = 2 Bit. Ist nur die Gruppe bekannt, verbleibt H(X|Y) = 1 Bit. Die gegenseitige Information beträgt 1 Bit.",
+  "svg": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M220 35L115 66 M220 35L325 66 M115 94L65 127 M115 94L165 127 M325 94L275 127 M325 94L375 127\"/></g><g fill=\"var(--card)\" stroke=\"var(--accent)\" stroke-width=\"2\"><rect x=\"155\" y=\"10\" width=\"130\" height=\"25\" rx=\"5\"/><rect x=\"65\" y=\"66\" width=\"100\" height=\"28\" rx=\"5\"/><rect x=\"275\" y=\"66\" width=\"100\" height=\"28\" rx=\"5\"/><circle cx=\"65\" cy=\"140\" r=\"13\"/><circle cx=\"165\" cy=\"140\" r=\"13\"/><circle cx=\"275\" cy=\"140\" r=\"13\"/><circle cx=\"375\" cy=\"140\" r=\"13\"/></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"220\" y=\"27\">4 Möglichkeiten</text><text x=\"115\" y=\"84\">Gruppe AB</text><text x=\"325\" y=\"84\">Gruppe CD</text><text x=\"65\" y=\"144\">A</text><text x=\"165\" y=\"144\">B</text><text x=\"275\" y=\"144\">C</text><text x=\"375\" y=\"144\">D</text><text x=\"220\" y=\"185\">Nach Gruppeninformation: 2 Möglichkeiten</text></g>"
+ },
+ {
+  "id": "control-chart-limits",
+  "node": "s221-10x09-process-variation",
+  "title": "Regelkarte mit zeitlicher Variation",
+  "purpose": "Unterscheidet beobachtete Messwerte von modellabhängigen Eingriffsgrenzen.",
+  "alt": "Eine schematische Messreihe mit sechs Werten innerhalb zweier gestrichelter Eingriffsgrenzen. Eine Mittellinie liegt dazwischen. Die x-Achse zeigt die Reihenfolge.",
+  "caption": "Ein einzelner Wert innerhalb der Grenzen ist kein Beweis für Prozessstabilität. Auch Muster und der Erhebungskontext müssen geprüft werden; Spezifikationsgrenzen sind hier nicht dargestellt.",
+  "svg": "<g fill=\"none\" stroke=\"currentColor\"><path d=\"M45 20V160H415\"/><path d=\"M45 85H415\" opacity=\".7\"/><path d=\"M45 35H415 M45 135H415\" stroke-dasharray=\"5 4\"/></g><path d=\"M70 97L132 75L194 104L256 65L318 92L380 53\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/><g fill=\"var(--accent)\"><circle cx=\"70\" cy=\"97\" r=\"4\"/><circle cx=\"132\" cy=\"75\" r=\"4\"/><circle cx=\"194\" cy=\"104\" r=\"4\"/><circle cx=\"256\" cy=\"65\" r=\"4\"/><circle cx=\"318\" cy=\"92\" r=\"4\"/><circle cx=\"380\" cy=\"53\" r=\"4\"/></g><g fill=\"currentColor\" font-size=\"12\"><text x=\"48\" y=\"30\">Obere Eingriffsgrenze</text><text x=\"48\" y=\"80\">Mittellinie</text><text x=\"48\" y=\"151\">Untere Eingriffsgrenze</text><text x=\"185\" y=\"186\">Messreihenfolge →</text></g>"
+ },
+ {
+  "id": "moving-mean",
+  "node": "s140-10x02-filters",
+  "title": "Gleitender Mittelwert und kurzer Impuls",
+  "purpose": "Vergleicht eine diskrete Spitze mit einem nachlaufenden Mittelwert der Länge drei.",
+  "alt": "Oben diskrete Werte 0,0,9,0,0,0; unten ab vollständigem Fenster die gleitenden Mittelwerte 3,3,3,0. Die Spitze wird niedriger und zeitlich breiter.",
+  "caption": "Bei einem Dreierfenster verteilt sich ein einzelner Impuls über drei Ausgabewerte. Die ersten beiden Mittelwerte bleiben ohne festgelegte Randbehandlung undefiniert.",
+  "svg": "<g stroke=\"currentColor\" fill=\"none\"><path d=\"M65 20V78H405 M65 108V165H405\"/></g><g stroke=\"var(--accent)\" stroke-width=\"3\"><path d=\"M210 78V33 M210 165V150 M270 165V150 M330 165V150\"/></g><g fill=\"var(--accent)\"><circle cx=\"90\" cy=\"78\" r=\"4\"/><circle cx=\"150\" cy=\"78\" r=\"4\"/><circle cx=\"210\" cy=\"33\" r=\"4\"/><circle cx=\"270\" cy=\"78\" r=\"4\"/><circle cx=\"330\" cy=\"78\" r=\"4\"/><circle cx=\"390\" cy=\"78\" r=\"4\"/><circle cx=\"210\" cy=\"150\" r=\"4\"/><circle cx=\"270\" cy=\"150\" r=\"4\"/><circle cx=\"330\" cy=\"150\" r=\"4\"/><circle cx=\"390\" cy=\"165\" r=\"4\"/></g><g fill=\"currentColor\" font-size=\"12\"><text x=\"75\" y=\"15\">Original</text><text x=\"47\" y=\"37\">9</text><text x=\"47\" y=\"82\">0</text><text x=\"75\" y=\"103\">Mittelwert, Fenster 3</text><text x=\"47\" y=\"154\">3</text><text x=\"47\" y=\"169\">0</text><text x=\"78\" y=\"147\">noch undef.</text><text x=\"250\" y=\"190\">Zeit →</text></g>"
  }
 ];
 const STATIC_DIAGRAM_BY_NODE=new Map(NOVA_STATIC_DIAGRAMS.map(d=>[d.node,d]));
