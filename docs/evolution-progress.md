@@ -161,3 +161,11 @@ Auf aktuellen main-Stand d5e5b21d66631f8a9a988bff8b1fb54a1c705fbe integriert. Si
 13 eigenständige Lektionen in bislang nur zweiknotigen Fächern, 52 gespeicherte Aufgaben (davon 13 Mehrfachauswahl, 12 Reihenfolge und eine Zuordnung), 65 Lernabschnitte, 26 separate Selbstchecks und 26 redaktionelle Karteikarten. 2333 Lehrwörter in den neuen Abschnitten, paketlokal ohne exakte Wiederholung. Alle Module bleiben Entwürfe. Originale redaktionelle Inhalte, bestehende Katalog- und Lernzustände erhalten. Vollständiges Audit und CI erforderlich. Unveränderte 10X-Ziele.
 
 Für alle 13 Lektionen wurden thematisch passende Referenzseiten recherchiert und als Quellenhinweise verlinkt; die Volltextprüfung jeder Aussage und unabhängige Freigabe bleiben offen. Die Positionen korrekter Mehrfachauswahlantworten wurden variiert. Der Batch-Replay prüft vollständigen Ausgangsatlas, Dubletten, Karteikarten, Aufgabenbewertung und tatsächliche Integration.
+
+
+## Depth 09 – reconciled with vocabulary expansion
+Ten distinct draft lessons, 50 exercises, 50 sections, 20 checks and 20 flashcards from PR #45 integrated with the 13 lessons and the separate vocabulary package already present in main. All ten reference URLs verified as relevant source pages; no independent factual review claimed. All baseline IDs retained. Full CI required.
+
+
+## Depth 12 and unified master audit
+Five distinct draft lessons in previously two-node domains; 25 exercises, 25 sections, five self-checks and ten cards. Five concrete reference links. The unified audit preserves all frozen targets, lists missing subject IDs and reports unmeasured metrics explicitly. See docs/masterprompt-status.md. Independent review remains open.

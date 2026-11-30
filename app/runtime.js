@@ -207,7 +207,7 @@ function guideCheckAction(action){
  session.guideChecks={...session.guideChecks,[key]:action==='guideReset'?{answer:'',revealed:false}:{answer,revealed:old?.revealed!==true}};
  render();if(action==='guideReset')$('guideCheckAnswer')?.focus();else document.querySelector('[data-action="guideReveal"]')?.focus();
 }
-function guidedView(n,top){let ss=guideSections(n),i=Math.max(0,Math.min(Number.isInteger(session.guideStep)?session.guideStep:0,ss.length-1)),v=ss[i];const fresh=!!n.studySections;return top+heading(subject(n.subject).title,n.title,n.goal)+`<div class="guided"><aside class="lesson-outline"><div class="eyebrow">Lernpfad · ${ss.length} Abschnitte</div>${ss.map((x,j)=>`<button data-action="guideJump" data-id="${j}" class="guide-link ${i===j?'current':''}"><span>${String(j+1).padStart(2,'0')}</span>${esc(x.title)}</button>`).join('')}<button class="guide-link" data-action="begin" data-id=""><span>→</span>Selbstständig üben</button><small>${fresh?'Vertiefter Lernentwurf':'Bestehender Einstieg · Ausbau offen'}</small></aside><div class="guide-main"><div class="row between"><span class="eyebrow">Abschnitt ${i+1} / ${ss.length}</span><span class="pill">${esc(levelNames[n.level??1])}</span></div><div class="bar"><span style="width:${100*(i+1)/(ss.length+1)}%"></span></div><section class="card guide-content"><h2>${esc(v.title)}</h2>${v.text.split('\n').filter(Boolean).map(t=>`<p class="lesson-body">${esc(t)}</p>`).join('')}${i===0?lessonVisual(n):''}${n.reading&&i===0?readingView(n):''}${guideCheck(n,i)}</section><div class="actions guide-actions">${i?button('Zurück','guidePrev','ghost'):''}${i<ss.length-1?button('Weiter zum nächsten Abschnitt','guideNext','primary'):button('Jetzt selbstständig üben','begin','primary')}${i<ss.length-1?button('Direkt üben','begin','ghost'):''}</div><details class="card"><summary>Voraussetzungen, Quellen und Optionen</summary>${(n.prerequisites||[]).map(id=>node(id)?nodeLine(node(id)):'').join('')}${sourceLink(n)}<p>Fachlicher Prüfstatus: Entwurf</p><div class="actions">${button((state.favorites||[]).includes(n.id)?'Aus Sammlung entfernen':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholungen aktivieren':'Wiederholungen pausieren','pause','',n.id)}</div></details></div></div></div>`;}
+function guidedView(n,top){let ss=guideSections(n),i=Math.max(0,Math.min(Number.isInteger(session.guideStep)?session.guideStep:0,ss.length-1)),v=ss[i];const fresh=!!n.studySections;return top+heading(subject(n.subject).title,n.title,n.goal)+`<div class="guided"><aside class="lesson-outline"><div class="eyebrow">Lernpfad · ${ss.length} Abschnitte</div>${ss.map((x,j)=>`<button data-action="guideJump" data-id="${j}" class="guide-link ${i===j?'current':''}"><span>${String(j+1).padStart(2,'0')}</span>${esc(x.title)}</button>`).join('')}<button class="guide-link" data-action="begin" data-id=""><span>→</span>Selbstständig üben</button><small>${fresh?'Vertiefter Lernentwurf':'Bestehender Einstieg · Ausbau offen'}</small></aside><div class="guide-main"><div class="row between"><span class="eyebrow">Abschnitt ${i+1} / ${ss.length}</span><span class="pill">${esc(levelNames[n.level??1])}</span></div><div class="bar"><span style="width:${100*(i+1)/(ss.length+1)}%"></span></div><section class="card guide-content"><h2>${esc(v.title)}</h2>${v.text.split('\n').filter(Boolean).map(t=>`<p class="lesson-body">${esc(t)}</p>`).join('')}${i===0?lessonVisual(n)+staticDiagramView(n):''}${n.reading&&i===0?readingView(n):''}${guideCheck(n,i)}</section><div class="actions guide-actions">${i?button('Zurück','guidePrev','ghost'):''}${i<ss.length-1?button('Weiter zum nächsten Abschnitt','guideNext','primary'):button('Jetzt selbstständig üben','begin','primary')}${i<ss.length-1?button('Direkt üben','begin','ghost'):''}</div><details class="card"><summary>Voraussetzungen, Quellen und Optionen</summary>${(n.prerequisites||[]).map(id=>node(id)?nodeLine(node(id)):'').join('')}${sourceLink(n)}<p>Fachlicher Prüfstatus: Entwurf</p><div class="actions">${button((state.favorites||[]).includes(n.id)?'Aus Sammlung entfernen':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholungen aktivieren':'Wiederholungen pausieren','pause','',n.id)}</div></details></div></div></div>`;}
 function memoryPanel(rs){let modeled=rs.filter(r=>E.recall(r)!==null),r=modeled.slice().sort((a,b)=>a.due.localeCompare(b.due))[0],ret=state.retention??.9;let max=r?Math.max(1,E.interval(r.stability,.85,r.memory)*1.3):1;const pts=r?Array.from({length:61},(_,i)=>`${36+270*i/60},${128-105*E.recall(r,Date.parse(r.last)+max*i/60*86400000)}`).join(' '):'';return `<section class="card memory-lab"><div class="eyebrow">Gedächtnismodell · FSRS-6-Formeln</div><h2>Dein Wiederholungsziel</h2><p>Das Modell nutzt veröffentlichte FSRS-6-Gedächtnisformeln mit Standardparametern und NOVA-Terminregeln. Ältere Modellzustände bleiben bis zum nächsten Abruf erhalten. Es kennt nicht den tatsächlichen Zeitpunkt des Vergessens. Höhere Ziele bedeuten häufigere Wiederholungen.</p><div class="actions">${[.85,.9,.95].map(x=>button(Math.round(x*100)+' %','retention',ret===x?'primary':'',x)).join('')}</div>${r?`<h3>${esc(node(r.node)?.title)}</h3><div class="row between"><small>Aktuell geschätzter Abruf</small><strong>${Math.round(E.recall(r)*100)} %</strong></div><svg viewBox="0 0 340 150" role="img" aria-label="Modellkurve für die Erinnerungswahrscheinlichkeit" style="width:100%;max-width:520px;display:block;margin:auto"><path d="M36 15V128H310" stroke="currentColor" fill="none" opacity=".4"/><line x1="36" x2="306" y1="${128-105*ret}" y2="${128-105*ret}" stroke="var(--warn)" stroke-dasharray="5 4"/><polyline points="${pts}" stroke="var(--accent)" stroke-width="2.5" fill="none"/><text x="5" y="26" font-size="10" fill="currentColor">100%</text><text x="15" y="130" font-size="10" fill="currentColor">0%</text><text x="36" y="144" font-size="10" fill="currentColor">0 d</text><text x="285" y="144" font-size="10" fill="currentColor">${Math.round(max)} d</text></svg><small>${r.memory==='fsrs6-v1'?'FSRS-6':'Älteres Modell'} · Stabilität: ${r.stability.toFixed(2)} Tage · Nächster Termin: ${esc(fmt(r.due))}</small>`:'<p class="muted">Noch keine modellierten Abrufe. Beantworte eine freie oder numerische Aufgabe, um deine ersten persönlichen Termine zu erhalten.</p>'}<p class="muted">${modeled.length} modellierte Einheiten · ${rs.length-modeled.length} vorhandene Alttermine ohne erfundene Historie. Keine persönliche Parameteroptimierung, keine garantierte Erinnerungsquote.</p></section>`;}
 
 /* Focus workspace: authored instructional content, not a simulated AI tutor. */
@@ -239,7 +239,7 @@ function modelMarkup(mode,v){v=Number(v);const ink='currentColor',accent='var(--
 function infinityModel(mode){const c=modelConfigs[mode];if(!c)return '';const saved=session?.activePredictions?.[session.nid+':'+mode],initial=saved?ACTIVE_PREDICTIONS[mode]?.target??c[5]:c[5];return `<section class="lab"><div class="eyebrow">Interaktives Lernlabor</div><h3>${esc(c[0])}</h3>${activePredictionView(mode)}<div id="infinityPlot">${modelMarkup(mode,initial)}</div><label for="infinityRange">${esc(c[1])}</label><input id="infinityRange" aria-label="${esc(c[1])}" type="range" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${initial}" data-model="${mode}"><p class="muted">Verändere einen Parameter, beobachte die Wirkung und erkläre den Zusammenhang.</p></section>`}
 function generatorControls(n){if(!InfinityEngine.configs[n.id])return '';return `<div class="infinity-gen"><div class="eyebrow">Aufgabenlabor</div><h3>Neue Übungsvariante</h3><label for="genLevel">Parameterumfang</label><select id="genLevel"><option value="1">Einfach</option><option value="2" selected>Mittel</option><option value="3">Erweitert</option></select>${button('Neue Aufgabe erzeugen','generate','primary',n.id)}<small>Regelbasierte Varianten derselben Aufgabenfamilie, kein KI-Text und kein zusätzlicher unabhängiger Kompetenznachweis.</small></div>`}
 function infinityView(n,top){const ss=guideSections(n);let i=Math.max(0,Math.min(session.guideStep||0,ss.length-1)),v=ss[i];const fresh=!!n.infinityVersion;const checkpoint=v.item?getItem(n,v.item):null;const checkKey=n.id+':'+i;let check=session.mini?.[checkKey];let stage=checkpoint?`<section class="microcheck"><div class="eyebrow">${checkpoint.type==='open'?'Transfer · Selbstkontrolle':'Aktiver Wissensabruf · Übung'}</div><h3>${esc(checkpoint.prompt)}</h3><label for="miniAnswer">Dein eigener Lösungsversuch</label><textarea rows="3" id="miniAnswer" ${check?.submitted?'disabled':''}>${esc(check?.answer||'')}</textarea>${check?.submitted?`<div class="feedback"><strong>${check.score===1?'Richtig':check.score===0?'Noch nicht richtig':'Selbstkontrolle / nicht automatisch bewertbar'}</strong><p>${esc(checkpoint.feedback)}</p><small>${esc(checkpoint.answers.join(' / '))}</small></div>${button('Neuen Versuch starten','miniRetry')}`:`<div class="actions">${button('Antwort prüfen','miniSubmit','primary')}${button('Musterlösung ansehen','miniReveal','ghost')}</div>`}<small>Dieser geführte Selbstcheck zählt nicht als unabhängiger Kompetenznachweis. Das anschließende Training speichert reguläre Versuche.</small></section>`:guideCheck(n,i);
- return top+`<div class="focus-heading"><div class="eyebrow">${esc(subject(n.subject).title)} / ${fresh?'INFINITY LERNMODUL':'Bestehender Lernentwurf'}</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p></div><div class="focus-space"><aside class="focus-nav"><div class="eyebrow">Lernpfad</div><div class="focus-track">${ss.map((s,j)=>`<button class="guide-link ${i===j?'current':''}" ${i===j?'aria-current="step"':''} data-action="guideJump" data-id="${j}"><span>${String(j+1).padStart(2,'0')}</span>${esc(s.title.replace(/^\d+ · /,''))}</button>`).join('')}</div>${button('Selbstständig trainieren','begin','primary')}<small>${fresh?'Neu strukturierter Lernentwurf':'Inhaltlicher Tiefenausbau offen'}</small></aside><div class="focus-main"><div class="row between"><span class="eyebrow">${i+1} / ${ss.length} · Lernabschnitt</span><span class="pill">${esc(levelNames[n.level??1])}</span></div><div class="bar"><span style="width:${100*(i+1)/(ss.length+1)}%"></span></div><article class="card focus-lesson"><h2>${esc(v.title.replace(/^\d+ · /,''))}</h2>${v.text.split('\n').filter(Boolean).map(t=>`<p class="lesson-body">${esc(t)}</p>`).join('')}${n.infinityVisual&&i===0?infinityModel(n.infinityVisual):i===0?lessonVisual(n):''}${n.reading&&i===0?readingView(n):''}${stage}</article><div class="actions focus-actions">${i?button('‹ Zurück','guidePrev','ghost'):''}${i<ss.length-1?button('Weiter zum nächsten Abschnitt','guideNext','primary'):button('Jetzt selbstständig üben','begin','primary')}${i<ss.length-1?button('Direkt üben','begin','ghost'):''}</div><details class="card"><summary>Fachliche Kurzreferenz & Quellen</summary><p>${esc(n.explanation)}</p>${n.method?`<p>${esc(n.method)}</p>`:''}${n.example?`<p>${esc(n.example)}</p>`:''}${n.trap?`<p>${esc(n.trap)}</p>`:''}${n.deepening?`<p>${esc(n.deepening)}</p>`:''}${sourceLink(n)}<p>Fachlicher Prüfstatus: Lernentwurf; keine unabhängige Freigabe.</p></details></div><aside class="focus-tutor"><div class="eyebrow">Lernassistent · lokal</div><h3>Wobei brauchst du Hilfe?</h3><div class="tutor-actions">${ss.map((s,j)=>[s,j]).filter(([s])=>['understand','method','example','contrast','recall','transfer'].includes(s.kind)||/Schritt|Beispiel|Fehler|Kernprinzip/.test(s.title)).map(([s,j])=>button(({understand:'Grundidee erklären',method:'Schritt für Schritt',example:'Beispiel ansehen',contrast:'Typische Fehler prüfen',recall:'Wissen selbst abrufen',transfer:'Transferaufgabe lösen'})[s.kind]||s.title,'guideJump','',j)).join('')||button('Zur Erklärung','guideJump','','0')}</div>${generatorControls(n)}${(n.prerequisites||[]).length?`<h3>Vorwissen</h3>${n.prerequisites.map(id=>node(id)?button(node(id).title,'start','',id):'').join('')}`:''}<h3>Verknüpfungen</h3>${(n.related||[]).slice(0,4).map(id=>node(id)?button(node(id).title,'start','',id):'').join('')||'<small>Keine geprüften Querverbindungen für diesen Knoten hinterlegt.</small>'}<div class="actions">${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholung aktivieren':'Wiederholung pausieren','pause','',n.id)}</div><details><summary>Eigene Notiz</summary><label for="focusNote">Notiz zu ${esc(n.title)}</label><textarea id="focusNote" rows="3"></textarea>${button('Notiz speichern','focusNote','',n.id)}</details><small>Der Lernassistent navigiert zu vorhandenen Erklärungen und Aufgaben. Er ist keine generative KI.</small></aside></div></div>`;
+ return top+`<div class="focus-heading"><div class="eyebrow">${esc(subject(n.subject).title)} / ${fresh?'INFINITY LERNMODUL':'Bestehender Lernentwurf'}</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p></div><div class="focus-space"><aside class="focus-nav"><div class="eyebrow">Lernpfad</div><div class="focus-track">${ss.map((s,j)=>`<button class="guide-link ${i===j?'current':''}" ${i===j?'aria-current="step"':''} data-action="guideJump" data-id="${j}"><span>${String(j+1).padStart(2,'0')}</span>${esc(s.title.replace(/^\d+ · /,''))}</button>`).join('')}</div>${button('Selbstständig trainieren','begin','primary')}<small>${fresh?'Neu strukturierter Lernentwurf':'Inhaltlicher Tiefenausbau offen'}</small></aside><div class="focus-main"><div class="row between"><span class="eyebrow">${i+1} / ${ss.length} · Lernabschnitt</span><span class="pill">${esc(levelNames[n.level??1])}</span></div><div class="bar"><span style="width:${100*(i+1)/(ss.length+1)}%"></span></div><article class="card focus-lesson"><h2>${esc(v.title.replace(/^\d+ · /,''))}</h2>${v.text.split('\n').filter(Boolean).map(t=>`<p class="lesson-body">${esc(t)}</p>`).join('')}${n.infinityVisual&&i===0?infinityModel(n.infinityVisual):i===0?lessonVisual(n):''}${i===0?staticDiagramView(n):''}${n.reading&&i===0?readingView(n):''}${stage}</article><div class="actions focus-actions">${i?button('‹ Zurück','guidePrev','ghost'):''}${i<ss.length-1?button('Weiter zum nächsten Abschnitt','guideNext','primary'):button('Jetzt selbstständig üben','begin','primary')}${i<ss.length-1?button('Direkt üben','begin','ghost'):''}</div><details class="card"><summary>Fachliche Kurzreferenz & Quellen</summary><p>${esc(n.explanation)}</p>${n.method?`<p>${esc(n.method)}</p>`:''}${n.example?`<p>${esc(n.example)}</p>`:''}${n.trap?`<p>${esc(n.trap)}</p>`:''}${n.deepening?`<p>${esc(n.deepening)}</p>`:''}${sourceLink(n)}<p>Fachlicher Prüfstatus: Lernentwurf; keine unabhängige Freigabe.</p></details></div><aside class="focus-tutor"><div class="eyebrow">Lernassistent · lokal</div><h3>Wobei brauchst du Hilfe?</h3><div class="tutor-actions">${ss.map((s,j)=>[s,j]).filter(([s])=>['understand','method','example','contrast','recall','transfer'].includes(s.kind)||/Schritt|Beispiel|Fehler|Kernprinzip/.test(s.title)).map(([s,j])=>button(({understand:'Grundidee erklären',method:'Schritt für Schritt',example:'Beispiel ansehen',contrast:'Typische Fehler prüfen',recall:'Wissen selbst abrufen',transfer:'Transferaufgabe lösen'})[s.kind]||s.title,'guideJump','',j)).join('')||button('Zur Erklärung','guideJump','','0')}</div>${generatorControls(n)}${(n.prerequisites||[]).length?`<h3>Vorwissen</h3>${n.prerequisites.map(id=>node(id)?button(node(id).title,'start','',id):'').join('')}`:''}<h3>Verknüpfungen</h3>${(n.related||[]).slice(0,4).map(id=>node(id)?button(node(id).title,'start','',id):'').join('')||'<small>Keine geprüften Querverbindungen für diesen Knoten hinterlegt.</small>'}<div class="actions">${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholung aktivieren':'Wiederholung pausieren','pause','',n.id)}</div><details><summary>Eigene Notiz</summary><label for="focusNote">Notiz zu ${esc(n.title)}</label><textarea id="focusNote" rows="3"></textarea>${button('Notiz speichern','focusNote','',n.id)}</details><small>Der Lernassistent navigiert zu vorhandenen Erklärungen und Aufgaben. Er ist keine generative KI.</small></aside></div></div>`;
 }
 function infinityCoverage(){const s=DATA.infinitySummary;return `<section class="card"><div class="eyebrow">Project Infinity · Inhaltsproduktion</div><h2>Fachliche Abdeckung</h2><p>${s.expandedNodes} von ${s.nodes} ursprünglichen Lernknoten wurden in dieser Version inhaltlich erweitert. ${s.expandedSubjects} von ${s.subjects} Fächern wurden dabei erreicht. Der gesamte Lehrtextbestand ist rechnerisch um ${Math.round((s.wordFactor-1)*100)} % gewachsen.</p><div class="bar"><span style="width:${100*s.expandedNodes/s.nodes}%"></span></div><p>25X-Ziel: ${s.numeric25xNodes} Knoten erreichen den rechnerischen Faktor; ${s.verified25xNodes} fachlich verifiziert. Curriculumvollständigkeit und unabhängige Fachprüfung bleiben offen.</p>${button('Produktion je Fach ansehen','coverageDetail','ghost')}</section>`}
 function coverageDetail(){let html=heading('PROJECT INFINITY','Produktionsstand','Messwerte beschreiben tatsächliche Inhalte, keine fachliche Freigabe.');for(let s of subjects){let ns=bySubject(s.id),count=ns.filter(n=>n.infinityVersion).length;html+=`<div class="card row between"><div><strong>${esc(s.title)}</strong><small>${count} von ${ns.length} Knoten neu bearbeitet</small><div class="bar"><span style="width:${100*count/ns.length}%"></span></div></div>${button('Fach öffnen','subject','',s.id)}</div>`}return html}
@@ -318,7 +318,7 @@ function universeDetail(){const s=subject(selected);if(!s)return discover();cons
  const first=chosen.nodeIds.find(id=>!read[id])||chosen.nodeIds[0];return hero+`<section class="card course-head"><div class="row between"><div><div class="eyebrow">GEORDNETER LERNWEG</div><h2>${esc(levelNames[chosen.level])}</h2><p>${chosen.nodeIds.length} Lektionen · ${chosen.nodeIds.filter(id=>read[id]).length} gelesen · ${chosen.nodeIds.filter(id=>tried.has(id)).length} mit Übungsversuchen</p></div>${button('Alle Kursstufen','openCourse','ghost',s.id+':all')}</div><div class="actions">${button('Kurs von vorn starten','bookOpen','',chosen.nodeIds[0])}${button('Lesen fortsetzen','bookOpen','primary',first)}</div><p class="muted">Abschlussziel: die ausgewiesenen Lernziele der Lektionen erklären und anhand eigener Aufgaben überprüfen. Lesen allein zählt nicht als Kompetenznachweis.</p></section><div class="course-timeline">${chosen.nodeIds.map((id,i)=>{let n=node(id);return `<article class="course-entry"><span class="course-number ${read[id]?'read':''}">${read[id]?'✓':String(i+1).padStart(2,'0')}</span><div><div class="eyebrow">${esc(s.topics.find(t=>t.id===n.topic)?.title||'Kapitel')}</div><h3>${esc(n.title)}</h3><p>${esc(n.goal)}</p><small>${n.items.length} Aufgaben · ${read[id]?'Gelesen':'Noch nicht als gelesen markiert'}${tried.has(id)?' · Übung bearbeitet':''}</small></div><div class="actions">${button('Lesen','bookOpen','primary',id)}${button('Geführt lernen','start','',id)}</div></article>`}).join('')}</div>`+banner();
 }
 function bookSections(n){const existing=guideSections(n);const candidates=[...existing,...[['Kernprinzip',n.explanation],['Methode',n.method],['Beispiele',n.example],['Typische Fehler',n.trap],['Vertiefung',n.deepening]].filter(x=>x[1]).map(([title,text])=>({title,text}))];let seen=new Set();return candidates.filter(s=>!s.item&&s.text&& !['Wende die Regel auf die folgenden Aufgaben an.','Verwechsle Wiedererkennung nicht mit selbstständiger Anwendung.'].includes(s.text)&&!seen.has(s.text)&&seen.add(s.text));}
-function bookView(n,top){const secs=bookSections(n),mark=state.bookmarks?.[n.id];return top+`<div class="book-head"><div class="eyebrow">${esc(subject(n.subject).title)} · LEHRBUCH</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p>${courseNav(n)}<div class="actions">${button('Geführter Lernmodus','bookToggle','',n.id)}${button('Übungen starten','begin','primary')}${button(readMap()[n.id]?'Als ungelesen markieren':'Als gelesen markieren','bookRead','',n.id)}${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${Number.isInteger(mark)&&secs[mark]?button('Zum Lesezeichen','bookJump','',mark):''}</div></div><div class="book-layout"><nav class="book-toc" aria-label="Inhaltsverzeichnis"><div class="eyebrow">INHALTSVERZEICHNIS</div>${secs.map((s,i)=>button((i+1)+'. '+s.title.replace(/^\d+ · /,''),'bookJump',i===mark?'bookmarked':'',i)).join('')}<small>Die Reihenfolge ist eine Lesehilfe; Übungen bleiben separat.</small></nav><article class="card book-paper">${secs.map((s,i)=>`<section class="book-section" id="book-section-${i}"><div class="row between"><div class="eyebrow">ABSCHNITT ${String(i+1).padStart(2,'0')}</div>${button(mark===i?'Lesezeichen entfernen':'Lesezeichen setzen','bookMark','ghost',i)}</div><h2>${esc(s.title.replace(/^\d+ · /,''))}</h2>${s.text.split('\n').filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${i===0?(n.infinityVisual?infinityModel(n.infinityVisual):lessonVisual(n)):''}${i===0&&n.reading?readingView(n):''}</section>`).join('')}<section class="book-section"><h2>Weiterlernen</h2>${sourceLink(n)}<p class="muted">Lernentwurf. Unabhängige Fachprüfung und vollständige Curriculumabdeckung stehen aus.</p>${courseNav(n)}${button('Eigenständig üben','begin','primary')}</section></article></div>`;}
+function bookView(n,top){const secs=bookSections(n),mark=state.bookmarks?.[n.id];return top+`<div class="book-head"><div class="eyebrow">${esc(subject(n.subject).title)} · LEHRBUCH</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p>${courseNav(n)}<div class="actions">${button('Geführter Lernmodus','bookToggle','',n.id)}${button('Übungen starten','begin','primary')}${button(readMap()[n.id]?'Als ungelesen markieren':'Als gelesen markieren','bookRead','',n.id)}${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${Number.isInteger(mark)&&secs[mark]?button('Zum Lesezeichen','bookJump','',mark):''}</div></div><div class="book-layout"><nav class="book-toc" aria-label="Inhaltsverzeichnis"><div class="eyebrow">INHALTSVERZEICHNIS</div>${secs.map((s,i)=>button((i+1)+'. '+s.title.replace(/^\d+ · /,''),'bookJump',i===mark?'bookmarked':'',i)).join('')}<small>Die Reihenfolge ist eine Lesehilfe; Übungen bleiben separat.</small></nav><article class="card book-paper">${secs.map((s,i)=>`<section class="book-section" id="book-section-${i}"><div class="row between"><div class="eyebrow">ABSCHNITT ${String(i+1).padStart(2,'0')}</div>${button(mark===i?'Lesezeichen entfernen':'Lesezeichen setzen','bookMark','ghost',i)}</div><h2>${esc(s.title.replace(/^\d+ · /,''))}</h2>${s.text.split('\n').filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${i===0?(n.infinityVisual?infinityModel(n.infinityVisual):lessonVisual(n)):''}${i===0?staticDiagramView(n):''}${i===0&&n.reading?readingView(n):''}</section>`).join('')}<section class="book-section"><h2>Weiterlernen</h2>${sourceLink(n)}<p class="muted">Lernentwurf. Unabhängige Fachprüfung und vollständige Curriculumabdeckung stehen aus.</p>${courseNav(n)}${button('Eigenständig üben','begin','primary')}</section></article></div>`;}
 function universeAction(action,id){switch(action){case 'openCourse':{let [sid,lev]=id.split(':');page='entdecken';session=null;selected=Number(sid);courseSelection=lev==='all'?null:Number(lev);render();window.scrollTo(0,0);return true;}case 'bookOpen':start(id);if(session){session.bookMode=true;render();window.scrollTo(0,0)}return true;case 'bookToggle':if(session){session.bookMode=!session.bookMode;render();window.scrollTo(0,0)}return true;case 'bookRead':{let r={...readMap()};if(r[id])delete r[id];else r[id]=new Date().toISOString();state.bookRead=r;persist();render();return true;}case 'bookJump':$('book-section-'+Number(id))?.scrollIntoView({block:'start'});return true;case 'bookMark':{let k=session?.nid;if(!k)return true;let m={...(state.bookmarks||{})};let i=Number(id);if(m[k]===i)delete m[k];else m[k]=i;state.bookmarks=m;persist();render();$('book-section-'+i)?.scrollIntoView({block:'start'});return true;}default:return false;}}
 let novaCoverageCache=null;
 function novaMetrics(c,d){return Engine.auditMetrics(c,d)}
@@ -346,7 +346,9 @@ function planPlay(mode,nodes,state,subject,count=8,now=Date.now(),random=Math.ra
  if(mode==='mixed')pool=pool.filter(x=>x.type!=='open');
  const rank=x=>{let a=last.get(x.node+'\0'+x.item);return ['boss','scenario'].includes(mode)?x.dimension==='Transfer'?0:x.dimension==='Anwendung'?1:2:a?.score===0?0:!a?1:2};
  pool=pool.map(x=>({...x,rank:rank(x),tie:random()}));const chosen=[],families=new Set(),perNode=new Map(),perSubject=new Map();
- while(chosen.length<Math.max(1,Math.min(20,Number(count)||8))){let eligible=pool.filter(x=>!families.has(x.family));if(!eligible.length)break;eligible.sort((a,b)=>(perSubject.get(a.subject)||0)-(perSubject.get(b.subject)||0)||(perNode.get(a.node)||0)-(perNode.get(b.node)||0)||a.rank-b.rank||a.tie-b.tie);let x=eligible[0];chosen.push(x);families.add(x.family);perNode.set(x.node,(perNode.get(x.node)||0)+1);perSubject.set(x.subject,(perSubject.get(x.subject)||0)+1)}
+ const compare=(a,b)=>(perSubject.get(a.subject)||0)-(perSubject.get(b.subject)||0)||(perNode.get(a.node)||0)-(perNode.get(b.node)||0)||a.rank-b.rank||a.tie-b.tie;
+ // Stable linear selection avoids sorting the full candidate pool for every task.
+ while(chosen.length<Math.max(1,Math.min(20,Number(count)||8))){let x=null;for(const candidate of pool){if(families.has(candidate.family))continue;if(x===null||compare(candidate,x)<0)x=candidate;}if(x===null)break;chosen.push(x);families.add(x.family);perNode.set(x.node,(perNode.get(x.node)||0)+1);perSubject.set(x.subject,(perSubject.get(x.subject)||0)+1)}
  if(['boss','detective','scenario'].includes(mode)&&chosen.length&&!chosen.some(x=>x.dimension==='Transfer')){let t=pool.find(x=>x.dimension==='Transfer'&&!families.has(x.family));if(t)chosen[chosen.length-1]=t}
  return {node:chosen[0]?.node,tasks:chosen.map(({node,item})=>({node,item}))};
 }
@@ -1026,6 +1028,371 @@ const LEARNING_ADVENTURES=[
     ]
    ]
   ]
+ },
+ {
+  "id": "map-library",
+  "icon": "🗺️",
+  "field": "Geoinformatik · Daten",
+  "title": "Die Bibliothekskarte",
+  "goal": "Räumliche Zuordnung und Erreichbarkeit unterscheiden.",
+  "stages": [
+   [
+    "Daten verbinden",
+    "Bibliotheken liegen als Punkte vor, Stadtteile als Flächen.",
+    "Welche Beziehung verknüpft die Datensätze fachlich?",
+    [
+     "Alphabetische Reihenfolge",
+     "Lage der Punkte in den Flächen",
+     "Zeilennummern"
+    ],
+    1,
+    [
+     "Namen geben keine notwendige Lagebeziehung an.",
+     "Die räumliche Verknüpfung nutzt die Lage der Einrichtungen.",
+     "Unabhängige Tabellen müssen nicht dieselbe Reihenfolge besitzen."
+    ]
+   ],
+   [
+    "Grenzfälle",
+    "Ein Punkt liegt genau auf einer gemeinsamen Stadtteilgrenze.",
+    "Was muss vor der Zählung festgelegt werden?",
+    [
+     "Eine dokumentierte Zuordnungsregel",
+     "Immer doppelt zählen",
+     "Immer löschen"
+    ],
+    0,
+    [
+     "Eine klare Regel verhindert willkürliche Zuordnung.",
+     "Doppelte Zählung kann die Gesamtsumme verfälschen.",
+     "Grenzlage bedeutet nicht, dass die Einrichtung fehlt."
+    ]
+   ],
+   [
+    "Bezugsgrößen",
+    "A hat vier Bibliotheken für 10.000 Menschen, B sechs für 30.000.",
+    "Wo ist die Rate je 10.000 Einwohner größer?",
+    [
+     "B mit sechs",
+     "Beide mit vier",
+     "A mit vier gegenüber zwei"
+    ],
+    2,
+    [
+     "Sechs ist die absolute Anzahl, nicht die Rate.",
+     "In B ergibt sechs geteilt durch drei den Wert zwei.",
+     "Die Rate berücksichtigt die unterschiedliche Einwohnerzahl."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Eine Karte soll zeigen, ob Einwohner ihre Bibliothek gut erreichen.",
+    "Welche Zusatzdaten sind am hilfreichsten?",
+    [
+     "Fußwege und Wohnorte",
+     "Dateinamen der Karten",
+     "Farben der Stadtteilgrenzen"
+    ],
+    0,
+    [
+     "Erreichbarkeit hängt von Wegen und räumlicher Bevölkerungsverteilung ab.",
+     "Dateinamen liefern keine Information zu den Wegen.",
+     "Grenzfarben verändern die Darstellung, nicht den Zugang."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "sound-studio",
+  "icon": "🎼",
+  "field": "Musik · Akustik",
+  "title": "Das Klangstudio",
+  "goal": "Frequenz, Amplitude und Klangfarbe auseinanderhalten.",
+  "stages": [
+   [
+    "Schwingung",
+    "Ein Signal wiederholt sich 440-mal pro Sekunde.",
+    "Welche Frequenz hat es?",
+    [
+     "220 Hz",
+     "440 Hz",
+     "880 Hz"
+    ],
+    1,
+    [
+     "220 Hz bedeutet 220 Perioden pro Sekunde.",
+     "Hertz gibt die Zahl der Perioden pro Sekunde an.",
+     "880 Hz wären doppelt so viele Perioden."
+    ]
+   ],
+   [
+    "Amplitude",
+    "Zwei Sinustöne haben dieselbe Frequenz, aber der zweite eine größere Amplitude.",
+    "Welche Eigenschaft ändert sich?",
+    [
+     "Periodendauer halbiert sich",
+     "Tonhöhe steigt eine Oktave",
+     "Auslenkung steigt, Frequenz bleibt gleich"
+    ],
+    2,
+    [
+     "Die Periodendauer ist der Kehrwert der Frequenz.",
+     "Eine Oktave würde doppelte Frequenz erfordern.",
+     "Amplitude und Frequenz sind unabhängige Schwingungseigenschaften."
+    ]
+   ],
+   [
+    "Intervall",
+    "Ein Ton steigt von 330 auf 660 Hz.",
+    "Welches Intervall entspricht diesem Verhältnis?",
+    [
+     "Oktave",
+     "Reine Quinte",
+     "Halbton"
+    ],
+    0,
+    [
+     "Das Verhältnis zwei zu eins kennzeichnet eine Oktave.",
+     "Eine reine Quinte besitzt das Verhältnis drei zu zwei.",
+     "Ein Halbton hat ein wesentlich kleineres Frequenzverhältnis."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Zwei Instrumente spielen dieselbe Tonhöhe, klingen aber unterschiedlich.",
+    "Was kann den Unterschied erklären?",
+    [
+     "Grundfrequenzen müssen verschieden sein",
+     "Obertöne und zeitliche Klangentwicklung",
+     "Tonhöhe bestimmt alle Klangeigenschaften"
+    ],
+    1,
+    [
+     "Unterschiedliche Klangfarben können dieselbe Tonhöhe besitzen.",
+     "Spektrum und zeitlicher Verlauf tragen zur Klangfarbe bei.",
+     "Tonhöhe ist nur eine Dimension der Klangwahrnehmung."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "debug-library",
+  "icon": "💻",
+  "field": "Informatik · Testen",
+  "title": "Der verschwundene Suchtreffer",
+  "goal": "Fehler reproduzieren und Regressionstests entwerfen.",
+  "stages": [
+   [
+    "Fehlerbericht",
+    "Eine Suche findet Haus, aber nicht haus.",
+    "Welcher erste Schritt grenzt das Problem ein?",
+    [
+     "Alles neu schreiben",
+     "Beide Eingaben mit gleichen Daten reproduzieren",
+     "Bericht löschen"
+    ],
+    1,
+    [
+     "Ein lokaler Fehler rechtfertigt keinen vollständigen Neubau.",
+     "Der kontrollierte Vergleich isoliert die unterschiedliche Schreibweise.",
+     "Eine funktionierende Variante widerlegt den Fehler nicht."
+    ]
+   ],
+   [
+    "Ursache",
+    "Die Suche soll Groß- und Kleinschreibung ignorieren, vergleicht aber exakt.",
+    "Welche Änderung passt?",
+    [
+     "Nur Suchbegriff normalisieren",
+     "Index löschen",
+     "Suchbegriff und Vergleichstext gleich normalisieren"
+    ],
+    2,
+    [
+     "Einseitige Normalisierung kann weiterhin unterschiedliche Werte erzeugen.",
+     "Ohne Daten kann die Suche nicht funktionieren.",
+     "Beide Seiten brauchen dieselbe Vergleichsregel."
+    ]
+   ],
+   [
+    "Testfall",
+    "Nun sollen Haus, haus und ein nicht vorhandener Begriff geprüft werden.",
+    "Welches Ergebnis ist zu erwarten?",
+    [
+     "Beide Schreibweisen treffen, fremder Begriff nicht",
+     "Alles trifft",
+     "Nur Haus trifft"
+    ],
+    0,
+    [
+     "Positive und negative Fälle prüfen Korrektur und Abgrenzung.",
+     "Beliebige Treffer würden falsche Ergebnisse verdecken.",
+     "Das widerspricht der gewünschten Schreibweisenunabhängigkeit."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Später sollen Akzente bei der Suche berücksichtigt werden.",
+    "Wie schützt du bestehende Funktionen?",
+    [
+     "Alle alten Tests löschen",
+     "Alte Tests erhalten und neue Sprachfälle ergänzen",
+     "Nur das Aussehen prüfen"
+    ],
+    1,
+    [
+     "Vorher funktionierende Fälle könnten unbemerkt ausfallen.",
+     "Regressionstests schützen bestehendes Verhalten; neue Fälle prüfen die Erweiterung.",
+     "Die Darstellung allein prüft keine Suchlogik."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "policy-workshop",
+  "icon": "🏫",
+  "field": "Politik · Evaluation",
+  "title": "Die offene Schulbibliothek",
+  "goal": "Leistungen und Wirkungen eines fiktiven Programms unterscheiden.",
+  "stages": [
+   [
+    "Ziel",
+    "Eine Schule erweitert die Öffnungszeiten, um Lernmaterial besser zugänglich zu machen.",
+    "Was beschreibt unmittelbar eine angebotene Leistung?",
+    [
+     "Zusätzliche Öffnungsstunden",
+     "Spätere Lernkompetenz",
+     "Ursprüngliche Zahl der Klassen"
+    ],
+    0,
+    [
+     "Öffnungsstunden sind eine unmittelbar bereitgestellte Leistung.",
+     "Kompetenzentwicklung wäre eine mögliche Wirkung.",
+     "Die Klassenzahl ist eine Rahmenbedingung."
+    ]
+   ],
+   [
+    "Nutzung",
+    "Die Besucherzahl steigt, Lernfortschritte wurden nicht erfasst.",
+    "Welche Aussage ist belegt?",
+    [
+     "Alle haben bessere Noten",
+     "Nutzung steigt; Lernwirkung bleibt unklar",
+     "Keine Wirkung möglich"
+    ],
+    1,
+    [
+     "Dafür fehlen Messungen zur Lernentwicklung.",
+     "Die Daten zeigen Nutzung, nicht automatisch Lernerfolg.",
+     "Nicht gemessene Wirkungen sind weder belegt noch widerlegt."
+    ]
+   ],
+   [
+    "Zugang",
+    "Ein Teil der Schüler kann die neuen Zeiten wegen Busverbindungen nicht nutzen.",
+    "Welche Auswertung macht die Hürde sichtbar?",
+    [
+     "Nur die Gesamtsumme veröffentlichen",
+     "Nichtbesucher als uninteressiert einstufen",
+     "Zugangsbedingungen verschiedener Gruppen prüfen"
+    ],
+    2,
+    [
+     "Gesamtsummen können Unterschiede verdecken.",
+     "Äußere Hindernisse können die Nutzung begrenzen.",
+     "Die Auswertung prüft, für wen das Angebot erreichbar ist."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Ein anderer Standort meldet bessere Lernresultate, hatte aber gleichzeitig zusätzliche Nachhilfe.",
+    "Was ist bei der Bewertung wichtig?",
+    [
+     "Nachhilfe als möglichen Einfluss berücksichtigen",
+     "Alles den Öffnungszeiten zurechnen",
+     "Messungen ignorieren"
+    ],
+    0,
+    [
+     "Gleichzeitige Änderungen erschweren eine eindeutige kausale Zuordnung.",
+     "Die Daten trennen die beiden Einflüsse nicht automatisch.",
+     "Die Messungen sind informativ, auch wenn ihre Interpretation begrenzt ist."
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "fraction-kitchen",
+  "icon": "🥣",
+  "field": "Mathematik · Alltagskompetenz",
+  "title": "Das Rezeptlabor",
+  "goal": "Verhältnisse und Einheiten in fiktiven Rezeptmengen anwenden.",
+  "stages": [
+   [
+    "Verhältnis",
+    "Ein Rezeptmodell enthält 300 g Mehl für sechs Portionen.",
+    "Wie viel Mehl entspricht drei Portionen?",
+    [
+     "100 g",
+     "150 g",
+     "200 g"
+    ],
+    1,
+    [
+     "100 g sind ein Drittel der Ausgangsmenge.",
+     "Drei ist die Hälfte von sechs; entsprechend halbiert sich die Menge.",
+     "200 g entsprechen zwei Dritteln der Ausgangsmenge."
+    ]
+   ],
+   [
+    "Skalierung",
+    "Das Verhältnis Wasser zu Mehl ist 180:300.",
+    "Wie viel Wasser entspricht 500 g Mehl?",
+    [
+     "180 g",
+     "320 g",
+     "300 g"
+    ],
+    2,
+    [
+     "180 g gehört zur ursprünglichen Mehlmenge.",
+     "320 g entsprechen einem anderen Verhältnis.",
+     "180 geteilt durch 300 mal 500 ergibt 300."
+    ]
+   ],
+   [
+    "Einheiten",
+    "Eine weitere Zutat ist mit 0,25 kg angegeben.",
+    "Wie viele Gramm sind das?",
+    [
+     "250 g",
+     "25 g",
+     "2.500 g"
+    ],
+    0,
+    [
+     "Ein Viertel von tausend Gramm sind 250 Gramm.",
+     "25 g entsprechen 0,025 kg.",
+     "2.500 g entsprechen 2,5 kg."
+    ]
+   ],
+   [
+    "Abschluss · Transfer",
+    "Das Rezept wird verdoppelt, die Schüssel bleibt gleich groß.",
+    "Welche Aussage unterscheidet Rechnung und Praxis?",
+    [
+     "Schüsselvolumen verdoppelt sich",
+     "Mengen skalieren proportional; Gefäßkapazität gesondert prüfen",
+     "Alle Randbedingungen skalieren linear"
+    ],
+    1,
+    [
+     "Das Gefäß behält sein Volumen.",
+     "Die Mengenrechnung garantiert keine passende Gefäßgröße.",
+     "Nicht jede praktische Eigenschaft wächst proportional."
+    ]
+   ]
+  ]
  }
 ];
 let adventureOpenId=null;
@@ -1192,6 +1559,80 @@ function activeAction(action,id){
  return true;
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={activeSelection,ACTIVE_PREDICTIONS,evaluatePrediction};
+
+/* Authored, static educational diagrams. No remote assets, user markup or script. */
+const NOVA_STATIC_DIAGRAMS=[
+ {
+  "id": "critical-path",
+  "node": "s166-2x04-critical-path",
+  "title": "Zwei parallele Projektpfade",
+  "purpose": "Erklärt den längsten abhängigen Weg und den zeitlichen Puffer.",
+  "alt": "Start verzweigt zu A drei Tage und B zwei Tage. Beide führen zu C einem Tag. Der längere Pfad A und C dauert vier Tage, B besitzt einen Tag Puffer.",
+  "caption": "A und B können gleichzeitig beginnen. C wartet auf beide; der längere Pfad bestimmt die früheste Gesamtdauer.",
+  "svg": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M58 90 L125 43 M58 90 L125 137 M232 43 L304 90 M232 137 L304 90 M383 90 H430\"/><path d=\"M58 90 L125 43 M232 43 L304 90 M383 90 H430\" stroke=\"var(--accent)\" stroke-width=\"4\"/></g><g stroke=\"currentColor\" fill=\"var(--card)\"><rect x=\"4\" y=\"72\" width=\"54\" height=\"36\" rx=\"8\"/><rect x=\"125\" y=\"22\" width=\"107\" height=\"42\" rx=\"8\"/><rect x=\"125\" y=\"116\" width=\"107\" height=\"42\" rx=\"8\"/><rect x=\"304\" y=\"70\" width=\"79\" height=\"40\" rx=\"8\"/></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"31\" y=\"94\">Start</text><text x=\"179\" y=\"47\">A · 3 Tage</text><text x=\"179\" y=\"141\">B · 2 Tage</text><text x=\"344\" y=\"94\">C · 1 Tag</text><text x=\"408\" y=\"72\">Ende</text><text x=\"220\" y=\"185\">Kritischer Pfad A + C = 4 Tage</text></g>"
+ },
+ {
+  "id": "open-interval",
+  "node": "s176-2x05-open-sets",
+  "title": "Offenes Intervall und innere Umgebung",
+  "purpose": "Zeigt den Unterschied zwischen einem offenen Rand und einem inneren Punkt.",
+  "alt": "Zahlengerade von null bis vier. Offene Kreise bei eins und drei markieren das offene Intervall. Punkt zwei liegt darin, mit kleiner Umgebung von 1,5 bis 2,5.",
+  "caption": "Für den inneren Punkt 2 existiert eine vollständig enthaltene Umgebung. Die Randpunkte 1 und 3 gehören nicht zum offenen Intervall.",
+  "svg": "<path d=\"M30 105 H410\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M125 105 H315\" stroke=\"var(--accent)\" stroke-width=\"5\"/><path d=\"M172.5 68 H267.5 M172.5 63 V73 M267.5 63 V73\" stroke=\"currentColor\" stroke-width=\"2\"/><g fill=\"var(--card)\" stroke=\"var(--accent)\" stroke-width=\"3\"><circle cx=\"125\" cy=\"105\" r=\"7\"/><circle cx=\"315\" cy=\"105\" r=\"7\"/></g><circle cx=\"220\" cy=\"105\" r=\"5\" fill=\"currentColor\"/><g fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\"><text x=\"30\" y=\"135\">0</text><text x=\"125\" y=\"135\">1</text><text x=\"220\" y=\"135\">2</text><text x=\"315\" y=\"135\">3</text><text x=\"410\" y=\"135\">4</text><text x=\"220\" y=\"54\">Umgebung (1,5; 2,5)</text><text x=\"220\" y=\"165\">Offenes Intervall (1; 3)</text></g>"
+ },
+ {
+  "id": "lake-zones",
+  "node": "s155-2x04-thermal",
+  "title": "Thermische Schichtung eines Sees",
+  "purpose": "Verknüpft Wasserschichten mit dem typischen sommerlichen Temperaturgradienten.",
+  "alt": "Seequerschnitt mit oberem warmem Epilimnion, mittlerem Metalimnion mit starkem Temperaturabfall und tiefem kühlerem Hypolimnion. Schematisch, ohne konkrete Messwerte.",
+  "caption": "Schematischer sommerlicher Schichtungsfall: Die Temperatur nimmt besonders stark in der Sprungschicht ab. Die tatsächliche Schichtung hängt von See und Jahreszeit ab.",
+  "svg": "<path d=\"M40 25 H400 L365 162 Q220 193 75 162 Z\" fill=\"#276d9e\" opacity=\".55\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M40 25 H400 L389 65 H51 Z\" fill=\"#e3a34d\" opacity=\".75\"/><path d=\"M51 65 H389 L376 111 H64 Z\" fill=\"#6ba6c7\" opacity=\".8\"/><path d=\"M64 111 H376 L365 162 Q220 193 75 162 Z\" fill=\"#3c70a9\" opacity=\".6\"/><g fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\"><text x=\"220\" y=\"50\">Epilimnion · wärmer</text><text x=\"220\" y=\"91\">Metalimnion · Sprungschicht</text><text x=\"220\" y=\"143\">Hypolimnion · kühler</text></g><path d=\"M51 65 H389 M64 111 H376\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" opacity=\".6\"/>"
+ },
+ {
+  "id": "raster-vector",
+  "node": "s215-2x05-vector-raster",
+  "title": "Dasselbe Gebiet als Vektor und Raster",
+  "purpose": "Vergleicht eine kontinuierliche Polygongeometrie mit diskreten Zellen.",
+  "alt": "Links ein dreieckiges Vektorpolygon mit drei Eckpunkten, rechts ein quadratisches Raster aus sechs mal sechs Zellen, in denen das Dreieck nur angenähert dargestellt ist.",
+  "caption": "Vektordaten speichern Eckpunkte und Geometrie, Rasterdaten Zellwerte. Die Rasterdarstellung hängt von Zellgröße und Zuordnungsregel ab.",
+  "svg": "<g stroke=\"currentColor\" fill=\"none\"><rect x=\"20\" y=\"25\" width=\"156\" height=\"156\"/><rect x=\"260\" y=\"25\" width=\"156\" height=\"156\"/><path d=\"M286 25V181 M312 25V181 M338 25V181 M364 25V181 M390 25V181 M260 51H416 M260 77H416 M260 103H416 M260 129H416 M260 155H416\" opacity=\".45\"/></g><path d=\"M46 155 L150 155 L98 51 Z\" fill=\"var(--accent)\" fill-opacity=\".26\" stroke=\"var(--accent)\" stroke-width=\"3\"/><g fill=\"var(--accent)\"><circle cx=\"46\" cy=\"155\" r=\"4\"/><circle cx=\"150\" cy=\"155\" r=\"4\"/><circle cx=\"98\" cy=\"51\" r=\"4\"/><path d=\"M312 77H364V103H390V155H286V103H312Z\" opacity=\".7\"/></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"98\" y=\"15\">Vektorpolygon</text><text x=\"338\" y=\"15\">Raster (schematisch)</text></g>"
+ },
+ {
+  "id": "insect-regions",
+  "node": "s182-2x05-segments",
+  "title": "Drei Körperabschnitte eines Insekts",
+  "purpose": "Veranschaulicht Kopf, Thorax, Abdomen und die Anordnung der drei Beinpaare.",
+  "alt": "Schematisches Insekt von der Seite. Kopf mit Fühlern, Thorax mit drei Beinpaaren, Abdomen hinten. Flügel sind nicht dargestellt.",
+  "caption": "Die drei Beinpaare setzen am Thorax an. Der Kopf trägt unter anderem Sinnesorgane; das Abdomen enthält zahlreiche innere Organe. Vereinfachte Darstellung.",
+  "svg": "<g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2.5\"><path d=\"M90 73 L53 37 L35 35 M90 84 L49 62 L30 63\"/><path d=\"M150 103 L112 151 L83 160 M180 110 L169 157 L145 175 M208 110 L243 156 L270 165\"/><path d=\"M150 101 L121 133 L103 141 M180 105 L188 135 L170 147 M208 105 L250 135 L273 140\" stroke-dasharray=\"4 3\"/></g><g stroke=\"currentColor\" stroke-width=\"2\"><ellipse cx=\"92\" cy=\"90\" rx=\"36\" ry=\"29\" fill=\"var(--accent)\" fill-opacity=\".35\"/><ellipse cx=\"180\" cy=\"91\" rx=\"55\" ry=\"34\" fill=\"var(--accent)\" fill-opacity=\".20\"/><ellipse cx=\"318\" cy=\"93\" rx=\"85\" ry=\"42\" fill=\"var(--accent)\" fill-opacity=\".10\"/></g><circle cx=\"76\" cy=\"85\" r=\"5\" fill=\"currentColor\"/><g fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\"><text x=\"92\" y=\"48\">Kopf</text><text x=\"180\" y=\"42\">Thorax</text><text x=\"318\" y=\"43\">Abdomen</text><text x=\"220\" y=\"194\">3 Beinpaare am Thorax</text></g>"
+ },
+ {
+  "id": "group-cosets",
+  "node": "s207-2x05-group",
+  "title": "Addition modulo vier als endliche Gruppe",
+  "purpose": "Zeigt den zyklischen Übergang durch Addition von eins und die Rückkehr zum neutralen Element.",
+  "alt": "Vier Elemente null, eins, zwei und drei auf einem Kreis. Pfeilrichtung von null über eins und zwei zu drei und zurück zu null, jeweils plus eins modulo vier.",
+  "caption": "In der Gruppe der Restklassen modulo 4 ist 0 das neutrale Element. Viermal +1 führt wieder zur Ausgangsklasse.",
+  "svg": "<g fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"><path d=\"M244 25 Q320 25 330 78 l-10 -9 m10 9 l5 -13 M330 112 Q320 169 244 169 l12 -7 m-12 7 l12 6 M196 169 Q120 169 110 112 l10 9 m-10 -9 l-5 13 M110 78 Q120 25 196 25 l-12 7 m12 -7 l-12 -6\"/></g><g stroke=\"currentColor\" fill=\"var(--card)\" stroke-width=\"2\"><circle cx=\"220\" cy=\"25\" r=\"22\"/><circle cx=\"330\" cy=\"95\" r=\"22\"/><circle cx=\"220\" cy=\"169\" r=\"22\"/><circle cx=\"110\" cy=\"95\" r=\"22\"/></g><g fill=\"currentColor\" font-size=\"16\" text-anchor=\"middle\"><text x=\"220\" y=\"31\">0</text><text x=\"330\" y=\"101\">1</text><text x=\"220\" y=\"175\">2</text><text x=\"110\" y=\"101\">3</text><text x=\"220\" y=\"95\">+1 mod 4</text></g>"
+ }
+];
+const STATIC_DIAGRAM_BY_NODE=new Map(NOVA_STATIC_DIAGRAMS.map(d=>[d.node,d]));
+function staticDiagramMetrics(catalog,data,diagrams=NOVA_STATIC_DIAGRAMS){
+ const reachable=new Set(data.nodes.filter(n=>!['rejected','archived','needs_review'].includes(n.status)).map(n=>n.id));
+ const courses=new Set(catalog.subjects.flatMap(s=>(s.courses||[]).flatMap(c=>c.nodeIds||[])));
+ const ids=new Set(),images=new Set(),nodes=new Set();
+ for(const d of diagrams){
+  if(!d||!/^[-a-z0-9]+$/.test(d.id)||ids.has(d.id)||nodes.has(d.node)||!reachable.has(d.node)||!courses.has(d.node)||!['title','purpose','alt','caption','svg'].every(k=>typeof d[k]==='string'&&d[k].trim())||/<(?:script|foreignObject|iframe|image|use|a)\b|\bon\w+\s*=|(?:href|src)\s*=/i.test(d.svg))throw Error('Invalid static diagram '+d?.id);
+  ids.add(d.id);nodes.add(d.node);images.add(d.svg.trim().replace(/\s+/g,' '));
+ }
+ return images.size;
+}
+function staticDiagramView(n){
+ const d=STATIC_DIAGRAM_BY_NODE.get(n.id);if(!d)return '';
+ return '<figure class="card static-diagram" data-diagram="'+esc(d.id)+'" style="margin:12px 0"><h3>'+esc(d.title)+'</h3><p>'+esc(d.purpose)+'</p><svg viewBox="0 0 440 200" width="100%" role="img" aria-label="'+esc(d.alt)+'">'+d.svg+'</svg><figcaption>'+esc(d.caption)+'</figcaption><details><summary>Textalternative</summary><p>'+esc(d.alt)+'</p></details></figure>';
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={NOVA_STATIC_DIAGRAMS,staticDiagramMetrics};
 
 'use strict';
 // Original synthetic cases and independent knowledge checks. Editorial drafts.

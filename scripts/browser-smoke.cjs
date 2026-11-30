@@ -32,6 +32,14 @@ const server=http.createServer(async(req,res)=>{
    else if(q.type==='match'){for(let i=0;i<q.solution.length;i++){await page.locator('[data-action="activeMatchLeft"][data-id="'+i+'"]').click();await page.locator('[data-action="activeMatchRight"][data-id="'+q.solution[i]+'"]').click()}}
    else throw Error('Unsupported structured type '+q.type);
   };
+  await page.evaluate(()=>start('s166-2x04-critical-path'));
+  await page.locator('[data-diagram="critical-path"] svg[role="img"]').waitFor();
+  assert.ok(await page.locator('[data-diagram="critical-path"] svg').getAttribute('aria-label'));
+  await page.locator('[data-action="bookToggle"]').click();
+  await page.locator('[data-diagram="critical-path"]').waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Static diagram mobile overflow');
+  await page.setViewportSize({width:1280,height:850});
   await nav('training');
   await page.locator('#assessmentSubject').selectOption('11');
   await page.locator('[data-action="assessmentOpen"][data-id="case-budget"]').click();
@@ -165,7 +173,10 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.evaluate(()=>state.attempts.length),1);
   await page.locator('[data-action="playToggle"]').click();
   await page.setViewportSize({width:390,height:844});await nav('play');
-  assert.equal(await page.locator('[data-action="playAdventureStart"]').count(),9);
+  const expectedAdventures=require('../app/play.js').LEARNING_ADVENTURES.map(a=>a.id).sort();
+  const actualAdventures=await page.locator('[data-action="playAdventureStart"]').evaluateAll(buttons=>buttons.map(b=>b.dataset.id).sort());
+  assert.deepEqual(actualAdventures,expectedAdventures,'All authored adventures must be individually reachable');
+  for(const id of ['map-library','sound-studio','debug-library','policy-workshop','fraction-kitchen'])assert.ok(actualAdventures.includes(id),'Missing new adventure '+id);
   await page.locator('[data-action="playAdventureStart"][data-id="paris"]').click();
   const beforeAdventure=await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)}));
   await page.locator('[data-action="playAdventureChoose"][data-id="0"]').click();
