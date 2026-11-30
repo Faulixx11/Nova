@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "base": "6d78cc96a3b35404ce457afbea087f17fbf7c6d8",
+  "batch": "10x11-foundations",
+  "authored": {
+    "nodes": 4,
+    "mainTopics": 4,
+    "tasks": 16,
+    "studySections": 20,
+    "selfChecks": 4,
+    "flashcards": 8
+  },
+  "status": "draft",
+  "independentReview": false,
+  "notes": "Four individually authored lessons, source references identified; full repository CI, semantic duplicate review and independent editorial review pending. Existing baseline unchanged."
+}
