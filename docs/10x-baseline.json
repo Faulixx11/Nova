@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "8af2caa0ad01c92746071344371228b0e88ea745",
+  "baselineRun": "https://github.com/Faulixx11/Nova/actions/runs/46471578773",
+  "baseline": {
+    "subjects": 205,
+    "nodes": 2144,
+    "tasks": 7220,
+    "mainTopics": 1913,
+    "uniqueWords": 254937,
+    "studySections": 5733,
+    "selfChecks": 1482,
+    "visualNodes": 40
+  },
+  "targets": {
+    "subjects": 205,
+    "nodes": 21440,
+    "tasks": 72200,
+    "mainTopics": 19130,
+    "uniqueWords": 2549370,
+    "studySections": 57330,
+    "selfChecks": 14820,
+    "visualNodes": 400
+  },
+  "measurement": "Fixed verified audit counts; tasks and main topics exclude exact normalized duplicates, words exclude identical teaching blocks. Existing 205 domains must all be expanded; domain count is not artificially multiplied. Unmeasured categories are deliberately not assigned fabricated counts.",
+  "qualityAtBaseline": {
+    "rawTasks": 7235,
+    "duplicateTasks": 15,
+    "reviewedNodes": 0,
+    "missingSourceLinks": 1532,
+    "drafts": 2144
+  },
+  "additionalCategories": {
+    "subtopics": null,
+    "flashcards": null,
+    "practiceExamples": null,
+    "explanations": null,
+    "applicationTasks": null,
+    "reviewMaterials": null,
+    "knowledgeTests": null,
+    "interactiveLearning": null
+  },
+  "newExperience": {
+    "adventures": 5,
+    "authoredDecisions": 20,
+    "independentReview": false
+  },
+  "status": "partial"
+}
