@@ -13,8 +13,8 @@
     "simulations": {
       "baseline": null,
       "target": 200,
-      "measurement": "Distinct executable scenario or model with meaningful parameters, outcomes and explanation; not identical reskins.",
-      "implemented": false
+      "measurement": "Distinct reachable infinityVisual model keys with a registered parameter range, accessible rendered visualization and explanatory caption that both change across valid sampled values, and an actual interactive range view. Exact sampled-output clones counted once; unlinked models, archived nodes and static diagrams excluded. Baseline remains unknown; semantic equivalence, correctness and educational effectiveness require editorial review.",
+      "implemented": true
     },
     "adventures": {
       "baseline": 0,

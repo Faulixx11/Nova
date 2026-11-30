@@ -6,6 +6,7 @@ const Engine=require('../engine/core.js');
 const AssessmentEngine=require('../app/assessments.js'),assessments=require('../app/assessment-data.js');
 const {NOVA_STATIC_DIAGRAMS,staticDiagramMetrics}=require('../app/static-visuals.js');
 const {readAtlas}=require('./import-batch.cjs');
+const SimulationAudit=require('./audit-simulations.cjs');
 const root=path.resolve(__dirname,'..');
 const norm=x=>typeof x==='string'?x.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de'):'';
 function countAdventures(adventures){
@@ -23,7 +24,7 @@ function countAdventures(adventures){
 }
 function report(adventures,catalog={subjects:[]},data={nodes:[]},diagrams=NOVA_STATIC_DIAGRAMS,entries=assessments){
  const vocab=Engine.vocabularyMetrics(catalog,data);if(vocab.invalid)throw Error('Invalid vocabulary entries: '+vocab.invalid);
- const counts={...countAdventures(adventures),...AssessmentEngine.counts(entries,catalog,data),vocabulary:vocab.count,staticVisualizations:staticDiagramMetrics(catalog,data,diagrams)};
+ const counts={simulations:SimulationAudit.measure(catalog,data).count,...countAdventures(adventures),...AssessmentEngine.counts(entries,catalog,data),vocabulary:vocab.count,staticVisualizations:staticDiagramMetrics(catalog,data,diagrams)};
  return Object.fromEntries(Object.entries(spec.rows).map(([key,row])=>{
   const current=row.implemented?counts[key]:null;
   if(row.implemented&&!Number.isInteger(current))throw Error('Missing measurement '+key);
@@ -31,6 +32,7 @@ function report(adventures,catalog={subjects:[]},data={nodes:[]},diagrams=NOVA_S
  }));
 }
 function selfTest(){
+ SimulationAudit.selfTest();
  const stage=['Abschnitt','Kontext','Frage',['A','B'],0,'Feedback'];
  const a={id:'a',title:'Titel',goal:'Ziel',stages:[stage]};
  assert.deepEqual(countAdventures([a]),{adventures:1,adventureDecisions:1});
@@ -48,7 +50,7 @@ if(require.main===module){
   if(/\bLEARNING_ADVENTURES\b/.test(old))throw Error('Historical adventure baseline needs explicit reconciliation');
   const current=require('../app/play.js').LEARNING_ADVENTURES;
   const {catalog,data}=readAtlas();
-  console.log(JSON.stringify({schemaVersion:1,baselineCommit:spec.baselineCommit,rows:report(current,catalog,data),vocabularyByLanguage:Engine.vocabularyMetrics(catalog,data).byLanguage,limitations:spec.policy+' Unmeasured formats need a dedicated content schema, reachable UI and tests before they can be counted. Counted decisions are distinct normalized prompts, not proof of semantic uniqueness or learning efficacy.'},null,2));
+  console.log(JSON.stringify({schemaVersion:1,baselineCommit:spec.baselineCommit,rows:report(current,catalog,data),simulationModels:SimulationAudit.measure(catalog,data),vocabularyByLanguage:Engine.vocabularyMetrics(catalog,data).byLanguage,limitations:spec.policy+' Unmeasured formats need a dedicated content schema, reachable UI and tests before they can be counted. Counted decisions are distinct normalized prompts, not proof of semantic uniqueness or learning efficacy.'},null,2));
  }catch(e){console.error(e.message);process.exitCode=1}
 }
 module.exports={countAdventures,report,selfTest};
