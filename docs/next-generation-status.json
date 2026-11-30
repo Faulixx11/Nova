@@ -1,29 +1,41 @@
 {
   "schemaVersion": 1,
-  "baselineCommit": "cc4d679923fe2b3b6abb1734b7f7a77280195f0c",
-  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46461936724",
+  "baselineCommit": "95b753e69e9121cbb6e7826d3d61958dae936ce4",
+  "baselineVerifiedBy": "https://github.com/Faulixx11/Nova/actions/runs/46459546109",
   "metrics": {
     "subjects": {
-      "actual": 112,
+      "actual": 100,
       "target": 200
     },
     "nodes": {
-      "actual": 1973,
+      "actual": 1949,
       "target": 4500
     },
     "tasks": {
-      "actual": 6708,
+      "actual": 6636,
       "target": 14400
     },
     "mainTopics": {
-      "actual": 1742,
+      "actual": 1718,
       "target": 3800
     },
     "uniqueWords": {
-      "actual": 233221,
+      "actual": 230843,
       "target": 500000
     },
-    "reviewedNodes": 0
+    "reviewedNodes": 0,
+    "studySections": {
+      "actual": 4977,
+      "target": 9954
+    },
+    "selfChecks": {
+      "actual": 1287,
+      "target": 2574
+    },
+    "visualNodes": {
+      "actual": 20,
+      "target": 40
+    }
   },
   "areas": {
     "content": "partial",
@@ -39,13 +51,16 @@
     "play": "partial",
     "deployment": "baseline_verified"
   },
-  "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly.",
+  "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly. Supplementary actual values are the same fixed baseline, not live counts.",
   "nextBatch": {
     "nodes": 20,
     "tasks": 60,
     "selfChecks": 20,
+    "studySections": 80,
+    "subjects": 0,
     "status": "pending_ci",
-    "subjects": 0
+    "parallelMerge": "1fa6256ae79dd8690ca1f3b18aecc7ebbf25c1f9",
+    "overlapResolved": "Phonetik: kontextabhängige Aspiration statt redundanter Minimalpaar-Einführung."
   },
   "goalRevision": {
     "date": "2026-11-30",
@@ -54,12 +69,13 @@
     "quality": "No duplicate or placeholder subjects, nodes, topics or tasks count as intentional expansion."
   },
   "previousBatch": {
-    "subjects": 12,
-    "nodes": 24,
-    "tasks": 72,
-    "selfChecks": 24,
+    "subjects": 24,
+    "nodes": 50,
+    "tasks": 150,
     "status": "merged_after_ci",
-    "pullRequest": 23,
-    "ci": "https://github.com/Faulixx11/Nova/actions/runs/46461936724"
+    "pullRequests": [
+      23,
+      24
+    ]
   }
 }
