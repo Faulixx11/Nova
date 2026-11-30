@@ -130,8 +130,8 @@ Die bisherigen Mindestziele werden verdoppelt: 200 Wissensgebiete, 4.500 Lernkno
 ## NOVA 2× – Interaktive Wissensgebiete 03
 20 weitere Wissensgebiete mit jeweils einer ausgearbeiteten ersten Lektion (20 Knoten und Hauptthemen, 60 Aufgaben, 20 Selbstchecks). 20 neue eigenständige interaktive Lehrmodelle mit Slider, Diagramm, dynamischer Ergebnisbeschreibung und expliziter Modellgrenze. Testet alle Parameterbereiche, Datenreferenzen und die bisherige Browserfunktion. Quellenprüfung und Fachfreigabe offen; keine vollständigen Fachcurricula behauptet. CI erforderlich.
 
-## NOVA 2× – Katalogausbau 04a
-28 zusätzliche Wissensgebiete mit jeweils einer bearbeitbaren ersten Lektion (28 neue Knoten/Hauptthemen, 84 Aufgaben, 28 eigenständige Selbstchecks). Keine leeren Fächer; fachliche Freigabe und Quellenprüfung bleiben offen.
+## NOVA 2X – Inhaltspaket 04 (integriert)
+22 zusätzliche Wissensgebiete, 49 Lernknoten und Hauptthemen, 147 gespeicherte Aufgaben, 196 Lernabschnitte und 49 Selbstchecks. Drei Fächer aus dem parallelen Paket (Mathematische Optimierung, Demografie, Computergraphik) wurden zusammengeführt; die bereits vorhandene Alpha-Komposition wurde nicht dupliziert. Alle 20 parallel hinzugefügten Modelle und vorhandenen IDs bleiben unverändert. Neue Inhalte sind redaktionelle Entwürfe; keine vollständige Curriculumabdeckung oder unabhängige Fachprüfung behauptet. Browser-Test für den erweiterten Katalog ergänzt. CI erforderlich.
 
-## NOVA 2× – Katalogausbau 04b
-28 weitere Wissensgebiete mit jeweils einer Einstiegslektion (28 Knoten/Hauptthemen, 84 Aufgaben, 28 eigenständige Selbstchecks). Gemeinsam mit 04a werden 200 Wissensgebiete erreicht, aber keine fachliche Vollständigkeit einzelner Curricula behauptet. Alle neuen Module sind Lernentwürfe; Quellenprüfung und Fachfreigabe offen.
+## NOVA 2× – Katalogausbau 05 (integriert)
+56 eigenständige Lernmodule mit 168 Aufgaben, 56 Selbstchecks und 224 Lernabschnitten. 39 weitere Wissensgebiete, 17 bereits parallel aufgenommene Fächer erhalten eine zusätzliche Lektion. Elf inhaltliche Überschneidungen wurden durch fachlich neue Themen ersetzt; alle veröffentlichten IDs und Inhalte bleiben unverändert. Zielbestand: 205 Fächer mit tatsächlichen Lerninhalten. Keine vollständigen Fachcurricula behauptet. Redaktionelle Entwürfe; fachliche Quellenprüfung offen; CI erforderlich.
