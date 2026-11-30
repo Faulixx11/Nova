@@ -97,7 +97,8 @@ const server=http.createServer(async(req,res)=>{
   assert.match(await page.locator('#app h1').textContent(),/Koreanisch/);
   await nav('atlas');
   await page.locator('#atlasSelect').selectOption('113');
-  assert.equal(await page.locator('.atlas-tile').count(),2);
+  assert.equal(await page.locator('.atlas-tile').count(),await page.evaluate(()=>subject(113).topics.length));
+  assert.ok(await page.evaluate(()=>bySubject(113).some(n=>n.id==='s113-2x06-polite-endings')));
   await page.locator('.atlas-tile').first().click();
   assert.equal(await page.locator('.atlasbranches .branch').count(),1);
   await nav('play');

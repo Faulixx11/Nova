@@ -54,12 +54,13 @@
   "measurement": "CI-confirmed baseline before 2x expansion. Tasks exclude exact normalized duplicates, words exclude identical teaching blocks; semantic review remains open. Browser and CLI compute current values directly. Supplementary actual values are the same fixed baseline, not live counts.",
   "nextBatch": {
     "subjects": 0,
-    "nodes": 11,
-    "tasks": 44,
-    "studySections": 44,
-    "selfChecks": 22,
-    "sourceLinks": 11,
-    "status": "pending_ci"
+    "nodes": 24,
+    "tasks": 96,
+    "selfChecks": 48,
+    "studySections": 96,
+    "status": "pending_ci",
+    "parallelMerge": "7b02101bdb38d8cbf11d0d9722d0fb657ee38e3c",
+    "overlapResolved": "Simpsonregel statt Trapezregel"
   },
   "goalRevision": {
     "date": "2026-11-30",
