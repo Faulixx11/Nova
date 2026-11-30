@@ -33,6 +33,14 @@ const server=http.createServer(async(req,res)=>{
   await nav('entdecken');
   await page.locator('#search').waitFor();
   assert.match(await page.locator('#app').textContent(),new RegExp((await page.evaluate(()=>CAT.subjects.length))+' Wissensgebiete'));
+  await page.locator('#search').fill('Dänisch');
+  const danish=page.locator('#results [data-action="subject"][data-id="125"]');
+  assert.equal(await danish.count(),1);
+  await danish.click();
+  assert.match(await page.locator('#app h1').textContent(),/Dänisch/);
+  assert.equal(await page.evaluate(()=>bySubject(125).length),await page.evaluate(()=>subject(125).nodeCount));
+  assert.ok(await page.evaluate(()=>CAT.subjects.some(s=>s.id===149&&s.title==='Projektmanagement')));
+  await nav('entdecken');
   await page.locator('#search').fill('Portugiesisch');
   const newSubject=page.locator('#results [data-action="subject"][data-id="101"]').first();
   await newSubject.click();
