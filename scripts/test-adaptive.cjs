@@ -53,3 +53,38 @@ const balanced=E.buildLearningPlan({...rotationState,attempts:[]},rotationNodes,
   assert.equal(G.make(id,-1,1),null);assert.equal(G.make(id,0,4),null);
  }
  console.log('Generated practice fixtures passed: '+targetIds.length+' new families, '+generated+' deterministic cases');
+
+// New generator families: independent prompt-derived oracles, catalog reachability and grading.
+{
+ const extraOracles={
+  "s11-k12-successive-percent-lesson": ([b,u,d])=>b*(1+u/100)*(1-d/100),
+  "s13-u08-similarity-lesson": ([b,k])=>b*k**2,
+  "s13-k09-vectorslines-lesson": ([x,y,X,Y])=>(Y-y)/(X-x),
+  "s15-k09-z10-determinant-lesson": ([b,c,d,e])=>b*e-c*d,
+  "s17-k09-z10-binomial-lesson": ([n,k])=>Array.from({length:2**n},(_,i)=>i.toString(2).replace(/0/g,'').length).filter(x=>x===k).length,
+  "s17-k09-z12-variance-lesson": ([lo,hi])=>{const m=(lo+hi)/2;return ((lo-m)**2+(hi-m)**2)/2},
+  "s35-k13-precision-recall-lesson": ([tp,fp])=>100*tp/(tp+fp),
+  "s40-evo11-kinematics-velocity": ([v,t])=>v*t,
+  "s62-v05-2": ([one,n,c])=>n*c/100,
+  "s72-v05-2": ([f,v,p])=>f/(p-v),
+  "s134-10x07-efficiency": ([input,out])=>100*out/input,
+  "s143-10x02-soil-index": ([total,pore])=>100*pore/total,
+  "s137-2x03-compound-growth": ([b,r])=>b+b*r/100+(b+b*r/100)*r/100
+ };
+ let count=0;
+ for(const [id,oracle] of Object.entries(extraOracles)){
+  const node=byId.get(id);assert.ok(node,'Missing generator lesson '+id);
+  assert.ok(atlas.catalog.subjects.some(s=>s.courses.some(c=>c.nodeIds.includes(id))),'Missing course reference '+id);
+  const variants=new Set();
+  for(const level of [1,2,3])for(let seed=0;seed<64;seed++){
+   const q=G.make(id,seed,level);assert.ok(q&&q.hint&&q.feedback,id);assert.deepEqual(G.make(id,seed,level),q);
+   assert.ok(Math.abs(Number(q.answers[0])-oracle(nums(q)))<1e-8,q.prompt);
+   assert.equal(E.grade(q,q.answers[0]),1);assert.equal(E.grade(q,String(Number(q.answers[0])+1)),0);
+   assert.deepEqual(G.resolve(node,q.id),q);assert.equal(G.resolve(node,q.reviewKey,seed).family,q.family);
+   assert.equal(q.family,id+'-g07-family');assert.equal(q.reviewKey,id+'-g07-review');
+   variants.add(q.prompt);count++;
+  }
+  assert.ok(variants.size>1,'Nonvarying family '+id);
+ }
+ console.log('Additional practice fixtures passed: '+Object.keys(extraOracles).length+' families, '+count+' deterministic cases');
+}
