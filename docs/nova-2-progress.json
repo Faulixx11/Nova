@@ -2244,7 +2244,90 @@
       "50 vollständige Diagnose-, Reparatur- und verzögerte Verifikationsabläufe einschließlich Ablehnung von Hinweisen",
       "Import: isolierte JS-Fixtures"
     ],
-    "fullCI": "pending",
-    "next": "Vollständigen Build inklusive Cache-Key generieren und CI prüfen; fachliche Freigaben und direkte Fehlersignale aus FORGE/REALITY ergänzen."
+    "fullCI": "not confirmed for this branch",
+    "next": "Einen konsolidierten PR aus den drei parallelen Branches erstellen: präzise FORGE/REALITY-Diagnosesignale aus #78, transaktionalen Import aus #77 prüfen und geeignete eigenständige Profile über das Reservepaket ergänzen. Danach vollständige CI und fachliche Abnahme.",
+    "cacheKey": {
+      "before": "c20d4a945d7a8dff",
+      "after": "58faeff7329c5043",
+      "method": "SHA256 über die vorhandenen Build-Assets; ursprünglicher Schlüssel exakt reproduziert"
+    },
+    "parallelIntegration": {
+      "checkedHeads": {
+        "77": "618975457f98e4e0879579066b2f88e5118617b4",
+        "78": "32674d0616f757689330803508c7208b136a9f55",
+        "79": "b4d5c8ea92052d08a2124a02e65de231ce08aaba"
+      },
+      "counts": {
+        "base": 50,
+        "pr77": 100,
+        "pr78": 100,
+        "pr79": 100
+      },
+      "conservativeCandidateCount": 38,
+      "excluded": [
+        {
+          "id": "sine-opposite-pair",
+          "node": "s13-n1",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "chromatid-duplication-count",
+          "node": "s21-n1",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "mitosis-cell-count-confusion",
+          "node": "s21-n2",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "percent-rate-is-not-amount",
+          "node": "s11-n1",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "mean-middle-value-confusion",
+          "node": "s16-n1",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "javascript-assignment-updates",
+          "node": "s32-n1",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "sine-ratio-inversion",
+          "node": "s13-t4-grundlagen",
+          "reason": "ID collision"
+        },
+        {
+          "id": "bacteria-no-nucleus",
+          "node": "s28-t1-grundlagen",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "pollination-not-fertilization",
+          "node": "s29-t4-grundlagen",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "pure-function-randomness",
+          "node": "s32-t5-grundlagen",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "encoding-is-not-encryption",
+          "node": "s37-t1-grundlagen",
+          "reason": "parallel node overlap"
+        },
+        {
+          "id": "acceptance-criterion-measurability",
+          "node": "s39-t1-grundlagen",
+          "reason": "parallel node overlap"
+        }
+      ],
+      "package": "docs/nova-2-debugger-followup-package.json",
+      "note": "Das Paket ist nur eine Integrationsreserve, keine zusätzliche aktive Katalogmenge. Bei geänderten Branches erneut gegen den Zielkatalog prüfen. Keine semantische oder fachliche Freigabe."
+    }
   }
 }
