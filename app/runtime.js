@@ -17358,6 +17358,27 @@ function recordKnowledge(event,id=knowledgeEventId()){
  return recorded;
 }
 
+function knowledgeActivityDiagnosis(kind,activity,run,result,index){
+ const signal=NovaKnowledge.activitySignal(kind,activity,run,result,index);
+ if(!signal)return null;
+ const store=knowledgeState();
+ if(Object.hasOwn(store.cases,signal.id))return store.cases[signal.id];
+ const entry=NovaDebugger.open({...signal,at:new Date().toISOString()},NovaDebuggerContent,{
+  attempts:state.attempts,minutes:store.route?.minutes||state.minutes,
+  prerequisiteState:id=>node(id)&&state.attempts.some(a=>a.node===id&&a.score===0)?'gap':'unknown'
+ });
+ if(!entry.hypotheses.length)return null;
+ // Same-node profiles are possible explanations, not matches to an authored ATLAS trigger.
+ const saved={...entry,origin:signal.origin};
+ store.cases={...store.cases,[entry.id]:saved};
+ persist();
+ return saved;
+}
+function knowledgeActivityFeedback(signal){
+ const entry=signal&&state.knowledgeOS?.cases?.[signal.id];
+ return entry?button('Mögliche Fehlerursache prüfen','kos-debug','ghost',entry.id):'';
+}
+
 function completeKnowledgeStep(activity){
  const store=knowledgeState();
  const updated=NovaKnowledge.complete(store,activity);
@@ -17391,7 +17412,7 @@ function liveKnowledgePlan(route){
   index:knowledgeIndex,nodes,subjects,state,goal:route.goal,variant:route.variant,minutes:route.minutes,
   activities:steps,completed:route.completed,locked:active?.descriptor,interests:route.interests
  };
- const stamp=[route,state.attempts,state.reviews,state.paused,active,Math.floor(Date.now()/60000)];
+ const stamp=[route,state.attempts,state.reviews,state.paused,active,state.knowledgeOS?.cases,Math.floor(Date.now()/60000)];
  const previous=previousKnowledgePlan;
  if(previous&&stamp.every((v,i)=>v===previous.stamp[i]))return previous.plan;
  const plan=previous?.goal===route.goal?NovaGenesis.replan(previous.plan,options):NovaGenesis.compile(options);
@@ -17586,6 +17607,7 @@ function debuggerView(){
   `<input id="kos-debug-answer" ${task.type==='number'?'inputmode="decimal"':''} value="${esc(draft.answer||'')}">`}
   ${draft.hint?`<p class="callout">${esc(task.hint)}</p>`:''}<div class="actions">${button('Antwort prüfen','kos-debug-check','primary',current.id)}${task.hint?button('Hinweis','kos-debug-hint','ghost',current.id):''}</div>`:
   `<p>${current.due&&current.status==='awaiting-transfer'?'Nächste Prüfung ab '+esc(fmt(current.due)):''}</p>${node(current.node)?button('Passende Erklärung lesen','start','',current.node):''}`}
+  ${current.origin&&['forge','reality'].includes(current.origin.kind)?button('Zur ursprünglichen Aktivität',current.origin.kind+'-start','primary',current.origin.activity):''}
   ${button('Zur Lernreise','kos-route','ghost')}${button('Zur Fehlerübersicht','kos-debug','ghost','')}
  </section>`;
 }
@@ -17851,7 +17873,7 @@ function forgeView(id) {
   '<section class="card"><h2>Deine Aufgabe</h2><p>'+esc(task.prompt)+'</p>'+
   forgeSequence(task,run)+forgeAssignments(task,run)+forgeRelations(task,run)+
   (run.hint?'<div class="callout"><strong>Hinweis</strong><p>'+esc(task.hint)+'</p></div>':'')+
-  (result?forgeFeedback(task,run,result):'')+
+  (result?forgeFeedback(task,run,result)+knowledgeActivityFeedback(NovaKnowledge.activitySignal('forge',task,run,result)):'')+
   '<div class="actions">'+(run.checked ?
    ((result.correct?'':button('Weiter bearbeiten','forge-continue','primary'))+
     (result.correct?button('Zur Lernreise','kos-route','primary'):'')+
@@ -17906,6 +17928,7 @@ function forgeAction(action,id) {
    independent:task.type!=='concept',quality:result.complete?'rule-checked':'self-check',
    difficulty:task.difficulty ?? 2,uncertainty:result.complete?0:1
   },eventId);
+  knowledgeActivityDiagnosis('forge',task,store.runs[task.id],result);
   if (result.correct) completeKnowledgeStep(task.id);
   persist();
   msg('');
@@ -18032,11 +18055,12 @@ function realityView(id) {
  const selectedStage = `<h2 id="reality-stage" tabindex="-1">${view.stage.terminal?'Auswertung':'Deine nächste Entscheidung'}</h2>`;
  const top = `<div class="row between">${button('‹ Simulationswelten','reality-catalog','ghost')}${button('Zur Lernreise','kos-route','ghost')}</div>
   ${heading(world,scenario.title,scenario.goal)}<div class="card"><p>${esc(scenario.intro)}</p><small>${view.results.length} Entscheidungen · ${esc(level)}</small></div>`;
- const feedback = previous && !view.stage.terminal ? `<section class="card" aria-label="Rückmeldung"><h3>${esc(previous.label)}</h3><p>${esc(previous.feedback)}</p>${previous.event?`<p>${esc(previous.event)}</p>`:''}</section>` : '';
+ const diagnosis = previous ? knowledgeActivityFeedback(NovaKnowledge.activitySignal('reality',scenario,run,previous,view.results.length-1)) : '';
+ const feedback = previous && !view.stage.terminal ? `<section class="card" aria-label="Rückmeldung"><h3>${esc(previous.label)}</h3><p>${esc(previous.feedback)}</p>${previous.event?`<p>${esc(previous.event)}</p>`:''}${diagnosis}</section>` : '';
  const model = realityModel(scenario,view,run);
  if (view.stage.terminal) {
   const evidence = NovaReality.evidence(scenario,run);
-  const audit = view.results.map((result,index) => `<li><strong>${esc(result.label)}</strong><p>${esc(result.feedback)}</p>${result.event?`<p>${esc(result.event)}</p>`:''}${realityCompare(scenario,run,result,index)}</li>`).join('');
+  const audit = view.results.map((result,index) => `<li><strong>${esc(result.label)}</strong><p>${esc(result.feedback)}</p>${result.event?`<p>${esc(result.event)}</p>`:''}${realityCompare(scenario,run,result,index)}${knowledgeActivityFeedback(NovaKnowledge.activitySignal('reality',scenario,run,result,index))}</li>`).join('');
   const help = view.results.some(result=>result.score===0)?button('Passende Grundlage üben','reality-atlas','ghost',scenario.node):'';
   const recap = run.finished ? `<p class="muted">${evidence.score===null?'Keine regelbasierte Bewertung verfügbar.':`Bewertete Entscheidungen zu ${realityNumber.format(evidence.score*100)} % passend${evidence.hint?' · Hilfestellung genutzt':''}.`}</p>
    <p><strong>Dein Fazit</strong></p><p>${esc(run.reflection)}</p><small>Das Fazit dient deiner Selbstüberprüfung. Die gespeicherte Evidenz beruht auf den bewerteten Entscheidungen.</small>
@@ -18076,7 +18100,12 @@ function realityStart(scenario, level='standard', seed=Math.floor(Math.random()*
 }
 
 function realitySave(scenario,run) {
+ const previousLength=realityStore().runs[scenario.id]?.history?.length??0;
  realityStore().runs[scenario.id]=run;
+ if(run.history.length===previousLength+1){
+  const view=NovaReality.snapshot(scenario,run);
+  knowledgeActivityDiagnosis('reality',scenario,run,view?.results.at(-1),run.history.length-1);
+ }
  msg('');
  persist();
  render();

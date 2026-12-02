@@ -77,11 +77,12 @@ function realityView(id) {
  const selectedStage = `<h2 id="reality-stage" tabindex="-1">${view.stage.terminal?'Auswertung':'Deine nächste Entscheidung'}</h2>`;
  const top = `<div class="row between">${button('‹ Simulationswelten','reality-catalog','ghost')}${button('Zur Lernreise','kos-route','ghost')}</div>
   ${heading(world,scenario.title,scenario.goal)}<div class="card"><p>${esc(scenario.intro)}</p><small>${view.results.length} Entscheidungen · ${esc(level)}</small></div>`;
- const feedback = previous && !view.stage.terminal ? `<section class="card" aria-label="Rückmeldung"><h3>${esc(previous.label)}</h3><p>${esc(previous.feedback)}</p>${previous.event?`<p>${esc(previous.event)}</p>`:''}</section>` : '';
+ const diagnosis = previous ? knowledgeActivityFeedback(NovaKnowledge.activitySignal('reality',scenario,run,previous,view.results.length-1)) : '';
+ const feedback = previous && !view.stage.terminal ? `<section class="card" aria-label="Rückmeldung"><h3>${esc(previous.label)}</h3><p>${esc(previous.feedback)}</p>${previous.event?`<p>${esc(previous.event)}</p>`:''}${diagnosis}</section>` : '';
  const model = realityModel(scenario,view,run);
  if (view.stage.terminal) {
   const evidence = NovaReality.evidence(scenario,run);
-  const audit = view.results.map((result,index) => `<li><strong>${esc(result.label)}</strong><p>${esc(result.feedback)}</p>${result.event?`<p>${esc(result.event)}</p>`:''}${realityCompare(scenario,run,result,index)}</li>`).join('');
+  const audit = view.results.map((result,index) => `<li><strong>${esc(result.label)}</strong><p>${esc(result.feedback)}</p>${result.event?`<p>${esc(result.event)}</p>`:''}${realityCompare(scenario,run,result,index)}${knowledgeActivityFeedback(NovaKnowledge.activitySignal('reality',scenario,run,result,index))}</li>`).join('');
   const help = view.results.some(result=>result.score===0)?button('Passende Grundlage üben','reality-atlas','ghost',scenario.node):'';
   const recap = run.finished ? `<p class="muted">${evidence.score===null?'Keine regelbasierte Bewertung verfügbar.':`Bewertete Entscheidungen zu ${realityNumber.format(evidence.score*100)} % passend${evidence.hint?' · Hilfestellung genutzt':''}.`}</p>
    <p><strong>Dein Fazit</strong></p><p>${esc(run.reflection)}</p><small>Das Fazit dient deiner Selbstüberprüfung. Die gespeicherte Evidenz beruht auf den bewerteten Entscheidungen.</small>
@@ -121,7 +122,12 @@ function realityStart(scenario, level='standard', seed=Math.floor(Math.random()*
 }
 
 function realitySave(scenario,run) {
+ const previousLength=realityStore().runs[scenario.id]?.history?.length??0;
  realityStore().runs[scenario.id]=run;
+ if(run.history.length===previousLength+1){
+  const view=NovaReality.snapshot(scenario,run);
+  knowledgeActivityDiagnosis('reality',scenario,run,view?.results.at(-1),run.history.length-1);
+ }
  msg('');
  persist();
  render();

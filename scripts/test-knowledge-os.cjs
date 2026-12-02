@@ -128,3 +128,27 @@ assert.deepEqual(comparison,[{category:'repair',checks:1,independent:1,successfu
 const echoed=profile.attempts.at(-1);
 assert.deepEqual(K.learningEvaluation([...profile.attempts,{...echoed,id:'duplicate-practice'}]),comparison);
 assert.deepEqual(K.learningEvaluation([{...echoed,id:'too-early',at:new Date(now+10000).toISOString()},...profile.attempts.slice(0,-1)]),[]);
+
+ // An omitted edge alone is not a misconception; explicit contradictions are diagnostic signals.
+ const forgeWrong=F.assess(model,{edges:[['rent','increases','demand']],groups:{},facts:{},order:[]});
+ const forgeAttempt={eventId:'forge-wrong',assisted:false};
+ const forgeSignal=K.activitySignal('forge',model,forgeAttempt,forgeWrong);
+ assert.equal(forgeSignal.id,'forge-wrong-diagnosis');
+ assert.equal(forgeSignal.origin.kind,'forge');
+ assert.equal(D.open(forgeSignal,errors).hypotheses[0].confidence,'open');
+ assert.equal(K.activitySignal('forge',model,forgeAttempt,construction),null);
+ const omission=F.assess(model,{edges:[['incoming','increases','demand']],groups:{},facts:{},order:[]});
+ assert.equal(K.activitySignal('forge',model,forgeAttempt,omission),null);
+ const wrongRun=R.choose(world,R.makeRun(world,42,'standard','wrong-run'),'advertise');
+ const wrongDecision=R.snapshot(world,wrongRun).results[0];
+ const realitySignal=K.activitySignal('reality',world,wrongRun,wrongDecision,0);
+ assert.equal(realitySignal.id,'reality-wrong-run-decision-0');
+ assert.deepEqual(K.activitySignal('reality',world,JSON.parse(JSON.stringify(wrongRun)),wrongDecision,0),realitySignal);
+ assert.equal(D.open(realitySignal,errors).hypotheses[0].profile,'demand-shift-confusion');
+ assert.equal(D.open(realitySignal,errors).hypotheses[0].confidence,'open');
+ const neutralRun=R.choose(world,R.makeRun(world,42,'standard','neutral'),'study');
+ assert.equal(K.activitySignal('reality',world,neutralRun,R.snapshot(world,neutralRun).results[0],0),null);
+ assert.equal(K.activitySignal('reality',world,wrongRun,wrongDecision,1),null);
+ assert.equal(K.activitySignal('reality',world,run,R.snapshot(world,run).results[0],0),null);
+ assert.equal(E.validBackup({...profile,knowledgeOS:{...K.fresh(),cases:{[realitySignal.id]:{...D.open(realitySignal,errors),origin:realitySignal.origin}}}}),true);
+ console.log('FORGE/REALITY diagnostic signals: contradictions, neutral decisions, omission, persistence, no additional evidence passed.');

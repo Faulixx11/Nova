@@ -4,9 +4,9 @@
   "branch": "nova-2-knowledge-os",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
-    "3": "Kernfunktion oder Release-Abnahme",
+    "1": "Arbeitsweise",
     "2": "Substantielle Funktion",
-    "1": "Arbeitsweise"
+    "3": "Kernfunktion oder Release-Abnahme"
   },
   "requirements": [
     {
@@ -525,16 +525,20 @@
       "files": [
         "engine/reality.js",
         "atlas/reality-content.js",
-        "app/reality.js"
+        "app/reality.js",
+        "engine/knowledge.js",
+        "app/knowledge.js",
+        "app/forge.js"
       ],
       "tests": [
-        "node scripts/test-reality.cjs"
+        "node scripts/test-reality.cjs",
+        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)"
       ],
       "limitations": [
-        "Spezifische DEBUGGER-Hypothesen aus Simulationsantworten ergänzen."
+        "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+      "remainingEffort": "Fachliche Zuordnung und Browserabnahme",
+      "nextStep": "Browserabläufe und fachspezifische Signale prüfen; nach CI den Abnahmestatus aktualisieren."
     },
     {
       "id": "NOVA2-028",
@@ -1033,16 +1037,20 @@
         "engine/forge.js",
         "atlas/forge-content.js",
         "app/forge.js",
-        "app/forge.css"
+        "app/forge.css",
+        "engine/knowledge.js",
+        "app/knowledge.js",
+        "app/reality.js"
       ],
       "tests": [
-        "node scripts/test-forge.cjs"
+        "node scripts/test-forge.cjs",
+        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)"
       ],
       "limitations": [
-        "Direkte Ursachenhypothesen aus freien FORGE-Konstruktionen fehlen."
+        "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+      "remainingEffort": "Fachliche Zuordnung und Browserabnahme",
+      "nextStep": "Browserabläufe und fachspezifische Signale prüfen; nach CI den Abnahmestatus aktualisieren."
     },
     {
       "id": "NOVA2-053",
@@ -1251,16 +1259,21 @@
       "files": [
         "engine/knowledge.js",
         "atlas/journeys.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "app/forge.js",
+        "app/reality.js"
       ],
       "tests": [
         "node scripts/test-knowledge-os.cjs",
         "node scripts/test-journeys.cjs",
-        "node scripts/browser-smoke.cjs"
+        "node scripts/browser-smoke.cjs",
+        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)"
       ],
-      "limitations": [],
+      "limitations": [
+        "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
+      ],
       "remainingEffort": "Abnahme im Releaseprozess",
-      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+      "nextStep": "Browserabläufe und fachspezifische Signale prüfen; nach CI den Abnahmestatus aktualisieren."
     },
     {
       "id": "NOVA2-064",
@@ -1314,16 +1327,21 @@
       "files": [
         "engine/knowledge.js",
         "atlas/journeys.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "app/forge.js",
+        "app/reality.js"
       ],
       "tests": [
         "node scripts/test-knowledge-os.cjs",
         "node scripts/test-journeys.cjs",
-        "node scripts/browser-smoke.cjs"
+        "node scripts/browser-smoke.cjs",
+        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)"
       ],
-      "limitations": [],
+      "limitations": [
+        "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
+      ],
       "remainingEffort": "Abnahme im Releaseprozess",
-      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+      "nextStep": "Browserabläufe und fachspezifische Signale prüfen; nach CI den Abnahmestatus aktualisieren."
     },
     {
       "id": "NOVA2-067",
