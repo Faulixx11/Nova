@@ -139,6 +139,34 @@ const stagedModule={exports:{}};
 vm.runInNewContext(staged.get('atlas/genesis-content.js'),{module:stagedModule});
 assert.equal(stagedModule.exports.length,G.templates.length+1);
 assert.deepEqual(JSON.parse(JSON.stringify(stagedModule.exports.at(-1))),authoredPackage.goals[0]);
+// All seven authoring paths must preserve the prior catalog and the exact JSON value.
+const stagedAll=importer.plan({version:1,
+ goals:[{...authoredPackage.goals[0],id:'fixture-goal'}],
+ errors:[{...errors[0],id:'fixture-error'}],
+ forge:[{...forgeContent[0],id:'fixture-forge'}],
+ reality:[{...scenarioList[0],id:'fixture-reality'}],
+ links:[{...echoContent.links[0],id:'fixture-link'}],
+ transfers:[{...echoContent.activities[0],id:'fixture-transfer'}],
+ journeys:[{...journeys[0],id:'fixture-journey'}]
+},name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8'));
+assert.equal(stagedAll.size,6);
+for(const [file,source] of stagedAll){
+ const stagedModule={exports:{}};
+ vm.runInNewContext(source,{module:stagedModule});
+ const value=stagedModule.exports;
+ const original=require(path.join(__dirname,'..',file));
+ if(Array.isArray(value)){
+  assert.equal(value.length,original.length+1,file);
+  assert.deepEqual(JSON.parse(JSON.stringify(value.slice(0,-1))),JSON.parse(JSON.stringify(original)),file);
+  assert.ok(value.at(-1).id.startsWith('fixture-'));
+ }else{
+  for(const key of (Array.isArray(value.scenarios)?['scenarios']:['links','activities'])){
+   assert.equal(value[key].length,original[key].length+1,file);
+   assert.deepEqual(JSON.parse(JSON.stringify(value[key].slice(0,-1))),JSON.parse(JSON.stringify(original[key])),file);
+   assert.ok(value[key].at(-1).id.startsWith('fixture-'));
+  }
+ }
+}
 const os=require('node:os');
 const previewDir=fs.mkdtempSync(path.join(os.tmpdir(),'nova2-import-preview-'));
 try{

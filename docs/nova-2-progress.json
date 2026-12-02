@@ -1218,14 +1218,20 @@
       "priority": 2,
       "acceptanceCriterion": "Freiwillige EVOLVE-Vergleiche mit verzögertem Abruf und Unsicherheit.",
       "baseline": "Offen",
-      "status": "Offen",
-      "files": [],
-      "tests": [],
-      "limitations": [
-        "Methodenvergleich und Auswertung sind nicht implementiert."
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/knowledge.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
-      "remainingEffort": "separates Entwicklungspaket",
-      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+      "tests": [
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Freiwilliger deskriptiver Vergleich verzögerter Anwendungen mit Anzahl unabhängiger Versuche und Hinweisen vorhanden. Keine randomisierte Vergleichsstudie und kein kausaler Nachweis einer optimalen Lernmethode."
+      ],
+      "remainingEffort": "Fachliche Evaluation",
+      "nextStep": "Vergleichbarkeit, Unsicherheit und echte Langzeitverläufe unabhängig untersuchen."
     },
     {
       "id": "NOVA2-062",
@@ -2147,10 +2153,10 @@
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe."
+        "Alle elf numerischen Knowledge-OS-Katalogziele sind im Entwicklungsbranch erreicht. Vollständigen Katalogaudit und unabhängige fachliche Freigabe vor Veröffentlichung nachweisen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Vollständigen CI-Katalogaudit ausführen und Fachprüfung fortsetzen."
     },
     {
       "id": "NOVA2-107",

@@ -15,7 +15,7 @@ function insertOnce(source,marker,addition){
  if(start<0||source.indexOf(marker,start+marker.length)>=0)throw Error('Authoring anchor absent or ambiguous: '+marker);
  return source.slice(0,start)+addition+source.slice(start);
 }
-const json=value=>JSON.stringify(value,null,2).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+const json=value=>'JSON.parse('+JSON.stringify(JSON.stringify(value)).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+')';
 function validateShape(pkg){
  if(!pkg||pkg.version!==1||Object.keys(pkg).some(key=>key!=='version'&&!keys.includes(key)))throw Error('Version 1 und bekannte Pakettypen erforderlich.');
  if(!keys.some(key=>Array.isArray(pkg[key])&&pkg[key].length))throw Error('Paket enthält keine neuen Inhalte.');
@@ -65,12 +65,16 @@ function run(command,args,cwd=root){
 function apply(pkgPath,{write=false,repository=root}={}){
  const absolute=path.resolve(pkgPath);
  const pkg=JSON.parse(fs.readFileSync(absolute,'utf8'));
- const changes=plan(pkg,name=>fs.readFileSync(path.join(repository,name),'utf8'));
+ const sourceSnapshots=new Map();
+ const changes=plan(pkg,name=>{
+  if(!sourceSnapshots.has(name))sourceSnapshots.set(name,fs.readFileSync(path.join(repository,name)));
+  return sourceSnapshots.get(name).toString('utf8');
+ });
  const before=JSON.parse(run(process.execPath,['scripts/audit-knowledge-os.cjs','--preview',absolute],repository));
  if(!write)return {mode:'preview',counts:before.counts,files:[...changes.keys()]};
  const backups=new Map();
  const affected=[...changes.keys(),'index.html','app/runtime.js','NOVA.html'];
- for(const name of affected){const p=path.join(repository,name);backups.set(name,fs.existsSync(p)?fs.readFileSync(p):null);}
+ for(const name of affected){const p=path.join(repository,name);backups.set(name,sourceSnapshots.has(name)?sourceSnapshots.get(name):fs.existsSync(p)?fs.readFileSync(p):null);}
  // All proposed code must parse before any source is changed.
  for(const [name,source] of changes){
   const check=spawnSync(process.execPath,['--check','-'],{input:source,encoding:'utf8'});
@@ -81,7 +85,7 @@ function apply(pkgPath,{write=false,repository=root}={}){
   for(const [name,source] of changes){
    const file=path.join(repository,name);
    if(!fs.readFileSync(file).equals(backups.get(name)))throw Error('Concurrent source change: '+name);
-   fs.writeFileSync(file,source,'utf8');written.push(name);
+   written.push(name);fs.writeFileSync(file,source,'utf8');
   }
   const after=JSON.parse(run(process.execPath,['scripts/audit-knowledge-os.cjs'],repository));
   if(JSON.stringify(after.counts)!==JSON.stringify(before.counts))throw Error('Preview and committed catalog counts differ.');
