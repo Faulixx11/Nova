@@ -119,3 +119,83 @@ assert.equal(library[0].id,latest.id);
 assert.equal(library[0].label,'Später überprüfen');
 assert(library.some(row=>row.label==='Ursache offen'));
 console.log('DEBUGGER checks passed: ATLAS references, ambiguity, arithmetic vs. changing bases, repair, delayed transfer and library.');
+
+/* Follow-up catalog: each newly authored profile supports a complete diagnostic path. */
+const followUpIds = [
+ "sine-opposite-pair",
+ "chromatid-duplication-count",
+ "mitosis-cell-count-confusion",
+ "percent-rate-is-not-amount",
+ "mean-middle-value-confusion",
+ "javascript-assignment-updates",
+ "polynomial-degree-count",
+ "system-elimination-missing-division",
+ "triangle-angle-sum-not-third",
+ "cuboid-volume-addition",
+ "sine-ratio-inversion",
+ "arithmetic-sequence-multiplying",
+ "geometric-series-ratio-not-sum",
+ "integral-height-without-width",
+ "vector-sign-loss",
+ "determinant-diagonal-sum",
+ "quadrat-presence-versus-abundance",
+ "survey-denominator-missing-members",
+ "raster-cell-center-edge",
+ "linear-forcing-ignore-coefficient",
+ "climate-weather-single-day",
+ "climate-proxy-not-thermometer",
+ "ocean-expansion-sea-level",
+ "weather-heat-wave-duration",
+ "cell-signaling-external-receptor",
+ "virus-host-dependence",
+ "bacteria-no-nucleus",
+ "pollination-not-fertilization",
+ "homology-function-confusion",
+ "loop-iterations-not-elements-sum",
+ "pure-function-randomness",
+ "fairness-aggregate-accuracy",
+ "missing-is-not-zero",
+ "encoding-is-not-encryption",
+ "index-write-cost",
+ "acceptance-criterion-measurability",
+ "series-resistance-parallel-rule",
+ "and-or-gate-confusion",
+ "federal-states-not-agencies",
+ "mediation-not-adjudication",
+ "ownership-possession-confusion",
+ "social-norm-not-statute",
+ "depopulation-density-denominator",
+ "migration-internal-international",
+ "gdp-development-dimensions",
+ "map-projection-tradeoffs",
+ "heuristic-not-optimum-guarantee",
+ "outcome-not-decision-quality",
+ "encoding-retrieval-distinction",
+ "transfer-not-identical-repetition"
+];
+for(const id of followUpIds){
+ const profile=profiles.find(p=>p.id===id);
+ assert.ok(profile,id);
+ const pattern=profile.triggers[0];
+ let entry=D.open({id:'fixture-'+id,node:profile.node,item:pattern.item,answer:pattern.answers[0],score:0,at:stamp(0)},profiles,{minutes:10});
+ for(const [kind,response,score] of [
+  ['diagnostic',profile.diagnostic.signals[0],0],
+  ['contrast',profile.contrast.answers[0],1],
+  ['repair',profile.repair.answers[0],1]
+ ]){
+  const task=D.next(entry,profiles);
+  assert.equal(task?.profile,id,id);
+  assert.equal(task.kind,kind,id);
+  const result=D.respond(entry,task,response,profiles,{at:base});
+  assert.equal(result.result?.score,score,id);
+  entry=result.caseState;
+ }
+ assert.equal(entry.status,'awaiting-transfer',id);
+ assert.equal(D.reviewTask(entry,profiles,base+day-1),null,id);
+ const transfer=D.reviewTask(entry,profiles,base+day);
+ assert.equal(D.evaluate(transfer,profile.transfer.answers[0]).score,1,id);
+ const event={id:'transfer-'+id,kind:'echo',score:1,independent:true,node:profile.node,item:transfer.id,family:transfer.family,context:transfer.context,at:stamp(day)};
+ assert.equal(D.verify(entry,{...event,hint:true},profiles),entry,id);
+ assert.equal(D.verify(entry,event,profiles).status,'resolved',id);
+}
+console.log('50 additional DEBUGGER profiles: full repair, delayed transfer and hinted-evidence rejection verified.');

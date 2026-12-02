@@ -633,10 +633,10 @@
       ],
       "limitations": [
         "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus.",
-        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
+        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
+      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
     },
     {
       "id": "NOVA2-033",
@@ -779,10 +779,10 @@
       ],
       "limitations": [
         "Aktuellen Profilumfang und Teststand im Audit prüfen.",
-        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
+        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
+      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
     },
     {
       "id": "NOVA2-040",
@@ -1884,10 +1884,10 @@
       ],
       "limitations": [
         "Vollständige Fachabnahme steht aus.",
-        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
+        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
+      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
     },
     {
       "id": "NOVA2-094",
@@ -2147,14 +2147,15 @@
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs"
+        "node scripts/audit.cjs",
+        "node scripts/test-debugger.cjs"
       ],
       "limitations": [
         "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe.",
-        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
+        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
+      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
     },
     {
       "id": "NOVA2-107",
@@ -2235,15 +2236,15 @@
     "branch": "nova-2-quality-content",
     "baselineCommit": "5c06e93752d3ae2927c1e8bd8689c7f8e19a98c9",
     "baselineCI": "success",
-    "newErrorProfiles": 20,
-    "totalErrorProfiles": 70,
-    "newTasks": 80,
+    "newErrorProfiles": 50,
+    "totalErrorProfiles": 100,
+    "newTasks": 200,
     "localChecks": [
-      "20 neue Profile: D.validate ohne Fehler",
-      "Hypothesen für 20 hinterlegte Auslöser",
+      "50 neue Profile: D.validate ohne Fehler in den beiden Inhaltsbatches",
+      "50 vollständige Diagnose-, Reparatur- und verzögerte Verifikationsabläufe einschließlich Ablehnung von Hinweisen",
       "Import: isolierte JS-Fixtures"
     ],
     "fullCI": "pending",
-    "next": "30 weitere fachlich eigenständige Fehlerprofile ergänzen; vollständigen Build inklusive Cache-Key generieren und CI prüfen."
+    "next": "Vollständigen Build inklusive Cache-Key generieren und CI prüfen; fachliche Freigaben und direkte Fehlersignale aus FORGE/REALITY ergänzen."
   }
 }
