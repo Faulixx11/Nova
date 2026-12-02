@@ -203,11 +203,11 @@ const NovaDebugger = (() => {
   return {score,feedback:task.feedback};
  }
 
- function respond(caseState, task, answer, profiles, {hint=false, at=Date.now()} = {}) {
+ function respond(caseState, task, answer, profiles, {hint=false, skipped=false, at=Date.now()} = {}) {
   const expected = next(caseState,profiles);
   if(!task || expected?.id!==task.id || !Number.isFinite(time(at))) return {caseState,result:null};
-  const result = evaluate(expected,answer);
-  if(result.score===null) return {caseState,result};
+  const result = skipped ? {score:null,feedback:expected.feedback} : evaluate(expected,answer);
+  if(result.score===null&&!skipped) return {caseState,result};
   const stamp = new Date(time(at)).toISOString();
   const entry = {
    item:expected.id,profile:expected.profile,context:expected.context,family:expected.family,
@@ -238,7 +238,9 @@ const NovaDebugger = (() => {
    const independent = result.score===1 && !hint;
    return {caseState:{...caseState,history,phase:'done',status:independent?'awaiting-transfer':'needs-review',
     due:independent?new Date(time(at)+day).toISOString():undefined,
-    reason:independent?'Selbstständig angewendet. Eine spätere Aufgabe in einem anderen Kontext kann den Fortschritt bestätigen.':
+    reason:independent?(expected.type==='choice'?'Passende Antwort gewählt. Eine spätere Aufgabe prüft die eigenständige Anwendung.':
+     'Selbstständig angewendet. Eine spätere Aufgabe in einem anderen Kontext kann den Fortschritt bestätigen.'):
+
      'Der Ansatz bleibt ein Übungsthema. Die Erklärung steht weiterhin am Lernknoten zur Verfügung.'},result};
   }
   return {caseState,result};

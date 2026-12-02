@@ -49,6 +49,8 @@ function completeKnowledgeStep(activity){
  const store=knowledgeState();
  const updated=NovaKnowledge.complete(store,activity);
  if(updated===store)return false;
+ const key=JSON.stringify([store.route?.goal,store.route?.journey,store.active?.step]);
+ if(updated.atlasRuns)delete updated.atlasRuns[key];
  state.knowledgeOS=updated;
  persist();
  return true;
@@ -58,7 +60,7 @@ function knowledgeCatalog(){
  return [...NovaForgeContent,...realityActivities(),...NovaEchoContent.activities];
 }
 function knowledgeEcho(goalNodes=[],onlyActivities){
- return NovaEcho.plan({engine:E,state,nodes,content:NovaEchoContent,minutes:state.knowledgeOS?.route?.minutes||state.minutes,goalNodes,onlyActivities,resolveItem:getItem});
+ return NovaEcho.plan({engine:E,state,nodes:flashNodes(),content:NovaEchoContent,minutes:state.knowledgeOS?.route?.minutes||state.minutes,goalNodes,onlyActivities,resolveItem:getItem});
 }
 function knowledgeJourney(){
  return NovaJourneys.find(j=>j.id===state.knowledgeOS?.route?.journey);
@@ -170,8 +172,8 @@ function knowledgeRouteView(){
  };
  return heading('GENESIS','Dein Lernpfad','Wähle ein Ziel. NOVA stellt Übungen, Anwendungen und Wiederholungen zusammen.')
  + (route?`<section class="card kos-entry">
-  <h2>${esc(journey?.title||NovaGenesis.templates.find(t=>t.id===route.goal)?.title||route.goal)}</h2>
-  ${journey?`<p>${esc(journey.description)}</p><p>${route.completed.length} von ${journey.steps.length} Stationen bearbeitet</p>`:`<p>${route.minutes} Minuten verfügbar · ${route.completed.length} abgeschlossene Schritte</p>`}
+  <h2 id="kos-active-route" tabindex="-1">${esc(journey?.title||NovaGenesis.templates.find(t=>t.id===route.goal)?.title||route.goal)}</h2>
+  ${journey?`<p>${esc(journey.description)}</p>${journey.prerequisites?.length?`<details><summary>Grundlagen</summary><ul>${journey.prerequisites.map(id=>`<li>${esc(node(id)?.title||id)}</li>`).join('')}</ul></details>`:''}<p>${route.completed.length} von ${journey.steps.length} Stationen bearbeitet</p>`:`<p>${route.minutes} Minuten verfügbar · ${route.completed.length} abgeschlossene Schritte</p>`}
   ${steps.length?`<ol class="kos-steps">${steps.map((step,i)=>stepRow(step,!!journey&&i>0||!!active&&active.step!==step.id)).join('')}</ol>`:'<p>Für diese Einheit stehen aktuell keine weiteren Schritte an.</p>'}
   ${active&&!steps.some(step=>step.id===active.step)?button('Begonnene Aktivität fortsetzen','kos-step','primary',active.step):''}
   ${active?button('Begonnene Aktivität verlassen','kos-leave','ghost'):''}
@@ -196,6 +198,16 @@ function rememberKnowledgeRoute(goal,variant,minutes,journey=null,interests=''){
  }
  persist();
  render();
+ $('kos-active-route')?.focus();
+}
+
+function rememberKnowledgeAtlas(run){
+ if(!run?.knowledgeStep||!run.knowledgeRouteKey)return;
+ const store=knowledgeState();
+ const drafts=store.atlasRuns??={};
+ const current=JSON.stringify([store.route?.goal,store.route?.journey,store.active?.step]);
+ if(run.stage==='done'||current!==run.knowledgeRouteKey)delete drafts[run.knowledgeRouteKey];
+ else drafts[run.knowledgeRouteKey]=structuredClone(run);
 }
 
 function startKnowledgeStep(id){
@@ -207,18 +219,25 @@ function startKnowledgeStep(id){
  if(!step||step.id!==id||step.available===false||store.active&&store.active.step!==id)return;
  const activity=step.activity||(step.kind==='atlas'||step.kind==='review'||step.kind==='diagnostic'?step.item:step.id);
  const kind=step.kind;
- store.active={step:id,activity,goal:route.goal,descriptor:step};
+ store.active={step:id,activity,goal:route.goal,journey:route.journey,descriptor:step};
  persist();
  if(kind==='forge')return forgeAction('forge-start',activity);
  if(kind==='reality')return realityAction('reality-start',activity);
  if(kind==='echo')return startEcho(activity);
  if(kind==='debugger'){debuggerId=activity;store.debuggerId=activity;persist();return nav('fehler')}
- if(state.resume?.knowledgeStep===id)return resumeSession();
+ const resumeKey=JSON.stringify([route.goal,route.journey,id]);
+ const previous=state.resume;
+ const legacy=!previous?.knowledgeRouteKey&&previous?.knowledgeStep===id&&previous.tasks?.[0]?.node===step.node&&previous.tasks[0].item===step.item;
+ const saved=store.atlasRuns?.[resumeKey]||(previous?.knowledgeRouteKey===resumeKey||legacy?previous:null);
+ if(saved){state.resume={...saved,knowledgeRouteKey:resumeKey};return resumeSession()}
  if(getItem(node(step.node),step.item)){
   const mode=route.journey&&kind==='diagnostic'?'kos-diagnostic':kind==='review'?'review':'adaptive';
   start(step.node,mode,null,[{node:step.node,item:step.item,intro:!!step.intro}]);
   session.knowledgeStep=id;
-  return render();
+  session.knowledgeRouteKey=resumeKey;
+  render();
+  focusHeading();
+  return;
  }
  store.active=null;
  persist();
@@ -266,12 +285,13 @@ function debuggerView(){
   return heading('DEBUGGER',node(current.node)?.title||'Fehler untersuchen','Eine einzelne Antwort lässt mehrere Erklärungen zu.')
  + `<section class="card kos-entry">${current.reason?`<p>${esc(current.reason)}</p>`:''}
   ${current.hypotheses.length?`<details><summary>Mögliche Ursachen</summary><ul>${current.hypotheses.map(h=>`<li><strong>${esc(NovaDebuggerContent.find(p=>p.id===h.profile)?.title||h.profile)}</strong> · ${esc(h.reason)}</li>`).join('')}</ul></details>`:''}
-  ${feedback?`<p class="callout" role="status">${esc(feedback)}</p>${button(task?'Weiter':'Auswertung ansehen','kos-debug-next','primary',current.id)}`:
+  ${feedback?`<p id="kos-debug-status" class="callout" role="status" tabindex="-1">${esc(feedback)}</p>${button(task?'Weiter':'Auswertung ansehen','kos-debug-next','primary',current.id)}`:
   task?`<h2>${task.kind==='diagnostic'?'Ursache eingrenzen':'Zusammenhang üben'}</h2>${task.explanation?`<p>${esc(task.explanation)}</p><details><summary>Anderer Erklärungsweg</summary><p>${esc(task.alternative)}</p><p>${esc(task.example)}</p><p>${esc(task.counterexample)}</p></details>`:''}
   <label for="kos-debug-answer">${esc(task.prompt)}</label>
   ${task.options?.length?`<select id="kos-debug-answer"><option value="">Antwort wählen</option>${task.options.map(o=>`<option value="${esc(o)}"${draft.answer===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:
   `<input id="kos-debug-answer" ${task.type==='number'?'inputmode="decimal"':''} value="${esc(draft.answer||'')}">`}
-  ${draft.hint?`<p class="callout">${esc(task.hint)}</p>`:''}<div class="actions">${button('Antwort prüfen','kos-debug-check','primary',current.id)}${task.hint?button('Hinweis','kos-debug-hint','ghost',current.id):''}</div>`:
+  ${draft.hint?`<p id="kos-debug-visible-hint" class="callout" tabindex="-1">${esc(task.hint)}</p>`:''}<div class="actions">${button('Antwort prüfen','kos-debug-check','primary',current.id)}${task.hint?button('Hinweis','kos-debug-hint','ghost',current.id):''}
+  ${task.kind!=='transfer'?button('Überspringen und Erklärung lesen','kos-debug-skip','ghost',current.id):''}</div>`:
   `<p>${current.due&&current.status==='awaiting-transfer'?'Nächste Prüfung ab '+esc(fmt(current.due)):''}</p>${node(current.node)?button('Passende Erklärung lesen','start','',current.node):''}`}
   ${activityCaseReturn(current)}${button('Zur Lernreise','kos-route','ghost')}${button('Zur Fehlerübersicht','kos-debug','ghost','')}
  </section>`;
@@ -280,6 +300,14 @@ function debuggerView(){
 function debuggerTask(entry){
  return NovaDebugger.next(entry,NovaDebuggerContent,{minutes:state.knowledgeOS?.route?.minutes||state.minutes}) ||
   NovaDebugger.reviewTask(entry,NovaDebuggerContent);
+}
+
+function echoSessionView(session){
+ const types={review:'Aktiver Abruf',flashcard:'Karte',echo:'Transfer'};
+ if(!session.length)return '';
+ return `<details class="kos-review-plan"><summary>Fällige Einheiten kombinieren · ${session.reduce((sum,entry)=>sum+entry.minutes,0)} Min.</summary><ol class="kos-steps">
+ ${session.map(entry=>`<li class="line"><strong>${esc(entry.title)}</strong><p>${esc(types[entry.kind])} · ${esc(entry.minutes)} Min. · ${esc(entry.reason)}</p>
+ ${button('Öffnen','kos-review-step','',entry.id)}</li>`).join('')}</ol></details>`;
 }
 
 function echoPanel(){
@@ -292,6 +320,7 @@ function echoPanel(){
   return task&&!due.some(a=>NovaEchoContent.activities.find(x=>x.id===a.id)?.verifies?.includes(c.profile));
  });
  return `<section class="card kos-entry"><h2>Wissen erneut anwenden</h2>
+ ${echoSessionView(plan.session)}
  ${due.length?due.slice(0,8).map(a=>`<div class="line row between"><div><strong>${esc(a.title)}</strong><p>${esc(a.reason)}</p></div>${button('Transferaufgabe öffnen','kos-echo','',a.id)}</div>`).join(''):'<p>Aktuell ist keine Transferaufgabe fällig.</p>'}
  ${future.length?`<details><summary>Geplante Anwendungen</summary><ul>${future.slice(0,12).map(a=>`<li>${esc(a.title)} · ${esc(fmt(a.due))}</li>`).join('')}</ul></details>`:''}
  ${alternate.slice(0,8).map(c=>`<div class="line row between"><span>${esc(node(c.node)?.title||'Verzögerte Überprüfung')}</span>${button('Fehler später überprüfen','kos-debug','',c.id)}</div>`).join('')}
@@ -319,7 +348,7 @@ function echoView(){
  <label for="kos-echo-answer">${esc(activity.prompt)}</label>
  <input id="kos-echo-answer" ${activity.type==='number'?'inputmode="decimal"':''} value="${esc(draft.answer||'')}" ${draft.feedback?'readonly':''}>
  ${draft.hint?`<p class="callout">${esc(activity.hint)}</p>`:''}
- ${draft.feedback?`<p class="callout" role="status">${esc(draft.feedback)}</p>`:`<div class="actions">${button('Antwort prüfen','kos-echo-check','primary',id)}${activity.hint?button('Hinweis','kos-echo-hint','ghost',id):''}${activity.type==='free'?button('Mit Musterlösung vergleichen','kos-echo-model','ghost',id):''}</div>`}
+ ${draft.feedback?`<p id="kos-echo-status" class="callout" role="status" tabindex="-1">${esc(draft.feedback)}</p>`:`<div class="actions">${button('Antwort prüfen','kos-echo-check','primary',id)}${activity.hint?button('Hinweis','kos-echo-hint','ghost',id):''}${activity.type==='free'?button('Mit Musterlösung vergleichen','kos-echo-model','ghost',id):''}</div>`}
  ${button('Zur Lernreise','kos-route','ghost')}${button('Zu den Wiederholungen','nav','ghost','wiederholen')}
  </section>`;
 }
@@ -353,8 +382,25 @@ function knowledgeAction(action,id){
   if(step.kind==='forge')forgeAction('forge-restart','');
   if(step.kind==='reality'&&state.knowledgeOS?.reality?.runs?.[step.activity]?.finished)realityAction('reality-reset-options','');
  }
- if(action==='kos-leave'){if(state.resume?.knowledgeStep===store.active?.step)state.resume=null;store.active=null;persist();render()}
+ if(action==='kos-leave'){
+  if(state.resume?.knowledgeStep===store.active?.step)state.resume=null;
+  if(store.atlasRuns)delete store.atlasRuns[JSON.stringify([store.route?.goal,store.route?.journey,store.active?.step])];
+  store.active=null;
+  persist();
+  render();
+ }
  if(action==='kos-debug'){debuggerId=id||null;store.debuggerId=debuggerId;msg('');persist();nav('fehler')}
+ if(action==='kos-review-step'){
+  const entry=knowledgeEcho().session.find(item=>item.id===id);
+  if(entry?.kind==='echo')return knowledgeAction('kos-echo',entry.id);
+  if(entry?.kind==='review'){start(entry.node,'review',entry.item);return true}
+  if(entry?.kind==='flashcard'){
+   const source=flashNodes().find(target=>target.id===entry.node);
+   const card=source?.flashcards.find(item=>item.id===entry.item);
+   if(card){flashRun={entries:[{node:source,card}],index:0,known:0,revealed:false};nav('karten')}
+  }
+  return true;
+ }
  if(action==='kos-echo'){
   store.echoId=id;
   persist();
@@ -367,9 +413,11 @@ function knowledgeAction(action,id){
   const key='debug:'+id,draft=store.drafts[key]??={};
   if(action==='kos-debug-hint')draft.hint=true;
   if(action==='kos-debug-next')delete store.drafts[key];
-  if(action==='kos-debug-check'&&task&&!draft.feedback){
+  if(['kos-debug-check','kos-debug-skip'].includes(action)&&task&&!draft.feedback){
+   const skipped=action==='kos-debug-skip';
+   if(skipped&&task.kind==='transfer')return true;
    const answer=$('kos-debug-answer')?.value.trim();
-   if(!answer){msg('Gib deine Antwort ein.');return true}
+   if(!answer&&!skipped){msg('Gib deine Antwort ein.');$('kos-debug-answer')?.focus();return true}
    if(task.kind==='transfer'){
     const graded=NovaDebugger.evaluate(task,answer);
     if(graded.score===null){msg(graded.feedback);return true}
@@ -382,10 +430,11 @@ function knowledgeAction(action,id){
     draft.feedback=graded.feedback;
     persist();
     render();
+    $('kos-debug-status')?.focus();
     return true;
    }
-   const updated=NovaDebugger.respond(entry,task,answer,NovaDebuggerContent,{hint:!!draft.hint,at:Date.now()});
-   if(updated.caseState===entry){msg('Prüfe die Eingabe und versuche es erneut.');return true}
+   const updated=NovaDebugger.respond(entry,task,answer,NovaDebuggerContent,{hint:!!draft.hint,skipped,at:Date.now()});
+   if(updated.caseState===entry){msg(updated.result?.feedback||'Prüfe die Eingabe und versuche es erneut.');$('kos-debug-answer')?.focus();return true}
    store.cases[id]=updated.caseState;
    draft.feedback=updated.result?.feedback||'Antwort ausgewertet.';
    recordKnowledge({activity:id,node:task.node,item:task.id,family:task.id,
@@ -399,6 +448,8 @@ function knowledgeAction(action,id){
   msg('');
   persist();
   render();
+  const focus=action==='kos-debug-hint'?'kos-debug-visible-hint':['kos-debug-check','kos-debug-skip'].includes(action)?'kos-debug-status':'kos-debug-answer';
+  if($(focus))$(focus).focus();else focusHeading();
  }
  if(action.startsWith('kos-echo-')){
   const activity=NovaEchoContent.activities.find(a=>a.id===id);
@@ -428,6 +479,7 @@ function knowledgeAction(action,id){
   msg('');
   persist();
   render();
+  ($('kos-echo-status')||$('kos-echo-answer'))?.focus();
  }
  return true;
 }

@@ -2,6 +2,42 @@
 
 const assert=require('node:assert/strict');
 
+async function verifyConcurrentProfile(browser,url){
+ const context=await browser.newContext();
+ try{
+  const first=await context.newPage(), second=await context.newPage();
+  for(const tab of [first,second]){
+   await tab.goto(url,{waitUntil:'load'});
+   await tab.locator('#app h1').first().waitFor();
+  }
+  async function answer(tab,nodeId,item,result){
+   await tab.evaluate(([id,q])=>start(id,'practice',q),[nodeId,item]);
+   await tab.locator('#answer').fill(result);
+   await tab.locator('[data-action="submit"]').click();
+   await tab.evaluate(()=>saveLoop);
+  }
+  await Promise.all([
+   answer(first,'s11-n1','s11-n1-i3','96'),
+   answer(second,'s71-n1','s71-n1-07-recall','6')
+  ]);
+  await first.reload({waitUntil:'load'});
+  await first.locator('#app h1').first().waitFor();
+  const stored=await first.evaluate(()=>({items:state.attempts.map(a=>a.item).sort(),reviews:Object.keys(state.reviews).sort(),valid:Engine.validBackup(state)}));
+  assert.deepEqual(stored,{
+   items:['s11-n1-i3','s71-n1-07-recall'],reviews:['s11-n1-i3','s71-n1-07-recall'],valid:true
+  });
+  first.on('dialog',dialog=>dialog.accept());
+  await first.locator('nav [data-id="profil"]').click();
+  await first.locator('[data-action="reset"]').click();
+  await first.evaluate(()=>saveLoop);
+  await answer(second,'s11-n1','s11-n1-i2','100');
+  assert.match(await second.locator('#notice').textContent(),/anderen Tab ersetzt/);
+  await second.reload({waitUntil:'load'});
+  await second.locator('#app h1').first().waitFor();
+  assert.equal(await second.evaluate(()=>state.attempts.length),0,'A stale tab cannot bring back erased evidence');
+ }finally{await context.close()}
+}
+
 module.exports=async function verifyKnowledgeOS(browser,url){
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const page=await context.newPage();
@@ -26,6 +62,13 @@ module.exports=async function verifyKnowledgeOS(browser,url){
   await action('kos-journey','wirtschaft-im-alltag').click();
   await action('kos-step','economy-diagnosis').click();
   await page.locator('#answer').fill('100');
+  await route();
+  await action('kos-journey','fahrt-mit-zeitreserve').click();
+  await action('kos-step','travel-check').click();
+  await route();
+  await action('kos-journey','wirtschaft-im-alltag').click();
+  await action('kos-step','economy-diagnosis').click();
+  assert.equal(await page.locator('#answer').inputValue(),'100');
   await action('submit').click();
   await action('kos-debug').click();
   const answers=['50 €','14','150 + 0,20 · 150','72'];
@@ -94,6 +137,14 @@ module.exports=async function verifyKnowledgeOS(browser,url){
   await expectHeading('Dein Lernpfad');
   assert.match(await page.locator('#app').textContent(),/4 von 4 Stationen bearbeitet/);
   assert.deepEqual(errors,[]);
+  const standalone=await browser.newPage();
+  try{
+   await standalone.route('**/*',request=>request.request().isNavigationRequest()?request.continue():request.abort());
+   await standalone.goto(url+'NOVA.html#lernreise',{waitUntil:'load'});
+   await standalone.getByRole('heading',{name:'Dein Lernpfad',exact:true}).waitFor();
+   assert.ok(await standalone.evaluate(()=>NovaDebuggerContent.length>=100));
+  }finally{await standalone.close()}
+  await verifyConcurrentProfile(browser,url);
   console.log('NOVA 2 mobile guided journey, keyboard, persisted resume, delayed transfer and offline reload passed');
  }finally{await context.close()}
 };

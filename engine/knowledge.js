@@ -3,7 +3,7 @@
 const NovaKnowledge = (() => {
  const VERSION = 1;
  const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
- const fresh = () => ({version:VERSION, route:null, active:null, cases:{}, forge:null, reality:null, drafts:{}, savedRoutes:{}});
+ const fresh = () => ({version:VERSION, route:null, active:null, cases:{}, forge:null, reality:null, drafts:{}, savedRoutes:{}, atlasRuns:{}});
  const byId = (list,id) => list.find(entry=>entry.id===id);
  const routeStart = ({goal,variant,minutes,journey=null}) =>
   ({goal,variant,minutes,journey,completed:[],startedAt:new Date().toISOString()});
@@ -65,6 +65,54 @@ const NovaKnowledge = (() => {
   return [...methods.values()].sort((a,b)=>b.checks-a.checks||a.category.localeCompare(b.category));
  }
 
+ // Apply only changes made in this tab. The database supplies the most recent committed profile.
+ function mergeProfile(base, local, latest) {
+  if(!latest||base.profileWrite&&base.profileWrite===latest.profileWrite&&base.savedRevision===latest.savedRevision)return local;
+  const same=(left,right)=>left===right||JSON.stringify(left)===JSON.stringify(right);
+  function changes(before,after,current,keys){
+   const merged={...current};
+   for(const key of keys||new Set([...Object.keys(before),...Object.keys(after)])){
+    if(same(before[key],after[key]))continue;
+    if(Object.hasOwn(after,key))Object.defineProperty(merged,key,{value:after[key],writable:true,enumerable:true,configurable:true});
+    else delete merged[key];
+   }
+   return merged;
+  }
+  const maps=['seen','reviews','flashcardReviews','assessmentResults','adventureRuns'];
+  const separate=new Set([...maps,'attempts','knowledgeOS']);
+  const result=changes(base,local,latest,[...new Set([...Object.keys(base),...Object.keys(local)])].filter(key=>!separate.has(key)));
+  for(const key of maps){
+   if(Object.hasOwn(local,key)||Object.hasOwn(latest,key))result[key]=changes(base[key]||{},local[key]||{},latest[key]||{});
+  }
+  const ids=new Map(latest.attempts.map(attempt=>[attempt.id,attempt]));
+  const known=new Set(base.attempts.map(attempt=>attempt.id));
+  for(const attempt of local.attempts){
+   if(!known.has(attempt.id)&&!ids.has(attempt.id))ids.set(attempt.id,attempt);
+  }
+  result.attempts=[...ids.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  if(local.knowledgeOS||latest.knowledgeOS){
+   const before=read(base),after=read(local),current=read(latest);
+   const dictionaries=['cases','drafts','savedRoutes','atlasRuns'];
+   const branches=['forge','reality'];
+   const nested=new Set([...dictionaries,...branches]);
+   const knowledge=changes(before,after,current,Object.keys(after).filter(key=>!nested.has(key)));
+   for(const key of dictionaries)knowledge[key]=changes(before[key]||{},after[key]||{},current[key]||{});
+   for(const key of branches){
+    if(after[key]||current[key]){
+     const previous=before[key]||{},pending=after[key]||{},stored=current[key]||{};
+     knowledge[key]={...changes(previous,pending,stored,Object.keys(pending).filter(field=>field!=='runs')),
+      runs:changes(previous.runs||{},pending.runs||{},stored.runs||{})};
+    }
+   }
+   if(knowledge.active&&(!knowledge.route||knowledge.active.goal!==knowledge.route.goal||
+    Object.hasOwn(knowledge.active,'journey')&&knowledge.active.journey!==knowledge.route.journey))knowledge.active=null;
+   result.knowledgeOS=knowledge;
+  }
+  result.savedRevision=Math.max(local.savedRevision,(latest.savedRevision||0)+1)+1;
+  result.profileWrite=local.profileWrite;
+  return result;
+ }
+
  function validateJourneys(journeys,nodes,activities) {
   const nodeIndex=new Map(nodes.map(node=>[node.id,node]));
   const activityIndex=new Map(activities.map(activity=>[activity.id,activity]));
@@ -89,6 +137,6 @@ const NovaKnowledge = (() => {
   return errors;
  }
 
- return {fresh,read,routeStart,complete,journeySteps,validateJourneys,learningEvaluation};
+ return {fresh,read,routeStart,complete,journeySteps,validateJourneys,learningEvaluation,mergeProfile};
 })();
 if(typeof module!=='undefined')module.exports=NovaKnowledge;

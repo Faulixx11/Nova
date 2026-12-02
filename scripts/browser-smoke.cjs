@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
+const verifyAccessibility=require('./browser-accessibility.cjs');
 const verifyKnowledgeOS=require('./browser-knowledge-os.cjs');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer(async(req,res)=>{
@@ -17,7 +18,7 @@ const server=http.createServer(async(req,res)=>{
  let browser;const url='http://127.0.0.1:'+server.address().port+'/';
  try{
   browser=await chromium.launch({headless:true,executablePath:process.env.NOVA_TEST_CHROMIUM});
-  if(process.env.NOVA_TEST_KNOWLEDGE_ONLY==='1'){await verifyKnowledgeOS(browser,url);return}
+  if(process.env.NOVA_TEST_KNOWLEDGE_ONLY==='1'){await verifyKnowledgeOS(browser,url);await verifyAccessibility(browser,url);return}
   const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   page.on('dialog',d=>d.accept());
@@ -402,5 +403,6 @@ const server=http.createServer(async(req,res)=>{
   }finally{await offlineContext.close()}
   console.log('Desktop/mobile NOVA browser smoke test passed');
   await verifyKnowledgeOS(browser,url);
+  await verifyAccessibility(browser,url);
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(err=>{console.error(err);process.exitCode=1});
