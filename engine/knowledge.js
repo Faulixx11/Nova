@@ -32,29 +32,6 @@ const NovaKnowledge = (() => {
   });
  }
 
- // A diagnostic signal is not a second competency event. Only rule-checked
- // contradictions/incorrect decisions qualify; omissions and open reflections do not.
- function activitySignal(kind,activity,run,result,index) {
-  if(!activity?.id||!activity.node||!run||!result)return null;
-  if(kind==='forge'){
-   if(result.score!==0||!result.complete||!run.eventId)return null;
-   const wrongAssignments=['order','groups','facts'].some(key=>{
-    const row=result.measures?.[key];
-    return row?.[1]>0&&row[0]<row[1];
-   });
-   if(!result.forbidden?.length&&!result.extras&&!wrongAssignments)return null;
-   return {id:run.eventId+'-diagnosis',node:activity.node,item:activity.id,
-    family:activity.id,score:0,hint:!!run.assisted,quality:'rule-checked',
-    origin:{kind,activity:activity.id}};
-  }
-  if(kind==='reality'&&result.score===0&&run.id&&Number.isInteger(index)&&index>=0&&index<run.history.length){
-   return {id:'reality-'+run.id+'-decision-'+index,node:activity.node,item:activity.id,
-    family:activity.id,score:0,hint:!!result.hinted,quality:'rule-checked',
-    origin:{kind,activity:activity.id,stage:result.stage,index}};
-  }
-  return null;
- }
-
  function learningEvaluation(attempts) {
   const priorByNode=new Map(), samples=new Set(), methods=new Map();
   const day=86400000;
@@ -112,6 +89,6 @@ const NovaKnowledge = (() => {
   return errors;
  }
 
- return {fresh,read,routeStart,complete,journeySteps,validateJourneys,learningEvaluation,activitySignal};
+ return {fresh,read,routeStart,complete,journeySteps,validateJourneys,learningEvaluation};
 })();
 if(typeof module!=='undefined')module.exports=NovaKnowledge;

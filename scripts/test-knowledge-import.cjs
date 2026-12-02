@@ -15,6 +15,17 @@ assert.throws(()=>I.prepare({version:1,goals:[goal,goal]},base),/doppelte ID/);
 assert.throws(()=>I.prepare({version:1,transfers:[{id:'echo-new'}]},base),/Prüffall erforderlich/);
 assert.throws(()=>I.prepare({version:1,journeys:[{id:'new-journey'}]},base),/Prüffall erforderlich/);
 assert.throws(()=>I.prepare({version:2},base),/Paketversion/);
+// Preserve main's seven-catalog coverage and additionally require explicit ECHO/journey oracles.
+const all={version:1,goals:[{...goal,id:'fixture-goal'}],errors:[{...base.errors[0],id:'fixture-error'}],forge:[{...base.forge[0],id:'fixture-forge'}],reality:[{...base.reality[0],id:'fixture-reality'}],links:[{...base.links[0],id:'fixture-link'}],transfers:[{...base.transfers[0],id:'echo-fixture-transfer'}],journeys:[{...base.journeys[0],id:'fixture-journey'}],checks:{transfers:{'echo-fixture-transfer':'independent test answer'},journeys:{'fixture-journey':{kind:'atlas',answer:'test'}}}};
+const staged=I.catalogChanges(root,I.prepare(all,base));
+assert.equal(staged.size,7);
+for(const [file,source] of staged){
+ if(!file.endsWith('.js'))continue;
+ const module={exports:{}};new Function('module','exports',source)(module,module.exports);
+ const value=module.exports,original=require(path.join(root,file));
+ if(Array.isArray(value)){assert.deepEqual(value.slice(0,-1),original,file);assert.ok(value.at(-1).id.startsWith('fixture-'));}
+ else for(const key of (Array.isArray(value.scenarios)?['scenarios']:['links','activities'])){assert.deepEqual(value[key].slice(0,-1),original[key],file);assert.ok(value[key].at(-1).id.includes('fixture-'));}
+}
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nova-import-test-'));
 try{
  I.copyWorkspace(root,dir);

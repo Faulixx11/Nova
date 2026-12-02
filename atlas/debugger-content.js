@@ -614,508 +614,7421 @@ const NovaDebuggerContent = (() => {
     short('probe','In einer Übung beginnt jede Stimme dieselbe Melodie in konstantem Abstand. Wie heißt diese Form? Gesucht ist ein einzelner Begriff.', ['Kanon','Canon'], ['Unisono','Akkordfolge'], 'Suche nach einer Form mit streng versetztem Beginn.', 'Ein Kanon imitiert die Melodie nach einer festen Regel.'),
     short('hoerbeispiel','Vier verschiedene Instrumente spielen dieselbe einstimmig geführte Melodie in identischer Tonhöhe. Gib den Fachbegriff für die übereinstimmende Ausführung an.', ['unisono','Unisono','Einstimmigkeit','einstimmig'], ['Polyphonie','Kanon'], 'Die Instrumentenzahl ändert nichts daran, dass alle dieselbe Linie spielen.', 'Hier liegt Unisono vor.')
    ]),
-
-  judgments('sine-ratio-inversion','s13-n1','rule','Sinusverhältnis richtig ausrichten',
-   ['s13-n1-i2','3','choice'],
-   ['Im Sinussatz bleibt der Quotient Seite durch Sinus des gegenüberliegenden Winkels gleich.',
-    'Schreibe b = a · sin β / sin α und prüfe, ob die größere Seite dem größeren Winkel gegenüberliegt.',
-    'a=4, α=30°, β=90° ergibt b=8.',
-    'b=2 wäre kleiner als a, obwohl β größer ist.'],
-   [['dreiecksvergleich','Eine Seite von 5 liegt 30° gegenüber, die gesuchte 90°. Welches Verhältnis passt?','b/a = 2','b/a = 0,5','sin 90°=1, sin 30°=0,5.','Der größere Winkel hat die größere Gegenseite.'],
-    ['verhältnis','a/sin α = b/sin β. Wie isolierst du b?','a · sin β / sin α','a · sin α / sin β','Multipliziere beide Seiten mit sin β.','Die Gleichung wird mit sin β multipliziert.'],
-    number('vermessung','In einem Dreieck gilt a=7, α=30°, β=90°. Berechne b.',14,'Nutze den Faktor 2.','7·1/0,5=14.'),
-    number('dachmodell','Eine Dreiecksstrebe c=18 liegt 90° gegenüber. Wie lang ist die Seite gegenüber 30°?',9,'Jetzt wird der kleinere Sinus durch den größeren geteilt.','18·0,5/1=9.')]),
-  judgments('argument-claim-evidence','s5-t6-grundlagen','argument','Behauptung von Begründung unterscheiden',
-   ['s5-t6-grundlagen-i2','Ja','choice'],
-   ['Ein argumentativer Schluss benötigt Gründe; eine Behauptung allein legt keine Grundlage offen.',
-    'Frage nach dem Warum und danach, welche Beobachtung die Begründung stützt.',
-    'Die Bibliothek sollte länger öffnen, weil viele Schüler erst nach 16 Uhr kommen können.',
-    'Die Bibliothek sollte länger öffnen, weil sie länger öffnen sollte, ist ein Zirkelschluss.'],
-   [['schulkonferenz','Der Pausenhof braucht mehr Sitzplätze. Welche Ergänzung begründet die Aussage?','Bei der Beobachtung waren alle vorhandenen Bänke belegt.','Mehr Sitzplätze wären einfach besser.','Suche eine überprüfbare Beobachtung.','Die Beobachtung liefert einen relevanten Grund.'],
-    ['vergleich','Was leistet der Satz Alle sollen zustimmen, weil alle zustimmen sollen?','Er wiederholt die Behauptung.','Er liefert einen unabhängigen Beleg.','Enthält der Nebensatz neue Information?','Eine Wiederholung ist kein unabhängiger Grund.'],
-    short('leserbrief','Nenne den Argumentbaustein: Der Bus hatte in fünf von sechs beobachteten Fahrten Verspätung.',['Beleg','Evidenz','Beispiel','Begründung'],['Behauptung','Schlussfolgerung'],'Der Satz berichtet eine Beobachtung.','Die Beobachtung kann eine Behauptung stützen.'),
-    short('produktvergleich','Eine Empfehlung enthält eine Behauptung, aber keinen Grund. Welcher Argumentbaustein fehlt mindestens?',['Begründung','Grund','Argumentbegründung'],['Behauptung','Titel'],'Welcher Baustein beantwortet Warum?','Ein nachvollziehbarer Grund ist nötig.')]),
-  judgments('sample-selection-bias','s16-t3-grundlagen','generalization','Auswahlverzerrung von Stichprobengröße trennen',
-   ['s16-t3-grundlagen-i2','Ja','choice'],
-   ['Eine große Stichprobe kann systematisch verzerrt sein, wenn bestimmte Gruppen kaum eine Chance auf Auswahl haben.',
-    'Vergleiche Zielpopulation und Auswahlrahmen, bevor du die Zahl der Antworten betrachtest.',
-    'Eine Befragung im Fahrradverein bildet nicht automatisch die Verkehrsmittelwahl aller Einwohner ab.',
-    'Tausend Vereinsmitglieder lösen die fehlende Abdeckung anderer Gruppen nicht.'],
-   [['mobilität','Eine Stadt fragt ausschließlich Autoclub-Mitglieder nach Verkehrspräferenzen. Was bleibt problematisch?','Die Auswahl deckt nicht alle Einwohner ab.','Ab 1000 Antworten verschwindet die Auswahlverzerrung.','Wer kann überhaupt befragt werden?','Größe beseitigt systematische Auswahl nicht.'],
-    ['stichprobenrahmen','Welche Auswahl eignet sich besser für eine Befragung aller Schüler?','Zufallsauswahl aus allen Klassen.','Nur Freiwillige aus einer Sportgruppe.','Der Auswahlrahmen soll zur Zielgruppe passen.','Eine Zufallsauswahl kann die Abdeckung verbessern.'],
-    short('bibliothek','Die Umfrage erreicht nur aktive Bibliotheksnutzer, soll aber alle Einwohner beschreiben. Benenne das Auswahlproblem.',['Auswahlverzerrung','Selektionsbias','selection bias','Stichprobenverzerrung'],['Rechenfehler','Zufallsfehler'],'Es fehlen Personen systematisch.','Das ist eine Auswahlverzerrung.'),
-    short('onlinehandel','Nur Käufer mit positiver Bewertung beantworten eine Zufriedenheitsumfrage. Welche Verzerrung droht?',['Auswahlverzerrung','Selektionsbias','Selbstselektionsbias','Selbstselektion'],['Messfehler','Mittelwert'],'Die Teilnahme hängt mit der untersuchten Zufriedenheit zusammen.','Selbstselektion kann die Schätzung verzerren.')]),
-  judgments('counterexample-universal','s18-t4-grundlagen','generalization','Eine universelle Aussage durch ein Gegenbeispiel prüfen',
-   ['s18-t4-grundlagen-i2','Nein','choice'],
-   ['Eine einzige gültige Ausnahme genügt, um eine All-Aussage zu widerlegen.',
-    'Prüfe zuerst, ob das Beispiel die Voraussetzung erfüllt, dann ob die Folgerung falsch ist.',
-    '9 ist ungerade und zusammengesetzt: Nicht alle ungeraden Zahlen sind prim.',
-    'Eine gerade Zahl widerlegt diese Aussage nicht, weil sie die Voraussetzung nicht erfüllt.'],
-   [['zahlenlogik','Welche Zahl widerlegt Alle positiven geraden Zahlen sind durch 4 teilbar?','6','8','Gesucht ist eine gerade Zahl ohne Teilbarkeit durch 4.','6 ist gerade, aber nicht durch 4 teilbar.'],
-    ['figuren','Ein nicht quadratisches Rechteck widerlegt welche Aussage?','Alle Rechtecke sind Quadrate.','Alle Quadrate sind Rechtecke.','Die Voraussetzung muss erfüllt sein.','Das Rechteck erfüllt nur die erste Voraussetzung.'],
-    number('teilbarkeit','Gib die kleinste positive ganze Zahl an, die ungerade, größer als 1 und nicht prim ist.',9,'Prüfe 3, 5, 7 und 9.','9=3·3.'),
-    number('potenzregel','Alle positiven Quadratzahlen sind gerade. Gib die kleinste Quadratzahl als Gegenbeispiel an.',1,'1=1² und ist ungerade.','Die Aussage ist bereits durch 1 widerlegt.')]),
-  judgments('photon-frequency-energy','s19-t7-grundlagen','model','Photonenenergie von Lichtintensität unterscheiden',
-   ['s19-t7-grundlagen-i2','Nein','choice'],
-   ['Die Energie eines einzelnen Photons ist E=h·f; bei fester Frequenz steigt sie nicht mit der Photonenzahl.',
-    'Trenne Energie pro Photon und Gesamtenergie vieler Photonen.',
-    'Verdoppelte Frequenz bedeutet bei einem Photon doppelte Energie.',
-    'Doppelt so viele Photonen gleicher Frequenz bedeuten nicht doppelte Energie pro Photon.'],
-   [['lichtquelle','Zwei Photonen haben Frequenzen f und 3f. Wie verhalten sich ihre Energien?','Das zweite hat die dreifache Energie.','Beide haben dieselbe Energie.','Plancks Konstante ist für beide gleich.','E ist proportional zu f.'],
-    ['strahl','Die Photonenzahl pro Sekunde verdoppelt sich, die Frequenz bleibt gleich. Was passiert mit E pro Photon?','Sie bleibt gleich.','Sie verdoppelt sich.','Unterscheide Anzahl und Einzelenergie.','E=h·f ändert sich nicht.'],
-    number('energieeinheiten','Ein Photon besitzt bei f eine Energie von 2 Einheiten. Wie viel bei 4f?',8,'Multipliziere mit 4.','2·4=8.'),
-    number('spektralvergleich','Photon A besitzt 12 Energieeinheiten, Photon B hat halb so hohe Frequenz. Wie viel besitzt B?',6,'Die Energie ist proportional zur Frequenz.','12/2=6.')]),
-  judgments('mass-closed-system','s20-t3-grundlagen','model','Massenerhaltung im abgeschlossenen Modell anwenden',
-   ['s20-t3-grundlagen-i2','Ja','choice'],
-   ['In üblichen chemischen Massenbilanzen bleibt die Gesamtmasse eines geschlossenen Systems erhalten.',
-    'Ziehe eine Systemgrenze und bilanziere alle Stoffe, auch Gase.',
-    'Entstehen 5 g Gas aus 20 g Ausgangsstoffen, verbleiben insgesamt 20 g Stoffe im geschlossenen Gefäß.',
-    'Ein offenes Gefäß kann leichter werden, wenn Gas entweicht; es beweist keine Vernichtung von Masse.'],
-   [['bilanzmodell','Ein virtuelles geschlossenes Gefäß enthält vor der Reaktion 40 g Stoffe. Welche Gesamtmasse ist danach zu erwarten?','40 g','Weniger als 40 g, weil Gas entsteht.','Bleibt das Gas innerhalb der Grenze?','Die Gesamtmasse bleibt in der chemischen Bilanz erhalten.'],
-    ['systemgrenze','Eine offene Schale verliert Masse, ein geschlossenes System nicht. Was erklärt den Unterschied?','Stoffe können die offene Grenze passieren.','Das Erhaltungsgesetz gilt nur für Feststoffe.','Gase besitzen Masse.','Die Systemgrenze erklärt die gemessene Differenz.'],
-    number('virtuelle-stoffbilanz','In einem geschlossenen Modell reagieren 18 g und 7 g vollständig. Welche Gesamtmasse besitzen die Produkte in g?',25,'Addiere beide Ausgangsmassen.','18+7=25.'),
-    number('gasbilanz','Ein geschlossenes Modell enthält 60 g Produkte, davon 14 g Gas. Wie viel Masse besitzen die übrigen Produkte in g?',46,'Ziehe die Gasmasse ab.','60−14=46.')]),
-  judgments('dna-chromosome-level','s21-n1','concept','DNA und Chromosom als unterschiedliche Organisationsebenen verstehen',
-   ['s21-n1-i1','Lipide','choice'],
-   ['DNA trägt die Erbinformation in ihrer Basensequenz; Chromosomen organisieren DNA mit Proteinen.',
-    'Unterscheide Informationsträger, Verpackung und andere Zellbestandteile.',
-    'Eine DNA-Sequenz kann ein Gen enthalten; dieselbe DNA ist Teil eines Chromosoms.',
-    'Membranlipide sind wichtige Zellbestandteile, aber nicht der gewöhnliche Träger der chromosomalen Erbinformation.'],
-   [['zellmodell','Welcher Bestandteil eines menschlichen Chromosoms enthält die genetisch codierte Basenfolge?','DNA','Membranlipide','Gesucht ist die Molekülkette mit Basen.','Die Basensequenz der DNA trägt die Information.'],
-    ['organisation','Was beschreibt ein Chromosom am besten?','Organisierte DNA mit zugehörigen Proteinen.','Ein einzelnes Fettmolekül.','Denke an das Verpacken des Genoms.','Chromosomen sind organisierte DNA-Protein-Strukturen.'],
-    short('sequenzmodell','Welche Molekülklasse enthält im Zellkern die Erbinformation als Folge von Basen?',['DNA','Desoxyribonukleinsäure'],['Protein','Lipid','Wasser'],'Die Abkürzung beginnt mit D.','DNA ist der Informationsträger.'),
-    short('chromosomenbild','Wie heißt die aus DNA und assoziierten Proteinen aufgebaute organisatorische Einheit des Zellgenoms?',['Chromosom','Chromosomen'],['Membran','Ribosom'],'Sie wird bei der Zellteilung sichtbar kondensiert.','Es handelt sich um ein Chromosom.')]),
-  judgments('bacteria-no-nuclear-membrane','s28-t1-grundlagen','concept','DNA-Besitz und Zellkern unterscheiden',
-   ['s28-t1-grundlagen-i2','Ja','choice'],
-   ['Bakterien besitzen genetische Information, aber keinen membranumhüllten Zellkern.',
-    'Die entscheidende Grenze ist die Kernmembran, nicht die bloße Anwesenheit von DNA.',
-    'Ein Bakterium enthält DNA in einer Nukleoidregion.',
-    'Eine menschliche Zelle kann DNA in einem membranumschlossenen Zellkern besitzen; das ist nicht der Aufbau eines Bakteriums.'],
-   [['mikroskopmodell','Eine Zelle hat DNA, aber keine Kernmembran. Welche Einordnung ist mit diesem Merkmal vereinbar?','Prokaryotische Zelle','Zwingend eine Zelle mit echtem Zellkern','DNA allein definiert keinen Zellkern.','Prokaryoten haben keinen membranumhüllten Zellkern.'],
-    ['zellvergleich','Was besitzen sowohl typische Bakterien als auch typische Pflanzenzellen?','Genetisches Material.','Einen membranumhüllten Zellkern.','Betrachte Gemeinsamkeit und Unterschied.','Beide haben DNA; nur die Pflanzenzelle hat einen echten Zellkern.'],
-    short('bakterienschema','Wie heißt die Zellregion, in der die bakterielle chromosomale DNA ohne Kernmembran organisiert ist?',['Nukleoid','Nucleoid','Kernäquivalent'],['Zellkern','Mitochondrium'],'Kein echter Zellkern.','Die Region heißt Nukleoid.'),
-    short('vergleichszellen','Welche Struktur grenzt einen echten Zellkern vom Zellplasma ab und fehlt typischerweise bei Bakterien?',['Kernmembran','Kernhülle'],['Zellmembran','Zellwand'],'Gesucht ist die Hülle des Kerns.','Die Kernhülle ist das Unterscheidungsmerkmal.')]),
-  judgments('pollination-fertilization-sequence','s29-t4-grundlagen','sequence','Bestäubung und Befruchtung getrennt einordnen',
-   ['s29-t4-grundlagen-i2','Ja','choice'],
-   ['Bestäubung bezeichnet die Übertragung von Pollen; Befruchtung bezeichnet die spätere Verschmelzung von Keimzellen.',
-    'Ordne Transport und Zellverschmelzung als getrennte Schritte.',
-    'Pollen erreicht die Narbe einer Blüte. Das ist zunächst Bestäubung.',
-    'Unverträglicher Pollen kann auf der Narbe landen, ohne dass eine Befruchtung folgt.'],
-   [['blütenschema','Pollen landet auf einer Narbe, aber Keimzellen sind noch nicht verschmolzen. Welcher Schritt ist erfolgt?','Bestäubung','Befruchtung','Es wurde Pollen übertragen.','Bestäubung geht der möglichen Befruchtung voraus.'],
-    ['keimzellmodell','Welche Beobachtung belegt Befruchtung statt bloßer Bestäubung?','Verschmelzung der Keimzellen.','Pollen an der Narbe.','Transport ist nicht Verschmelzung.','Die Keimzellverschmelzung ist entscheidend.'],
-    short('pflanzenmodell','Wie nennt man das Übertragen von Pollen auf die Narbe?',['Bestäubung','Pollination'],['Befruchtung','Keimung'],'Gesucht ist der Transportschritt.','Das ist Bestäubung.'),
-    short('obstgartenmodell','Pollen wurde übertragen, aber es kommt zu keiner Keimzellverschmelzung. Welcher Schritt ist ausgeblieben?',['Befruchtung','Fertilisation'],['Bestäubung'],'Der Transport hat bereits stattgefunden.','Befruchtung ist ausgeblieben.')]),
-  judgments('pure-function-hidden-state','s32-t5-grundlagen','concept','Reine Funktionen von verstecktem Zustand unterscheiden',
-   ['s32-t5-grundlagen-i2','Ja','choice'],
-   ['Eine reine Funktion liefert für gleiche Eingaben gleiche Ausgaben und hat keine beobachtbaren Seiteneffekte.',
-    'Prüfe deterministische Rückgabe und äußere Zustandsänderung getrennt.',
-    'f(x)=x+1 hängt nur von x ab.',
-    'Eine Funktion, die eine globale Variable hochzählt, verändert äußeren Zustand, auch wenn sie immer 0 zurückgibt.'],
-   [['programmspur','Welche Funktion ist ohne weitere Abhängigkeiten rein?','f(x) = x * x','f(x) = x + aktuelle Uhrzeit','Was passiert bei derselben Eingabe zu zwei Zeiten?','Das Quadrat hängt ausschließlich von x ab.'],
-    ['seiteneffekt','Eine Funktion gibt stets 7 zurück, verändert aber eine globale Liste. Ist sie rein?','Nein, sie hat einen Seiteneffekt.','Ja, die Rückgabe bleibt gleich.','Prüfe neben dem Rückgabewert auch die Umgebung.','Seiteneffekte widersprechen Reinheit.'],
-    short('codebegriff','Wie heißt eine Funktion, die ausschließlich von ihren Eingaben abhängt und keinen äußeren Zustand verändert?',['reine Funktion','pure function'],['Zufallsfunktion','Seiteneffekt'],'Gesucht ist der Begriff aus funktionaler Programmierung.','Eine reine Funktion erfüllt beide Bedingungen.'),
-    short('datenpipeline','Eine Umwandlung speichert zusätzlich in eine globale Liste. Welcher Eigenschaftsverstoß verhindert Reinheit?',['Seiteneffekt','Seiteneffekte','side effect','Mutation des äußeren Zustands'],['Rekursion','Schleife'],'Die Liste liegt außerhalb der Funktion.','Die Änderung ist ein Seiteneffekt.')]),
-  judgments('encoding-not-encryption','s37-t1-grundlagen','concept','Kodierung und Verschlüsselung fachlich trennen',
-   ['s37-t1-grundlagen-i2','Ja','choice'],
-   ['Kodierung ändert die Darstellungsform von Daten; Verschlüsselung zielt auf Vertraulichkeit unter Verwendung kryptografischer Schlüssel.',
-    'Frage, ob die Rückwandlung ohne geheimen Schlüssel vorgesehen ist.',
-    'Eine öffentlich definierte Textkodierung kann für Datenübertragung nützlich sein.',
-    'Eine andere Darstellung allein schützt den Inhalt nicht vor Unbefugten.'],
-   [['dateiformat','Ein Text wird nach einer öffentlich bekannten Regel in andere Zeichen umgewandelt. Es gibt keinen Schlüssel. Was folgt?','Die Darstellung ist geändert, Vertraulichkeit ist nicht belegt.','Der Text ist damit sicher verschlüsselt.','Öffentliche Rückwandlungsregel oder geheimer Schlüssel?','Kodierung allein bietet keinen kryptografischen Schutz.'],
-    ['schutzbedarf','Welcher Zweck unterscheidet Verschlüsselung von bloßer Kodierung?','Vertraulichkeit gegenüber Unbefugten.','Eine beliebige Änderung der Zeichenzahl.','Betrachte das Schutzziel.','Vertraulichkeit ist das zentrale Ziel.'],
-    short('übertragungsformat','Eine Umwandlung dient nur der kompatiblen Darstellung in einem anderen Zeichensatz. Wie nennt man sie?',['Kodierung','Codierung','Encoding'],['Verschlüsselung','Authentifizierung'],'Es ist kein Geheimnis nötig.','Kodierung ändert die Darstellung.'),
-    short('schutzkonzept','Wie heißt das kryptografische Schutzziel, dass nur berechtigte Personen Inhalte lesen können?',['Vertraulichkeit','confidentiality'],['Verfügbarkeit','Kompression'],'Es geht darum, wer den Inhalt lesen darf.','Das Schutzziel ist Vertraulichkeit.')]),
-  judgments('acceptance-measurable','s39-t1-grundlagen','concept','Unbestimmte Qualitätswünsche operationalisieren',
-   ['s39-t1-grundlagen-i2','Ja','choice'],
-   ['Ein Akzeptanzkriterium beschreibt einen beobachtbaren Test mit definiertem Ergebnis.',
-    'Ergänze Ausgangslage, Aktion und messbare Erwartung.',
-    'Bei einer Liste mit 100 Einträgen zeigt ein Klick auf Sortieren alle Einträge alphabetisch.',
-    'Die Liste soll angenehm und schnell sein ist ohne Messbedingungen nicht prüfbar.'],
-   [['produktanforderung','Welche Anforderung ist direkt prüfbar?','Beim Export einer leeren Liste entsteht eine gültige Datei mit null Einträgen.','Der Export soll sich gut anfühlen.','Was lässt sich reproduzierbar beobachten?','Die erste Aussage enthält eine überprüfbare Erwartung.'],
-    ['testdesign','Was fehlt bei der Forderung Die Suche ist schnell?','Messbedingungen und ein Grenzwert.','Eine neue Farbe.','Schnelligkeit hängt von Daten und Umgebung ab.','Ein reproduzierbarer Test braucht Bedingungen und Grenze.'],
-    short('softwaretest','Wie nennt man eine überprüfbare Bedingung, bei deren Erfüllung eine Produktanforderung als erfüllt gilt?',['Akzeptanzkriterium','Abnahmekriterium'],['Commit','Refactoring'],'Der Begriff gehört zur Abnahme.','Das ist ein Akzeptanzkriterium.'),
-    short('webapp','Eine Ladezeit wird nur als kurz bezeichnet. Welche messbare Einheit kann einen konkreten Zeitgrenzwert ausdrücken?',['Sekunden','Millisekunden','s','ms'],['Pixel','Prozent'],'Gesucht ist eine Zeiteinheit.','Sekunden oder Millisekunden machen den Grenzwert messbar.')]),
-  judgments('actuator-sensor-direction','s40-t2-grundlagen','concept','Sensor und Aktor nach Signalrichtung unterscheiden',
-   ['s40-t2-grundlagen-i2','Nein','choice'],
-   ['Sensoren liefern Messsignale; Aktoren setzen Steuersignale in physische Wirkungen um.',
-    'Verfolge die Richtung des Informations- und Wirkungspfads.',
-    'Ein Temperatursensor misst, ein Motor bewegt.',
-    'Ein Motor ist nicht schon deshalb ein Sensor, weil er elektrischen Strom benötigt.'],
-   [['robotermodell','Ein Bauteil erhält ein Steuersignal und öffnet eine Klappe. Welche Rolle hat es?','Aktor','Sensor','Es wirkt auf die Umgebung.','Ein Aktor setzt Steuersignale in Bewegung um.'],
-    ['regelkreis','Ein Bauteil meldet die aktuelle Helligkeit an eine Steuerung. Was ist es?','Sensor','Aktor','Es misst statt zu handeln.','Der Sensor liefert das Messsignal.'],
-    short('virtueller-roboter','Wie nennt man ein Stellglied, das eine Steueranweisung in eine mechanische Bewegung umsetzt?',['Aktor','Aktuator','Stellglied'],['Sensor','Messfühler'],'Es bewirkt eine Handlung.','Ein Aktor wirkt auf die Umgebung.'),
-    short('heizungsmodell','Ein Fühler meldet einen Temperaturwert an eine Steuerung. Welche Komponentenrolle erfüllt er?',['Sensor','Temperatursensor','Messfühler'],['Aktor','Motor'],'Er liefert einen Messwert.','Es ist ein Sensor.')]),
-  judgments('vm-container-boundary','s42-t1-grundlagen','concept','Virtuelle Maschine und Container unterscheiden',
-   ['s42-t1-grundlagen-i2','Nein','choice'],
-   ['Eine virtuelle Maschine virtualisiert eine Rechnerumgebung und kann ein eigenes Gastbetriebssystem ausführen; Container teilen typischerweise den Host-Kernel.',
-    'Vergleiche insbesondere, wo der Betriebssystemkernel läuft.',
-    'Eine VM kann ein anderes Gastbetriebssystem als der Host nutzen.',
-    'Ein gewöhnlicher Container ist nicht zwingend eine vollständige VM mit eigenem Kernel.'],
-   [['laufzeitmodell','Welche Umgebung kann ein eigenes Gastbetriebssystem mit eigenem Kernel bereitstellen?','Virtuelle Maschine','Gewöhnlicher Prozesscontainer auf gemeinsamem Kernel','Denke an die virtualisierte Rechnerumgebung.','Die VM kann ein separates Gastbetriebssystem betreiben.'],
-    ['isolation','Teilen gewöhnliche Container typischerweise den Kernel des Hosts?','Ja','Nein, jeder benötigt zwingend einen eigenen Kernel.','Container virtualisieren nicht zwingend die gesamte Hardware.','Der Host-Kernel wird typischerweise gemeinsam genutzt.'],
-    short('servermodell','Wie heißt das virtualisierte Rechnersystem, in dem ein eigenes Gastbetriebssystem laufen kann?',['virtuelle Maschine','VM','virtual machine'],['Container','Dateisystem'],'Gesucht ist die Rechnerumgebung.','Das ist eine virtuelle Maschine.'),
-    short('bereitstellung','Welche zentrale Betriebssystemkomponente teilen gewöhnliche Container typischerweise mit dem Host?',['Kernel','Betriebssystemkernel','Betriebssystemkern'],['Monitor','Netzwerkkabel'],'Es geht um den Kern des Betriebssystems.','Der Kernel wird typischerweise geteilt.')]),
-  judgments('continuous-limit-value','s14-t5-grundlagen','concept','Stetigkeit als Übereinstimmung von Grenzwert und Funktionswert prüfen',
-   ['s14-t5-grundlagen-i2','Nein','choice'],
-   ['Stetigkeit an einer Stelle bedeutet, dass der Grenzwert existiert und mit dem Funktionswert übereinstimmt.',
-    'Prüfe linksseitigen Grenzwert, rechtsseitigen Grenzwert und den tatsächlichen Wert.',
-    'x² ist bei 0 stetig, weil beide Grenzwerte und f(0) gleich 0 sind.',
-    'Eine Funktion mit Grenzwert 2 und f(0)=5 ist bei 0 nicht stetig.'],
-   [['graphvergleich','Grenzwert an x=1 ist 4, f(1)=4. Welche Aussage passt?','Die Funktion ist dort stetig.','Die Funktion ist dort wegen des Grenzwerts unstetig.','Vergleiche den Grenzwert mit dem Funktionswert.','Beide stimmen überein.'],
-    ['loch','Links und rechts nähert sich f(x) bei 2 dem Wert 6, aber f(2)=0. Was gilt?','Nicht stetig an x=2.','Stetig, weil der Grenzwert existiert.','Der Funktionswert gehört zur Definition.','Grenzwert und Funktionswert unterscheiden sich.'],
-    number('polynom','Welchen Wert hat der Grenzwert von x²+1 für x gegen 3?',10,'Polynome sind stetig.','3²+1=10.'),
-    number('fortsetzung','Für x ungleich 0 gilt f(x)=x+7. Welchen Wert muss f(0) haben, damit f bei 0 stetig ist?',7,'Setze den Grenzwert bei 0 ein.','Der Grenzwert beträgt 7.')]),
-  judgments('vector-space-zero','s15-t3-grundlagen','rule','Nullvektor als notwendiges Element erkennen',
-   ['s15-t3-grundlagen-i2','Nein','choice'],
-   ['Jeder Vektorraum enthält den Nullvektor; insbesondere ist die Multiplikation eines Vektors mit dem Skalar 0 wieder im Raum.',
-    'Teste, ob die betrachtete Menge unter den Vektorraumoperationen abgeschlossen ist.',
-    'Eine Gerade durch den Ursprung kann ein Untervektorraum von R² sein.',
-    'Die Gerade y=1 enthält den Nullvektor nicht und ist kein Untervektorraum.'],
-   [['mengenvergleich','Welche Menge kann ein Untervektorraum von R² sein?','Alle Vektoren (x,0).','Alle Vektoren (x,1).','Welche Menge enthält (0,0)?','Die erste Menge enthält den Nullvektor und ist abgeschlossen.'],
-    ['skalierung','Ein Raum enthält v. Was muss er wegen Skalarmultiplikation auch enthalten?','0·v','Nur 1·v','Der Skalar 0 ist zulässig.','0·v ist der Nullvektor.'],
-    short('ursprung','Wie heißt das neutrale Element der Vektoraddition?',['Nullvektor','zero vector'],['Einheitsvektor','Skalar'],'Es verändert einen Vektor beim Addieren nicht.','Der Nullvektor ist neutral.'),
-    number('raumprüfung','Eine Kandidatenmenge in R² enthält (x,3) für beliebiges x. Wie groß ist die zweite Koordinate von 0·(2,3)?',0,'Multipliziere jede Koordinate mit 0.','Die Null gehört nicht zur vorgeschriebenen zweiten Koordinate 3.')]),
-  judgments('spectral-lines-not-color-only','s22-t5-grundlagen','concept','Spektrallinien als charakteristische Muster auswerten',
-   ['s22-t5-grundlagen-i2','Nein','choice'],
-   ['Atome und Ionen besitzen charakteristische Übergänge und damit typische Spektrallinienmuster.',
-    'Vergleiche mehrere gemessene Linien mit Referenzmustern, statt nur die Gesamtfarbe zu betrachten.',
-    'Passende Wellenlängen können auf ein vorhandenes Element hinweisen.',
-    'Eine einzelne ähnliche Farbe allein ist kein sicherer Elementnachweis.'],
-   [['sternmodell','Welche Beobachtung eignet sich besser zur Elementzuordnung?','Mehrere passende charakteristische Linien.','Nur die grobe Farbe des Sternbildes.','Die Linienpositionen enthalten spezifischere Information.','Ein Linienmuster liefert mehr Anhaltspunkte.'],
-    ['messvergleich','Eine Linie passt zu zwei möglichen Stoffen. Was ist sinnvoll?','Weitere Linien und Messunsicherheit prüfen.','Sofort einen Stoff sicher behaupten.','Ein einzelner Treffer ist nicht eindeutig.','Zusätzliche unabhängige Linien können unterscheiden.'],
-    short('optikmodell','Wie nennt man eine schmale charakteristische Struktur bei einer bestimmten Wellenlänge im Spektrum?',['Spektrallinie','Spektrallinien','Absorptionslinie','Emissionslinie'],['Schatten','Brennweite'],'Der Begriff enthält Spektrum.','Eine Spektrallinie beschreibt eine charakteristische Wellenlänge.'),
-    short('astronomie','Welche Messdarstellung zerlegt Licht nach Wellenlängen und ermöglicht den Vergleich von Linienmustern?',['Spektrum','Lichtspektrum'],['Karte','Temperaturkurve'],'Sie zeigt die Intensität abhängig von der Wellenlänge.','Das Spektrum enthält die Linien.')]),
-  judgments('precipitation-phase','s24-t5-grundlagen','concept','Feste und flüssige Niederschlagsformen unterscheiden',
-   ['s24-t5-grundlagen-i2','Nein','choice'],
-   ['Niederschlag umfasst Wasser, das aus der Atmosphäre auf die Erdoberfläche gelangt, in flüssiger oder fester Form.',
-    'Entscheidend ist der Fall aus der Atmosphäre, nicht ausschließlich die flüssige Phase.',
-    'Regen und Schnee sind beide Niederschlag.',
-    'Tau bildet sich direkt an Oberflächen und ist nicht fallender Niederschlag.'],
-   [['wettermeldung','Welche Beobachtung ist Niederschlag?','Schneeflocken fallen aus Wolken.','Tau bildet sich direkt auf einer Wiese.','Fällt Wasser aus der Atmosphäre herab?','Fallende Schneeflocken zählen als Niederschlag.'],
-    ['phasenvergleich','Welche Aussage ist richtig?','Hagel ist eine feste Niederschlagsform.','Niederschlag ist immer flüssig.','Berücksichtige den Aggregatzustand.','Auch festes Wasser kann fallen.'],
-    short('wetterprotokoll','Wie nennt man gefrorene, in Wolken gebildete Kristalle, die als Flocken zur Erde fallen?',['Schnee','Schneeflocken'],['Tau','Nebel'],'Gesucht ist die feste Form in Flocken.','Schnee ist Niederschlag.'),
-    short('klimastatistik','Welcher Oberbegriff umfasst Regen, Schnee und Hagel, wenn sie aus Wolken fallen?',['Niederschlag','Niederschläge'],['Verdunstung','Luftdruck'],'Es ist ein Sammelbegriff für fallendes Wasser.','Alle sind Niederschlagsformen.')]),
-  judgments('climate-ocean-coupling','s25-t1-grundlagen','model','Ozean und Atmosphäre als gekoppeltes Klimasystem verstehen',
-   ['s25-t1-grundlagen-i2','Nein','choice'],
-   ['Das Klimasystem umfasst gekoppelte Komponenten, darunter Ozean und Atmosphäre, die Energie und Stoffe austauschen.',
-    'Zeichne den Wärmefluss zwischen Wasser und Luft und berücksichtige Speicherung.',
-    'Ein Ozean kann Wärme aufnehmen und zeitlich verzögert an die Atmosphäre abgeben.',
-    'Ein Modell, das nur die Lufttemperatur betrachtet, lässt wichtige Speicher und Rückkopplungen aus.'],
-   [['wärmespeicher','Welche Komponente kann große Wärmemengen aufnehmen und über längere Zeiten speichern?','Ozean','Nur die unmittelbare bodennahe Luft','Wasser besitzt eine große Wärmekapazität.','Der Ozean ist ein bedeutender Wärmespeicher.'],
-    ['kopplung','Was geschieht, wenn Ozean und Atmosphäre Wärme austauschen?','Beide Komponenten können beeinflusst werden.','Nur eine Komponente gehört zum Klimasystem.','Ein Austausch verbindet zwei Systeme.','Die Komponenten sind gekoppelt.'],
-    short('modellgrenze','Welcher große Wasserspeicher fehlt in einem Klimamodell, das ausschließlich die Atmosphäre berücksichtigt?',['Ozean','Ozeane','Meer','Meere'],['Wolke','Wind'],'Gesucht ist eine globale Klimakomponente.','Ozeane speichern und transportieren Wärme.'),
-    short('wärmeaustausch','Wie nennt man die gegenseitige Verbindung zweier Klimakomponenten durch Energie- oder Stoffaustausch?',['Kopplung','Wechselwirkung','Interaktion'],['Isolation','Unabhängigkeit'],'Die Teile wirken aufeinander.','Es handelt sich um Kopplung.')]),
-  judgments('memory-hippocampus-not-all-storage','s26-t3-grundlagen','generalization','Gedächtnisbildung von einem einzigen Speicherort unterscheiden',
-   ['s26-t3-grundlagen-i2','Nein','choice'],
-   ['Der Hippocampus ist insbesondere für die Bildung vieler neuer deklarativer Erinnerungen wichtig; Gedächtnis beruht auf verteilten Systemen.',
-    'Unterscheide den Aufbau neuer Erinnerungen von sämtlichen langfristigen Wissensrepräsentationen.',
-    'Beim Lernen neuer Fakten wirken Hippocampus und weitere Hirnregionen zusammen.',
-    'Es ist nicht korrekt, jedes Wissen als Datei ausschließlich im Hippocampus zu verorten.'],
-   [['lernmodell','Welche Aussage beschreibt die Rolle des Hippocampus angemessen?','Er ist an der Bildung vieler neuer Erinnerungen beteiligt.','Er ist der einzige Speicher sämtlicher Erinnerungen.','Vermeide einen einzigen Speicherort als Erklärung.','Mehrere Hirnregionen wirken zusammen.'],
-    ['systemvergleich','Gehören Gedächtnisfunktionen ausschließlich zu einer Hirnstruktur?','Nein, mehrere Systeme tragen dazu bei.','Ja, alles liegt nur in einer Struktur.','Faktenwissen und Fertigkeiten sind nicht identisch.','Gedächtnisfunktionen sind verteilt.'],
-    short('wissensaufbau','Welche Hirnstruktur ist besonders an der Bildung neuer deklarativer Erinnerungen beteiligt?',['Hippocampus','Hippokampus'],['Kleinhirn allein','Rückenmark'],'Der Begriff bezeichnet eine Struktur im medialen Temporallappen.','Der Hippocampus ist daran beteiligt.'),
-    short('gedächtnismodell','Wie heißt das Festigen und Stabilisieren einer Erinnerung über die Zeit?',['Konsolidierung','Gedächtniskonsolidierung'],['Wahrnehmung','Reflex'],'Es geht um die Stabilisierung nach dem Lernen.','Dies wird Konsolidierung genannt.')]),
-  judgments('monosaccharide-building-block','s27-t3-grundlagen','concept','Einfachzucker und aus mehreren Einheiten aufgebaute Zucker unterscheiden',
-   ['s27-t3-grundlagen-i2','Nein','choice'],
-   ['Ein Monosaccharid ist ein einzelner Zuckerbaustein; Disaccharide bestehen aus zwei verknüpften Einfachzuckern.',
-    'Zähle die miteinander verbundenen Zuckerbausteine.',
-    'Glucose ist ein Monosaccharid.',
-    'Saccharose besteht aus Glucose und Fructose und ist kein Monosaccharid.'],
-   [['molekülmodell','Welches der beiden ist ein einzelner Zuckerbaustein?','Glucose','Saccharose','Saccharose enthält zwei Bausteine.','Glucose ist ein Monosaccharid.'],
-    ['strukturvergleich','Wie viele Monosaccharideinheiten enthält ein Disaccharid?','Zwei','Eine','Di bedeutet zwei.','Zwei Zuckerbausteine sind verbunden.'],
-    number('zuckermodell','Drei Saccharosemoleküle bestehen insgesamt aus wie vielen Monosaccharideinheiten?',6,'Jedes enthält zwei Einheiten.','3·2=6.'),
-    short('kohlenhydratvergleich','Wie heißt die Stoffklasse eines einzelnen Zuckerbausteins wie Fructose?',['Monosaccharid','Einfachzucker'],['Disaccharid','Polysaccharid'],'Mono bedeutet eins.','Fructose ist ein Monosaccharid.')]),
-  judgments('language-mediation-purpose','s1-t11-grundlagen','interpretation','Sprachmittlung am Informationsbedarf ausrichten',
-   ['s1-t11-grundlagen-i2','Ja','choice'],
-   ['Sprachmittlung überträgt relevante Inhalte adressaten- und situationsgerecht, nicht zwingend Wort für Wort.',
-    'Bestimme zuerst, welche Informationen die andere Person für ihre Aufgabe benötigt.',
-    'Bei einer Wegbeschreibung sind Ziel, Richtung und markante Orientierungspunkte wichtiger als Nebendetails.',
-    'Eine wörtliche Übertragung kann unverständlich sein, obwohl jedes einzelne Wort berücksichtigt wurde.'],
-   [['bahnhof','Eine Freundin benötigt Abfahrt und Gleis aus einer langen französischen Durchsage. Welche Strategie passt?','Die benötigten Informationen verständlich auf Deutsch wiedergeben.','Alle Nebensätze wörtlich übersetzen, auch wenn das Gleis unklar bleibt.','Was benötigt die Adressatin?','Sprachmittlung richtet sich nach dem Informationsbedarf.'],
-    ['museum','Ein französischer Aushang enthält Öffnungszeiten und Architekturgeschichte. Jemand fragt nur nach dem Eintrittsende. Was ist relevant?','Die Eintrittszeit verständlich übermitteln.','Zwingend den gesamten Aushang übersetzen.','Beachte die konkrete Frage.','Die Aufgabe bestimmt den relevanten Inhalt.'],
-    short('sprachlernbegriff','Wie nennt man die bedarfsgerechte Übertragung relevanter Informationen zwischen Sprachen ohne Pflicht zur Wort-für-Wort-Übersetzung?',['Sprachmittlung','Mediation'],['Diktat','Konjugation'],'Der GER verwendet auch den Begriff Mediation.','Es handelt sich um Sprachmittlung.'),
-    short('schulausflug','Ein Aushang sagt Dernière entrée à 16 h. Gesucht ist nur die Uhrzeit des letzten Einlasses. Gib sie im 24-Stunden-Format an.',['16 Uhr','16:00','16 h','16'],['18 Uhr','6 Uhr'],'Dernière entrée bedeutet letzter Einlass.','Der letzte Einlass ist um 16 Uhr.')]),
-  judgments('japanese-vowel-length','s8-t7-grundlagen','language','Vokallänge als bedeutungsunterscheidend erkennen',
-   ['s8-t7-grundlagen-i2','Nein','choice'],
-   ['Im Japanischen kann die Dauer eines Vokals lexikalisch relevant sein.',
-    'Zähle Moren und behandle lange Vokale nicht nur als Betonung.',
-    'おばさん (obasan) und おばあさん (obaasan) unterscheiden sich unter anderem durch die Vokallänge.',
-    'Das Verlängern eines Vokals ist daher nicht immer eine bloße Stilvariation.'],
-   [['lautvergleich','Welche Aussage zu おばさん und おばあさん trifft zu?','Die zusätzliche Mora kann die Wortbedeutung unterscheiden.','Die Wörter unterscheiden sich grundsätzlich nie in der Bedeutung.','Beachte das zusätzliche あ.','Die Länge kann lexikalisch relevant sein.'],
-    ['rhythmus','Wird ein langer Vokal im japanischen Morenrhythmus typischerweise als eine oder zwei Moren gezählt?','Zwei Moren','Eine Mora','Die Dauer wird als zusätzliche rhythmische Einheit erfasst.','Ein langer Vokal umfasst typischerweise zwei Moren.'],
-    number('silbenmodell','Wie viele Moren hat おばあさん (o-ba-a-sa-n)?',5,'Zähle auch das zusätzliche あ und ん.','o, ba, a, sa, n ergeben fünf Moren.'),
-    number('wortvergleich','Wie viele Moren hat おばさん (o-ba-sa-n)?',4,'Zähle jede angegebene rhythmische Einheit.','Vier Moren.')]),
-  judgments('russian-stress-variable','s10-t6-grundlagen','language','Russischen Wortakzent als lexikalisch variabel erkennen',
-   ['s10-t6-grundlagen-i2','Ja','choice'],
-   ['Der russische Wortakzent ist nicht grundsätzlich auf eine feste Silbenposition beschränkt.',
-    'Lerne den Akzent zusammen mit dem Wort und beachte mögliche Verschiebungen in Wortformen.',
-    'молоко́ hat den Akzent auf der letzten Silbe.',
-    'Ein automatisch auf die erste Silbe gesetzter Akzent wäre hier falsch.'],
-   [['leseübung','Wo liegt der markierte Akzent in молоко́?','Auf der letzten Silbe.','Auf der ersten Silbe.','Das Akzentzeichen steht über dem letzten о.','Die letzte Silbe ist betont.'],
-    ['wortvergleich','Welche Strategie ist beim Erlernen russischer Wörter angemessen?','Die Betonung des jeweiligen Wortes mitlernen.','Immer die erste Silbe betonen.','Es gibt keine allgemeine feste erste Silbe.','Akzentpositionen sind wortabhängig.'],
-    number('akzentposition','In вода́ ist die zweite Silbe betont. Gib ihre Position als Zahl an.',2,'Lies во-да́.','Der Akzent steht auf Position 2.'),
-    number('lexikon','In ма́ма liegt die markierte Betonung auf welcher Silbe? Gib die Position an.',1,'Das erste а trägt den Akzent.','Die erste Silbe ist betont.')]),
-  judgments('mandarin-tone-lexical','s7-t7-grundlagen','language','Mandarin-Töne nicht nur als Satzmelodie behandeln',
-   ['s7-t7-grundlagen-i2','Nein','choice'],
-   ['Im Standardmandarin können Tonverläufe bei derselben segmentalen Silbe unterschiedliche Wörter unterscheiden.',
-    'Lerne Silbe, Ton und Bedeutung gemeinsam.',
-    'mā und mǎ unterscheiden sich im Ton und können unterschiedliche Wörter bezeichnen.',
-    'Der dritte Ton ist nicht einfach eine frei wählbare Betonung des ersten Tons.'],
-   [['pinyin','Welche Eigenschaft unterscheidet mā und mǎ in der Pinyin-Schreibung?','Der markierte lexikalische Ton.','Der Anfangskonsonant.','Vergleiche die Tonzeichen über a.','Die Zeichen markieren unterschiedliche Töne.'],
-    ['hörmodell','Kann derselbe Anfangs- und Endlaut bei geändertem Ton ein anderes Wort ergeben?','Ja, der Ton kann bedeutungsunterscheidend sein.','Nein, der Ton dient nur der Lautstärke.','Betrachte den lexikalischen Kontrast.','Tonverlauf und Wortbedeutung können zusammenhängen.'],
-    number('tonzeichen','Welcher Standardton wird in mā durch den waagerechten Strich angezeigt? Gib die Tonnummer an.',1,'Der Strich kennzeichnet den hohen ebenen Ton.','Es ist der erste Ton.'),
-    number('tonlexikon','Welcher Standardton wird in mǎ durch das Häkchen über a angezeigt? Gib die Tonnummer an.',3,'Das Häkchen markiert den dritten Ton.','Es ist der dritte Ton.')]),
-
-  judgments('english-past-perfect-reference','s2-evo07-past-perfect','language','Past perfect an einem vergangenen Bezugspunkt erkennen',
-   ['s2-evo07-past-perfect-q2','have','choice'],
-   ['Das Past perfect wird mit had und Past participle gebildet und kann einen Vorgang vor einem vergangenen Bezugspunkt ausdrücken.',
-    'Zeichne zwei Zeitpunkte: früherer Vorgang und späterer vergangener Bezugspunkt.',
-    'When we arrived, the film had started.',
-    'Has started verknüpft den Vorgang normalerweise mit der Gegenwart, nicht mit einem bereits vergangenen Bezugspunkt.'],
-   [['kinobesuch','By the time I reached the cinema, the film ___ begun. Welche Form passt?','had','has','Reached setzt den Bezugspunkt in die Vergangenheit.','Had begun bezeichnet den davor liegenden Beginn.'],
-    ['zeitvergleich','Which sentence explicitly places the earlier action before a past reference?','When she called, he had left.','He has left now.','Vergleiche past und present reference.','Had left ordnet das Gehen vor dem Anruf ein.'],
-    short('reisebericht','Complete: We ___ already packed when the taxi arrived.',['had'],['have','has'],'Gesucht ist nur das Hilfsverb.','Had + packed bildet das Past perfect.'),
-    short('projektbericht','Complete: The team ___ finished the draft before the meeting began.',['had'],['have','has'],'Der Bezugspunkt began liegt in der Vergangenheit.','Had markiert die frühere Handlung.')]),
-  judgments('spanish-relative-person-place','s3-evo07-relative','language','Spanische Relativformen nach Bezugswort und Präposition wählen',
-   ['s3-evo07-relative-q2','donde','choice'],
-   ['Quien kann sich nach einer Präposition auf Personen beziehen; donde leitet eine Ortsbeziehung ein.',
-    'Bestimme, ob das Bezugswort eine Person oder einen Ort bezeichnet.',
-    'La amiga con quien hablo ist die Freundin, mit der ich spreche.',
-    'Donde passt als Ortsrelativ zu la ciudad donde vivo, nicht zur Person nach con.'],
-   [['kollegin','La mujer con ___ estudio es simpática. Welche Form passt?','quien','donde','La mujer ist eine Person.','Con quien bezieht sich auf die Person.'],
-    ['ort','El barrio ___ vivo es tranquilo. Welche der beiden Formen drückt den Ort aus?','donde','quien','El barrio bezeichnet einen Ort.','Donde leitet die Ortsbeziehung ein.'],
-    short('dialog','Completa: El profesor con ___ hablé ayer.',['quien','el que','el cual'],['donde'],'Die Präposition con bezieht sich auf eine Person.','Quien oder eine passende präpositionale Relativform ist möglich.'),
-    short('stadtplan','Completa: La ciudad ___ nací. Gesucht ist ein Ortsrelativ ohne zusätzliche Präposition.',['donde'],['quien'],'Die Stadt ist der Ort der Geburt.','Donde drückt den Ort aus.')]),
-  judgments('italian-relative-after-preposition','s4-evo07-relative','language','Italienisches cui nach Präpositionen verwenden',
-   ['s4-evo07-relative-q2','che','choice'],
-   ['Che kann als Subjekt oder direktes Objekt eines Relativsatzes dienen; cui wird häufig nach Präpositionen verwendet.',
-    'Suche die Präposition direkt vor der Lücke.',
-    'La persona con cui lavoro ist die Person, mit der ich arbeite.',
-    'Con che ist in diesem standardsprachlichen Relativsatz nicht die entsprechende Personenform.'],
-   [['büro','Il collega con ___ parlo è qui. Welche Form passt in diesem Satz?','cui','che','Con ist eine Präposition.','Con cui bildet die Relativkonstruktion.'],
-    ['objekt','Il libro ___ leggo è interessante. Welche einfache Relativform passt ohne Präposition?','che','cui','Leggere il libro hat ein direktes Objekt.','Che übernimmt hier die Objektrolle.'],
-    short('freundschaft','Completa: L’amica a ___ scrivo vive a Roma.',['cui'],['che'],'A steht vor dem Relativpronomen.','A cui bedeutet hier der bzw. an die.'),
-    short('interesse','Completa: L’argomento di ___ parliamo è interessante.',['cui'],['che'],'Di steht bereits vor der Lücke.','Di cui ist die passende Relativform.')]),
-  judgments('euclid-remainder-quotient','s11-evo07-euclid','arithmetic','Divisionsrest und Quotient im euklidischen Algorithmus unterscheiden',
-   ['s11-evo07-euclid-q2','7','choice'],
-   ['Bei ganzzahliger Division gilt a=b·q+r mit 0≤r<b. Der euklidische Algorithmus ersetzt das Zahlenpaar durch Divisor und Rest.',
-    'Bestimme zunächst das größte Vielfache des Divisors, das nicht größer als der Dividend ist.',
-    '98=35·2+28, der Rest ist 28.',
-    '7 ist ein später möglicher Rest im Algorithmus, aber nicht der erste Rest bei 98 durch 35.'],
-   [['restschritt','72 geteilt durch 25: Welcher Rest entsteht?','22','2','25·2=50, 25·3=75 ist zu groß.','72−50=22.'],
-    ['algorithmus','84=30·2+24. Welches Zahlenpaar folgt im euklidischen Algorithmus?','30 und 24','84 und 2','Verwende Divisor und Rest.','Der nächste Schritt teilt 30 durch 24.'],
-    number('teilungsrechnung','Welcher Rest entsteht bei 137 geteilt durch 40?',17,'40·3=120.','137−120=17.'),
-    number('gruppenproblem','Bestimme den größten gemeinsamen Teiler von 84 und 30.',6,'84 mod 30=24; 30 mod 24=6.','24 mod 6=0, also ggT=6.')]),
-  judgments('circle-center-sign','s13-evo07-circle-equation','rule','Mittelpunkt aus der Kreisgleichung mit Vorzeichen lesen',
-   ['s13-evo07-circle-equation-q2','(3, −2)','choice'],
-   ['Die Kreisgleichung lautet (x−mₓ)²+(y−mᵧ)²=r². Die Koordinaten des Mittelpunkts sind die Werte, die die Klammern null machen.',
-    'Setze gedanklich jede Klammer gleich null.',
-    'Bei (x+3)²+(y−2)²=16 ist der Mittelpunkt (−3,2).',
-    'Die sichtbaren Vorzeichen in den Klammern direkt abzulesen ergibt die falschen Koordinaten.'],
-   [['koordinatenmodell','Welcher Mittelpunkt passt zu (x−5)²+(y+1)²=9?','(5, −1)','(−5, 1)','Welche Werte lassen beide Klammern verschwinden?','x=5 und y=−1.'],
-    ['radiusvergleich','Was bedeutet die rechte Seite 25 in einer Kreisgleichung?','Der Radius beträgt 5.','Der Radius beträgt 25.','Die rechte Seite ist r².','Die Quadratwurzel ergibt den Radius.'],
-    number('kreisplot','Wie lautet die x-Koordinate des Mittelpunkts von (x+8)²+(y−4)²=36?',-8,'Setze x+8=0.','x=−8.'),
-    number('sensorbereich','Ein Kreis ist durch (x−2)²+(y+6)²=49 definiert. Gib die y-Koordinate seines Mittelpunkts an.',-6,'Setze y+6=0.','y=−6.')]),
-  judgments('riemann-endpoint-width','s14-evo07-riemann','sequence','Riemann-Summe mit richtigen Stützstellen und Breiten bilden',
-   ['s14-evo07-riemann-q2','3','choice'],
-   ['Eine rechte Riemann-Summe multipliziert jede Rechteckhöhe am rechten Teilintervallende mit der Intervallbreite.',
-    'Schreibe die Teilintervalle auf und markiere jeweils das rechte Ende.',
-    'Bei f(x)=x auf [0,3] mit Breite 1 ergibt die rechte Summe 1+2+3=6.',
-    'Die linke Summe 0+1+2=3 ist hier eine andere Näherung.'],
-   [['rechtecke','Für f(x)=x auf [0,4] mit zwei gleich breiten Intervallen: Welche Stützstellen nutzt die rechte Summe?','2 und 4','0 und 2','Markiere die rechten Intervallgrenzen.','[0,2] endet bei 2, [2,4] bei 4.'],
-    ['breitenfaktor','Bei Breite 2 und Höhen 3 und 5: Welcher Summenausdruck passt?','2·3+2·5','3+5','Jedes Rechteck benötigt Breite mal Höhe.','Beide Höhen werden mit 2 multipliziert.'],
-    number('integralnäherung','Berechne die rechte Summe für f(x)=x auf [0,4] mit zwei gleich breiten Teilintervallen.',12,'Breite 2; Höhen 2 und 4.','2·2+2·4=12.'),
-    number('messreihe','Ein Modell f(x)=2x auf [0,6] wird mit drei gleich breiten rechten Rechtecken angenähert. Welche Summe ergibt sich?',48,'Breite 2, Höhen 4, 8, 12.','2·(4+8+12)=48.')]),
-  judgments('projection-component-direction','s15-evo07-gram-schmidt','concept','Projektion und orthogonalen Rest auseinanderhalten',
-   ['s15-evo07-gram-schmidt-q2','(0, 2)','choice'],
-   ['Die orthogonale Projektion eines Vektors auf eine Richtung ist sein Anteil entlang dieser Richtung.',
-    'Zerlege v in den parallelen Anteil und den senkrechten Rest.',
-    'Die Projektion von (3,2) auf die x-Achse ist (3,0).',
-    '(0,2) ist der dazu senkrechte Rest, nicht die Projektion auf die x-Achse.'],
-   [['vektorbild','Welche Projektion erhältst du für (5,−2) auf die x-Achse?','(5,0)','(0,−2)','Welche Koordinate liegt entlang der x-Achse?','Nur die x-Komponente bleibt.'],
-    ['zerlegung','Wenn v=(4,3) und die Projektion auf x gleich (4,0) ist, welcher Rest bleibt?','(0,3)','(4,0)','Subtrahiere die Projektion von v.','Der senkrechte Rest ist (0,3).'],
-    number('achsenprojektion','Projiziere (−7,4) auf (1,0). Welche erste Koordinate hat die Projektion?',-7,'Der Anteil entlang x bleibt.','Die Projektion ist (−7,0).'),
-    number('geometriemodell','Projiziere (2,9) auf die y-Achse. Wie groß ist die zweite Koordinate der Projektion?',9,'Der Anteil entlang y bleibt.','Die Projektion ist (0,9).')]),
-  judgments('iqr-quartile-difference','s16-evo07-iqr','arithmetic','Interquartilsabstand als Differenz statt Summe berechnen',
-   ['s16-evo07-iqr-q2','32','choice'],
-   ['Der Interquartilsabstand misst die Breite der mittleren Hälfte einer Verteilung: IQR=Q₃−Q₁.',
-    'Zeichne Q₁ und Q₃ auf einen Zahlenstrahl und miss ihren Abstand.',
-    'Bei Q₁=12 und Q₃=20 beträgt der IQR 8.',
-    'Die Summe 32 beschreibt nicht den Abstand der beiden Quartile.'],
-   [['boxplot','Q₁=5 und Q₃=17. Welcher Ausdruck beschreibt die Boxbreite?','17−5','17+5','Die Box reicht von Q₁ bis Q₃.','Ihre Breite ist die Differenz.'],
-    ['verschiebung','Alle Daten werden um 10 erhöht. Was passiert mit dem IQR?','Er bleibt gleich.','Er steigt um 20.','Beide Quartile verschieben sich gleich stark.','Die Differenz bleibt unverändert.'],
-    number('messwerte','Q₁=14 und Q₃=39. Berechne den IQR.',25,'Ziehe das untere Quartil ab.','39−14=25.'),
-    number('zeitdaten','Zwei Quartile liegen bei −4 und 7. Welchen Interquartilsabstand ergibt das?',11,'7 minus −4.','7−(−4)=11.')]),
-  judgments('covariance-scale-factor','s17-evo07-covariance','model','Kovarianz von normierter Korrelation unterscheiden',
-   ['s17-evo07-covariance-q2','Sie bleibt gleich','choice'],
-   ['Kovarianz ist von der Skalierung abhängig: Cov(aX,Y)=a·Cov(X,Y). Die Pearson-Korrelation bleibt bei positiver Skalierung einer Variablen unverändert.',
-    'Trenne das Produkt zentrierter Abweichungen von der durch Standardabweichungen normierten Größe.',
-    'Cov(2X,Y)=2Cov(X,Y).',
-    'Die Unveränderlichkeit bei positiver Skalierung betrifft die Korrelation, nicht allgemein die Kovarianz.'],
-   [['skalierung','Cov(X,Y)=5. Was ist Cov(3X,Y)?','15','5','Die zentrierte X-Abweichung wird verdreifacht.','3·5=15.'],
-    ['vergleich','Welche Größe bleibt bei positiver Multiplikation einer Variablen unverändert, sofern sie definiert ist?','Pearson-Korrelation','Kovarianz','Welche Größe ist normiert?','Die Korrelation teilt durch die Standardabweichungen.'],
-    number('datenmodell','Cov(X,Y)=−4. Berechne Cov(2X,Y).',-8,'Multipliziere mit 2.','2·(−4)=−8.'),
-    number('einheitenwechsel','Cov(X,Y)=0,03. X wird mit 100 skaliert, Y bleibt gleich. Wie lautet die neue Kovarianz?',3,'Nur die X-Skalierung wirkt als Faktor.','100·0,03=3.')]),
-  judgments('proof-cases-zero-boundary','s18-evo07-proof-cases','sequence','Fallunterscheidung vollständig einschließlich Randfällen machen',
-   ['s18-evo07-proof-cases-q2','x>0 oder x<0','choice'],
-   ['Eine Fallunterscheidung muss alle zulässigen Fälle abdecken, einschließlich der Grenzwerte.',
-    'Suche Werte, die in keiner Fallbedingung enthalten sind.',
-    'Für reelles x decken x≥0 und x<0 gemeinsam alle Werte ab.',
-    'x>0 und x<0 vergessen x=0.'],
-   [['fallprüfung','Welche Zweiteilung erfasst alle reellen x?','x≤2 oder x>2','x<2 oder x>2','Was passiert genau bei x=2?','Der erste Fall enthält den Randwert.'],
-    ['parität','Eine Aussage betrifft ganze Zahlen. Welche Fallaufteilung deckt alle ab?','Gerade oder ungerade.','Positiv oder negativ, ohne Null.','Null ist eine ganze Zahl.','Jede ganze Zahl ist gerade oder ungerade.'],
-    number('randwert','Welcher einzelne reelle Wert fehlt in der Aufteilung x<−3 oder x>−3?',-3,'Die strikten Ungleichungen schließen den Grenzwert aus.','−3 ist nicht abgedeckt.'),
-    number('beweischeck','Ein Beweis verwendet die Fälle x<10 und x>10. Welcher Wert muss zusätzlich betrachtet werden?',10,'Prüfe die Grenze.','x=10 fehlt.')]),
-  judgments('torque-lever-product','s19-evo07-momentum-angular','arithmetic','Drehmoment aus senkrechtem Hebelarm und Kraft berechnen',
-   ['s19-evo07-momentum-angular-q2','24 N·m','choice'],
-   ['Bei senkrechter Kraft ist der Drehmomentbetrag M=F·r. Bei anderem Winkel zählt der senkrechte Hebelarm.',
-    'Prüfe die Einheit Newtonmeter und die Wirkung eines größeren Hebelarms.',
-    '12 N bei 0,5 m ergeben 6 N·m.',
-    '12 durch 0,5 ergibt keine richtige Drehmomentrechnung.'],
-   [['hebelmodell','8 N wirken senkrecht bei 0,25 m. Welche Rechnung passt?','8·0,25','8/0,25','Drehmoment ist Kraft mal Hebelarm.','Das Ergebnis beträgt 2 N·m.'],
-    ['wirkungsvergleich','Bei gleicher senkrechter Kraft wird der Hebelarm verdoppelt. Was passiert mit dem Drehmoment?','Es verdoppelt sich.','Es halbiert sich.','Betrachte das Produkt.','M ist proportional zum Hebelarm.'],
-    number('virtueller-hebel','Berechne das Drehmoment in N·m bei einer senkrechten Kraft von 15 N und einem Hebelarm von 0,4 m.',6,'Multipliziere 15 mit 0,4.','15·0,4=6.'),
-    number('gleichgewichtmodell','Ein ideales Hebelmodell hat ein Drehmoment von 9 N·m bei 0,3 m senkrechtem Hebelarm. Wie groß ist die Kraft in N?',30,'Stelle M=F·r nach F um.','9/0,3=30.')]),
-  judgments('bond-energy-balance-sign','s20-evo07-bond-energy','rule','Bindungsenergieaufnahme und Energieabgabe in der Bilanz trennen',
-   ['s20-evo07-bond-energy-q2','+150 kJ/mol','choice'],
-   ['In einer vereinfachten Bindungsenthalpiebilanz ist das Trennen von Bindungen ein positiver Energiebedarf und die Bildung von Bindungen eine negative Energiebilanz.',
-    'Addiere die Beträge mit Vorzeichen: Bedarf minus freigesetzte Energie.',
-    '400−550=−150 kJ/mol.',
-    'Das positive Vorzeichen würde bei dieser Bilanz fälschlich eine Nettoaufnahme ausdrücken.'],
-   [['modellbilanz','Ein fiktiver Bindungsumbau benötigt 200 Einheiten und setzt 350 frei. Welche Bilanz ergibt sich?','−150','+150','Setze die Freisetzung negativ an.','200−350=−150.'],
-    ['vorzeichen','Was bedeutet eine negative Reaktionsenthalpie im betrachteten Modell?','Netto wird Wärme abgegeben.','Netto muss Wärme aufgenommen werden.','Das Vorzeichen bezieht sich auf das System.','Negative Enthalpieänderung bedeutet exotherm.'],
-    number('rechenmodell','Ein rein rechnerisches Modell hat 320 kJ/mol Bindungstrennungsbedarf und 500 kJ/mol Freisetzung. Gib die Bilanz an.',-180,'320−500.','Die Bilanz ist −180 kJ/mol.'),
-    number('virtuelle-energiebilanz','Ein Modell benötigt 710 und setzt 560 Energieeinheiten frei. Wie groß ist die vorzeichenbehaftete Nettoänderung?',150,'Bedarf minus Freisetzung.','710−560=150.')]),
-  judgments('recombination-frequency-denominator','s21-evo07-linkage','arithmetic','Rekombinationshäufigkeit als Anteil aller Nachkommen berechnen',
-   ['s21-evo07-linkage-q2','40 %','choice'],
-   ['Die beobachtete Rekombinationshäufigkeit ist die Zahl rekombinanter Nachkommen geteilt durch die Gesamtzahl, häufig in Prozent.',
-    'Markiere Zähler und Nenner und multipliziere den Anteil erst am Ende mit 100.',
-    '40 von 200 sind 20 %.',
-    '40 rekombinante Individuen sind nicht automatisch 40 %.'],
-   [['kreuzungsmodell','30 von 150 fiktiven Nachkommen sind rekombinant. Welche Häufigkeit folgt?','20 %','30 %','Teile 30 durch 150.','30/150=0,2.'],
-    ['nenner','Wenn 12 von 80 Nachkommen rekombinant sind, welche Zahl ist der Nenner?','80','12','Der Nenner enthält alle beobachteten Nachkommen.','80 ist die Gesamtzahl.'],
-    number('genetikdaten','In einem fiktiven Datensatz sind 45 von 300 Nachkommen rekombinant. Gib die Häufigkeit in Prozent ohne Zeichen an.',15,'45/300·100.','Das Ergebnis ist 15 %.'),
-    number('datenvergleich','60 von 240 Nachkommen sind rekombinant. Wie viel Prozent sind das?',25,'60 ist ein Viertel von 240.','25 %.')]),
-  judgments('magnitude-log-scale','s22-evo07-magnitude','model','Astronomische Magnituden als logarithmische Helligkeitsskala lesen',
-   ['s22-evo07-magnitude-q2','5','choice'],
-   ['Ein Unterschied von fünf Magnituden entspricht einem Faktor 100 im gemessenen Fluss; kleinere Magnituden bedeuten größere beobachtete Helligkeit.',
-    'Trenne die Differenz der Skalenwerte vom Verhältnis physikalischer Flüsse.',
-    'Magnitude 2 gegenüber 7 bedeutet hundertfachen Fluss des Objekts mit Magnitude 2.',
-    'Ein Unterschied von 5 bedeutet nicht nur fünffachen Fluss.'],
-   [['sternvergleich','Objekt A hat Magnitude 1, Objekt B Magnitude 6. Welches Flussverhältnis A/B gilt?','100','5','Fünf Magnituden bedeuten Faktor 100.','A hat 100-mal den Fluss von B.'],
-    ['richtung','Welches Objekt ist bei gleicher Beobachtungsdefinition heller?','Magnitude 3','Magnitude 8','Kleinere Magnitude bedeutet größeren Fluss.','Magnitude 3 ist heller.'],
-    number('messmodell','Zwei Objekte haben Magnitude 4 und 9. Gib das Flussverhältnis heller zu schwächer an.',100,'Die Differenz beträgt fünf.','Das Verhältnis ist 100.'),
-    number('weitere-skala','Ein Objekt hat Magnitude 0, ein anderes 10. Wie groß ist das Flussverhältnis heller zu schwächer?',10000,'Zwei Schritte à fünf Magnituden, also 100·100.','Das Verhältnis ist 10000.')]),
-  judgments('porosity-permeability-connectivity','s23-evo07-porosity','concept','Porenvolumen von Durchlässigkeit unterscheiden',
-   ['s23-evo07-porosity-q2','Ein Material mit breiten verbundenen Poren','choice'],
-   ['Porosität misst den Anteil des Porenvolumens; Permeabilität beschreibt die Durchlässigkeit für Fluide.',
-    'Prüfe neben dem Porenanteil die Verbindung und Größe der Fließwege.',
-    'Ein Gestein kann viele isolierte Poren besitzen und dennoch kaum durchströmbar sein.',
-    'Hohe Porosität allein garantiert keine hohe Permeabilität.'],
-   [['gesteinsmodell','Ein Material besitzt zahlreiche voneinander isolierte Poren. Welche Aussage passt?','Es kann porös und trotzdem schlecht durchlässig sein.','Es muss sehr gut durchlässig sein.','Sind die Poren miteinander verbunden?','Isolierte Poren bilden keine durchgehenden Fließwege.'],
-    ['probenvergleich','Zwei Proben besitzen gleich viel Porenvolumen. Was kann ihre Durchlässigkeit unterscheiden?','Die Vernetzung der Poren.','Nur die Gesamtzahl der Proben.','Betrachte zusammenhängende Wege.','Die Porengeometrie beeinflusst Permeabilität.'],
-    number('volumenmodell','Eine Probe hat 100 cm³ Gesamtvolumen und 25 cm³ Porenvolumen. Wie viel Prozent Porosität hat sie?',25,'Porenvolumen durch Gesamtvolumen.','25/100=25 %.'),
-    short('grundwassermodell','Welche Eigenschaft beschreibt, wie leicht Wasser durch verbundene Poren eines Gesteins strömen kann?',['Permeabilität','Durchlässigkeit'],['Porosität allein','Dichte'],'Gesucht ist die Durchströmbarkeit.','Diese wird durch Permeabilität beschrieben.')]),
-  judgments('relative-humidity-ratio','s24-evo07-humidity','arithmetic','Relative Luftfeuchte aus tatsächlichem und Sättigungsdampfdruck berechnen',
-   ['s24-evo07-humidity-q2','200 %','choice'],
-   ['Relative Luftfeuchte ist das Verhältnis des tatsächlichen Wasserdampfdrucks zum Sättigungsdampfdruck bei der betrachteten Temperatur.',
-    'Der Sättigungsdampfdruck bildet den Bezugswert im Nenner.',
-    '12 hPa geteilt durch 24 hPa entsprechen 50 %.',
-    'Der umgekehrte Quotient 24/12 ergibt hier einen falschen Anteil.'],
-   [['wettermodell','8 hPa tatsächlicher und 20 hPa Sättigungsdampfdruck. Welche relative Feuchte folgt?','40 %','250 %','Tatsächlich geteilt durch Sättigung.','8/20=0,4.'],
-    ['temperaturvergleich','Der tatsächliche Dampfdruck bleibt konstant, der Sättigungsdampfdruck steigt. Was passiert mit der relativen Feuchte?','Sie sinkt.','Sie steigt zwingend.','Der Nenner wird größer.','Bei konstantem Zähler sinkt der Quotient.'],
-    number('messstation','Tatsächlicher Dampfdruck 15 hPa, Sättigungsdampfdruck 30 hPa. Gib die relative Feuchte in Prozent an.',50,'15/30·100.','50 %.'),
-    number('raumluftmodell','Bei 6 hPa tatsächlichem und 24 hPa Sättigungsdampfdruck: Wie viel Prozent relative Feuchte folgen?',25,'6 ist ein Viertel von 24.','25 %.')]),
-  judgments('albedo-absorbed-reflected','s25-evo07-albedo','rule','Reflektierten und absorbierten Strahlungsanteil unterscheiden',
-   ['s25-evo07-albedo-q2','60 W/m²','choice'],
-   ['Albedo ist der reflektierte Anteil einfallender Strahlung. Im vereinfachten Modell ohne Transmission ist der absorbierte Anteil 1−Albedo.',
-    'Berechne reflektierte und absorbierte Strahlung getrennt und prüfe die Bilanz.',
-    'Bei 300 W/m² und Albedo 0,2 werden 60 reflektiert und 240 absorbiert.',
-    '60 W/m² als absorbierten Fluss zu bezeichnen vertauscht beide Anteile.'],
-   [['oberflächenmodell','Einfall 200 W/m², Albedo 0,3. Welcher Anteil wird absorbiert?','140 W/m²','60 W/m²','Absorption ist Einfall mal (1−0,3).','200·0,7=140.'],
-    ['vergleich','Welche Oberfläche absorbiert bei gleichem Einfall im Modell mehr?','Albedo 0,1','Albedo 0,8','Kleinere Albedo bedeutet geringeren reflektierten Anteil.','Die Oberfläche mit 0,1 absorbiert mehr.'],
-    number('virtuelle-strahlungsbilanz','Einfall 500 W/m² und Albedo 0,4. Berechne den absorbierten Fluss in W/m².',300,'500·0,6.','300 W/m².'),
-    number('schneemodell','Bei Einfall 250 W/m² und Albedo 0,6: Wie groß ist im Modell der reflektierte Fluss in W/m²?',150,'Hier ist Reflexion gefragt: 250·0,6.','150 W/m².')]),
-  judgments('working-memory-externalization','s26-evo07-working-memory','model','Arbeitsgedächtnisbelastung durch externe Zwischenschritte reduzieren',
-   ['s26-evo07-working-memory-q2','Alle Zwischenwerte gleichzeitig im Kopf behalten','choice'],
-   ['Das Arbeitsgedächtnis hält und verarbeitet begrenzt viele Informationen; sichtbare Zwischenschritte können unnötige Belastung reduzieren.',
-    'Lagere nicht benötigte Zwischenwerte aus, ohne den eigentlichen Denkprozess zu ersetzen.',
-    'Eine mehrstufige Gleichung schrittweise zu notieren kann die Verarbeitung erleichtern.',
-    'Alle Zwischenwerte im Kopf zu halten erhöht oft die Belastung, ohne zusätzliches fachliches Verständnis zu prüfen.'],
-   [['rechenstrategie','Eine Aufgabe hat vier Zwischenwerte. Welche Strategie kann unnötige Gedächtnisbelastung reduzieren?','Zwischenergebnisse beschriftet notieren.','Alle vier Werte gleichzeitig im Kopf behalten.','Externe Notizen können Informationen verfügbar halten.','Sichtbare Zwischenschritte entlasten die kurzfristige Verarbeitung.'],
-    ['lernsituation','Was ist eine sinnvolle Grenze dieser Strategie?','Notizen helfen, ersetzen aber nicht die fachliche Begründung.','Notizen garantieren automatisch vollständiges Verständnis.','Verfügbarkeit und Verständnis sind nicht dasselbe.','Die fachliche Prüfung bleibt erforderlich.'],
-    short('lernplanung','Wie heißt das Gedächtnissystem, das Informationen kurzzeitig verfügbar hält und verarbeitet?',['Arbeitsgedächtnis','working memory'],['Langzeitgedächtnis allein','Reflex'],'Es wird bei mehrstufigem Denken beansprucht.','Gemeint ist das Arbeitsgedächtnis.'),
-    short('projektaufgabe','Wie nennt man das Auslagern eines Zwischenwerts in eine sichtbare Notiz, damit er nicht im Kopf gehalten werden muss?',['Externalisierung','kognitive Auslagerung','Cognitive offloading','Offloading'],['Auswendiglernen','Verdrängung'],'Der Wert wird außerhalb des Gedächtnisses verfügbar.','Das ist eine Form kognitiver Auslagerung.')]),
-  judgments('cambium-xylem-direction','s29-evo10-cambium','sequence','Sekundäres Xylem und Phloem nach Bildungsrichtung unterscheiden',
-   ['s29-evo10-cambium-q2','Nach außen','choice'],
-   ['Das vaskuläre Kambium bildet bei typischem sekundärem Dickenwachstum sekundäres Xylem nach innen und sekundäres Phloem nach außen.',
-    'Zeichne einen Stammquerschnitt und markiere die Richtung vom Kambium zur Mitte.',
-    'Sekundäres Xylem bildet einen großen Teil des Holzes.',
-    'Das nach außen gebildete Gewebe ist nicht sekundäres Xylem, sondern typischerweise Phloem.'],
-   [['stammquerschnitt','Welche Gewebeschicht entsteht vom vaskulären Kambium aus zur Stammmitte hin?','Sekundäres Xylem','Sekundäres Phloem','Innen liegt die Holzseite.','Sekundäres Xylem entsteht nach innen.'],
-    ['geweberichtung','Welche Richtung gilt für sekundäres Phloem?','Nach außen','Nach innen','Es entsteht auf der anderen Seite des Kambiums.','Phloem wird nach außen gebildet.'],
-    short('holzmodell','Wie heißt das beim sekundären Dickenwachstum nach innen gebildete Leitgewebe?',['sekundäres Xylem','Xylem','Holz'],['Phloem','Rinde allein'],'Es liegt zur Stammmitte hin.','Es ist sekundäres Xylem.'),
-    short('pflanzenquerschnitt','Welches Leitgewebe wird beim typischen vaskulären Kambium nach außen neu gebildet?',['sekundäres Phloem','Phloem','Bast'],['Xylem'],'Die Richtung ist von der Mitte weg.','Sekundäres Phloem entsteht außen.')]),
-  judgments('allometry-volume-cubic','s30-evo10-allometry','transfer','Lineare Größenfaktoren nicht direkt auf Volumen übertragen',
-   ['s30-evo10-allometry-q2','Es verdoppelt sich','choice'],
-   ['Bei geometrisch ähnlichen Modellen skaliert Länge mit k, Fläche mit k² und Volumen mit k³.',
-    'Zähle die drei Raumdimensionen, die sich gemeinsam verändern.',
-    'Eine Verdopplung der Länge führt bei geometrischer Ähnlichkeit zum achtfachen Volumen.',
-    'Das Volumen nur mit 2 zu multiplizieren ignoriert zwei Dimensionen.'],
-   [['würfelmodell','Ein Modellwürfel wird in jeder Richtung um Faktor 3 vergrößert. Wie skaliert sein Volumen?','Faktor 27','Faktor 3','Drei Raumdimensionen ändern sich.','3³=27.'],
-    ['flächenvergleich','Wie skaliert eine entsprechende Oberfläche bei Längenfaktor 2?','Faktor 4','Faktor 8','Eine Fläche besitzt zwei Dimensionen.','2²=4.'],
-    number('tiermodell','Ein geometrisch ähnliches Modell besitzt anfangs 5 Volumeneinheiten. Bei Längenfaktor 2 beträgt das neue Volumen wie viel?',40,'5·2³.','5·8=40.'),
-    number('miniatur','Ein geometrisch ähnliches Modell hat 216 cm³. Alle Längen werden halbiert. Welches Volumen hat die Miniatur in cm³?',27,'Volumenfaktor (1/2)³=1/8.','216/8=27.')]),
-  judgments('topological-prerequisite-order','s31-evo10-topological-sort','sequence','Topologische Sortierung nach allen Voraussetzungen prüfen',
-   ['s31-evo10-topological-sort-q2','C, A, B','choice'],
-   ['In einer topologischen Sortierung steht bei jeder gerichteten Voraussetzung A→B der Knoten A vor B.',
-    'Prüfe alle Kanten; unabhängige Knoten können unterschiedliche Positionen einnehmen.',
-    'Bei A→C und B→C sind A,B,C und B,A,C beide zulässig.',
-    'C,A,B verletzt beide Voraussetzungen.'],
-   [['projektgraph','X muss vor Z, Y muss vor Z liegen. Welche Reihenfolge ist gültig?','Y,X,Z','Z,X,Y','Beide Voraussetzungen müssen vor Z erfüllt sein.','Y,X,Z erfüllt beide Kanten.'],
-    ['zyklus','A muss vor B und B muss vor A stehen. Was folgt?','Es gibt keine topologische Sortierung.','A,B ist trotzdem gültig.','Die Bedingungen widersprechen sich.','Ein gerichteter Zyklus verhindert die Sortierung.'],
-    short('lernroute','Für P→Q und Q→R: Gib eine zulässige Reihenfolge mit Leerzeichen an.',['P Q R','P,Q,R','P, Q, R','PQR'],['R Q P','Q P R'],'P ist Voraussetzung von Q, Q von R.','P Q R ist die einzige Reihenfolge.'),
-    short('bauplan','Für A→B, A→C und B→C: Welcher Knoten muss zuletzt stehen?',['C'],['A','B'],'C benötigt beide anderen Knoten.','C steht zuletzt.')]),
-  judgments('property-test-sort-invariants','s32-evo10-property-tests','concept','Sortiereigenschaften unabhängig von Einzelbeispielen prüfen',
-   ['s32-evo10-property-tests-q2','Die Länge wird immer null','choice'],
-   ['Eine reine Sortierung verändert die Reihenfolge, soll aber die Anzahl und Multimenge der Elemente erhalten.',
-    'Prüfe sowohl Ordnung als auch Erhaltung der Eingabewerte.',
-    'Sortieren von [3,1,3] kann [1,3,3] ergeben.',
-    '[1,3] ist zwar geordnet, aber keine korrekte Sortierung dieser Eingabe, weil ein Element fehlt.'],
-   [['duplikate','Welche Ausgabe ist eine aufsteigende Sortierung von [2,1,2]?','[1,2,2]','[1,2]','Duplikate dürfen nicht verschwinden.','Die Multimenge bleibt erhalten.'],
-    ['testdesign','Welche zusätzliche Eigenschaft ist neben aufsteigender Ordnung nötig?','Die Eingabeelemente samt Häufigkeiten bleiben erhalten.','Die Ausgabeliste muss immer leer sein.','Eine leere Liste wäre trivial geordnet.','Erhaltung verhindert diesen falschen Erfolg.'],
-    number('listenprüfung','Eine Liste enthält vor dem Sortieren 17 Einträge, einschließlich Duplikaten. Wie viele müssen danach vorhanden sein?',17,'Sortieren entfernt keine Einträge.','Die Länge bleibt 17.'),
-    number('multimengenprüfung','Eine Eingabe enthält den Wert 5 viermal. Wie oft muss 5 nach korrekter Sortierung vorkommen?',4,'Die Häufigkeit jedes Werts bleibt erhalten.','Vier Vorkommen.')]),
-  judgments('progressive-enhancement-content-first','s33-evo10-progressive-enhancement','model','Grundfunktion und optionale Erweiterung getrennt verfügbar halten',
-   ['s33-evo10-progressive-enhancement-q2','Ausschließlich eine leere Ladeanzeige','choice'],
-   ['Progressive Enhancement baut auf zugänglichen Grundinhalten auf und ergänzt zusätzliche Funktionen, sofern die Umgebung sie unterstützt.',
-    'Prüfe zuerst die Basisaufgabe, dann die optionale Interaktion.',
-    'Ein Artikel kann als Text lesbar sein, auch wenn ein interaktives Diagramm nicht lädt.',
-    'Eine leere Seite bis zum Laden einer optionalen Erweiterung macht die Grundfunktion davon abhängig.'],
-   [['webdesign','Eine optionale Kartenanimation ist nicht verfügbar. Was sollte weiterhin funktionieren?','Die Ortsinformationen als zugänglicher Text.','Nur ein leerer Animationsplatzhalter.','Der Inhalt ist die Basisfunktion.','Grundinformationen bleiben nutzbar.'],
-    ['formular','Welche Umsetzung entspricht dem Prinzip besser?','Ein beschriftetes Formular funktioniert grundsätzlich, Zusatzfunktionen verbessern es.','Eine reine Animation ersetzt sämtliche Formularbeschriftungen.','Beginne mit der Kernfunktion.','Erweiterungen sollen die Basis nicht verdecken.'],
-    short('architekturbegriff','Wie heißt der Webdesignansatz, der auf einer funktionierenden Basis aufbaut und verfügbare Zusatzfunktionen ergänzt?',['Progressive Enhancement','progressive Verbesserung'],['Graceful degradation allein','Lazy Loading'],'Der englische Begriff beginnt mit Progressive.','Das Prinzip heißt Progressive Enhancement.'),
-    short('offlineansicht','Ein optionales Diagramm fehlt. Welche einfache Darstellungsform kann dieselben Werte barrierearm bereitstellen?',['Tabelle','Datentabelle','Texttabelle','Liste','Text'],['Leere Fläche','Ladeanimation'],'Die Werte selbst müssen zugänglich bleiben.','Tabelle oder Text kann die Grundinformation erhalten.')]),
-  judgments('focus-return-trigger','s34-evo10-accessibility-focus','sequence','Tastaturfokus nach einem Dialog sinnvoll wiederherstellen',
-   ['s34-evo10-accessibility-focus-q2','Zwangsläufig an den Anfang des gesamten Dokuments','choice'],
-   ['Nach Schließen eines modalen Dialogs kehrt der Fokus normalerweise zum auslösenden Element oder einem logisch passenden Nachfolger zurück.',
-    'Frage, wo der Nutzer seine begonnene Aktion sinnvoll fortsetzen kann.',
-    'Ein Einstellungsdialog wird von einem Button geöffnet; nach Schließen erhält dieser Button wieder den Fokus.',
-    'Ein Sprung an den Dokumentanfang kann die Orientierung unnötig erschweren.'],
-   [['dialogablauf','Ein Nutzer öffnet einen Hilfedialog mit der Tastatur. Wohin sollte der Fokus nach dem Schließen normalerweise zurückkehren?','Zum Hilfebutton','Immer zum Seitenanfang','Dort begann die Interaktion.','Der Auslöser ist der übliche Rückkehrpunkt.'],
-    ['sonderfall','Der auslösende Button wurde beim Bestätigen gelöscht. Was ist sinnvoll?','Einen logisch passenden verbleibenden Fokuspunkt wählen.','Den Fokus zwingend auf ein nicht mehr existierendes Element setzen.','Prüfe, welche Elemente noch vorhanden sind.','Der nächste sinnvolle Fokuspunkt erhält Orientierung.'],
-    short('barrierefreiheit','Wie heißt der Zustand eines UI-Elements, das die aktuelle Tastatureingabe erhält?',['Fokus','Tastaturfokus','Focus'],['Hover','Zoom'],'Es geht um das aktive Tastaturziel.','Das Element besitzt Fokus.'),
-    short('lernapp','Eine Hilfekarte wird über den Button Hinweis geöffnet und geschlossen. Welches Element ist normalerweise das passende Rückkehrziel?',['Hinweis','Hinweisbutton','Button Hinweis','auslösender Button','Auslöser'],['Seitenanfang','beliebiger Link'],'Das Element, das die Karte geöffnet hat.','Der Hinweisbutton erhält normalerweise den Fokus zurück.')]),
-  judgments('baseline-imbalanced-accuracy','s36-evo10-baseline-models','arithmetic','Mehrheitsklassen-Baseline bei ungleichen Klassenanteilen richtig berechnen',
-   ['s36-evo10-baseline-models-q2','5 %','choice'],
-   ['Eine konstante Mehrheitsklassenvorhersage erzielt eine Genauigkeit entsprechend dem Anteil der Mehrheitsklasse.',
-    'Zähle alle Beispiele, bei denen die immer gleiche Vorhersage tatsächlich stimmt.',
-    'Bei 95 % Klasse A erzielt die konstante Vorhersage A 95 % Genauigkeit.',
-    'Hohe Accuracy allein zeigt bei stark ungleichen Klassen nicht, dass die Minderheitsklasse erkannt wird.'],
-   [['klassifikation','90 von 100 Beispielen sind Klasse X. Ein Modell sagt immer X. Welche Accuracy ergibt sich?','90 %','10 %','Wie viele der 100 Vorhersagen stimmen?','90 sind korrekt.'],
-    ['metriken','Was sagt 90 % Accuracy bei einer konstanten Mehrheitsvorhersage über die Minderheitsklasse aus?','Sie kann vollständig unerkannt bleiben.','Die Minderheitsklasse wird zwangsläufig gut erkannt.','Die Minderheitsklasse wird nie vorhergesagt.','Accuracy allein reicht nicht für diese Beurteilung.'],
-    number('datensatz','In einem Datensatz sind 160 von 200 Beispielen Klasse A. Wie viel Prozent Accuracy erzielt immer A?',80,'160/200·100.','80 %.'),
-    number('vergleichsmodell','Ein Klassifikator sagt immer die Klasse voraus, die 420 von 600 Fällen umfasst. Welche Genauigkeit in Prozent erreicht er?',70,'420/600=0,7.','70 %.')])
+  ...[
+  {
+    "id": "nova2-sine-opposite",
+    "node": "s13-n1",
+    "category": "concept",
+    "title": "Gegenüberliegende Seiten",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s13-n1-i1",
+        "answers": [
+          "b"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Seite a liegt gegenüber α, b gegenüber β und c gegenüber γ.",
+    "alternative": "Beschrifte Winkel und nicht anliegende Seiten paarweise.",
+    "example": "Gegenüber γ liegt c.",
+    "counterexample": "Eine an α angrenzende Seite ist nicht a.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-sine-opposite",
+      "prompt": "Welche Seite liegt gegenüber β?",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answers": [
+        "b"
+      ],
+      "signals": [
+        "a"
+      ],
+      "hint": "Beschrifte Winkel und nicht anliegende Seiten paarweise.",
+      "feedback": "Seite a liegt gegenüber α, b gegenüber β und c gegenüber γ."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-sine-opposite",
+      "prompt": "Welche Seite berührt γ nicht?",
+      "options": [
+        "c",
+        "a"
+      ],
+      "answers": [
+        "c"
+      ],
+      "hint": "Beschrifte Winkel und nicht anliegende Seiten paarweise.",
+      "feedback": "Seite a liegt gegenüber α, b gegenüber β und c gegenüber γ."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-sine-opposite",
+      "prompt": "Welcher Winkel liegt gegenüber Seite a? (α oder β)",
+      "answers": [
+        "α"
+      ],
+      "hint": "Beschrifte Winkel und nicht anliegende Seiten paarweise.",
+      "feedback": "Lösung: α. Seite a liegt gegenüber α, b gegenüber β und c gegenüber γ."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-sine-opposite",
+      "prompt": "Welche Seite gehört zum Paar mit γ? (a, b oder c)",
+      "answers": [
+        "c"
+      ],
+      "hint": "Beschrifte Winkel und nicht anliegende Seiten paarweise.",
+      "feedback": "Lösung: c. Seite a liegt gegenüber α, b gegenüber β und c gegenüber γ."
+    }
+  },
+  {
+    "id": "nova2-sine-ratio",
+    "node": "s13-n1",
+    "category": "rule",
+    "title": "Sinusverhältnis umstellen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s13-n1-i2",
+        "answers": [
+          "3"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei bekanntem Paar a, α gilt b=a·sin β/sin α.",
+    "alternative": "Berechne zuerst a/sin α.",
+    "example": "Bei a=8 und α=30° ist der Quotient 16.",
+    "counterexample": "Das umgekehrte Verhältnis ergibt eine falsche Länge.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-sine-ratio",
+      "prompt": "a=4, α=30°, β=90°: b?",
+      "options": [
+        "8",
+        "2"
+      ],
+      "answers": [
+        "8"
+      ],
+      "signals": [
+        "2"
+      ],
+      "hint": "Berechne zuerst a/sin α.",
+      "feedback": "Bei bekanntem Paar a, α gilt b=a·sin β/sin α."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-sine-ratio",
+      "prompt": "Welcher Faktor gilt für b/a bei α=30°, β=90°?",
+      "options": [
+        "0,5",
+        "2"
+      ],
+      "answers": [
+        "2"
+      ],
+      "hint": "Berechne zuerst a/sin α.",
+      "feedback": "Bei bekanntem Paar a, α gilt b=a·sin β/sin α."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-sine-ratio",
+      "prompt": "a=7, α=30°, β=90°: b?",
+      "answers": [
+        "14"
+      ],
+      "hint": "Berechne zuerst a/sin α.",
+      "feedback": "Lösung: 14. Bei bekanntem Paar a, α gilt b=a·sin β/sin α."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-sine-ratio",
+      "prompt": "Vermessung: a=5, α=30°, β=90°. Berechne b.",
+      "answers": [
+        "10"
+      ],
+      "hint": "Berechne zuerst a/sin α.",
+      "feedback": "Lösung: 10. Bei bekanntem Paar a, α gilt b=a·sin β/sin α."
+    }
+  },
+  {
+    "id": "nova2-parabola-opening",
+    "node": "s14-n1",
+    "category": "rule",
+    "title": "Öffnung der Parabel",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s14-n1-i2",
+        "answers": [
+          "a > 0"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Das Vorzeichen des quadratischen Koeffizienten bestimmt die Öffnungsrichtung.",
+    "alternative": "Vergleiche f(0) und f(1) ohne Verschiebung.",
+    "example": "−2x² hat bei x=1 den Wert −2.",
+    "counterexample": "Ein negativer konstanter Term bestimmt nicht die Öffnung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-parabola-opening",
+      "prompt": "Öffnet −3x² nach oben oder unten?",
+      "options": [
+        "oben",
+        "unten"
+      ],
+      "answers": [
+        "unten"
+      ],
+      "signals": [
+        "oben"
+      ],
+      "hint": "Vergleiche f(0) und f(1) ohne Verschiebung.",
+      "feedback": "Das Vorzeichen des quadratischen Koeffizienten bestimmt die Öffnungsrichtung."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-parabola-opening",
+      "prompt": "Welche Funktion öffnet nach unten?",
+      "options": [
+        "−x²+5",
+        "x²−5"
+      ],
+      "answers": [
+        "−x²+5"
+      ],
+      "hint": "Vergleiche f(0) und f(1) ohne Verschiebung.",
+      "feedback": "Das Vorzeichen des quadratischen Koeffizienten bestimmt die Öffnungsrichtung."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-parabola-opening",
+      "prompt": "Öffnet 4(x−2)²−7 nach oben oder unten?",
+      "answers": [
+        "oben"
+      ],
+      "hint": "Vergleiche f(0) und f(1) ohne Verschiebung.",
+      "feedback": "Lösung: oben. Das Vorzeichen des quadratischen Koeffizienten bestimmt die Öffnungsrichtung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-parabola-opening",
+      "prompt": "Die Höhenkurve h(t)=−5t²+20t+1 öffnet nach oben oder unten?",
+      "answers": [
+        "unten"
+      ],
+      "hint": "Vergleiche f(0) und f(1) ohne Verschiebung.",
+      "feedback": "Lösung: unten. Das Vorzeichen des quadratischen Koeffizienten bestimmt die Öffnungsrichtung."
+    }
+  },
+  {
+    "id": "nova2-pluperfect-aux",
+    "node": "s1-n1",
+    "category": "language",
+    "title": "Hilfsverb bei partir",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s1-n1-i2",
+        "answers": [
+          "elle avait partir"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Partir bildet die zusammengesetzten Zeiten mit être; im Plus-que-parfait steht être im Imparfait.",
+    "alternative": "Zerlege die Verbform in Hilfsverb und Partizip; beachte die Angleichung.",
+    "example": "Elle était partie.",
+    "counterexample": "Elle avait partir enthält ein falsches Hilfsverb und den Infinitiv.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-pluperfect-aux",
+      "prompt": "Welche Form bedeutet sie war angekommen?",
+      "options": [
+        "elle était arrivée",
+        "elle avait arriver"
+      ],
+      "answers": [
+        "elle était arrivée"
+      ],
+      "signals": [
+        "elle avait arriver"
+      ],
+      "hint": "Zerlege die Verbform in Hilfsverb und Partizip; beachte die Angleichung.",
+      "feedback": "Partir bildet die zusammengesetzten Zeiten mit être; im Plus-que-parfait steht être im Imparfait."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-pluperfect-aux",
+      "prompt": "Welches Hilfsverb verwendet partir im Plus-que-parfait?",
+      "options": [
+        "avoir",
+        "être"
+      ],
+      "answers": [
+        "être"
+      ],
+      "hint": "Zerlege die Verbform in Hilfsverb und Partizip; beachte die Angleichung.",
+      "feedback": "Partir bildet die zusammengesetzten Zeiten mit être; im Plus-que-parfait steht être im Imparfait."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-pluperfect-aux",
+      "prompt": "Übersetze: Er war weggegangen. (partir)",
+      "answers": [
+        "il était parti"
+      ],
+      "hint": "Zerlege die Verbform in Hilfsverb und Partizip; beachte die Angleichung.",
+      "feedback": "Lösung: il était parti. Partir bildet die zusammengesetzten Zeiten mit être; im Plus-que-parfait steht être im Imparfait."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-pluperfect-aux",
+      "prompt": "Übersetze: Sie waren angekommen. (weibliche Gruppe, arriver)",
+      "answers": [
+        "elles étaient arrivées"
+      ],
+      "hint": "Zerlege die Verbform in Hilfsverb und Partizip; beachte die Angleichung.",
+      "feedback": "Lösung: elles étaient arrivées. Partir bildet die zusammengesetzten Zeiten mit être; im Plus-que-parfait steht être im Imparfait."
+    }
+  },
+  {
+    "id": "nova2-future-stem",
+    "node": "s1-n2",
+    "category": "language",
+    "title": "Futurstamm von être",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s1-n2-i2",
+        "answers": [
+          "je suis"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Être verwendet im Futur simple den Stamm ser- und die üblichen Futurendungen.",
+    "alternative": "Trenne Stamm und Endung.",
+    "example": "Nous serons prêts.",
+    "counterexample": "Je suis ist Präsens.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-future-stem",
+      "prompt": "Welche Form bedeutet du wirst sein?",
+      "options": [
+        "tu es",
+        "tu seras"
+      ],
+      "answers": [
+        "tu seras"
+      ],
+      "signals": [
+        "tu es"
+      ],
+      "hint": "Trenne Stamm und Endung.",
+      "feedback": "Être verwendet im Futur simple den Stamm ser- und die üblichen Futurendungen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-future-stem",
+      "prompt": "Welcher Stamm gehört zum Futur von être?",
+      "options": [
+        "ser-",
+        "ét-"
+      ],
+      "answers": [
+        "ser-"
+      ],
+      "hint": "Trenne Stamm und Endung.",
+      "feedback": "Être verwendet im Futur simple den Stamm ser- und die üblichen Futurendungen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-future-stem",
+      "prompt": "Übersetze: Wir werden sein.",
+      "answers": [
+        "nous serons"
+      ],
+      "hint": "Trenne Stamm und Endung.",
+      "feedback": "Lösung: nous serons. Être verwendet im Futur simple den Stamm ser- und die üblichen Futurendungen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-future-stem",
+      "prompt": "Übersetze: Sie werden hier sein. (ils)",
+      "answers": [
+        "ils seront ici"
+      ],
+      "hint": "Trenne Stamm und Endung.",
+      "feedback": "Lösung: ils seront ici. Être verwendet im Futur simple den Stamm ser- und die üblichen Futurendungen."
+    }
+  },
+  {
+    "id": "nova2-chromatid-count",
+    "node": "s21-n1",
+    "category": "concept",
+    "title": "Chromosom und Chromatiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s21-n1-i2",
+        "answers": [
+          "Vier"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein verdoppeltes Chromosom besteht vor der Trennung aus zwei Schwesterchromatiden.",
+    "alternative": "Zähle Chromosomen und Chromatiden getrennt.",
+    "example": "Ein verdoppeltes Chromosom hat zwei Chromatiden.",
+    "counterexample": "Vier Chromatiden gehören zu zwei verdoppelten Chromosomen.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-chromatid-count",
+      "prompt": "Wie viele Schwesterchromatiden gehören zu einem replizierten Chromosom?",
+      "options": [
+        "2",
+        "4"
+      ],
+      "answers": [
+        "2"
+      ],
+      "signals": [
+        "4"
+      ],
+      "hint": "Zähle Chromosomen und Chromatiden getrennt.",
+      "feedback": "Ein verdoppeltes Chromosom besteht vor der Trennung aus zwei Schwesterchromatiden."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-chromatid-count",
+      "prompt": "Wie viele Chromosomen sind zwei verbundene Schwesterchromatiden vor der Trennung?",
+      "options": [
+        "2",
+        "1"
+      ],
+      "answers": [
+        "1"
+      ],
+      "hint": "Zähle Chromosomen und Chromatiden getrennt.",
+      "feedback": "Ein verdoppeltes Chromosom besteht vor der Trennung aus zwei Schwesterchromatiden."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-chromatid-count",
+      "prompt": "Wie viele Chromatiden haben drei verdoppelte Chromosomen?",
+      "answers": [
+        "6"
+      ],
+      "hint": "Zähle Chromosomen und Chromatiden getrennt.",
+      "feedback": "Lösung: 6. Ein verdoppeltes Chromosom besteht vor der Trennung aus zwei Schwesterchromatiden."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-chromatid-count",
+      "prompt": "Vier verdoppelte Chromosomen vor der Mitose: Zahl der Chromatiden?",
+      "answers": [
+        "8"
+      ],
+      "hint": "Zähle Chromosomen und Chromatiden getrennt.",
+      "feedback": "Lösung: 8. Ein verdoppeltes Chromosom besteht vor der Trennung aus zwei Schwesterchromatiden."
+    }
+  },
+  {
+    "id": "nova2-mitosis-number",
+    "node": "s21-n2",
+    "category": "concept",
+    "title": "Chromosomenzahl bei Mitose",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s21-n2-i1",
+        "answers": [
+          "Anzahl aller Zellen"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei regulärer Mitose bleibt die Chromosomenzahl je Tochterkern erhalten.",
+    "alternative": "Trenne Zellzahl und Chromosomenzahl je Kern.",
+    "example": "Ein Kern mit sechs Chromosomen liefert zwei Kerne mit je sechs.",
+    "counterexample": "Die Zahl der Kerne kann sich verdoppeln, ohne die Chromosomenzahl je Kern zu halbieren.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-mitosis-number",
+      "prompt": "Aus einem Kern mit 8 Chromosomen entstehen zwei Kerne. Wie viele je Kern?",
+      "options": [
+        "4",
+        "8"
+      ],
+      "answers": [
+        "8"
+      ],
+      "signals": [
+        "4"
+      ],
+      "hint": "Trenne Zellzahl und Chromosomenzahl je Kern.",
+      "feedback": "Bei regulärer Mitose bleibt die Chromosomenzahl je Tochterkern erhalten."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-mitosis-number",
+      "prompt": "Was nimmt nach regulärer Zellteilung zu?",
+      "options": [
+        "Zellzahl",
+        "Chromosomenzahl pro Kern"
+      ],
+      "answers": [
+        "Zellzahl"
+      ],
+      "hint": "Trenne Zellzahl und Chromosomenzahl je Kern.",
+      "feedback": "Bei regulärer Mitose bleibt die Chromosomenzahl je Tochterkern erhalten."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-mitosis-number",
+      "prompt": "Eine mitotische Tochterzelle eines Kerns mit 12 Chromosomen hat wie viele?",
+      "answers": [
+        "12"
+      ],
+      "hint": "Trenne Zellzahl und Chromosomenzahl je Kern.",
+      "feedback": "Lösung: 12. Bei regulärer Mitose bleibt die Chromosomenzahl je Tochterkern erhalten."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-mitosis-number",
+      "prompt": "Ein Modellorganismus besitzt 10 Chromosomen pro Körperzellkern. Zahl je Tochterkern nach Mitose?",
+      "answers": [
+        "10"
+      ],
+      "hint": "Trenne Zellzahl und Chromosomenzahl je Kern.",
+      "feedback": "Lösung: 10. Bei regulärer Mitose bleibt die Chromosomenzahl je Tochterkern erhalten."
+    }
+  },
+  {
+    "id": "nova2-mitosis-separation",
+    "node": "s21-n2",
+    "category": "concept",
+    "title": "Chromatidentrennung",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s21-n2-i2",
+        "answers": [
+          "Ribosomen"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "In der Anaphase der Mitose werden Schwesterchromatiden getrennt.",
+    "alternative": "Verfolge die zuvor replizierten Chromosomen an der Teilungsspindel.",
+    "example": "Jede Tochter erhält normalerweise eine Kopie.",
+    "counterexample": "Ribosomen sind keine Chromatiden.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-mitosis-separation",
+      "prompt": "Was wird in der mitotischen Anaphase getrennt?",
+      "options": [
+        "Schwesterchromatiden",
+        "Ribosomen"
+      ],
+      "answers": [
+        "Schwesterchromatiden"
+      ],
+      "signals": [
+        "Ribosomen"
+      ],
+      "hint": "Verfolge die zuvor replizierten Chromosomen an der Teilungsspindel.",
+      "feedback": "In der Anaphase der Mitose werden Schwesterchromatiden getrennt."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-mitosis-separation",
+      "prompt": "Was wird in Meiose I im Gegensatz dazu getrennt?",
+      "options": [
+        "Schwesterchromatiden",
+        "homologe Chromosomen"
+      ],
+      "answers": [
+        "homologe Chromosomen"
+      ],
+      "hint": "Verfolge die zuvor replizierten Chromosomen an der Teilungsspindel.",
+      "feedback": "In der Anaphase der Mitose werden Schwesterchromatiden getrennt."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-mitosis-separation",
+      "prompt": "Wie heißt die mitotische Phase der Chromatidentrennung?",
+      "answers": [
+        "Anaphase"
+      ],
+      "hint": "Verfolge die zuvor replizierten Chromosomen an der Teilungsspindel.",
+      "feedback": "Lösung: Anaphase. In der Anaphase der Mitose werden Schwesterchromatiden getrennt."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-mitosis-separation",
+      "prompt": "Im Mikroskop wandern getrennte Schwesterchromatiden zu Polen. Welche Mitosephase?",
+      "answers": [
+        "Anaphase"
+      ],
+      "hint": "Verfolge die zuvor replizierten Chromosomen an der Teilungsspindel.",
+      "feedback": "Lösung: Anaphase. In der Anaphase der Mitose werden Schwesterchromatiden getrennt."
+    }
+  },
+  {
+    "id": "nova2-tokens-unit",
+    "node": "s35-n1",
+    "category": "concept",
+    "title": "Token als Verarbeitungseinheit",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s35-n1-i1",
+        "answers": [
+          "Ein Prozessor"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Tokens sind Einheiten der textuellen Repräsentation und keine Hardwarebauteile.",
+    "alternative": "Trenne Datenrepräsentation vom Gerät.",
+    "example": "Ein längeres Wort kann mehrere Tokens umfassen.",
+    "counterexample": "Ein Grafikprozessor ist kein Token.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-tokens-unit",
+      "prompt": "Was zerlegt ein Tokenizer in Einheiten?",
+      "options": [
+        "Prozessoren",
+        "Text"
+      ],
+      "answers": [
+        "Text"
+      ],
+      "signals": [
+        "Prozessoren"
+      ],
+      "hint": "Trenne Datenrepräsentation vom Gerät.",
+      "feedback": "Tokens sind Einheiten der textuellen Repräsentation und keine Hardwarebauteile."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-tokens-unit",
+      "prompt": "Muss jedes Token genau ein ganzes Wort sein?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Trenne Datenrepräsentation vom Gerät.",
+      "feedback": "Tokens sind Einheiten der textuellen Repräsentation und keine Hardwarebauteile."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-tokens-unit",
+      "prompt": "Wie heißt eine solche Textverarbeitungseinheit?",
+      "answers": [
+        "Token",
+        "ein Token"
+      ],
+      "hint": "Trenne Datenrepräsentation vom Gerät.",
+      "feedback": "Lösung: Token. Tokens sind Einheiten der textuellen Repräsentation und keine Hardwarebauteile."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-tokens-unit",
+      "prompt": "Ein Modell verarbeitet eine Wortendung als eigene Einheit. Wie nennt man sie?",
+      "answers": [
+        "Token",
+        "ein Token"
+      ],
+      "hint": "Trenne Datenrepräsentation vom Gerät.",
+      "feedback": "Lösung: Token. Tokens sind Einheiten der textuellen Repräsentation und keine Hardwarebauteile."
+    }
+  },
+  {
+    "id": "nova2-percentage-rate",
+    "node": "s11-n1",
+    "category": "concept",
+    "title": "Prozentsatz und Prozentwert",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s11-n1-i1",
+        "answers": [
+          "15"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Der Prozentwert ergibt sich aus Grundwert mal Prozentsatz als Dezimalzahl.",
+    "alternative": "Berechne ein Prozent des Grundwerts und multipliziere.",
+    "example": "15 % von 300 sind 45.",
+    "counterexample": "15 % bedeutet nicht in jedem Fall 15 Stück.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-percentage-rate",
+      "prompt": "10 % von 240?",
+      "options": [
+        "24",
+        "10"
+      ],
+      "answers": [
+        "24"
+      ],
+      "signals": [
+        "10"
+      ],
+      "hint": "Berechne ein Prozent des Grundwerts und multipliziere.",
+      "feedback": "Der Prozentwert ergibt sich aus Grundwert mal Prozentsatz als Dezimalzahl."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-percentage-rate",
+      "prompt": "Welcher Faktor entspricht 35 %?",
+      "options": [
+        "35",
+        "0,35"
+      ],
+      "answers": [
+        "0,35"
+      ],
+      "hint": "Berechne ein Prozent des Grundwerts und multipliziere.",
+      "feedback": "Der Prozentwert ergibt sich aus Grundwert mal Prozentsatz als Dezimalzahl."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-percentage-rate",
+      "prompt": "25 % von 160?",
+      "answers": [
+        "40"
+      ],
+      "hint": "Berechne ein Prozent des Grundwerts und multipliziere.",
+      "feedback": "Lösung: 40. Der Prozentwert ergibt sich aus Grundwert mal Prozentsatz als Dezimalzahl."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-percentage-rate",
+      "prompt": "Von 350 Plätzen sind 12 % belegt. Wie viele?",
+      "answers": [
+        "42"
+      ],
+      "hint": "Berechne ein Prozent des Grundwerts und multipliziere.",
+      "feedback": "Lösung: 42. Der Prozentwert ergibt sich aus Grundwert mal Prozentsatz als Dezimalzahl."
+    }
+  },
+  {
+    "id": "nova2-percent-increase",
+    "node": "s11-n1",
+    "category": "rule",
+    "title": "Relative Erhöhung",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s11-n1-i2",
+        "answers": [
+          "105"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Eine Erhöhung um p Prozent addiert den Prozentwert des Ausgangsbetrags.",
+    "alternative": "Multipliziere mit 1+p/100.",
+    "example": "50 um 20 % erhöht ergibt 60.",
+    "counterexample": "25 % sind nicht automatisch 25 Einheiten.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-percent-increase",
+      "prompt": "60 um 20 % erhöht?",
+      "options": [
+        "80",
+        "72"
+      ],
+      "answers": [
+        "72"
+      ],
+      "signals": [
+        "80"
+      ],
+      "hint": "Multipliziere mit 1+p/100.",
+      "feedback": "Eine Erhöhung um p Prozent addiert den Prozentwert des Ausgangsbetrags."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-percent-increase",
+      "prompt": "Welcher Faktor erhöht um 15 %?",
+      "options": [
+        "1,15",
+        "0,15"
+      ],
+      "answers": [
+        "1,15"
+      ],
+      "hint": "Multipliziere mit 1+p/100.",
+      "feedback": "Eine Erhöhung um p Prozent addiert den Prozentwert des Ausgangsbetrags."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-percent-increase",
+      "prompt": "120 um 25 % erhöht?",
+      "answers": [
+        "150"
+      ],
+      "hint": "Multipliziere mit 1+p/100.",
+      "feedback": "Lösung: 150. Eine Erhöhung um p Prozent addiert den Prozentwert des Ausgangsbetrags."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-percent-increase",
+      "prompt": "Ein Bestand von 240 wächst um 30 %. Neuer Bestand?",
+      "answers": [
+        "312"
+      ],
+      "hint": "Multipliziere mit 1+p/100.",
+      "feedback": "Lösung: 312. Eine Erhöhung um p Prozent addiert den Prozentwert des Ausgangsbetrags."
+    }
+  },
+  {
+    "id": "nova2-mean-divisor",
+    "node": "s16-n1",
+    "category": "arithmetic",
+    "title": "Mittelwert und Anzahl",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s16-n1-i1",
+        "answers": [
+          "15"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Das arithmetische Mittel ist die Summe der Werte geteilt durch ihre Anzahl.",
+    "alternative": "Verteile die Gesamtsumme gleichmäßig.",
+    "example": "2, 6 und 10 ergeben den Mittelwert 6.",
+    "counterexample": "Die Summe 18 allein ist nicht das Mittel.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-mean-divisor",
+      "prompt": "Mittelwert von 3, 5 und 7?",
+      "options": [
+        "5",
+        "15"
+      ],
+      "answers": [
+        "5"
+      ],
+      "signals": [
+        "15"
+      ],
+      "hint": "Verteile die Gesamtsumme gleichmäßig.",
+      "feedback": "Das arithmetische Mittel ist die Summe der Werte geteilt durch ihre Anzahl."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-mean-divisor",
+      "prompt": "Durch welche Zahl teilst du bei vier Messwerten?",
+      "options": [
+        "2",
+        "4"
+      ],
+      "answers": [
+        "4"
+      ],
+      "hint": "Verteile die Gesamtsumme gleichmäßig.",
+      "feedback": "Das arithmetische Mittel ist die Summe der Werte geteilt durch ihre Anzahl."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-mean-divisor",
+      "prompt": "Mittelwert von 2, 8, 14?",
+      "answers": [
+        "8"
+      ],
+      "hint": "Verteile die Gesamtsumme gleichmäßig.",
+      "feedback": "Lösung: 8. Das arithmetische Mittel ist die Summe der Werte geteilt durch ihre Anzahl."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-mean-divisor",
+      "prompt": "Vier Tageswerte sind 4, 6, 8, 10. Mittelwert?",
+      "answers": [
+        "7"
+      ],
+      "hint": "Verteile die Gesamtsumme gleichmäßig.",
+      "feedback": "Lösung: 7. Das arithmetische Mittel ist die Summe der Werte geteilt durch ihre Anzahl."
+    }
+  },
+  {
+    "id": "nova2-median-even",
+    "node": "s16-n1",
+    "category": "rule",
+    "title": "Median bei gerader Anzahl",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s16-n1-i2",
+        "answers": [
+          "3"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Bei gerader Anzahl ist der Median das Mittel der beiden mittleren sortierten Werte.",
+    "alternative": "Sortiere und markiere die beiden zentralen Positionen.",
+    "example": "1, 3, 5, 9 haben Median 4.",
+    "counterexample": "Nur den unteren mittleren Wert zu nehmen ignoriert den oberen.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-median-even",
+      "prompt": "Median von 2, 4, 6, 12?",
+      "options": [
+        "4",
+        "5"
+      ],
+      "answers": [
+        "5"
+      ],
+      "signals": [
+        "4"
+      ],
+      "hint": "Sortiere und markiere die beiden zentralen Positionen.",
+      "feedback": "Bei gerader Anzahl ist der Median das Mittel der beiden mittleren sortierten Werte."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-median-even",
+      "prompt": "Wie viele mittlere Werte werden bei sechs Beobachtungen gemittelt?",
+      "options": [
+        "2",
+        "1"
+      ],
+      "answers": [
+        "2"
+      ],
+      "hint": "Sortiere und markiere die beiden zentralen Positionen.",
+      "feedback": "Bei gerader Anzahl ist der Median das Mittel der beiden mittleren sortierten Werte."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-median-even",
+      "prompt": "Median von 1, 7, 9, 20?",
+      "answers": [
+        "8"
+      ],
+      "hint": "Sortiere und markiere die beiden zentralen Positionen.",
+      "feedback": "Lösung: 8. Bei gerader Anzahl ist der Median das Mittel der beiden mittleren sortierten Werte."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-median-even",
+      "prompt": "Sortierte Messreihe: 10, 20, 40, 100. Median?",
+      "answers": [
+        "30"
+      ],
+      "hint": "Sortiere und markiere die beiden zentralen Positionen.",
+      "feedback": "Lösung: 30. Bei gerader Anzahl ist der Median das Mittel der beiden mittleren sortierten Werte."
+    }
+  },
+  {
+    "id": "nova2-atomic-protons",
+    "node": "s20-n1",
+    "category": "concept",
+    "title": "Ordnungszahl zählt Protonen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s20-n1-i1",
+        "answers": [
+          "16"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Die Ordnungszahl Z ist die Protonenzahl; die Massenzahl A zählt Protonen und Neutronen.",
+    "alternative": "Lies Z unabhängig von A ab.",
+    "example": "Kohlenstoff mit Z=6 hat sechs Protonen.",
+    "counterexample": "Die häufige Massenzahl 12 von Kohlenstoff ist nicht Z.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-atomic-protons",
+      "prompt": "Z=9, A=19. Protonenzahl?",
+      "options": [
+        "9",
+        "19"
+      ],
+      "answers": [
+        "9"
+      ],
+      "signals": [
+        "19"
+      ],
+      "hint": "Lies Z unabhängig von A ab.",
+      "feedback": "Die Ordnungszahl Z ist die Protonenzahl; die Massenzahl A zählt Protonen und Neutronen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-atomic-protons",
+      "prompt": "Welche Größe bleibt bei Isotopen eines Elements gleich?",
+      "options": [
+        "Neutronenzahl",
+        "Protonenzahl"
+      ],
+      "answers": [
+        "Protonenzahl"
+      ],
+      "hint": "Lies Z unabhängig von A ab.",
+      "feedback": "Die Ordnungszahl Z ist die Protonenzahl; die Massenzahl A zählt Protonen und Neutronen."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-atomic-protons",
+      "prompt": "Z=17, A=35. Protonenzahl?",
+      "answers": [
+        "17"
+      ],
+      "hint": "Lies Z unabhängig von A ab.",
+      "feedback": "Lösung: 17. Die Ordnungszahl Z ist die Protonenzahl; die Massenzahl A zählt Protonen und Neutronen."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-atomic-protons",
+      "prompt": "Ein Ion hat Z=12 und zehn Elektronen. Protonenzahl?",
+      "answers": [
+        "12"
+      ],
+      "hint": "Lies Z unabhängig von A ab.",
+      "feedback": "Lösung: 12. Die Ordnungszahl Z ist die Protonenzahl; die Massenzahl A zählt Protonen und Neutronen."
+    }
+  },
+  {
+    "id": "nova2-retrieval-delayed",
+    "node": "s68-n1",
+    "category": "assessment",
+    "title": "Langzeitbehalten prüfen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s68-n1-i3",
+        "answers": [
+          "Sofortiges Wiederlesen"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein späterer selbstständiger Abruf liefert andere Evidenz als unmittelbares Wiederlesen.",
+    "alternative": "Trenne Übungszeit und unabhängige Überprüfung.",
+    "example": "Am Folgetag ohne Vorlage erklären prüft Erinnerung.",
+    "counterexample": "Ein direkt wiedererkannter Text belegt kein langfristiges Behalten.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-retrieval-delayed",
+      "prompt": "Welche Prüfung zeigt eher verzögertes Behalten?",
+      "options": [
+        "Sofort erneut lesen",
+        "Abruf morgen ohne Vorlage"
+      ],
+      "answers": [
+        "Abruf morgen ohne Vorlage"
+      ],
+      "signals": [
+        "Sofort erneut lesen"
+      ],
+      "hint": "Trenne Übungszeit und unabhängige Überprüfung.",
+      "feedback": "Ein späterer selbstständiger Abruf liefert andere Evidenz als unmittelbares Wiederlesen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-retrieval-delayed",
+      "prompt": "Ist eine lange Sitzung allein ein Kompetenznachweis?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Trenne Übungszeit und unabhängige Überprüfung.",
+      "feedback": "Ein späterer selbstständiger Abruf liefert andere Evidenz als unmittelbares Wiederlesen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-retrieval-delayed",
+      "prompt": "Welche Methode prüft eine Woche später ohne Vorlage? (Abruf oder Wiederlesen)",
+      "answers": [
+        "Abruf"
+      ],
+      "hint": "Trenne Übungszeit und unabhängige Überprüfung.",
+      "feedback": "Lösung: Abruf. Ein späterer selbstständiger Abruf liefert andere Evidenz als unmittelbares Wiederlesen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-retrieval-delayed",
+      "prompt": "Welcher Test prüft eher dauerhafte Erinnerung: sofort oder verzögert?",
+      "answers": [
+        "verzögert"
+      ],
+      "hint": "Trenne Übungszeit und unabhängige Überprüfung.",
+      "feedback": "Lösung: verzögert. Ein späterer selbstständiger Abruf liefert andere Evidenz als unmittelbares Wiederlesen."
+    }
+  },
+  {
+    "id": "nova2-numeric-multiplication",
+    "node": "s32-n1",
+    "category": "rule",
+    "title": "Numerische Multiplikation",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s32-n1-i1",
+        "answers": [
+          "42"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Bei Zahlen berechnet x*2 ein Produkt; es hängt keine Ziffer an.",
+    "alternative": "Verfolge Wert und Datentyp vor der Zuweisung.",
+    "example": "let x=3; x=x*2 ergibt 6.",
+    "counterexample": "Zeichenkettenverkettung ist eine andere Operation.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-numeric-multiplication",
+      "prompt": "let n=5; n=n*3; Wert?",
+      "options": [
+        "15",
+        "53"
+      ],
+      "answers": [
+        "15"
+      ],
+      "signals": [
+        "53"
+      ],
+      "hint": "Verfolge Wert und Datentyp vor der Zuweisung.",
+      "feedback": "Bei Zahlen berechnet x*2 ein Produkt; es hängt keine Ziffer an."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-numeric-multiplication",
+      "prompt": "Was ist das Ergebnis von 7*2?",
+      "options": [
+        "72",
+        "14"
+      ],
+      "answers": [
+        "14"
+      ],
+      "hint": "Verfolge Wert und Datentyp vor der Zuweisung.",
+      "feedback": "Bei Zahlen berechnet x*2 ein Produkt; es hängt keine Ziffer an."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-numeric-multiplication",
+      "prompt": "let z=6; z=z*4; Wert?",
+      "answers": [
+        "24"
+      ],
+      "hint": "Verfolge Wert und Datentyp vor der Zuweisung.",
+      "feedback": "Lösung: 24. Bei Zahlen berechnet x*2 ein Produkt; es hängt keine Ziffer an."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-numeric-multiplication",
+      "prompt": "Ein Zähler beginnt bei 9; count=count*3. Endwert?",
+      "answers": [
+        "27"
+      ],
+      "hint": "Verfolge Wert und Datentyp vor der Zuweisung.",
+      "feedback": "Lösung: 27. Bei Zahlen berechnet x*2 ein Produkt; es hängt keine Ziffer an."
+    }
+  },
+  {
+    "id": "nova2-css-database",
+    "node": "s33-n1",
+    "category": "concept",
+    "title": "CSS und Datenhaltung",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s33-n1-i2",
+        "answers": [
+          "Datenbank"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "CSS beschreibt Darstellung und Layout, nicht persistente Datenhaltung.",
+    "alternative": "Trenne Inhalt, Präsentation und Speicherung.",
+    "example": "CSS kann Textfarbe und Abstand festlegen.",
+    "counterexample": "Eine CSS-Regel speichert keine Lernhistorie.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-css-database",
+      "prompt": "Was gestaltet Schriftfarbe?",
+      "options": [
+        "Datenbank",
+        "CSS"
+      ],
+      "answers": [
+        "CSS"
+      ],
+      "signals": [
+        "Datenbank"
+      ],
+      "hint": "Trenne Inhalt, Präsentation und Speicherung.",
+      "feedback": "CSS beschreibt Darstellung und Layout, nicht persistente Datenhaltung."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-css-database",
+      "prompt": "Was speichert Datensätze dauerhaft?",
+      "options": [
+        "Datenbank",
+        "CSS"
+      ],
+      "answers": [
+        "Datenbank"
+      ],
+      "hint": "Trenne Inhalt, Präsentation und Speicherung.",
+      "feedback": "CSS beschreibt Darstellung und Layout, nicht persistente Datenhaltung."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-css-database",
+      "prompt": "Welche Sprache legt margin fest?",
+      "answers": [
+        "CSS"
+      ],
+      "hint": "Trenne Inhalt, Präsentation und Speicherung.",
+      "feedback": "Lösung: CSS. CSS beschreibt Darstellung und Layout, nicht persistente Datenhaltung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-css-database",
+      "prompt": "Eine Liste soll größere Zeilenabstände erhalten. Welche Stylesheet-Sprache?",
+      "answers": [
+        "CSS"
+      ],
+      "hint": "Trenne Inhalt, Präsentation und Speicherung.",
+      "feedback": "Lösung: CSS. CSS beschreibt Darstellung und Layout, nicht persistente Datenhaltung."
+    }
+  },
+  {
+    "id": "nova2-parallel-resistance",
+    "node": "s41-v05-1",
+    "category": "rule",
+    "title": "Parallele Widerstände",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s41-v05-1-i1",
+        "answers": [
+          "16"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Für parallele Widerstände addieren sich die Kehrwerte; zwei gleiche Widerstände ergeben die Hälfte.",
+    "alternative": "Vergleiche die zusätzlichen Strompfade im idealen Modell.",
+    "example": "Zwei 10-Ω-Widerstände parallel ergeben 5 Ω.",
+    "counterexample": "20 Ω wäre bei diesen Widerständen die Reihenschaltung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-parallel-resistance",
+      "prompt": "Zwei 6 Ω parallel: Gesamtwiderstand in Ω?",
+      "options": [
+        "3",
+        "12"
+      ],
+      "answers": [
+        "3"
+      ],
+      "signals": [
+        "12"
+      ],
+      "hint": "Vergleiche die zusätzlichen Strompfade im idealen Modell.",
+      "feedback": "Für parallele Widerstände addieren sich die Kehrwerte; zwei gleiche Widerstände ergeben die Hälfte."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-parallel-resistance",
+      "prompt": "Zwei 6 Ω in Reihe: Gesamtwiderstand?",
+      "options": [
+        "3",
+        "12"
+      ],
+      "answers": [
+        "12"
+      ],
+      "hint": "Vergleiche die zusätzlichen Strompfade im idealen Modell.",
+      "feedback": "Für parallele Widerstände addieren sich die Kehrwerte; zwei gleiche Widerstände ergeben die Hälfte."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-parallel-resistance",
+      "prompt": "Zwei 12 Ω parallel: Ergebnis?",
+      "answers": [
+        "6"
+      ],
+      "hint": "Vergleiche die zusätzlichen Strompfade im idealen Modell.",
+      "feedback": "Lösung: 6. Für parallele Widerstände addieren sich die Kehrwerte; zwei gleiche Widerstände ergeben die Hälfte."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-parallel-resistance",
+      "prompt": "Ein Modellnetz enthält drei gleiche 9-Ω-Widerstände parallel. Gesamtwiderstand?",
+      "answers": [
+        "3"
+      ],
+      "hint": "Vergleiche die zusätzlichen Strompfade im idealen Modell.",
+      "feedback": "Lösung: 3. Für parallele Widerstände addieren sich die Kehrwerte; zwei gleiche Widerstände ergeben die Hälfte."
+    }
+  },
+  {
+    "id": "nova2-proportional-seats",
+    "node": "s43-v05-5",
+    "category": "arithmetic",
+    "title": "Stimmenanteil und Sitze",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s43-v05-5-i1",
+        "answers": [
+          "25"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Im ideal proportionalen Modell ist Sitzzahl gleich Anteil mal Gesamtzahl.",
+    "alternative": "Schreibe den Anteil als Dezimalzahl.",
+    "example": "40 % von 100 Sitzen sind 40.",
+    "counterexample": "Ein Prozentwert ist bei anderen Gesamtzahlen keine Sitzanzahl.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-proportional-seats",
+      "prompt": "30 % von 300 Sitzen?",
+      "options": [
+        "30",
+        "90"
+      ],
+      "answers": [
+        "90"
+      ],
+      "signals": [
+        "30"
+      ],
+      "hint": "Schreibe den Anteil als Dezimalzahl.",
+      "feedback": "Im ideal proportionalen Modell ist Sitzzahl gleich Anteil mal Gesamtzahl."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-proportional-seats",
+      "prompt": "Welcher Anteil entspricht 50 von 200 Sitzen?",
+      "options": [
+        "25 %",
+        "50 %"
+      ],
+      "answers": [
+        "25 %"
+      ],
+      "hint": "Schreibe den Anteil als Dezimalzahl.",
+      "feedback": "Im ideal proportionalen Modell ist Sitzzahl gleich Anteil mal Gesamtzahl."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-proportional-seats",
+      "prompt": "20 % von 250 Sitzen?",
+      "answers": [
+        "50"
+      ],
+      "hint": "Schreibe den Anteil als Dezimalzahl.",
+      "feedback": "Lösung: 50. Im ideal proportionalen Modell ist Sitzzahl gleich Anteil mal Gesamtzahl."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-proportional-seats",
+      "prompt": "Ein Modellparlament hat 400 Sitze; 15 % entfallen auf eine Liste. Sitze?",
+      "answers": [
+        "60"
+      ],
+      "hint": "Schreibe den Anteil als Dezimalzahl.",
+      "feedback": "Lösung: 60. Im ideal proportionalen Modell ist Sitzzahl gleich Anteil mal Gesamtzahl."
+    }
+  },
+  {
+    "id": "nova2-break-even",
+    "node": "s72-v05-2",
+    "category": "concept",
+    "title": "Deckungsbeitrag beim Break-even",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s72-v05-2-i1",
+        "answers": [
+          "13.33"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Die Fixkosten werden durch den Stückdeckungsbeitrag p−v gedeckt.",
+    "alternative": "Ziehe variable Stückkosten vor der Division vom Preis ab.",
+    "example": "F=300, p=20, v=10: 30 Stück.",
+    "counterexample": "F/p ignoriert variable Kosten.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-break-even",
+      "prompt": "F=100, p=10, v=5. Break-even-Stückzahl?",
+      "options": [
+        "20",
+        "10"
+      ],
+      "answers": [
+        "20"
+      ],
+      "signals": [
+        "10"
+      ],
+      "hint": "Ziehe variable Stückkosten vor der Division vom Preis ab.",
+      "feedback": "Die Fixkosten werden durch den Stückdeckungsbeitrag p−v gedeckt."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-break-even",
+      "prompt": "Welcher Deckungsbeitrag bei p=18 und v=8?",
+      "options": [
+        "18",
+        "10"
+      ],
+      "answers": [
+        "10"
+      ],
+      "hint": "Ziehe variable Stückkosten vor der Division vom Preis ab.",
+      "feedback": "Die Fixkosten werden durch den Stückdeckungsbeitrag p−v gedeckt."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-break-even",
+      "prompt": "F=180, p=15, v=6. Stückzahl?",
+      "answers": [
+        "20"
+      ],
+      "hint": "Ziehe variable Stückkosten vor der Division vom Preis ab.",
+      "feedback": "Lösung: 20. Die Fixkosten werden durch den Stückdeckungsbeitrag p−v gedeckt."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-break-even",
+      "prompt": "Ein Modellbetrieb hat F=240, p=16 und v=8. Break-even-Menge?",
+      "answers": [
+        "30"
+      ],
+      "hint": "Ziehe variable Stückkosten vor der Division vom Preis ab.",
+      "feedback": "Lösung: 30. Die Fixkosten werden durch den Stückdeckungsbeitrag p−v gedeckt."
+    }
+  },
+  {
+    "id": "nova2-critical-path",
+    "node": "s77-v05-3",
+    "category": "sequence",
+    "title": "Parallel laufende Projektpfade",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s77-v05-3-i1",
+        "answers": [
+          "15"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Die Projektdauer folgt dem längsten abhängigen Pfad, nicht der Summe paralleler Pfade.",
+    "alternative": "Zeichne die Wege und summiere je Weg.",
+    "example": "A→B dauert 9 Tage, C parallel 5: Ende Tag 9.",
+    "counterexample": "14 Tage würde unnötig Parallelzeiten addieren.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-critical-path",
+      "prompt": "A→B dauert 3+4 Tage, C parallel 5. Dauer?",
+      "options": [
+        "12",
+        "7"
+      ],
+      "answers": [
+        "7"
+      ],
+      "signals": [
+        "12"
+      ],
+      "hint": "Zeichne die Wege und summiere je Weg.",
+      "feedback": "Die Projektdauer folgt dem längsten abhängigen Pfad, nicht der Summe paralleler Pfade."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-critical-path",
+      "prompt": "Welche Größe bestimmt das früheste Ende?",
+      "options": [
+        "längster Pfad",
+        "Summe aller Pfade"
+      ],
+      "answers": [
+        "längster Pfad"
+      ],
+      "hint": "Zeichne die Wege und summiere je Weg.",
+      "feedback": "Die Projektdauer folgt dem längsten abhängigen Pfad, nicht der Summe paralleler Pfade."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-critical-path",
+      "prompt": "A→B dauert 2+3 Tage, C parallel 8. Dauer?",
+      "answers": [
+        "8"
+      ],
+      "hint": "Zeichne die Wege und summiere je Weg.",
+      "feedback": "Lösung: 8. Die Projektdauer folgt dem längsten abhängigen Pfad, nicht der Summe paralleler Pfade."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-critical-path",
+      "prompt": "Zwei parallele Aufgabenketten dauern 6+4 und 7+2 Tage. Projektdauer?",
+      "answers": [
+        "10"
+      ],
+      "hint": "Zeichne die Wege und summiere je Weg.",
+      "feedback": "Lösung: 10. Die Projektdauer folgt dem längsten abhängigen Pfad, nicht der Summe paralleler Pfade."
+    }
+  },
+  {
+    "id": "nova2-risk-points",
+    "node": "s84-v05-2",
+    "category": "concept",
+    "title": "Prozentpunkte und relative Änderung",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s84-v05-2-i1",
+        "answers": [
+          "30"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Die absolute Differenz zweier Prozentwerte wird in Prozentpunkten angegeben.",
+    "alternative": "Subtrahiere die Raten; relative Änderung benötigt zusätzlich Division.",
+    "example": "20 % auf 15 % sind 5 Prozentpunkte.",
+    "counterexample": "25 % ist hier die relative Abnahme.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-risk-points",
+      "prompt": "Rate von 12 % auf 9 %: Abnahme in Prozentpunkten?",
+      "options": [
+        "3",
+        "25"
+      ],
+      "answers": [
+        "3"
+      ],
+      "signals": [
+        "25"
+      ],
+      "hint": "Subtrahiere die Raten; relative Änderung benötigt zusätzlich Division.",
+      "feedback": "Die absolute Differenz zweier Prozentwerte wird in Prozentpunkten angegeben."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-risk-points",
+      "prompt": "Welcher Wert ist die relative Abnahme von 20 % auf 10 %?",
+      "options": [
+        "10 %",
+        "50 %"
+      ],
+      "answers": [
+        "50 %"
+      ],
+      "hint": "Subtrahiere die Raten; relative Änderung benötigt zusätzlich Division.",
+      "feedback": "Die absolute Differenz zweier Prozentwerte wird in Prozentpunkten angegeben."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-risk-points",
+      "prompt": "Rate von 8 % auf 6 %: Differenz in Prozentpunkten?",
+      "answers": [
+        "2"
+      ],
+      "hint": "Subtrahiere die Raten; relative Änderung benötigt zusätzlich Division.",
+      "feedback": "Lösung: 2. Die absolute Differenz zweier Prozentwerte wird in Prozentpunkten angegeben."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-risk-points",
+      "prompt": "Anteil steigt von 35 % auf 42 %. Zunahme in Prozentpunkten?",
+      "answers": [
+        "7"
+      ],
+      "hint": "Subtrahiere die Raten; relative Änderung benötigt zusätzlich Division.",
+      "feedback": "Lösung: 7. Die absolute Differenz zweier Prozentwerte wird in Prozentpunkten angegeben."
+    }
+  },
+  {
+    "id": "nova2-base-rate",
+    "node": "s96-v05-4",
+    "category": "concept",
+    "title": "Falschpositive und Bezugsgruppe",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s96-v05-4-i1",
+        "answers": [
+          "10"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Falschpositive stammen aus der Gruppe ohne das gesuchte Merkmal.",
+    "alternative": "Multipliziere die Zahl der Nichtfälle mit ihrer Falschpositivrate.",
+    "example": "200 Nichtfälle bei 5 % ergeben 10 Fehlmeldungen.",
+    "counterexample": "5 % von der Zahl tatsächlicher Fälle wäre die falsche Bezugsgruppe.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-base-rate",
+      "prompt": "800 Nichtfälle, Falschpositivrate 5 %: Anzahl?",
+      "options": [
+        "5",
+        "40"
+      ],
+      "answers": [
+        "40"
+      ],
+      "signals": [
+        "5"
+      ],
+      "hint": "Multipliziere die Zahl der Nichtfälle mit ihrer Falschpositivrate.",
+      "feedback": "Falschpositive stammen aus der Gruppe ohne das gesuchte Merkmal."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-base-rate",
+      "prompt": "Welche Gruppe ist die Bezugsmenge der Falschpositivrate?",
+      "options": [
+        "Nichtfälle",
+        "Tatsächliche Fälle"
+      ],
+      "answers": [
+        "Nichtfälle"
+      ],
+      "hint": "Multipliziere die Zahl der Nichtfälle mit ihrer Falschpositivrate.",
+      "feedback": "Falschpositive stammen aus der Gruppe ohne das gesuchte Merkmal."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-base-rate",
+      "prompt": "300 Nichtfälle, 2 % falschpositiv: Anzahl?",
+      "answers": [
+        "6"
+      ],
+      "hint": "Multipliziere die Zahl der Nichtfälle mit ihrer Falschpositivrate.",
+      "feedback": "Lösung: 6. Falschpositive stammen aus der Gruppe ohne das gesuchte Merkmal."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-base-rate",
+      "prompt": "Ein fiktiver Filter prüft 900 harmlose Nachrichten und markiert 4 % davon falsch. Anzahl?",
+      "answers": [
+        "36"
+      ],
+      "hint": "Multipliziere die Zahl der Nichtfälle mit ihrer Falschpositivrate.",
+      "feedback": "Lösung: 36. Falschpositive stammen aus der Gruppe ohne das gesuchte Merkmal."
+    }
+  },
+  {
+    "id": "nova2-strain",
+    "node": "s100-v05-1",
+    "category": "concept",
+    "title": "Dehnung als Längenverhältnis",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s100-v05-1-i1",
+        "answers": [
+          "0.2"
+        ],
+        "type": "number"
+      }
+    ],
+    "explanation": "Die Dehnung ist Δl/l₀; beide Längen müssen in derselben Einheit stehen.",
+    "alternative": "Teile die Längenänderung durch die Ausgangslänge.",
+    "example": "1 mm Verlängerung bei 100 mm ergibt 0,01.",
+    "counterexample": "1 mm allein ist keine dimensionslose Dehnung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-strain",
+      "prompt": "Δl=2 mm, l₀=200 mm. Dehnung?",
+      "options": [
+        "0,01",
+        "2"
+      ],
+      "answers": [
+        "0,01"
+      ],
+      "signals": [
+        "2"
+      ],
+      "hint": "Teile die Längenänderung durch die Ausgangslänge.",
+      "feedback": "Die Dehnung ist Δl/l₀; beide Längen müssen in derselben Einheit stehen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-strain",
+      "prompt": "Welche Größe ist dimensionslos?",
+      "options": [
+        "Längenänderung",
+        "Dehnung"
+      ],
+      "answers": [
+        "Dehnung"
+      ],
+      "hint": "Teile die Längenänderung durch die Ausgangslänge.",
+      "feedback": "Die Dehnung ist Δl/l₀; beide Längen müssen in derselben Einheit stehen."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-strain",
+      "prompt": "Δl=1 mm, l₀=500 mm. Dehnung?",
+      "answers": [
+        "0,002"
+      ],
+      "hint": "Teile die Längenänderung durch die Ausgangslänge.",
+      "feedback": "Lösung: 0,002. Die Dehnung ist Δl/l₀; beide Längen müssen in derselben Einheit stehen."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-strain",
+      "prompt": "Ein Prüfkörper verlängert sich um 3 mm bei 150 mm Ausgangslänge. Dehnung?",
+      "answers": [
+        "0,02"
+      ],
+      "hint": "Teile die Längenänderung durch die Ausgangslänge.",
+      "feedback": "Lösung: 0,02. Die Dehnung ist Δl/l₀; beide Längen müssen in derselben Einheit stehen."
+    }
+  },
+  {
+    "id": "nova2-commuter-balance",
+    "node": "s61-evo05-pendler",
+    "category": "arithmetic",
+    "title": "Vorzeichen des Pendlersaldos",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s61-evo05-pendler-q2",
+        "answers": [
+          "120"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Pendlersaldo ist Einpendler minus Auspendler.",
+    "alternative": "Setze Einpendler an die erste Stelle der Differenz.",
+    "example": "100 ein, 150 aus ergibt −50.",
+    "counterexample": "+50 würde die Richtung vertauschen.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-commuter-balance",
+      "prompt": "80 ein, 110 aus: Saldo?",
+      "options": [
+        "30",
+        "-30"
+      ],
+      "answers": [
+        "-30"
+      ],
+      "signals": [
+        "30"
+      ],
+      "hint": "Setze Einpendler an die erste Stelle der Differenz.",
+      "feedback": "Pendlersaldo ist Einpendler minus Auspendler."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-commuter-balance",
+      "prompt": "Was bedeutet negativer Saldo?",
+      "options": [
+        "Mehr Auspendler",
+        "Mehr Einpendler"
+      ],
+      "answers": [
+        "Mehr Auspendler"
+      ],
+      "hint": "Setze Einpendler an die erste Stelle der Differenz.",
+      "feedback": "Pendlersaldo ist Einpendler minus Auspendler."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-commuter-balance",
+      "prompt": "200 ein, 260 aus: Saldo?",
+      "answers": [
+        "-60"
+      ],
+      "hint": "Setze Einpendler an die erste Stelle der Differenz.",
+      "feedback": "Lösung: -60. Pendlersaldo ist Einpendler minus Auspendler."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-commuter-balance",
+      "prompt": "Eine Gemeinde hat 450 Einpendler und 300 Auspendler. Saldo?",
+      "answers": [
+        "150"
+      ],
+      "hint": "Setze Einpendler an die erste Stelle der Differenz.",
+      "feedback": "Lösung: 150. Pendlersaldo ist Einpendler minus Auspendler."
+    }
+  },
+  {
+    "id": "nova2-raster-area",
+    "node": "s62-evo05-raster",
+    "category": "rule",
+    "title": "Rasterzellen flächenbezogen zählen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s62-evo05-raster-q2",
+        "answers": [
+          "20"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Zellenzahl auf einer quadratischen Fläche ist die Anzahl pro Seite zum Quadrat.",
+    "alternative": "Teile Seitenlänge durch Rasterweite und multipliziere beide Dimensionen.",
+    "example": "100 m mal 100 m bei 10 m Raster: 100 Zellen.",
+    "counterexample": "10 zählt nur eine Rasterzeile.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-raster-area",
+      "prompt": "200 m mal 200 m bei 20 m Raster: Zellen?",
+      "options": [
+        "100",
+        "10"
+      ],
+      "answers": [
+        "100"
+      ],
+      "signals": [
+        "10"
+      ],
+      "hint": "Teile Seitenlänge durch Rasterweite und multipliziere beide Dimensionen.",
+      "feedback": "Die Zellenzahl auf einer quadratischen Fläche ist die Anzahl pro Seite zum Quadrat."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-raster-area",
+      "prompt": "Welche Zellfläche hat ein 10-m-Raster?",
+      "options": [
+        "10 m²",
+        "100 m²"
+      ],
+      "answers": [
+        "100 m²"
+      ],
+      "hint": "Teile Seitenlänge durch Rasterweite und multipliziere beide Dimensionen.",
+      "feedback": "Die Zellenzahl auf einer quadratischen Fläche ist die Anzahl pro Seite zum Quadrat."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-raster-area",
+      "prompt": "300 m mal 300 m bei 30 m Raster: Zellen?",
+      "answers": [
+        "100"
+      ],
+      "hint": "Teile Seitenlänge durch Rasterweite und multipliziere beide Dimensionen.",
+      "feedback": "Lösung: 100. Die Zellenzahl auf einer quadratischen Fläche ist die Anzahl pro Seite zum Quadrat."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-raster-area",
+      "prompt": "Ein Gebiet von 1 km mal 1 km hat 100-m-Zellen. Anzahl?",
+      "answers": [
+        "100"
+      ],
+      "hint": "Teile Seitenlänge durch Rasterweite und multipliziere beide Dimensionen.",
+      "feedback": "Lösung: 100. Die Zellenzahl auf einer quadratischen Fläche ist die Anzahl pro Seite zum Quadrat."
+    }
+  },
+  {
+    "id": "nova2-stroop-rule",
+    "node": "s63-evo05-stroop",
+    "category": "interpretation",
+    "title": "Druckfarbe statt Wortbedeutung",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s63-evo05-stroop-q2",
+        "answers": [
+          "Grün"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei der Farbnennaufgabe zählt die tatsächliche Druckfarbe, nicht der gelesene Begriff.",
+    "alternative": "Prüfe zuerst die Aufgabenregel und dann den relevanten Reiz.",
+    "example": "Das Wort BLAU in roter Schrift verlangt rot.",
+    "counterexample": "Blau wäre die Wortbedeutung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-stroop-rule",
+      "prompt": "ROT steht in grüner Schrift. Welche Druckfarbe?",
+      "options": [
+        "rot",
+        "grün"
+      ],
+      "answers": [
+        "grün"
+      ],
+      "signals": [
+        "rot"
+      ],
+      "hint": "Prüfe zuerst die Aufgabenregel und dann den relevanten Reiz.",
+      "feedback": "Bei der Farbnennaufgabe zählt die tatsächliche Druckfarbe, nicht der gelesene Begriff."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-stroop-rule",
+      "prompt": "Welche Information ist beim Wortlesen relevant?",
+      "options": [
+        "Wortbedeutung",
+        "Druckfarbe"
+      ],
+      "answers": [
+        "Wortbedeutung"
+      ],
+      "hint": "Prüfe zuerst die Aufgabenregel und dann den relevanten Reiz.",
+      "feedback": "Bei der Farbnennaufgabe zählt die tatsächliche Druckfarbe, nicht der gelesene Begriff."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-stroop-rule",
+      "prompt": "BLAU steht in gelber Schrift. Nenne die Druckfarbe.",
+      "answers": [
+        "gelb"
+      ],
+      "hint": "Prüfe zuerst die Aufgabenregel und dann den relevanten Reiz.",
+      "feedback": "Lösung: gelb. Bei der Farbnennaufgabe zählt die tatsächliche Druckfarbe, nicht der gelesene Begriff."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-stroop-rule",
+      "prompt": "WEISS steht in schwarzer Schrift. Nenne die Druckfarbe.",
+      "answers": [
+        "schwarz"
+      ],
+      "hint": "Prüfe zuerst die Aufgabenregel und dann den relevanten Reiz.",
+      "feedback": "Lösung: schwarz. Bei der Farbnennaufgabe zählt die tatsächliche Druckfarbe, nicht der gelesene Begriff."
+    }
+  },
+  {
+    "id": "nova2-interference",
+    "node": "s64-evo05-interference",
+    "category": "concept",
+    "title": "Richtung der Gedächtnisinterferenz",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s64-evo05-interference-q2",
+        "answers": [
+          "proaktive Interferenz"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Retroaktiv stört neues Lernen älteres; proaktiv stört älteres Lernen neues.",
+    "alternative": "Zeichne alte und neue Information auf einer Zeitachse und markiere die gestörte.",
+    "example": "Neue Adresse erschwert alte: retroaktiv.",
+    "counterexample": "Eine alte Adresse, die neue stört, ist proaktiv.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-interference",
+      "prompt": "Altes Passwort stört Erinnerung an neues. Welche Form?",
+      "options": [
+        "proaktiv",
+        "retroaktiv"
+      ],
+      "answers": [
+        "proaktiv"
+      ],
+      "signals": [
+        "retroaktiv"
+      ],
+      "hint": "Zeichne alte und neue Information auf einer Zeitachse und markiere die gestörte.",
+      "feedback": "Retroaktiv stört neues Lernen älteres; proaktiv stört älteres Lernen neues."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-interference",
+      "prompt": "Neues Vokabelpaar stört älteres Paar. Welche Form?",
+      "options": [
+        "proaktiv",
+        "retroaktiv"
+      ],
+      "answers": [
+        "retroaktiv"
+      ],
+      "hint": "Zeichne alte und neue Information auf einer Zeitachse und markiere die gestörte.",
+      "feedback": "Retroaktiv stört neues Lernen älteres; proaktiv stört älteres Lernen neues."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-interference",
+      "prompt": "Früher gelernter Code stört einen neuen Code. Form? (proaktiv/retroaktiv)",
+      "answers": [
+        "proaktiv",
+        "proaktive Interferenz"
+      ],
+      "hint": "Zeichne alte und neue Information auf einer Zeitachse und markiere die gestörte.",
+      "feedback": "Lösung: proaktiv. Retroaktiv stört neues Lernen älteres; proaktiv stört älteres Lernen neues."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-interference",
+      "prompt": "Eine neue Melodie erschwert die Erinnerung an eine vorher gelernte. Form? (proaktiv/retroaktiv)",
+      "answers": [
+        "retroaktiv",
+        "retroaktive Interferenz"
+      ],
+      "hint": "Zeichne alte und neue Information auf einer Zeitachse und markiere die gestörte.",
+      "feedback": "Lösung: retroaktiv. Retroaktiv stört neues Lernen älteres; proaktiv stört älteres Lernen neues."
+    }
+  },
+  {
+    "id": "nova2-scaffold",
+    "node": "s66-evo05-scaffolding",
+    "category": "assessment",
+    "title": "Hilfe und selbstständiger Transfer",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s66-evo05-scaffolding-q2",
+        "answers": [
+          "Die vorgeführte Lösung abschreiben"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Unterstützte Leistung zeigt nicht automatisch selbstständige Beherrschung.",
+    "alternative": "Verringere Hilfen und prüfe eine neue Aufgabe.",
+    "example": "Eine neue Aufgabe ohne Musterlösung liefert unabhängige Evidenz.",
+    "counterexample": "Abschreiben einer vollständigen Lösung belegt diese nicht.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-scaffold",
+      "prompt": "Welcher Versuch prüft Selbstständigkeit?",
+      "options": [
+        "Identische Lösung abschreiben",
+        "Neue Aufgabe ohne Hinweis"
+      ],
+      "answers": [
+        "Neue Aufgabe ohne Hinweis"
+      ],
+      "signals": [
+        "Identische Lösung abschreiben"
+      ],
+      "hint": "Verringere Hilfen und prüfe eine neue Aufgabe.",
+      "feedback": "Unterstützte Leistung zeigt nicht automatisch selbstständige Beherrschung."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-scaffold",
+      "prompt": "Ist ein Hinweis automatisch ein selbstständiger Nachweis?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Verringere Hilfen und prüfe eine neue Aufgabe.",
+      "feedback": "Unterstützte Leistung zeigt nicht automatisch selbstständige Beherrschung."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-scaffold",
+      "prompt": "Was sollte beim Transfer reduziert werden? (Hilfen oder Aufgabenqualität)",
+      "answers": [
+        "Hilfen"
+      ],
+      "hint": "Verringere Hilfen und prüfe eine neue Aufgabe.",
+      "feedback": "Lösung: Hilfen. Unterstützte Leistung zeigt nicht automatisch selbstständige Beherrschung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-scaffold",
+      "prompt": "Eine Person löst eine neue Aufgabe ohne Unterstützung. Welcher Nachweistyp? (selbstständig/unterstützt)",
+      "answers": [
+        "selbstständig"
+      ],
+      "hint": "Verringere Hilfen und prüfe eine neue Aufgabe.",
+      "feedback": "Lösung: selbstständig. Unterstützte Leistung zeigt nicht automatisch selbstständige Beherrschung."
+    }
+  },
+  {
+    "id": "nova2-necessary-condition",
+    "node": "s69-evo05-necessary",
+    "category": "generalization",
+    "title": "Notwendig und hinreichend",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s69-evo05-necessary-q2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine notwendige Bedingung muss gelten, garantiert aber nicht allein das Ergebnis.",
+    "alternative": "Suche ein Gegenbeispiel, das die Bedingung erfüllt, aber nicht das Ziel.",
+    "example": "Vier gleiche Seiten sind für ein Quadrat notwendig, eine schiefe Raute genügt nicht.",
+    "counterexample": "Vier gleiche Seiten allein beweisen kein Quadrat.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-necessary-condition",
+      "prompt": "Sind vier rechte Winkel allein hinreichend für ein Quadrat?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "signals": [
+        "Ja"
+      ],
+      "hint": "Suche ein Gegenbeispiel, das die Bedingung erfüllt, aber nicht das Ziel.",
+      "feedback": "Eine notwendige Bedingung muss gelten, garantiert aber nicht allein das Ergebnis."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-necessary-condition",
+      "prompt": "Ist durch 4 teilbar hinreichend für gerade?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Ja"
+      ],
+      "hint": "Suche ein Gegenbeispiel, das die Bedingung erfüllt, aber nicht das Ziel.",
+      "feedback": "Eine notwendige Bedingung muss gelten, garantiert aber nicht allein das Ergebnis."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-necessary-condition",
+      "prompt": "Ist gerade allein hinreichend für durch 4 teilbar? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Suche ein Gegenbeispiel, das die Bedingung erfüllt, aber nicht das Ziel.",
+      "feedback": "Lösung: Nein. Eine notwendige Bedingung muss gelten, garantiert aber nicht allein das Ergebnis."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-necessary-condition",
+      "prompt": "Ist Regen notwendig, damit eine Straße nass ist? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Suche ein Gegenbeispiel, das die Bedingung erfüllt, aber nicht das Ziel.",
+      "feedback": "Lösung: Nein. Eine notwendige Bedingung muss gelten, garantiert aber nicht allein das Ergebnis."
+    }
+  },
+  {
+    "id": "nova2-tax-incidence",
+    "node": "s71-evo05-tax-incidence",
+    "category": "model",
+    "title": "Steuerlast und Elastizität",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s71-evo05-tax-incidence-q2",
+        "answers": [
+          "Die Angebotsseite"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Im einfachen Wettbewerbsmodell trägt die relativ unelastischere Marktseite mehr von einer Stücksteuer.",
+    "alternative": "Vergleiche Ausweichmöglichkeiten.",
+    "example": "Bei sehr unelastischer Nachfrage können Käufer weniger ausweichen.",
+    "counterexample": "Die formale Steuerzahlung entscheidet nicht allein über die wirtschaftliche Last.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-tax-incidence",
+      "prompt": "Wer trägt tendenziell mehr bei unelastischem Angebot und elastischer Nachfrage?",
+      "options": [
+        "Nachfrager",
+        "Anbieter"
+      ],
+      "answers": [
+        "Anbieter"
+      ],
+      "signals": [
+        "Nachfrager"
+      ],
+      "hint": "Vergleiche Ausweichmöglichkeiten.",
+      "feedback": "Im einfachen Wettbewerbsmodell trägt die relativ unelastischere Marktseite mehr von einer Stücksteuer."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-tax-incidence",
+      "prompt": "Welche Marktseite kann weniger ausweichen?",
+      "options": [
+        "unelastische",
+        "elastische"
+      ],
+      "answers": [
+        "unelastische"
+      ],
+      "hint": "Vergleiche Ausweichmöglichkeiten.",
+      "feedback": "Im einfachen Wettbewerbsmodell trägt die relativ unelastischere Marktseite mehr von einer Stücksteuer."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-tax-incidence",
+      "prompt": "Unelastische Nachfrage, elastisches Angebot: stärker belastete Seite? (Nachfrage/Angebot)",
+      "answers": [
+        "Nachfrage"
+      ],
+      "hint": "Vergleiche Ausweichmöglichkeiten.",
+      "feedback": "Lösung: Nachfrage. Im einfachen Wettbewerbsmodell trägt die relativ unelastischere Marktseite mehr von einer Stücksteuer."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-tax-incidence",
+      "prompt": "Ein Modell hat elastische Käufer und starre Anbieter. Welche Seite trägt eher mehr Steuerlast? (Angebot/Nachfrage)",
+      "answers": [
+        "Angebot"
+      ],
+      "hint": "Vergleiche Ausweichmöglichkeiten.",
+      "feedback": "Lösung: Angebot. Im einfachen Wettbewerbsmodell trägt die relativ unelastischere Marktseite mehr von einer Stücksteuer."
+    }
+  },
+  {
+    "id": "nova2-make-buy",
+    "node": "s72-evo05-make-buy",
+    "category": "concept",
+    "title": "Entscheidungsrelevante Zusatzkosten",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s72-evo05-make-buy-q2",
+        "answers": [
+          "Fremdbezug"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei freier Kapazität vergleicht man kurzfristig die tatsächlich zusätzlich entstehenden Kosten.",
+    "alternative": "Ignoriere in beiden Alternativen unveränderte Fixkosten im vereinfachten Modell.",
+    "example": "Zusatzkosten 4 € statt Einkauf 6 € sprechen für Eigenfertigung.",
+    "counterexample": "Unveränderte Miete allein macht den Einkauf nicht günstiger.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-make-buy",
+      "prompt": "Eigenfertigung zusätzlich 8 €, Einkauf 11 €, freie Kapazität. Günstiger?",
+      "options": [
+        "Eigenfertigung",
+        "Fremdbezug"
+      ],
+      "answers": [
+        "Eigenfertigung"
+      ],
+      "signals": [
+        "Fremdbezug"
+      ],
+      "hint": "Ignoriere in beiden Alternativen unveränderte Fixkosten im vereinfachten Modell.",
+      "feedback": "Bei freier Kapazität vergleicht man kurzfristig die tatsächlich zusätzlich entstehenden Kosten."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-make-buy",
+      "prompt": "Welche Kosten sind bei beiden Optionen unverändert und hier irrelevant?",
+      "options": [
+        "variable Zusatzkosten",
+        "unveränderte Fixkosten"
+      ],
+      "answers": [
+        "unveränderte Fixkosten"
+      ],
+      "hint": "Ignoriere in beiden Alternativen unveränderte Fixkosten im vereinfachten Modell.",
+      "feedback": "Bei freier Kapazität vergleicht man kurzfristig die tatsächlich zusätzlich entstehenden Kosten."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-make-buy",
+      "prompt": "Eigenfertigung 9 €, Einkauf 7 €, freie Kapazität. Günstiger?",
+      "answers": [
+        "Fremdbezug"
+      ],
+      "hint": "Ignoriere in beiden Alternativen unveränderte Fixkosten im vereinfachten Modell.",
+      "feedback": "Lösung: Fremdbezug. Bei freier Kapazität vergleicht man kurzfristig die tatsächlich zusätzlich entstehenden Kosten."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-make-buy",
+      "prompt": "Eigenfertigung 6 €, Einkauf 10 €, gleiche Qualität und freie Kapazität. Günstiger?",
+      "answers": [
+        "Eigenfertigung"
+      ],
+      "hint": "Ignoriere in beiden Alternativen unveränderte Fixkosten im vereinfachten Modell.",
+      "feedback": "Lösung: Eigenfertigung. Bei freier Kapazität vergleicht man kurzfristig die tatsächlich zusätzlich entstehenden Kosten."
+    }
+  },
+  {
+    "id": "nova2-real-return",
+    "node": "s74-evo05-real-return",
+    "category": "concept",
+    "title": "Nominaler Betrag und Kaufkraft",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s74-evo05-real-return-q2",
+        "answers": [
+          "Sie steigt um 10 Prozent"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Reale Veränderung berücksichtigt die Veränderung des Preisniveaus; gleiche proportionale Zunahmen heben sich auf.",
+    "alternative": "Teile den nominalen Wachstumsfaktor durch den Preisfaktor.",
+    "example": "1,20/1,20=1.",
+    "counterexample": "Nominal plus 20 % bedeutet bei gleicher Teuerung keinen realen Zuwachs.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-real-return",
+      "prompt": "Betrag und Preise steigen beide um 5 %. Kaufkraft?",
+      "options": [
+        "steigt",
+        "gleich"
+      ],
+      "answers": [
+        "gleich"
+      ],
+      "signals": [
+        "steigt"
+      ],
+      "hint": "Teile den nominalen Wachstumsfaktor durch den Preisfaktor.",
+      "feedback": "Reale Veränderung berücksichtigt die Veränderung des Preisniveaus; gleiche proportionale Zunahmen heben sich auf."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-real-return",
+      "prompt": "Betrag bleibt gleich, Preise steigen. Kaufkraft?",
+      "options": [
+        "sinkt",
+        "steigt"
+      ],
+      "answers": [
+        "sinkt"
+      ],
+      "hint": "Teile den nominalen Wachstumsfaktor durch den Preisfaktor.",
+      "feedback": "Reale Veränderung berücksichtigt die Veränderung des Preisniveaus; gleiche proportionale Zunahmen heben sich auf."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-real-return",
+      "prompt": "Betrag und Preisindex verdoppeln sich. Kaufkraft? (gleich/steigt/sinkt)",
+      "answers": [
+        "gleich"
+      ],
+      "hint": "Teile den nominalen Wachstumsfaktor durch den Preisfaktor.",
+      "feedback": "Lösung: gleich. Reale Veränderung berücksichtigt die Veränderung des Preisniveaus; gleiche proportionale Zunahmen heben sich auf."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-real-return",
+      "prompt": "Bei unverändertem Lohn sinkt ein Preisindex. Kaufkraft? (gleich/steigt/sinkt)",
+      "answers": [
+        "steigt"
+      ],
+      "hint": "Teile den nominalen Wachstumsfaktor durch den Preisfaktor.",
+      "feedback": "Lösung: steigt. Reale Veränderung berücksichtigt die Veränderung des Preisniveaus; gleiche proportionale Zunahmen heben sich auf."
+    }
+  },
+  {
+    "id": "nova2-reconciliation",
+    "node": "s75-evo05-reconciliation",
+    "category": "arithmetic",
+    "title": "Abstimmungsdifferenz statt Summe",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s75-evo05-reconciliation-q2",
+        "answers": [
+          "1250"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei einer Abstimmung vergleichst du Soll- und Istbetrag durch Subtraktion.",
+    "alternative": "Berechne Soll minus Ist und anschließend bei Bedarf den Betrag.",
+    "example": "Soll 500, Ist 470: Fehlbetrag 30.",
+    "counterexample": "970 wäre die Summe, nicht die Differenz.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-reconciliation",
+      "prompt": "Soll 380, Ist 350: Differenzbetrag?",
+      "options": [
+        "30",
+        "730"
+      ],
+      "answers": [
+        "30"
+      ],
+      "signals": [
+        "730"
+      ],
+      "hint": "Berechne Soll minus Ist und anschließend bei Bedarf den Betrag.",
+      "feedback": "Bei einer Abstimmung vergleichst du Soll- und Istbetrag durch Subtraktion."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-reconciliation",
+      "prompt": "Soll 100, Ist 110: Istbetrag über oder unter Soll?",
+      "options": [
+        "unter",
+        "über"
+      ],
+      "answers": [
+        "über"
+      ],
+      "hint": "Berechne Soll minus Ist und anschließend bei Bedarf den Betrag.",
+      "feedback": "Bei einer Abstimmung vergleichst du Soll- und Istbetrag durch Subtraktion."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-reconciliation",
+      "prompt": "Soll 720, Ist 680: Differenzbetrag?",
+      "answers": [
+        "40"
+      ],
+      "hint": "Berechne Soll minus Ist und anschließend bei Bedarf den Betrag.",
+      "feedback": "Lösung: 40. Bei einer Abstimmung vergleichst du Soll- und Istbetrag durch Subtraktion."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-reconciliation",
+      "prompt": "Kassenbuch 950, Zählung 925. Differenzbetrag?",
+      "answers": [
+        "25"
+      ],
+      "hint": "Berechne Soll minus Ist und anschließend bei Bedarf den Betrag.",
+      "feedback": "Lösung: 25. Bei einer Abstimmung vergleichst du Soll- und Istbetrag durch Subtraktion."
+    }
+  },
+  {
+    "id": "nova2-bibliographic-copy",
+    "node": "s203-2x05-work-edition",
+    "category": "concept",
+    "title": "Ausgabe und Exemplar",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s203-2x05-work-edition-q2",
+        "answers": [
+          "Erscheinungsjahr genau dieser Ausgabe"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Ausgabe beschreibt gemeinsame Publikationsmerkmale, das Exemplar eine einzelne Einheit.",
+    "alternative": "Frage, ob die Angabe für alle Exemplare der Ausgabe gilt.",
+    "example": "Zwei Exemplare derselben Ausgabe können verschiedene Inventarnummern haben.",
+    "counterexample": "Das Erscheinungsjahr derselben Ausgabe ist kein individueller Ausleihzustand.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-bibliographic-copy",
+      "prompt": "Was kann pro Exemplar unterschiedlich sein?",
+      "options": [
+        "Verlag derselben Ausgabe",
+        "Inventarnummer"
+      ],
+      "answers": [
+        "Inventarnummer"
+      ],
+      "signals": [
+        "Verlag derselben Ausgabe"
+      ],
+      "hint": "Frage, ob die Angabe für alle Exemplare der Ausgabe gilt.",
+      "feedback": "Die Ausgabe beschreibt gemeinsame Publikationsmerkmale, das Exemplar eine einzelne Einheit."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-bibliographic-copy",
+      "prompt": "Wo gehört das Erscheinungsjahr einer bestimmten Auflage hin?",
+      "options": [
+        "Ausgabe",
+        "einzelnes Exemplar"
+      ],
+      "answers": [
+        "Ausgabe"
+      ],
+      "hint": "Frage, ob die Angabe für alle Exemplare der Ausgabe gilt.",
+      "feedback": "Die Ausgabe beschreibt gemeinsame Publikationsmerkmale, das Exemplar eine einzelne Einheit."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-bibliographic-copy",
+      "prompt": "Ein Buch ist ausgeliehen, ein gleiches nicht. Welche Ebene unterscheidet sich?",
+      "answers": [
+        "Exemplar"
+      ],
+      "hint": "Frage, ob die Angabe für alle Exemplare der Ausgabe gilt.",
+      "feedback": "Lösung: Exemplar. Die Ausgabe beschreibt gemeinsame Publikationsmerkmale, das Exemplar eine einzelne Einheit."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-bibliographic-copy",
+      "prompt": "Zwei Bücher derselben Auflage besitzen unterschiedliche Barcodes. Ebene?",
+      "answers": [
+        "Exemplar"
+      ],
+      "hint": "Frage, ob die Angabe für alle Exemplare der Ausgabe gilt.",
+      "feedback": "Lösung: Exemplar. Die Ausgabe beschreibt gemeinsame Publikationsmerkmale, das Exemplar eine einzelne Einheit."
+    }
+  },
+  {
+    "id": "nova2-provenance",
+    "node": "s204-2x05-provenance",
+    "category": "source",
+    "title": "Provenienzlücken kennzeichnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s204-2x05-provenance-q2",
+        "answers": [
+          "Als sicher belegt ausgeben"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Provenienz dokumentiert belegte Stationen und macht Unsicherheiten sichtbar.",
+    "alternative": "Trenne Aktenbeleg, plausible Vermutung und fehlende Information.",
+    "example": "Eine fehlende Erwerbsurkunde wird als Lücke vermerkt.",
+    "counterexample": "Ein vermuteter Besitzer wird nicht als sicherer Fakt ausgegeben.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-provenance",
+      "prompt": "Wie kennzeichnest du eine unbekannte Besitzstation?",
+      "options": [
+        "offene Lücke",
+        "sicherer Befund"
+      ],
+      "answers": [
+        "offene Lücke"
+      ],
+      "signals": [
+        "sicherer Befund"
+      ],
+      "hint": "Trenne Aktenbeleg, plausible Vermutung und fehlende Information.",
+      "feedback": "Provenienz dokumentiert belegte Stationen und macht Unsicherheiten sichtbar."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-provenance",
+      "prompt": "Was kann eine Besitzstation belegen?",
+      "options": [
+        "bloße Vermutung",
+        "datierter Erwerbsbeleg"
+      ],
+      "answers": [
+        "datierter Erwerbsbeleg"
+      ],
+      "hint": "Trenne Aktenbeleg, plausible Vermutung und fehlende Information.",
+      "feedback": "Provenienz dokumentiert belegte Stationen und macht Unsicherheiten sichtbar."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-provenance",
+      "prompt": "Ein Archivjahr fehlt vollständig. Status? (belegt/offen)",
+      "answers": [
+        "offen"
+      ],
+      "hint": "Trenne Aktenbeleg, plausible Vermutung und fehlende Information.",
+      "feedback": "Lösung: offen. Provenienz dokumentiert belegte Stationen und macht Unsicherheiten sichtbar."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-provenance",
+      "prompt": "Zwischen zwei dokumentierten Eigentümern ist keine Quelle vorhanden. Status? (belegt/offen)",
+      "answers": [
+        "offen"
+      ],
+      "hint": "Trenne Aktenbeleg, plausible Vermutung und fehlende Information.",
+      "feedback": "Lösung: offen. Provenienz dokumentiert belegte Stationen und macht Unsicherheiten sichtbar."
+    }
+  },
+  {
+    "id": "nova2-lexical-context",
+    "node": "s165-2x05-lexical-ambiguity",
+    "category": "interpretation",
+    "title": "Mehrdeutige Wörter im Kontext",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s165-2x05-lexical-ambiguity-q2",
+        "answers": [
+          "Geldinstitut"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Bedeutung eines mehrdeutigen Wortes ergibt sich aus seinem sprachlichen Kontext.",
+    "alternative": "Prüfe benachbarte Wörter und die Situation.",
+    "example": "River bank bezeichnet ein Flussufer.",
+    "counterexample": "Bank im finanziellen Kontext bezeichnet nicht zwingend ein Ufer.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-lexical-context",
+      "prompt": "Welche Bedeutung hat bank in 'deposit money at the bank'?",
+      "options": [
+        "Flussufer",
+        "Geldinstitut"
+      ],
+      "answers": [
+        "Geldinstitut"
+      ],
+      "signals": [
+        "Flussufer"
+      ],
+      "hint": "Prüfe benachbarte Wörter und die Situation.",
+      "feedback": "Die Bedeutung eines mehrdeutigen Wortes ergibt sich aus seinem sprachlichen Kontext."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-lexical-context",
+      "prompt": "Welche Bedeutung hat bank in 'sit on the river bank'?",
+      "options": [
+        "Flussufer",
+        "Geldinstitut"
+      ],
+      "answers": [
+        "Flussufer"
+      ],
+      "hint": "Prüfe benachbarte Wörter und die Situation.",
+      "feedback": "Die Bedeutung eines mehrdeutigen Wortes ergibt sich aus seinem sprachlichen Kontext."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-lexical-context",
+      "prompt": "Übersetze bank in 'the bank of the stream'.",
+      "answers": [
+        "Ufer",
+        "Flussufer",
+        "Bachufer"
+      ],
+      "hint": "Prüfe benachbarte Wörter und die Situation.",
+      "feedback": "Lösung: Ufer. Die Bedeutung eines mehrdeutigen Wortes ergibt sich aus seinem sprachlichen Kontext."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-lexical-context",
+      "prompt": "Übersetze bank in 'the bank approved the loan'.",
+      "answers": [
+        "Geldinstitut",
+        "Bank",
+        "Kreditinstitut"
+      ],
+      "hint": "Prüfe benachbarte Wörter und die Situation.",
+      "feedback": "Lösung: Geldinstitut. Die Bedeutung eines mehrdeutigen Wortes ergibt sich aus seinem sprachlichen Kontext."
+    }
+  },
+  {
+    "id": "nova2-soundness",
+    "node": "s205-2x05-validity-soundness",
+    "category": "argument",
+    "title": "Gültigkeit und wahre Prämissen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s205-2x05-validity-soundness-q2",
+        "answers": [
+          "Wahre Schlussfolgerung unabhängig von der Schlussform"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein schlüssiges deduktives Argument ist gültig und hat wahre Prämissen.",
+    "alternative": "Prüfe Form getrennt vom Wahrheitsgehalt.",
+    "example": "Alle Menschen sind sterblich; Sokrates ist Mensch; daher sterblich.",
+    "counterexample": "Eine zufällig wahre Konklusion rettet keine ungültige Form.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-soundness",
+      "prompt": "Ein gültiges Argument hat eine falsche Prämisse. Ist es sound?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "signals": [
+        "Ja"
+      ],
+      "hint": "Prüfe Form getrennt vom Wahrheitsgehalt.",
+      "feedback": "Ein schlüssiges deduktives Argument ist gültig und hat wahre Prämissen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-soundness",
+      "prompt": "Was garantiert Gültigkeit bei wahren Prämissen?",
+      "options": [
+        "falsche Konklusion",
+        "wahre Konklusion"
+      ],
+      "answers": [
+        "wahre Konklusion"
+      ],
+      "hint": "Prüfe Form getrennt vom Wahrheitsgehalt.",
+      "feedback": "Ein schlüssiges deduktives Argument ist gültig und hat wahre Prämissen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-soundness",
+      "prompt": "Ein ungültiges Argument hat zufällig eine wahre Konklusion. Sound? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Prüfe Form getrennt vom Wahrheitsgehalt.",
+      "feedback": "Lösung: Nein. Ein schlüssiges deduktives Argument ist gültig und hat wahre Prämissen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-soundness",
+      "prompt": "Ein gültiges deduktives Argument hat ausschließlich wahre Prämissen. Sound? (Ja/Nein)",
+      "answers": [
+        "Ja"
+      ],
+      "hint": "Prüfe Form getrennt vom Wahrheitsgehalt.",
+      "feedback": "Lösung: Ja. Ein schlüssiges deduktives Argument ist gültig und hat wahre Prämissen."
+    }
+  },
+  {
+    "id": "nova2-finnish-location",
+    "node": "s167-2x05-harmony",
+    "category": "language",
+    "title": "Finnische Ortsendung -ssa",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s167-2x05-harmony-q2",
+        "answers": [
+          "taloon"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Inessivendung -ssa/-ssä bezeichnet das Innere; der Illativ Bewegung hinein.",
+    "alternative": "Unterscheide wo? und wohin?; beachte Vokalharmonie.",
+    "example": "Talossa bedeutet im Haus, taloon ins Haus.",
+    "counterexample": "Taloon beantwortet wohin?, nicht wo?.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-finnish-location",
+      "prompt": "Welche Form bedeutet im Haus?",
+      "options": [
+        "taloon",
+        "talossa"
+      ],
+      "answers": [
+        "talossa"
+      ],
+      "signals": [
+        "taloon"
+      ],
+      "hint": "Unterscheide wo? und wohin?; beachte Vokalharmonie.",
+      "feedback": "Die Inessivendung -ssa/-ssä bezeichnet das Innere; der Illativ Bewegung hinein."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-finnish-location",
+      "prompt": "Welche Form bedeutet in der Schule?",
+      "options": [
+        "koulussa",
+        "kouluun"
+      ],
+      "answers": [
+        "koulussa"
+      ],
+      "hint": "Unterscheide wo? und wohin?; beachte Vokalharmonie.",
+      "feedback": "Die Inessivendung -ssa/-ssä bezeichnet das Innere; der Illativ Bewegung hinein."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-finnish-location",
+      "prompt": "Ergänze talo mit -ssa: im Haus.",
+      "answers": [
+        "talossa"
+      ],
+      "hint": "Unterscheide wo? und wohin?; beachte Vokalharmonie.",
+      "feedback": "Lösung: talossa. Die Inessivendung -ssa/-ssä bezeichnet das Innere; der Illativ Bewegung hinein."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-finnish-location",
+      "prompt": "Ergänze koulu mit -ssa: in der Schule.",
+      "answers": [
+        "koulussa"
+      ],
+      "hint": "Unterscheide wo? und wohin?; beachte Vokalharmonie.",
+      "feedback": "Lösung: koulussa. Die Inessivendung -ssa/-ssä bezeichnet das Innere; der Illativ Bewegung hinein."
+    }
+  },
+  {
+    "id": "nova2-hungarian-outward",
+    "node": "s171-2x05-location",
+    "category": "language",
+    "title": "Ungarisch: aus dem Inneren",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s171-2x05-location-q2",
+        "answers": [
+          "házban"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Elativendung -ból/-ből markiert Bewegung aus einem Inneren.",
+    "alternative": "Unterscheide házban (im Haus), házba (ins Haus), házból (aus dem Haus).",
+    "example": "Házból bezeichnet die Herkunft aus dem Haus.",
+    "counterexample": "Házban bezeichnet den statischen Ort.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-hungarian-outward",
+      "prompt": "Welche Form bedeutet ins Haus?",
+      "options": [
+        "házba",
+        "házból"
+      ],
+      "answers": [
+        "házba"
+      ],
+      "signals": [
+        "házból"
+      ],
+      "hint": "Unterscheide házban (im Haus), házba (ins Haus), házból (aus dem Haus).",
+      "feedback": "Die Elativendung -ból/-ből markiert Bewegung aus einem Inneren."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-hungarian-outward",
+      "prompt": "Vergleich: Welche Form bedeutet im Haus?",
+      "options": [
+        "házból",
+        "házban"
+      ],
+      "answers": [
+        "házban"
+      ],
+      "hint": "Unterscheide házban (im Haus), házba (ins Haus), házból (aus dem Haus).",
+      "feedback": "Die Elativendung -ból/-ből markiert Bewegung aus einem Inneren."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-hungarian-outward",
+      "prompt": "Übersetze: aus dem Haus (ház).",
+      "answers": [
+        "házból"
+      ],
+      "hint": "Unterscheide házban (im Haus), házba (ins Haus), házból (aus dem Haus).",
+      "feedback": "Lösung: házból. Die Elativendung -ból/-ből markiert Bewegung aus einem Inneren."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-hungarian-outward",
+      "prompt": "Übersetze: aus der Stadt (város).",
+      "answers": [
+        "városból"
+      ],
+      "hint": "Unterscheide házban (im Haus), házba (ins Haus), házból (aus dem Haus).",
+      "feedback": "Lösung: városból. Die Elativendung -ból/-ből markiert Bewegung aus einem Inneren."
+    }
+  },
+  {
+    "id": "nova2-ukrainian-vocative",
+    "node": "s168-2x05-vocative",
+    "category": "language",
+    "title": "Vokativ statt Nominativ",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s168-2x05-vocative-q2",
+        "answers": [
+          "Олена"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei direkter Anrede verwendet Ukrainisch oft den Vokativ; Олена wird zu Олено.",
+    "alternative": "Trenne die benennende Form von der Anredeform.",
+    "example": "Мамо! spricht die Mutter direkt an.",
+    "counterexample": "Олена ist die Nominativform.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-ukrainian-vocative",
+      "prompt": "Welche Form als direkte Anrede von Марія?",
+      "options": [
+        "Марія",
+        "Маріє"
+      ],
+      "answers": [
+        "Маріє"
+      ],
+      "signals": [
+        "Марія"
+      ],
+      "hint": "Trenne die benennende Form von der Anredeform.",
+      "feedback": "Bei direkter Anrede verwendet Ukrainisch oft den Vokativ; Олена wird zu Олено."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-ukrainian-vocative",
+      "prompt": "Welche Form benennt Олена als Subjekt?",
+      "options": [
+        "Олена",
+        "Олено"
+      ],
+      "answers": [
+        "Олена"
+      ],
+      "hint": "Trenne die benennende Form von der Anredeform.",
+      "feedback": "Bei direkter Anrede verwendet Ukrainisch oft den Vokativ; Олена wird zu Олено."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-ukrainian-vocative",
+      "prompt": "Direkte Anrede von Олена?",
+      "answers": [
+        "Олено"
+      ],
+      "hint": "Trenne die benennende Form von der Anredeform.",
+      "feedback": "Lösung: Олено. Bei direkter Anrede verwendet Ukrainisch oft den Vokativ; Олена wird zu Олено."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-ukrainian-vocative",
+      "prompt": "Direkte Anrede von мама?",
+      "answers": [
+        "мамо"
+      ],
+      "hint": "Trenne die benennende Form von der Anredeform.",
+      "feedback": "Lösung: мамо. Bei direkter Anrede verwendet Ukrainisch oft den Vokativ; Олена wird zu Олено."
+    }
+  },
+  {
+    "id": "nova2-swahili-prefix",
+    "node": "s170-2x05-present",
+    "category": "language",
+    "title": "Swahili: Subjektpräfix ni- und u-",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s170-2x05-present-q2",
+        "answers": [
+          "ninasoma"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Im Präsens steht ni- für ich, u- für du, a- für er/sie; -na- markiert Präsens.",
+    "alternative": "Zerlege u-na-soma in Person, Zeit und Verbstamm.",
+    "example": "Unasoma bedeutet du liest.",
+    "counterexample": "Ninasoma bedeutet ich lese.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-swahili-prefix",
+      "prompt": "Welche Form bedeutet er/sie liest?",
+      "options": [
+        "anasoma",
+        "unasoma"
+      ],
+      "answers": [
+        "anasoma"
+      ],
+      "signals": [
+        "unasoma"
+      ],
+      "hint": "Zerlege u-na-soma in Person, Zeit und Verbstamm.",
+      "feedback": "Im Präsens steht ni- für ich, u- für du, a- für er/sie; -na- markiert Präsens."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-swahili-prefix",
+      "prompt": "Welches Präfix bedeutet ich?",
+      "options": [
+        "u-",
+        "ni-"
+      ],
+      "answers": [
+        "ni-"
+      ],
+      "hint": "Zerlege u-na-soma in Person, Zeit und Verbstamm.",
+      "feedback": "Im Präsens steht ni- für ich, u- für du, a- für er/sie; -na- markiert Präsens."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-swahili-prefix",
+      "prompt": "Übersetze: du arbeitest (kufanya kazi).",
+      "answers": [
+        "unafanya kazi"
+      ],
+      "hint": "Zerlege u-na-soma in Person, Zeit und Verbstamm.",
+      "feedback": "Lösung: unafanya kazi. Im Präsens steht ni- für ich, u- für du, a- für er/sie; -na- markiert Präsens."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-swahili-prefix",
+      "prompt": "Übersetze: ich lese (kusoma).",
+      "answers": [
+        "ninasoma"
+      ],
+      "hint": "Zerlege u-na-soma in Person, Zeit und Verbstamm.",
+      "feedback": "Lösung: ninasoma. Im Präsens steht ni- für ich, u- für du, a- für er/sie; -na- markiert Präsens."
+    }
+  },
+  {
+    "id": "nova2-complex-rotation",
+    "node": "s179-2x05-complex-number",
+    "category": "rule",
+    "title": "Drehung durch Multiplikation mit −1",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s179-2x05-complex-number-q2",
+        "answers": [
+          "90 Grad"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Multiplikation mit −1 dreht einen von null verschiedenen komplexen Punkt um 180° um den Ursprung.",
+    "alternative": "Schreibe −1 in Polarform mit Argument π.",
+    "example": "2+i wird zu −2−i.",
+    "counterexample": "Multiplikation mit i dreht um 90°, nicht −1.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-complex-rotation",
+      "prompt": "Wie viele Grad dreht Multiplikation mit i?",
+      "options": [
+        "180",
+        "90"
+      ],
+      "answers": [
+        "90"
+      ],
+      "signals": [
+        "180"
+      ],
+      "hint": "Schreibe −1 in Polarform mit Argument π.",
+      "feedback": "Multiplikation mit −1 dreht einen von null verschiedenen komplexen Punkt um 180° um den Ursprung."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-complex-rotation",
+      "prompt": "Was wird bei Multiplikation mit −1 erhalten?",
+      "options": [
+        "Betrag",
+        "Richtung"
+      ],
+      "answers": [
+        "Betrag"
+      ],
+      "hint": "Schreibe −1 in Polarform mit Argument π.",
+      "feedback": "Multiplikation mit −1 dreht einen von null verschiedenen komplexen Punkt um 180° um den Ursprung."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-complex-rotation",
+      "prompt": "Winkel der Drehung durch −1 in Grad?",
+      "answers": [
+        "180"
+      ],
+      "hint": "Schreibe −1 in Polarform mit Argument π.",
+      "feedback": "Lösung: 180. Multiplikation mit −1 dreht einen von null verschiedenen komplexen Punkt um 180° um den Ursprung."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "transfer-complex-rotation",
+      "prompt": "Ein Punkt mit Argument 30° wird mit −1 multipliziert. Neues Argument in [0,360) Grad?",
+      "answers": [
+        "210"
+      ],
+      "hint": "Schreibe −1 in Polarform mit Argument π.",
+      "feedback": "Lösung: 210. Multiplikation mit −1 dreht einen von null verschiedenen komplexen Punkt um 180° um den Ursprung."
+    }
+  },
+  {
+    "id": "nova2-homeomorphism",
+    "node": "s176-2x05-homeomorphism",
+    "category": "concept",
+    "title": "Topologische statt metrischer Gleichwertigkeit",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s176-2x05-homeomorphism-q2",
+        "answers": [
+          "Erhaltung aller Längen"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein Homöomorphismus ist bijektiv und in beiden Richtungen stetig; Längen müssen nicht erhalten bleiben.",
+    "alternative": "Trenne Stetigkeit von Isometrie.",
+    "example": "x↦2x auf R ist ein Homöomorphismus.",
+    "counterexample": "Die Abstände verdoppeln sich dabei, also ist er keine Isometrie.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-homeomorphism",
+      "prompt": "Ist x↦3x auf R ein Homöomorphismus?",
+      "options": [
+        "Ja",
+        "Nein"
+      ],
+      "answers": [
+        "Ja"
+      ],
+      "signals": [
+        "Nein"
+      ],
+      "hint": "Trenne Stetigkeit von Isometrie.",
+      "feedback": "Ein Homöomorphismus ist bijektiv und in beiden Richtungen stetig; Längen müssen nicht erhalten bleiben."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-homeomorphism",
+      "prompt": "Welche Eigenschaft braucht die Umkehrabbildung?",
+      "options": [
+        "Längenerhaltung",
+        "Stetigkeit"
+      ],
+      "answers": [
+        "Stetigkeit"
+      ],
+      "hint": "Trenne Stetigkeit von Isometrie.",
+      "feedback": "Ein Homöomorphismus ist bijektiv und in beiden Richtungen stetig; Längen müssen nicht erhalten bleiben."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-homeomorphism",
+      "prompt": "Muss ein Homöomorphismus Abstände erhalten? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Trenne Stetigkeit von Isometrie.",
+      "feedback": "Lösung: Nein. Ein Homöomorphismus ist bijektiv und in beiden Richtungen stetig; Längen müssen nicht erhalten bleiben."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-homeomorphism",
+      "prompt": "Ein Intervall wird durch x↦2x gestreckt. Bleibt es topologisch gleichwertig? (Ja/Nein)",
+      "answers": [
+        "Ja"
+      ],
+      "hint": "Trenne Stetigkeit von Isometrie.",
+      "feedback": "Lösung: Ja. Ein Homöomorphismus ist bijektiv und in beiden Richtungen stetig; Längen müssen nicht erhalten bleiben."
+    }
+  },
+  {
+    "id": "nova2-holomorphic",
+    "node": "s179-2x05-holomorphic",
+    "category": "generalization",
+    "title": "Komplexe Ableitung aus allen Richtungen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s179-2x05-holomorphic-q2",
+        "answers": [
+          "Nur einen Grenzwert entlang der reellen Achse"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Komplexe Differenzierbarkeit erfordert denselben Grenzwert des Differenzenquotienten für alle Annäherungsrichtungen.",
+    "alternative": "Vergleiche reelle und imaginäre Inkremente als notwendige Probe.",
+    "example": "f(z)=z² hat den Grenzwert 2z aus allen Richtungen.",
+    "counterexample": "Bei f(z)=konjugiert(z) liefern reelle und imaginäre Inkremente 1 und −1.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-holomorphic",
+      "prompt": "Genügt ein Grenzwert nur entlang der reellen Achse?",
+      "options": [
+        "Ja",
+        "Nein"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "signals": [
+        "Ja"
+      ],
+      "hint": "Vergleiche reelle und imaginäre Inkremente als notwendige Probe.",
+      "feedback": "Komplexe Differenzierbarkeit erfordert denselben Grenzwert des Differenzenquotienten für alle Annäherungsrichtungen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-holomorphic",
+      "prompt": "Unterschiedliche Grenzwerte entlang zweier Wege: komplex differenzierbar?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Vergleiche reelle und imaginäre Inkremente als notwendige Probe.",
+      "feedback": "Komplexe Differenzierbarkeit erfordert denselben Grenzwert des Differenzenquotienten für alle Annäherungsrichtungen."
+    },
+    "repair": {
+      "type": "number",
+      "context": "reparatur-holomorphic",
+      "prompt": "Ableitung von f(z)=3z?",
+      "answers": [
+        "3"
+      ],
+      "hint": "Vergleiche reelle und imaginäre Inkremente als notwendige Probe.",
+      "feedback": "Lösung: 3. Komplexe Differenzierbarkeit erfordert denselben Grenzwert des Differenzenquotienten für alle Annäherungsrichtungen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-holomorphic",
+      "prompt": "Für f(z)=konjugiert(z) liefern zwei Wege verschiedene Grenzwerte. Komplex differenzierbar? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Vergleiche reelle und imaginäre Inkremente als notwendige Probe.",
+      "feedback": "Lösung: Nein. Komplexe Differenzierbarkeit erfordert denselben Grenzwert des Differenzenquotienten für alle Annäherungsrichtungen."
+    }
+  },
+  {
+    "id": "nova2-stage-left",
+    "node": "s164-10x12-breadth-stage-blocking",
+    "category": "interpretation",
+    "title": "Bühnenlinks aus Darstellersicht",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s164-10x12-breadth-stage-blocking-q2",
+        "answers": [
+          "links"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Stage left ist links aus Sicht einer zur Zuschauerseite blickenden darstellenden Person.",
+    "alternative": "Stelle dir gegenüberstehende Personen vor.",
+    "example": "Stage left liegt für das Publikum rechts.",
+    "counterexample": "Publikumslinks ist nicht stage left.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-stage-left",
+      "prompt": "Wo sieht das Publikum stage right?",
+      "options": [
+        "links",
+        "rechts"
+      ],
+      "answers": [
+        "links"
+      ],
+      "signals": [
+        "rechts"
+      ],
+      "hint": "Stelle dir gegenüberstehende Personen vor.",
+      "feedback": "Stage left ist links aus Sicht einer zur Zuschauerseite blickenden darstellenden Person."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-stage-left",
+      "prompt": "Wessen Sicht bestimmt stage left?",
+      "options": [
+        "Publikum",
+        "Darstellende"
+      ],
+      "answers": [
+        "Darstellende"
+      ],
+      "hint": "Stelle dir gegenüberstehende Personen vor.",
+      "feedback": "Stage left ist links aus Sicht einer zur Zuschauerseite blickenden darstellenden Person."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-stage-left",
+      "prompt": "Stage left aus Publikumssicht? (links/rechts)",
+      "answers": [
+        "rechts"
+      ],
+      "hint": "Stelle dir gegenüberstehende Personen vor.",
+      "feedback": "Lösung: rechts. Stage left ist links aus Sicht einer zur Zuschauerseite blickenden darstellenden Person."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-stage-left",
+      "prompt": "Eine Schauspielerin blickt zur Zuschauerseite und geht nach rechts. Publikumsseite?",
+      "answers": [
+        "links"
+      ],
+      "hint": "Stelle dir gegenüberstehende Personen vor.",
+      "feedback": "Lösung: links. Stage left ist links aus Sicht einer zur Zuschauerseite blickenden darstellenden Person."
+    }
+  },
+  {
+    "id": "nova2-ner-exact",
+    "node": "s191-10x12-breadth-ner-evaluation",
+    "category": "assessment",
+    "title": "Exakte Entitätsbewertung",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s191-10x12-breadth-ner-evaluation-q2",
+        "answers": [
+          "Immer als vollständiger Treffer."
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei exakter Entitätsbewertung müssen Textspanne und Klasse stimmen.",
+    "alternative": "Vergleiche Grenzen und Label gemeinsam.",
+    "example": "Berlin als ORT ist korrekt, wenn ORT die Referenz ist.",
+    "counterexample": "Gleiche Spanne mit falscher Klasse zählt nicht als exakter Treffer.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-ner-exact",
+      "prompt": "Spanne stimmt, Klasse falsch: exakter Treffer?",
+      "options": [
+        "Ja",
+        "Nein"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "signals": [
+        "Ja"
+      ],
+      "hint": "Vergleiche Grenzen und Label gemeinsam.",
+      "feedback": "Bei exakter Entitätsbewertung müssen Textspanne und Klasse stimmen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-ner-exact",
+      "prompt": "Klasse stimmt, Spanne zu kurz: exakter Treffer?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Vergleiche Grenzen und Label gemeinsam.",
+      "feedback": "Bei exakter Entitätsbewertung müssen Textspanne und Klasse stimmen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-ner-exact",
+      "prompt": "Spanne und Klasse stimmen. Exakter Treffer? (Ja/Nein)",
+      "answers": [
+        "Ja"
+      ],
+      "hint": "Vergleiche Grenzen und Label gemeinsam.",
+      "feedback": "Lösung: Ja. Bei exakter Entitätsbewertung müssen Textspanne und Klasse stimmen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-ner-exact",
+      "prompt": "Ein Ortsname wird exakt markiert, aber als Organisation klassifiziert. Exakter Treffer? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Vergleiche Grenzen und Label gemeinsam.",
+      "feedback": "Lösung: Nein. Bei exakter Entitätsbewertung müssen Textspanne und Klasse stimmen."
+    }
+  },
+  {
+    "id": "nova2-law-practice",
+    "node": "s196-10x12-breadth-law-in-practice",
+    "category": "source",
+    "title": "Normtext und belegte Praxis",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s196-10x12-breadth-law-in-practice-q2",
+        "answers": [
+          "Ausschließlich die Überschrift der Ordnung."
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein Normtext sagt, was gelten sollte; tatsächliche Anwendung benötigt weitere Quellen.",
+    "alternative": "Suche Dokumente konkreter Fälle, Vollzug oder Abweichung.",
+    "example": "Ein zeitgenössisches Gerichtsprotokoll kann einen Verstoß dokumentieren.",
+    "counterexample": "Die Überschrift eines Gesetzes belegt keine tatsächliche Durchsetzung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-law-practice",
+      "prompt": "Welche Quelle belegt eher einen konkreten Verstoß?",
+      "options": [
+        "Fallprotokoll",
+        "Titel des Gesetzes"
+      ],
+      "answers": [
+        "Fallprotokoll"
+      ],
+      "signals": [
+        "Titel des Gesetzes"
+      ],
+      "hint": "Suche Dokumente konkreter Fälle, Vollzug oder Abweichung.",
+      "feedback": "Ein Normtext sagt, was gelten sollte; tatsächliche Anwendung benötigt weitere Quellen."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-law-practice",
+      "prompt": "Beweist ein Gesetz allein lückenlose Befolgung?",
+      "options": [
+        "Ja",
+        "Nein"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Suche Dokumente konkreter Fälle, Vollzug oder Abweichung.",
+      "feedback": "Ein Normtext sagt, was gelten sollte; tatsächliche Anwendung benötigt weitere Quellen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-law-practice",
+      "prompt": "Ein Vollzugsbericht beschreibt eine Anwendung. Geht es um Norm oder Praxis?",
+      "answers": [
+        "Praxis"
+      ],
+      "hint": "Suche Dokumente konkreter Fälle, Vollzug oder Abweichung.",
+      "feedback": "Lösung: Praxis. Ein Normtext sagt, was gelten sollte; tatsächliche Anwendung benötigt weitere Quellen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-law-practice",
+      "prompt": "Eine Marktordnung nennt das Verbot, keine Fälle. Belegt sie tatsächliche Befolgung? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Suche Dokumente konkreter Fälle, Vollzug oder Abweichung.",
+      "feedback": "Lösung: Nein. Ein Normtext sagt, was gelten sollte; tatsächliche Anwendung benötigt weitere Quellen."
+    }
+  },
+  {
+    "id": "nova2-cultural-observation",
+    "node": "s199-10x12-breadth-cultural-lenses",
+    "category": "generalization",
+    "title": "Einzelbeobachtung nicht verallgemeinern",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s199-10x12-breadth-cultural-lenses-q2",
+        "answers": [
+          "Eine ganze Gruppe aufgrund einer Beobachtung beschreiben."
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Kontextbezogene Analyse prüft verschiedene Perspektiven, statt Gruppen aus Einzelfällen zu charakterisieren.",
+    "alternative": "Frage nach Bedeutung, Variation und Situation.",
+    "example": "Mehrere Beteiligte können dieselbe Handlung unterschiedlich deuten.",
+    "counterexample": "Ein beobachteter Einzelfall beweist keine universelle Regel.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-cultural-observation",
+      "prompt": "Welche Datengrundlage ist sinnvoller?",
+      "options": [
+        "ein Einzelfall",
+        "mehrere Perspektiven"
+      ],
+      "answers": [
+        "mehrere Perspektiven"
+      ],
+      "signals": [
+        "ein Einzelfall"
+      ],
+      "hint": "Frage nach Bedeutung, Variation und Situation.",
+      "feedback": "Kontextbezogene Analyse prüft verschiedene Perspektiven, statt Gruppen aus Einzelfällen zu charakterisieren."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-cultural-observation",
+      "prompt": "Ist eine eigene Gewohnheit automatisch universell?",
+      "options": [
+        "Nein",
+        "Ja"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Frage nach Bedeutung, Variation und Situation.",
+      "feedback": "Kontextbezogene Analyse prüft verschiedene Perspektiven, statt Gruppen aus Einzelfällen zu charakterisieren."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-cultural-observation",
+      "prompt": "Eine Person handelt anders als erwartet. Reicht das für ein Gruppenurteil? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Frage nach Bedeutung, Variation und Situation.",
+      "feedback": "Lösung: Nein. Kontextbezogene Analyse prüft verschiedene Perspektiven, statt Gruppen aus Einzelfällen zu charakterisieren."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-cultural-observation",
+      "prompt": "Zwei Mitglieder derselben Gemeinschaft geben verschiedene Gründe an. Ist die Gruppe zwangsläufig homogen? (Ja/Nein)",
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Frage nach Bedeutung, Variation und Situation.",
+      "feedback": "Lösung: Nein. Kontextbezogene Analyse prüft verschiedene Perspektiven, statt Gruppen aus Einzelfällen zu charakterisieren."
+    }
+  },
+  {
+    "id": "nova2-museum-loan",
+    "node": "s204-10x12-breadth-loan-condition",
+    "category": "concept",
+    "title": "Leihgabe und Eigentum",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s204-10x12-breadth-loan-condition-q2",
+        "answers": [
+          "Eigentumsübertragung"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine Leihgabe ist zeitweilige Bereitstellung; Eigentum bleibt grundsätzlich beim Verleiher.",
+    "alternative": "Unterscheide Nutzung, Besitz und Eigentum.",
+    "example": "Eine Ausstellung erhält ein Objekt befristet und gibt es zurück.",
+    "counterexample": "Eine befristete Leihe ist keine dauerhafte Eigentumsübertragung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "diagnose-museum-loan",
+      "prompt": "Ein Gemälde wird drei Monate gezeigt und zurückgegeben. Was ist es?",
+      "options": [
+        "Leihgabe",
+        "Schenkung"
+      ],
+      "answers": [
+        "Leihgabe"
+      ],
+      "signals": [
+        "Schenkung"
+      ],
+      "hint": "Unterscheide Nutzung, Besitz und Eigentum.",
+      "feedback": "Eine Leihgabe ist zeitweilige Bereitstellung; Eigentum bleibt grundsätzlich beim Verleiher."
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kontrast-museum-loan",
+      "prompt": "Ändert eine gewöhnliche Leihgabe automatisch das Eigentum?",
+      "options": [
+        "Ja",
+        "Nein"
+      ],
+      "answers": [
+        "Nein"
+      ],
+      "hint": "Unterscheide Nutzung, Besitz und Eigentum.",
+      "feedback": "Eine Leihgabe ist zeitweilige Bereitstellung; Eigentum bleibt grundsätzlich beim Verleiher."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reparatur-museum-loan",
+      "prompt": "Ein Museum stellt ein fremdes Objekt befristet aus. Bezeichnung?",
+      "answers": [
+        "Leihgabe",
+        "Leihe"
+      ],
+      "hint": "Unterscheide Nutzung, Besitz und Eigentum.",
+      "feedback": "Lösung: Leihgabe. Eine Leihgabe ist zeitweilige Bereitstellung; Eigentum bleibt grundsätzlich beim Verleiher."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "transfer-museum-loan",
+      "prompt": "Eine Sammlung erhält ein Buch für sechs Wochen, Eigentümer bleibt der Partner. Bezeichnung?",
+      "answers": [
+        "Leihgabe",
+        "Leihe"
+      ],
+      "hint": "Unterscheide Nutzung, Besitz und Eigentum.",
+      "feedback": "Lösung: Leihgabe. Eine Leihgabe ist zeitweilige Bereitstellung; Eigentum bleibt grundsätzlich beim Verleiher."
+    }
+  }
+]
+,
+ ...[
+  {
+    "id": "argument-claim-evidence",
+    "node": "s5-t6-grundlagen",
+    "category": "argument",
+    "title": "Behauptung von Begründung unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s5-t6-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein argumentativer Schluss benötigt Gründe; eine Behauptung allein legt keine Grundlage offen.",
+    "alternative": "Frage nach dem Warum und danach, welche Beobachtung die Begründung stützt.",
+    "example": "Die Bibliothek sollte länger öffnen, weil viele Schüler erst nach 16 Uhr kommen können.",
+    "counterexample": "Die Bibliothek sollte länger öffnen, weil sie länger öffnen sollte, ist ein Zirkelschluss.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "schulkonferenz",
+      "prompt": "Der Pausenhof braucht mehr Sitzplätze. Welche Ergänzung begründet die Aussage?",
+      "options": [
+        "Mehr Sitzplätze wären einfach besser.",
+        "Bei der Beobachtung waren alle vorhandenen Bänke belegt."
+      ],
+      "answers": [
+        "Bei der Beobachtung waren alle vorhandenen Bänke belegt."
+      ],
+      "hint": "Suche eine überprüfbare Beobachtung.",
+      "feedback": "Die Beobachtung liefert einen relevanten Grund.",
+      "signals": [
+        "Mehr Sitzplätze wären einfach besser."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "vergleich",
+      "prompt": "Was leistet der Satz Alle sollen zustimmen, weil alle zustimmen sollen?",
+      "options": [
+        "Er wiederholt die Behauptung.",
+        "Er liefert einen unabhängigen Beleg."
+      ],
+      "answers": [
+        "Er wiederholt die Behauptung."
+      ],
+      "hint": "Enthält der Nebensatz neue Information?",
+      "feedback": "Eine Wiederholung ist kein unabhängiger Grund."
+    },
+    "repair": {
+      "type": "free",
+      "context": "leserbrief",
+      "prompt": "Nenne den Argumentbaustein: Der Bus hatte in fünf von sechs beobachteten Fahrten Verspätung.",
+      "answers": [
+        "Beleg",
+        "Evidenz",
+        "Beispiel",
+        "Begründung"
+      ],
+      "wrong": [
+        "Behauptung",
+        "Schlussfolgerung"
+      ],
+      "hint": "Der Satz berichtet eine Beobachtung.",
+      "feedback": "Die Beobachtung kann eine Behauptung stützen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "produktvergleich",
+      "prompt": "Eine Empfehlung enthält eine Behauptung, aber keinen Grund. Welcher Argumentbaustein fehlt mindestens?",
+      "answers": [
+        "Begründung",
+        "Grund",
+        "Argumentbegründung"
+      ],
+      "wrong": [
+        "Behauptung",
+        "Titel"
+      ],
+      "hint": "Welcher Baustein beantwortet Warum?",
+      "feedback": "Ein nachvollziehbarer Grund ist nötig."
+    }
+  },
+  {
+    "id": "sample-selection-bias",
+    "node": "s16-t3-grundlagen",
+    "category": "generalization",
+    "title": "Auswahlverzerrung von Stichprobengröße trennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s16-t3-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine große Stichprobe kann systematisch verzerrt sein, wenn bestimmte Gruppen kaum eine Chance auf Auswahl haben.",
+    "alternative": "Vergleiche Zielpopulation und Auswahlrahmen, bevor du die Zahl der Antworten betrachtest.",
+    "example": "Eine Befragung im Fahrradverein bildet nicht automatisch die Verkehrsmittelwahl aller Einwohner ab.",
+    "counterexample": "Tausend Vereinsmitglieder lösen die fehlende Abdeckung anderer Gruppen nicht.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "mobilität",
+      "prompt": "Eine Stadt fragt ausschließlich Autoclub-Mitglieder nach Verkehrspräferenzen. Was bleibt problematisch?",
+      "options": [
+        "Ab 1000 Antworten verschwindet die Auswahlverzerrung.",
+        "Die Auswahl deckt nicht alle Einwohner ab."
+      ],
+      "answers": [
+        "Die Auswahl deckt nicht alle Einwohner ab."
+      ],
+      "hint": "Wer kann überhaupt befragt werden?",
+      "feedback": "Größe beseitigt systematische Auswahl nicht.",
+      "signals": [
+        "Ab 1000 Antworten verschwindet die Auswahlverzerrung."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "stichprobenrahmen",
+      "prompt": "Welche Auswahl eignet sich besser für eine Befragung aller Schüler?",
+      "options": [
+        "Zufallsauswahl aus allen Klassen.",
+        "Nur Freiwillige aus einer Sportgruppe."
+      ],
+      "answers": [
+        "Zufallsauswahl aus allen Klassen."
+      ],
+      "hint": "Der Auswahlrahmen soll zur Zielgruppe passen.",
+      "feedback": "Eine Zufallsauswahl kann die Abdeckung verbessern."
+    },
+    "repair": {
+      "type": "free",
+      "context": "bibliothek",
+      "prompt": "Die Umfrage erreicht nur aktive Bibliotheksnutzer, soll aber alle Einwohner beschreiben. Benenne das Auswahlproblem.",
+      "answers": [
+        "Auswahlverzerrung",
+        "Selektionsbias",
+        "selection bias",
+        "Stichprobenverzerrung"
+      ],
+      "wrong": [
+        "Rechenfehler",
+        "Zufallsfehler"
+      ],
+      "hint": "Es fehlen Personen systematisch.",
+      "feedback": "Das ist eine Auswahlverzerrung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "onlinehandel",
+      "prompt": "Nur Käufer mit positiver Bewertung beantworten eine Zufriedenheitsumfrage. Welche Verzerrung droht?",
+      "answers": [
+        "Auswahlverzerrung",
+        "Selektionsbias",
+        "Selbstselektionsbias",
+        "Selbstselektion"
+      ],
+      "wrong": [
+        "Messfehler",
+        "Mittelwert"
+      ],
+      "hint": "Die Teilnahme hängt mit der untersuchten Zufriedenheit zusammen.",
+      "feedback": "Selbstselektion kann die Schätzung verzerren."
+    }
+  },
+  {
+    "id": "counterexample-universal",
+    "node": "s18-t4-grundlagen",
+    "category": "generalization",
+    "title": "Eine universelle Aussage durch ein Gegenbeispiel prüfen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s18-t4-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine einzige gültige Ausnahme genügt, um eine All-Aussage zu widerlegen.",
+    "alternative": "Prüfe zuerst, ob das Beispiel die Voraussetzung erfüllt, dann ob die Folgerung falsch ist.",
+    "example": "9 ist ungerade und zusammengesetzt: Nicht alle ungeraden Zahlen sind prim.",
+    "counterexample": "Eine gerade Zahl widerlegt diese Aussage nicht, weil sie die Voraussetzung nicht erfüllt.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "zahlenlogik",
+      "prompt": "Welche Zahl widerlegt Alle positiven geraden Zahlen sind durch 4 teilbar?",
+      "options": [
+        "8",
+        "6"
+      ],
+      "answers": [
+        "6"
+      ],
+      "hint": "Gesucht ist eine gerade Zahl ohne Teilbarkeit durch 4.",
+      "feedback": "6 ist gerade, aber nicht durch 4 teilbar.",
+      "signals": [
+        "8"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "figuren",
+      "prompt": "Ein nicht quadratisches Rechteck widerlegt welche Aussage?",
+      "options": [
+        "Alle Quadrate sind Rechtecke.",
+        "Alle Rechtecke sind Quadrate."
+      ],
+      "answers": [
+        "Alle Rechtecke sind Quadrate."
+      ],
+      "hint": "Die Voraussetzung muss erfüllt sein.",
+      "feedback": "Das Rechteck erfüllt nur die erste Voraussetzung."
+    },
+    "repair": {
+      "type": "number",
+      "context": "teilbarkeit",
+      "prompt": "Gib die kleinste positive ganze Zahl an, die ungerade, größer als 1 und nicht prim ist.",
+      "answers": [
+        "9"
+      ],
+      "hint": "Prüfe 3, 5, 7 und 9.",
+      "feedback": "9=3·3."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "potenzregel",
+      "prompt": "Alle positiven Quadratzahlen sind gerade. Gib die kleinste Quadratzahl als Gegenbeispiel an.",
+      "answers": [
+        "1"
+      ],
+      "hint": "1=1² und ist ungerade.",
+      "feedback": "Die Aussage ist bereits durch 1 widerlegt."
+    }
+  },
+  {
+    "id": "photon-frequency-energy",
+    "node": "s19-t7-grundlagen",
+    "category": "model",
+    "title": "Photonenenergie von Lichtintensität unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s19-t7-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Energie eines einzelnen Photons ist E=h·f; bei fester Frequenz steigt sie nicht mit der Photonenzahl.",
+    "alternative": "Trenne Energie pro Photon und Gesamtenergie vieler Photonen.",
+    "example": "Verdoppelte Frequenz bedeutet bei einem Photon doppelte Energie.",
+    "counterexample": "Doppelt so viele Photonen gleicher Frequenz bedeuten nicht doppelte Energie pro Photon.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "lichtquelle",
+      "prompt": "Zwei Photonen haben Frequenzen f und 3f. Wie verhalten sich ihre Energien?",
+      "options": [
+        "Das zweite hat die dreifache Energie.",
+        "Beide haben dieselbe Energie."
+      ],
+      "answers": [
+        "Das zweite hat die dreifache Energie."
+      ],
+      "hint": "Plancks Konstante ist für beide gleich.",
+      "feedback": "E ist proportional zu f.",
+      "signals": [
+        "Beide haben dieselbe Energie."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "strahl",
+      "prompt": "Die Photonenzahl pro Sekunde verdoppelt sich, die Frequenz bleibt gleich. Was passiert mit E pro Photon?",
+      "options": [
+        "Sie verdoppelt sich.",
+        "Sie bleibt gleich."
+      ],
+      "answers": [
+        "Sie bleibt gleich."
+      ],
+      "hint": "Unterscheide Anzahl und Einzelenergie.",
+      "feedback": "E=h·f ändert sich nicht."
+    },
+    "repair": {
+      "type": "number",
+      "context": "energieeinheiten",
+      "prompt": "Ein Photon besitzt bei f eine Energie von 2 Einheiten. Wie viel bei 4f?",
+      "answers": [
+        "8"
+      ],
+      "hint": "Multipliziere mit 4.",
+      "feedback": "2·4=8."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "spektralvergleich",
+      "prompt": "Photon A besitzt 12 Energieeinheiten, Photon B hat halb so hohe Frequenz. Wie viel besitzt B?",
+      "answers": [
+        "6"
+      ],
+      "hint": "Die Energie ist proportional zur Frequenz.",
+      "feedback": "12/2=6."
+    }
+  },
+  {
+    "id": "mass-closed-system",
+    "node": "s20-t3-grundlagen",
+    "category": "model",
+    "title": "Massenerhaltung im abgeschlossenen Modell anwenden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s20-t3-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "In üblichen chemischen Massenbilanzen bleibt die Gesamtmasse eines geschlossenen Systems erhalten.",
+    "alternative": "Ziehe eine Systemgrenze und bilanziere alle Stoffe, auch Gase.",
+    "example": "Entstehen 5 g Gas aus 20 g Ausgangsstoffen, verbleiben insgesamt 20 g Stoffe im geschlossenen Gefäß.",
+    "counterexample": "Ein offenes Gefäß kann leichter werden, wenn Gas entweicht; es beweist keine Vernichtung von Masse.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "bilanzmodell",
+      "prompt": "Ein virtuelles geschlossenes Gefäß enthält vor der Reaktion 40 g Stoffe. Welche Gesamtmasse ist danach zu erwarten?",
+      "options": [
+        "Weniger als 40 g, weil Gas entsteht.",
+        "40 g"
+      ],
+      "answers": [
+        "40 g"
+      ],
+      "hint": "Bleibt das Gas innerhalb der Grenze?",
+      "feedback": "Die Gesamtmasse bleibt in der chemischen Bilanz erhalten.",
+      "signals": [
+        "Weniger als 40 g, weil Gas entsteht."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "systemgrenze",
+      "prompt": "Eine offene Schale verliert Masse, ein geschlossenes System nicht. Was erklärt den Unterschied?",
+      "options": [
+        "Stoffe können die offene Grenze passieren.",
+        "Das Erhaltungsgesetz gilt nur für Feststoffe."
+      ],
+      "answers": [
+        "Stoffe können die offene Grenze passieren."
+      ],
+      "hint": "Gase besitzen Masse.",
+      "feedback": "Die Systemgrenze erklärt die gemessene Differenz."
+    },
+    "repair": {
+      "type": "number",
+      "context": "virtuelle-stoffbilanz",
+      "prompt": "In einem geschlossenen Modell reagieren 18 g und 7 g vollständig. Welche Gesamtmasse besitzen die Produkte in g?",
+      "answers": [
+        "25"
+      ],
+      "hint": "Addiere beide Ausgangsmassen.",
+      "feedback": "18+7=25."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "gasbilanz",
+      "prompt": "Ein geschlossenes Modell enthält 60 g Produkte, davon 14 g Gas. Wie viel Masse besitzen die übrigen Produkte in g?",
+      "answers": [
+        "46"
+      ],
+      "hint": "Ziehe die Gasmasse ab.",
+      "feedback": "60−14=46."
+    }
+  },
+  {
+    "id": "dna-chromosome-level",
+    "node": "s21-n1",
+    "category": "concept",
+    "title": "DNA und Chromosom als unterschiedliche Organisationsebenen verstehen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s21-n1-i1",
+        "answers": [
+          "Lipide"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "DNA trägt die Erbinformation in ihrer Basensequenz; Chromosomen organisieren DNA mit Proteinen.",
+    "alternative": "Unterscheide Informationsträger, Verpackung und andere Zellbestandteile.",
+    "example": "Eine DNA-Sequenz kann ein Gen enthalten; dieselbe DNA ist Teil eines Chromosoms.",
+    "counterexample": "Membranlipide sind wichtige Zellbestandteile, aber nicht der gewöhnliche Träger der chromosomalen Erbinformation.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "zellmodell",
+      "prompt": "Welcher Bestandteil eines menschlichen Chromosoms enthält die genetisch codierte Basenfolge?",
+      "options": [
+        "Membranlipide",
+        "DNA"
+      ],
+      "answers": [
+        "DNA"
+      ],
+      "hint": "Gesucht ist die Molekülkette mit Basen.",
+      "feedback": "Die Basensequenz der DNA trägt die Information.",
+      "signals": [
+        "Membranlipide"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "organisation",
+      "prompt": "Was beschreibt ein Chromosom am besten?",
+      "options": [
+        "Ein einzelnes Fettmolekül.",
+        "Organisierte DNA mit zugehörigen Proteinen."
+      ],
+      "answers": [
+        "Organisierte DNA mit zugehörigen Proteinen."
+      ],
+      "hint": "Denke an das Verpacken des Genoms.",
+      "feedback": "Chromosomen sind organisierte DNA-Protein-Strukturen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "sequenzmodell",
+      "prompt": "Welche Molekülklasse enthält im Zellkern die Erbinformation als Folge von Basen?",
+      "answers": [
+        "DNA",
+        "Desoxyribonukleinsäure"
+      ],
+      "wrong": [
+        "Protein",
+        "Lipid",
+        "Wasser"
+      ],
+      "hint": "Die Abkürzung beginnt mit D.",
+      "feedback": "DNA ist der Informationsträger."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "chromosomenbild",
+      "prompt": "Wie heißt die aus DNA und assoziierten Proteinen aufgebaute organisatorische Einheit des Zellgenoms?",
+      "answers": [
+        "Chromosom",
+        "Chromosomen"
+      ],
+      "wrong": [
+        "Membran",
+        "Ribosom"
+      ],
+      "hint": "Sie wird bei der Zellteilung sichtbar kondensiert.",
+      "feedback": "Es handelt sich um ein Chromosom."
+    }
+  },
+  {
+    "id": "bacteria-no-nuclear-membrane",
+    "node": "s28-t1-grundlagen",
+    "category": "concept",
+    "title": "DNA-Besitz und Zellkern unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s28-t1-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bakterien besitzen genetische Information, aber keinen membranumhüllten Zellkern.",
+    "alternative": "Die entscheidende Grenze ist die Kernmembran, nicht die bloße Anwesenheit von DNA.",
+    "example": "Ein Bakterium enthält DNA in einer Nukleoidregion.",
+    "counterexample": "Eine menschliche Zelle kann DNA in einem membranumschlossenen Zellkern besitzen; das ist nicht der Aufbau eines Bakteriums.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "mikroskopmodell",
+      "prompt": "Eine Zelle hat DNA, aber keine Kernmembran. Welche Einordnung ist mit diesem Merkmal vereinbar?",
+      "options": [
+        "Zwingend eine Zelle mit echtem Zellkern",
+        "Prokaryotische Zelle"
+      ],
+      "answers": [
+        "Prokaryotische Zelle"
+      ],
+      "hint": "DNA allein definiert keinen Zellkern.",
+      "feedback": "Prokaryoten haben keinen membranumhüllten Zellkern.",
+      "signals": [
+        "Zwingend eine Zelle mit echtem Zellkern"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "zellvergleich",
+      "prompt": "Was besitzen sowohl typische Bakterien als auch typische Pflanzenzellen?",
+      "options": [
+        "Genetisches Material.",
+        "Einen membranumhüllten Zellkern."
+      ],
+      "answers": [
+        "Genetisches Material."
+      ],
+      "hint": "Betrachte Gemeinsamkeit und Unterschied.",
+      "feedback": "Beide haben DNA; nur die Pflanzenzelle hat einen echten Zellkern."
+    },
+    "repair": {
+      "type": "free",
+      "context": "bakterienschema",
+      "prompt": "Wie heißt die Zellregion, in der die bakterielle chromosomale DNA ohne Kernmembran organisiert ist?",
+      "answers": [
+        "Nukleoid",
+        "Nucleoid",
+        "Kernäquivalent"
+      ],
+      "wrong": [
+        "Zellkern",
+        "Mitochondrium"
+      ],
+      "hint": "Kein echter Zellkern.",
+      "feedback": "Die Region heißt Nukleoid."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "vergleichszellen",
+      "prompt": "Welche Struktur grenzt einen echten Zellkern vom Zellplasma ab und fehlt typischerweise bei Bakterien?",
+      "answers": [
+        "Kernmembran",
+        "Kernhülle"
+      ],
+      "wrong": [
+        "Zellmembran",
+        "Zellwand"
+      ],
+      "hint": "Gesucht ist die Hülle des Kerns.",
+      "feedback": "Die Kernhülle ist das Unterscheidungsmerkmal."
+    }
+  },
+  {
+    "id": "pollination-fertilization-sequence",
+    "node": "s29-t4-grundlagen",
+    "category": "sequence",
+    "title": "Bestäubung und Befruchtung getrennt einordnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s29-t4-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bestäubung bezeichnet die Übertragung von Pollen; Befruchtung bezeichnet die spätere Verschmelzung von Keimzellen.",
+    "alternative": "Ordne Transport und Zellverschmelzung als getrennte Schritte.",
+    "example": "Pollen erreicht die Narbe einer Blüte. Das ist zunächst Bestäubung.",
+    "counterexample": "Unverträglicher Pollen kann auf der Narbe landen, ohne dass eine Befruchtung folgt.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "blütenschema",
+      "prompt": "Pollen landet auf einer Narbe, aber Keimzellen sind noch nicht verschmolzen. Welcher Schritt ist erfolgt?",
+      "options": [
+        "Bestäubung",
+        "Befruchtung"
+      ],
+      "answers": [
+        "Bestäubung"
+      ],
+      "hint": "Es wurde Pollen übertragen.",
+      "feedback": "Bestäubung geht der möglichen Befruchtung voraus.",
+      "signals": [
+        "Befruchtung"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "keimzellmodell",
+      "prompt": "Welche Beobachtung belegt Befruchtung statt bloßer Bestäubung?",
+      "options": [
+        "Pollen an der Narbe.",
+        "Verschmelzung der Keimzellen."
+      ],
+      "answers": [
+        "Verschmelzung der Keimzellen."
+      ],
+      "hint": "Transport ist nicht Verschmelzung.",
+      "feedback": "Die Keimzellverschmelzung ist entscheidend."
+    },
+    "repair": {
+      "type": "free",
+      "context": "pflanzenmodell",
+      "prompt": "Wie nennt man das Übertragen von Pollen auf die Narbe?",
+      "answers": [
+        "Bestäubung",
+        "Pollination"
+      ],
+      "wrong": [
+        "Befruchtung",
+        "Keimung"
+      ],
+      "hint": "Gesucht ist der Transportschritt.",
+      "feedback": "Das ist Bestäubung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "obstgartenmodell",
+      "prompt": "Pollen wurde übertragen, aber es kommt zu keiner Keimzellverschmelzung. Welcher Schritt ist ausgeblieben?",
+      "answers": [
+        "Befruchtung",
+        "Fertilisation"
+      ],
+      "wrong": [
+        "Bestäubung"
+      ],
+      "hint": "Der Transport hat bereits stattgefunden.",
+      "feedback": "Befruchtung ist ausgeblieben."
+    }
+  },
+  {
+    "id": "pure-function-hidden-state",
+    "node": "s32-t5-grundlagen",
+    "category": "concept",
+    "title": "Reine Funktionen von verstecktem Zustand unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s32-t5-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine reine Funktion liefert für gleiche Eingaben gleiche Ausgaben und hat keine beobachtbaren Seiteneffekte.",
+    "alternative": "Prüfe deterministische Rückgabe und äußere Zustandsänderung getrennt.",
+    "example": "f(x)=x+1 hängt nur von x ab.",
+    "counterexample": "Eine Funktion, die eine globale Variable hochzählt, verändert äußeren Zustand, auch wenn sie immer 0 zurückgibt.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "programmspur",
+      "prompt": "Welche Funktion ist ohne weitere Abhängigkeiten rein?",
+      "options": [
+        "f(x) = x * x",
+        "f(x) = x + aktuelle Uhrzeit"
+      ],
+      "answers": [
+        "f(x) = x * x"
+      ],
+      "hint": "Was passiert bei derselben Eingabe zu zwei Zeiten?",
+      "feedback": "Das Quadrat hängt ausschließlich von x ab.",
+      "signals": [
+        "f(x) = x + aktuelle Uhrzeit"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "seiteneffekt",
+      "prompt": "Eine Funktion gibt stets 7 zurück, verändert aber eine globale Liste. Ist sie rein?",
+      "options": [
+        "Nein, sie hat einen Seiteneffekt.",
+        "Ja, die Rückgabe bleibt gleich."
+      ],
+      "answers": [
+        "Nein, sie hat einen Seiteneffekt."
+      ],
+      "hint": "Prüfe neben dem Rückgabewert auch die Umgebung.",
+      "feedback": "Seiteneffekte widersprechen Reinheit."
+    },
+    "repair": {
+      "type": "free",
+      "context": "codebegriff",
+      "prompt": "Wie heißt eine Funktion, die ausschließlich von ihren Eingaben abhängt und keinen äußeren Zustand verändert?",
+      "answers": [
+        "reine Funktion",
+        "pure function"
+      ],
+      "wrong": [
+        "Zufallsfunktion",
+        "Seiteneffekt"
+      ],
+      "hint": "Gesucht ist der Begriff aus funktionaler Programmierung.",
+      "feedback": "Eine reine Funktion erfüllt beide Bedingungen."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "datenpipeline",
+      "prompt": "Eine Umwandlung speichert zusätzlich in eine globale Liste. Welcher Eigenschaftsverstoß verhindert Reinheit?",
+      "answers": [
+        "Seiteneffekt",
+        "Seiteneffekte",
+        "side effect",
+        "Mutation des äußeren Zustands"
+      ],
+      "wrong": [
+        "Rekursion",
+        "Schleife"
+      ],
+      "hint": "Die Liste liegt außerhalb der Funktion.",
+      "feedback": "Die Änderung ist ein Seiteneffekt."
+    }
+  },
+  {
+    "id": "encoding-not-encryption",
+    "node": "s37-t1-grundlagen",
+    "category": "concept",
+    "title": "Kodierung und Verschlüsselung fachlich trennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s37-t1-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Kodierung ändert die Darstellungsform von Daten; Verschlüsselung zielt auf Vertraulichkeit unter Verwendung kryptografischer Schlüssel.",
+    "alternative": "Frage, ob die Rückwandlung ohne geheimen Schlüssel vorgesehen ist.",
+    "example": "Eine öffentlich definierte Textkodierung kann für Datenübertragung nützlich sein.",
+    "counterexample": "Eine andere Darstellung allein schützt den Inhalt nicht vor Unbefugten.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "dateiformat",
+      "prompt": "Ein Text wird nach einer öffentlich bekannten Regel in andere Zeichen umgewandelt. Es gibt keinen Schlüssel. Was folgt?",
+      "options": [
+        "Die Darstellung ist geändert, Vertraulichkeit ist nicht belegt.",
+        "Der Text ist damit sicher verschlüsselt."
+      ],
+      "answers": [
+        "Die Darstellung ist geändert, Vertraulichkeit ist nicht belegt."
+      ],
+      "hint": "Öffentliche Rückwandlungsregel oder geheimer Schlüssel?",
+      "feedback": "Kodierung allein bietet keinen kryptografischen Schutz.",
+      "signals": [
+        "Der Text ist damit sicher verschlüsselt."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "schutzbedarf",
+      "prompt": "Welcher Zweck unterscheidet Verschlüsselung von bloßer Kodierung?",
+      "options": [
+        "Vertraulichkeit gegenüber Unbefugten.",
+        "Eine beliebige Änderung der Zeichenzahl."
+      ],
+      "answers": [
+        "Vertraulichkeit gegenüber Unbefugten."
+      ],
+      "hint": "Betrachte das Schutzziel.",
+      "feedback": "Vertraulichkeit ist das zentrale Ziel."
+    },
+    "repair": {
+      "type": "free",
+      "context": "übertragungsformat",
+      "prompt": "Eine Umwandlung dient nur der kompatiblen Darstellung in einem anderen Zeichensatz. Wie nennt man sie?",
+      "answers": [
+        "Kodierung",
+        "Codierung",
+        "Encoding"
+      ],
+      "wrong": [
+        "Verschlüsselung",
+        "Authentifizierung"
+      ],
+      "hint": "Es ist kein Geheimnis nötig.",
+      "feedback": "Kodierung ändert die Darstellung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "schutzkonzept",
+      "prompt": "Wie heißt das kryptografische Schutzziel, dass nur berechtigte Personen Inhalte lesen können?",
+      "answers": [
+        "Vertraulichkeit",
+        "confidentiality"
+      ],
+      "wrong": [
+        "Verfügbarkeit",
+        "Kompression"
+      ],
+      "hint": "Es geht darum, wer den Inhalt lesen darf.",
+      "feedback": "Das Schutzziel ist Vertraulichkeit."
+    }
+  },
+  {
+    "id": "acceptance-measurable",
+    "node": "s39-t1-grundlagen",
+    "category": "concept",
+    "title": "Unbestimmte Qualitätswünsche operationalisieren",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s39-t1-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein Akzeptanzkriterium beschreibt einen beobachtbaren Test mit definiertem Ergebnis.",
+    "alternative": "Ergänze Ausgangslage, Aktion und messbare Erwartung.",
+    "example": "Bei einer Liste mit 100 Einträgen zeigt ein Klick auf Sortieren alle Einträge alphabetisch.",
+    "counterexample": "Die Liste soll angenehm und schnell sein ist ohne Messbedingungen nicht prüfbar.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "produktanforderung",
+      "prompt": "Welche Anforderung ist direkt prüfbar?",
+      "options": [
+        "Beim Export einer leeren Liste entsteht eine gültige Datei mit null Einträgen.",
+        "Der Export soll sich gut anfühlen."
+      ],
+      "answers": [
+        "Beim Export einer leeren Liste entsteht eine gültige Datei mit null Einträgen."
+      ],
+      "hint": "Was lässt sich reproduzierbar beobachten?",
+      "feedback": "Die erste Aussage enthält eine überprüfbare Erwartung.",
+      "signals": [
+        "Der Export soll sich gut anfühlen."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "testdesign",
+      "prompt": "Was fehlt bei der Forderung Die Suche ist schnell?",
+      "options": [
+        "Eine neue Farbe.",
+        "Messbedingungen und ein Grenzwert."
+      ],
+      "answers": [
+        "Messbedingungen und ein Grenzwert."
+      ],
+      "hint": "Schnelligkeit hängt von Daten und Umgebung ab.",
+      "feedback": "Ein reproduzierbarer Test braucht Bedingungen und Grenze."
+    },
+    "repair": {
+      "type": "free",
+      "context": "softwaretest",
+      "prompt": "Wie nennt man eine überprüfbare Bedingung, bei deren Erfüllung eine Produktanforderung als erfüllt gilt?",
+      "answers": [
+        "Akzeptanzkriterium",
+        "Abnahmekriterium"
+      ],
+      "wrong": [
+        "Commit",
+        "Refactoring"
+      ],
+      "hint": "Der Begriff gehört zur Abnahme.",
+      "feedback": "Das ist ein Akzeptanzkriterium."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "webapp",
+      "prompt": "Eine Ladezeit wird nur als kurz bezeichnet. Welche messbare Einheit kann einen konkreten Zeitgrenzwert ausdrücken?",
+      "answers": [
+        "Sekunden",
+        "Millisekunden",
+        "s",
+        "ms"
+      ],
+      "wrong": [
+        "Pixel",
+        "Prozent"
+      ],
+      "hint": "Gesucht ist eine Zeiteinheit.",
+      "feedback": "Sekunden oder Millisekunden machen den Grenzwert messbar."
+    }
+  },
+  {
+    "id": "actuator-sensor-direction",
+    "node": "s40-t2-grundlagen",
+    "category": "concept",
+    "title": "Sensor und Aktor nach Signalrichtung unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s40-t2-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Sensoren liefern Messsignale; Aktoren setzen Steuersignale in physische Wirkungen um.",
+    "alternative": "Verfolge die Richtung des Informations- und Wirkungspfads.",
+    "example": "Ein Temperatursensor misst, ein Motor bewegt.",
+    "counterexample": "Ein Motor ist nicht schon deshalb ein Sensor, weil er elektrischen Strom benötigt.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "robotermodell",
+      "prompt": "Ein Bauteil erhält ein Steuersignal und öffnet eine Klappe. Welche Rolle hat es?",
+      "options": [
+        "Sensor",
+        "Aktor"
+      ],
+      "answers": [
+        "Aktor"
+      ],
+      "hint": "Es wirkt auf die Umgebung.",
+      "feedback": "Ein Aktor setzt Steuersignale in Bewegung um.",
+      "signals": [
+        "Sensor"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "regelkreis",
+      "prompt": "Ein Bauteil meldet die aktuelle Helligkeit an eine Steuerung. Was ist es?",
+      "options": [
+        "Sensor",
+        "Aktor"
+      ],
+      "answers": [
+        "Sensor"
+      ],
+      "hint": "Es misst statt zu handeln.",
+      "feedback": "Der Sensor liefert das Messsignal."
+    },
+    "repair": {
+      "type": "free",
+      "context": "virtueller-roboter",
+      "prompt": "Wie nennt man ein Stellglied, das eine Steueranweisung in eine mechanische Bewegung umsetzt?",
+      "answers": [
+        "Aktor",
+        "Aktuator",
+        "Stellglied"
+      ],
+      "wrong": [
+        "Sensor",
+        "Messfühler"
+      ],
+      "hint": "Es bewirkt eine Handlung.",
+      "feedback": "Ein Aktor wirkt auf die Umgebung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "heizungsmodell",
+      "prompt": "Ein Fühler meldet einen Temperaturwert an eine Steuerung. Welche Komponentenrolle erfüllt er?",
+      "answers": [
+        "Sensor",
+        "Temperatursensor",
+        "Messfühler"
+      ],
+      "wrong": [
+        "Aktor",
+        "Motor"
+      ],
+      "hint": "Er liefert einen Messwert.",
+      "feedback": "Es ist ein Sensor."
+    }
+  },
+  {
+    "id": "vm-container-boundary",
+    "node": "s42-t1-grundlagen",
+    "category": "concept",
+    "title": "Virtuelle Maschine und Container unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s42-t1-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine virtuelle Maschine virtualisiert eine Rechnerumgebung und kann ein eigenes Gastbetriebssystem ausführen; Container teilen typischerweise den Host-Kernel.",
+    "alternative": "Vergleiche insbesondere, wo der Betriebssystemkernel läuft.",
+    "example": "Eine VM kann ein anderes Gastbetriebssystem als der Host nutzen.",
+    "counterexample": "Ein gewöhnlicher Container ist nicht zwingend eine vollständige VM mit eigenem Kernel.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "laufzeitmodell",
+      "prompt": "Welche Umgebung kann ein eigenes Gastbetriebssystem mit eigenem Kernel bereitstellen?",
+      "options": [
+        "Virtuelle Maschine",
+        "Gewöhnlicher Prozesscontainer auf gemeinsamem Kernel"
+      ],
+      "answers": [
+        "Virtuelle Maschine"
+      ],
+      "hint": "Denke an die virtualisierte Rechnerumgebung.",
+      "feedback": "Die VM kann ein separates Gastbetriebssystem betreiben.",
+      "signals": [
+        "Gewöhnlicher Prozesscontainer auf gemeinsamem Kernel"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "isolation",
+      "prompt": "Teilen gewöhnliche Container typischerweise den Kernel des Hosts?",
+      "options": [
+        "Ja",
+        "Nein, jeder benötigt zwingend einen eigenen Kernel."
+      ],
+      "answers": [
+        "Ja"
+      ],
+      "hint": "Container virtualisieren nicht zwingend die gesamte Hardware.",
+      "feedback": "Der Host-Kernel wird typischerweise gemeinsam genutzt."
+    },
+    "repair": {
+      "type": "free",
+      "context": "servermodell",
+      "prompt": "Wie heißt das virtualisierte Rechnersystem, in dem ein eigenes Gastbetriebssystem laufen kann?",
+      "answers": [
+        "virtuelle Maschine",
+        "VM",
+        "virtual machine"
+      ],
+      "wrong": [
+        "Container",
+        "Dateisystem"
+      ],
+      "hint": "Gesucht ist die Rechnerumgebung.",
+      "feedback": "Das ist eine virtuelle Maschine."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "bereitstellung",
+      "prompt": "Welche zentrale Betriebssystemkomponente teilen gewöhnliche Container typischerweise mit dem Host?",
+      "answers": [
+        "Kernel",
+        "Betriebssystemkernel",
+        "Betriebssystemkern"
+      ],
+      "wrong": [
+        "Monitor",
+        "Netzwerkkabel"
+      ],
+      "hint": "Es geht um den Kern des Betriebssystems.",
+      "feedback": "Der Kernel wird typischerweise geteilt."
+    }
+  },
+  {
+    "id": "continuous-limit-value",
+    "node": "s14-t5-grundlagen",
+    "category": "concept",
+    "title": "Stetigkeit als Übereinstimmung von Grenzwert und Funktionswert prüfen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s14-t5-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Stetigkeit an einer Stelle bedeutet, dass der Grenzwert existiert und mit dem Funktionswert übereinstimmt.",
+    "alternative": "Prüfe linksseitigen Grenzwert, rechtsseitigen Grenzwert und den tatsächlichen Wert.",
+    "example": "x² ist bei 0 stetig, weil beide Grenzwerte und f(0) gleich 0 sind.",
+    "counterexample": "Eine Funktion mit Grenzwert 2 und f(0)=5 ist bei 0 nicht stetig.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "graphvergleich",
+      "prompt": "Grenzwert an x=1 ist 4, f(1)=4. Welche Aussage passt?",
+      "options": [
+        "Die Funktion ist dort wegen des Grenzwerts unstetig.",
+        "Die Funktion ist dort stetig."
+      ],
+      "answers": [
+        "Die Funktion ist dort stetig."
+      ],
+      "hint": "Vergleiche den Grenzwert mit dem Funktionswert.",
+      "feedback": "Beide stimmen überein.",
+      "signals": [
+        "Die Funktion ist dort wegen des Grenzwerts unstetig."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "loch",
+      "prompt": "Links und rechts nähert sich f(x) bei 2 dem Wert 6, aber f(2)=0. Was gilt?",
+      "options": [
+        "Nicht stetig an x=2.",
+        "Stetig, weil der Grenzwert existiert."
+      ],
+      "answers": [
+        "Nicht stetig an x=2."
+      ],
+      "hint": "Der Funktionswert gehört zur Definition.",
+      "feedback": "Grenzwert und Funktionswert unterscheiden sich."
+    },
+    "repair": {
+      "type": "number",
+      "context": "polynom",
+      "prompt": "Welchen Wert hat der Grenzwert von x²+1 für x gegen 3?",
+      "answers": [
+        "10"
+      ],
+      "hint": "Polynome sind stetig.",
+      "feedback": "3²+1=10."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "fortsetzung",
+      "prompt": "Für x ungleich 0 gilt f(x)=x+7. Welchen Wert muss f(0) haben, damit f bei 0 stetig ist?",
+      "answers": [
+        "7"
+      ],
+      "hint": "Setze den Grenzwert bei 0 ein.",
+      "feedback": "Der Grenzwert beträgt 7."
+    }
+  },
+  {
+    "id": "vector-space-zero",
+    "node": "s15-t3-grundlagen",
+    "category": "rule",
+    "title": "Nullvektor als notwendiges Element erkennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s15-t3-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Jeder Vektorraum enthält den Nullvektor; insbesondere ist die Multiplikation eines Vektors mit dem Skalar 0 wieder im Raum.",
+    "alternative": "Teste, ob die betrachtete Menge unter den Vektorraumoperationen abgeschlossen ist.",
+    "example": "Eine Gerade durch den Ursprung kann ein Untervektorraum von R² sein.",
+    "counterexample": "Die Gerade y=1 enthält den Nullvektor nicht und ist kein Untervektorraum.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "mengenvergleich",
+      "prompt": "Welche Menge kann ein Untervektorraum von R² sein?",
+      "options": [
+        "Alle Vektoren (x,1).",
+        "Alle Vektoren (x,0)."
+      ],
+      "answers": [
+        "Alle Vektoren (x,0)."
+      ],
+      "hint": "Welche Menge enthält (0,0)?",
+      "feedback": "Die erste Menge enthält den Nullvektor und ist abgeschlossen.",
+      "signals": [
+        "Alle Vektoren (x,1)."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "skalierung",
+      "prompt": "Ein Raum enthält v. Was muss er wegen Skalarmultiplikation auch enthalten?",
+      "options": [
+        "Nur 1·v",
+        "0·v"
+      ],
+      "answers": [
+        "0·v"
+      ],
+      "hint": "Der Skalar 0 ist zulässig.",
+      "feedback": "0·v ist der Nullvektor."
+    },
+    "repair": {
+      "type": "free",
+      "context": "ursprung",
+      "prompt": "Wie heißt das neutrale Element der Vektoraddition?",
+      "answers": [
+        "Nullvektor",
+        "zero vector"
+      ],
+      "wrong": [
+        "Einheitsvektor",
+        "Skalar"
+      ],
+      "hint": "Es verändert einen Vektor beim Addieren nicht.",
+      "feedback": "Der Nullvektor ist neutral."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "raumprüfung",
+      "prompt": "Eine Kandidatenmenge in R² enthält (x,3) für beliebiges x. Wie groß ist die zweite Koordinate von 0·(2,3)?",
+      "answers": [
+        "0"
+      ],
+      "hint": "Multipliziere jede Koordinate mit 0.",
+      "feedback": "Die Null gehört nicht zur vorgeschriebenen zweiten Koordinate 3."
+    }
+  },
+  {
+    "id": "spectral-lines-not-color-only",
+    "node": "s22-t5-grundlagen",
+    "category": "concept",
+    "title": "Spektrallinien als charakteristische Muster auswerten",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s22-t5-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Atome und Ionen besitzen charakteristische Übergänge und damit typische Spektrallinienmuster.",
+    "alternative": "Vergleiche mehrere gemessene Linien mit Referenzmustern, statt nur die Gesamtfarbe zu betrachten.",
+    "example": "Passende Wellenlängen können auf ein vorhandenes Element hinweisen.",
+    "counterexample": "Eine einzelne ähnliche Farbe allein ist kein sicherer Elementnachweis.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "sternmodell",
+      "prompt": "Welche Beobachtung eignet sich besser zur Elementzuordnung?",
+      "options": [
+        "Nur die grobe Farbe des Sternbildes.",
+        "Mehrere passende charakteristische Linien."
+      ],
+      "answers": [
+        "Mehrere passende charakteristische Linien."
+      ],
+      "hint": "Die Linienpositionen enthalten spezifischere Information.",
+      "feedback": "Ein Linienmuster liefert mehr Anhaltspunkte.",
+      "signals": [
+        "Nur die grobe Farbe des Sternbildes."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "messvergleich",
+      "prompt": "Eine Linie passt zu zwei möglichen Stoffen. Was ist sinnvoll?",
+      "options": [
+        "Weitere Linien und Messunsicherheit prüfen.",
+        "Sofort einen Stoff sicher behaupten."
+      ],
+      "answers": [
+        "Weitere Linien und Messunsicherheit prüfen."
+      ],
+      "hint": "Ein einzelner Treffer ist nicht eindeutig.",
+      "feedback": "Zusätzliche unabhängige Linien können unterscheiden."
+    },
+    "repair": {
+      "type": "free",
+      "context": "optikmodell",
+      "prompt": "Wie nennt man eine schmale charakteristische Struktur bei einer bestimmten Wellenlänge im Spektrum?",
+      "answers": [
+        "Spektrallinie",
+        "Spektrallinien",
+        "Absorptionslinie",
+        "Emissionslinie"
+      ],
+      "wrong": [
+        "Schatten",
+        "Brennweite"
+      ],
+      "hint": "Der Begriff enthält Spektrum.",
+      "feedback": "Eine Spektrallinie beschreibt eine charakteristische Wellenlänge."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "astronomie",
+      "prompt": "Welche Messdarstellung zerlegt Licht nach Wellenlängen und ermöglicht den Vergleich von Linienmustern?",
+      "answers": [
+        "Spektrum",
+        "Lichtspektrum"
+      ],
+      "wrong": [
+        "Karte",
+        "Temperaturkurve"
+      ],
+      "hint": "Sie zeigt die Intensität abhängig von der Wellenlänge.",
+      "feedback": "Das Spektrum enthält die Linien."
+    }
+  },
+  {
+    "id": "precipitation-phase",
+    "node": "s24-t5-grundlagen",
+    "category": "concept",
+    "title": "Feste und flüssige Niederschlagsformen unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s24-t5-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Niederschlag umfasst Wasser, das aus der Atmosphäre auf die Erdoberfläche gelangt, in flüssiger oder fester Form.",
+    "alternative": "Entscheidend ist der Fall aus der Atmosphäre, nicht ausschließlich die flüssige Phase.",
+    "example": "Regen und Schnee sind beide Niederschlag.",
+    "counterexample": "Tau bildet sich direkt an Oberflächen und ist nicht fallender Niederschlag.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "wettermeldung",
+      "prompt": "Welche Beobachtung ist Niederschlag?",
+      "options": [
+        "Schneeflocken fallen aus Wolken.",
+        "Tau bildet sich direkt auf einer Wiese."
+      ],
+      "answers": [
+        "Schneeflocken fallen aus Wolken."
+      ],
+      "hint": "Fällt Wasser aus der Atmosphäre herab?",
+      "feedback": "Fallende Schneeflocken zählen als Niederschlag.",
+      "signals": [
+        "Tau bildet sich direkt auf einer Wiese."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "phasenvergleich",
+      "prompt": "Welche Aussage ist richtig?",
+      "options": [
+        "Hagel ist eine feste Niederschlagsform.",
+        "Niederschlag ist immer flüssig."
+      ],
+      "answers": [
+        "Hagel ist eine feste Niederschlagsform."
+      ],
+      "hint": "Berücksichtige den Aggregatzustand.",
+      "feedback": "Auch festes Wasser kann fallen."
+    },
+    "repair": {
+      "type": "free",
+      "context": "wetterprotokoll",
+      "prompt": "Wie nennt man gefrorene, in Wolken gebildete Kristalle, die als Flocken zur Erde fallen?",
+      "answers": [
+        "Schnee",
+        "Schneeflocken"
+      ],
+      "wrong": [
+        "Tau",
+        "Nebel"
+      ],
+      "hint": "Gesucht ist die feste Form in Flocken.",
+      "feedback": "Schnee ist Niederschlag."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "klimastatistik",
+      "prompt": "Welcher Oberbegriff umfasst Regen, Schnee und Hagel, wenn sie aus Wolken fallen?",
+      "answers": [
+        "Niederschlag",
+        "Niederschläge"
+      ],
+      "wrong": [
+        "Verdunstung",
+        "Luftdruck"
+      ],
+      "hint": "Es ist ein Sammelbegriff für fallendes Wasser.",
+      "feedback": "Alle sind Niederschlagsformen."
+    }
+  },
+  {
+    "id": "climate-ocean-coupling",
+    "node": "s25-t1-grundlagen",
+    "category": "model",
+    "title": "Ozean und Atmosphäre als gekoppeltes Klimasystem verstehen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s25-t1-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Das Klimasystem umfasst gekoppelte Komponenten, darunter Ozean und Atmosphäre, die Energie und Stoffe austauschen.",
+    "alternative": "Zeichne den Wärmefluss zwischen Wasser und Luft und berücksichtige Speicherung.",
+    "example": "Ein Ozean kann Wärme aufnehmen und zeitlich verzögert an die Atmosphäre abgeben.",
+    "counterexample": "Ein Modell, das nur die Lufttemperatur betrachtet, lässt wichtige Speicher und Rückkopplungen aus.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "wärmespeicher",
+      "prompt": "Welche Komponente kann große Wärmemengen aufnehmen und über längere Zeiten speichern?",
+      "options": [
+        "Ozean",
+        "Nur die unmittelbare bodennahe Luft"
+      ],
+      "answers": [
+        "Ozean"
+      ],
+      "hint": "Wasser besitzt eine große Wärmekapazität.",
+      "feedback": "Der Ozean ist ein bedeutender Wärmespeicher.",
+      "signals": [
+        "Nur die unmittelbare bodennahe Luft"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "kopplung",
+      "prompt": "Was geschieht, wenn Ozean und Atmosphäre Wärme austauschen?",
+      "options": [
+        "Beide Komponenten können beeinflusst werden.",
+        "Nur eine Komponente gehört zum Klimasystem."
+      ],
+      "answers": [
+        "Beide Komponenten können beeinflusst werden."
+      ],
+      "hint": "Ein Austausch verbindet zwei Systeme.",
+      "feedback": "Die Komponenten sind gekoppelt."
+    },
+    "repair": {
+      "type": "free",
+      "context": "modellgrenze",
+      "prompt": "Welcher große Wasserspeicher fehlt in einem Klimamodell, das ausschließlich die Atmosphäre berücksichtigt?",
+      "answers": [
+        "Ozean",
+        "Ozeane",
+        "Meer",
+        "Meere"
+      ],
+      "wrong": [
+        "Wolke",
+        "Wind"
+      ],
+      "hint": "Gesucht ist eine globale Klimakomponente.",
+      "feedback": "Ozeane speichern und transportieren Wärme."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "wärmeaustausch",
+      "prompt": "Wie nennt man die gegenseitige Verbindung zweier Klimakomponenten durch Energie- oder Stoffaustausch?",
+      "answers": [
+        "Kopplung",
+        "Wechselwirkung",
+        "Interaktion"
+      ],
+      "wrong": [
+        "Isolation",
+        "Unabhängigkeit"
+      ],
+      "hint": "Die Teile wirken aufeinander.",
+      "feedback": "Es handelt sich um Kopplung."
+    }
+  },
+  {
+    "id": "memory-hippocampus-not-all-storage",
+    "node": "s26-t3-grundlagen",
+    "category": "generalization",
+    "title": "Gedächtnisbildung von einem einzigen Speicherort unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s26-t3-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Der Hippocampus ist insbesondere für die Bildung vieler neuer deklarativer Erinnerungen wichtig; Gedächtnis beruht auf verteilten Systemen.",
+    "alternative": "Unterscheide den Aufbau neuer Erinnerungen von sämtlichen langfristigen Wissensrepräsentationen.",
+    "example": "Beim Lernen neuer Fakten wirken Hippocampus und weitere Hirnregionen zusammen.",
+    "counterexample": "Es ist nicht korrekt, jedes Wissen als Datei ausschließlich im Hippocampus zu verorten.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "lernmodell",
+      "prompt": "Welche Aussage beschreibt die Rolle des Hippocampus angemessen?",
+      "options": [
+        "Er ist an der Bildung vieler neuer Erinnerungen beteiligt.",
+        "Er ist der einzige Speicher sämtlicher Erinnerungen."
+      ],
+      "answers": [
+        "Er ist an der Bildung vieler neuer Erinnerungen beteiligt."
+      ],
+      "hint": "Vermeide einen einzigen Speicherort als Erklärung.",
+      "feedback": "Mehrere Hirnregionen wirken zusammen.",
+      "signals": [
+        "Er ist der einzige Speicher sämtlicher Erinnerungen."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "systemvergleich",
+      "prompt": "Gehören Gedächtnisfunktionen ausschließlich zu einer Hirnstruktur?",
+      "options": [
+        "Ja, alles liegt nur in einer Struktur.",
+        "Nein, mehrere Systeme tragen dazu bei."
+      ],
+      "answers": [
+        "Nein, mehrere Systeme tragen dazu bei."
+      ],
+      "hint": "Faktenwissen und Fertigkeiten sind nicht identisch.",
+      "feedback": "Gedächtnisfunktionen sind verteilt."
+    },
+    "repair": {
+      "type": "free",
+      "context": "wissensaufbau",
+      "prompt": "Welche Hirnstruktur ist besonders an der Bildung neuer deklarativer Erinnerungen beteiligt?",
+      "answers": [
+        "Hippocampus",
+        "Hippokampus"
+      ],
+      "wrong": [
+        "Kleinhirn allein",
+        "Rückenmark"
+      ],
+      "hint": "Der Begriff bezeichnet eine Struktur im medialen Temporallappen.",
+      "feedback": "Der Hippocampus ist daran beteiligt."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "gedächtnismodell",
+      "prompt": "Wie heißt das Festigen und Stabilisieren einer Erinnerung über die Zeit?",
+      "answers": [
+        "Konsolidierung",
+        "Gedächtniskonsolidierung"
+      ],
+      "wrong": [
+        "Wahrnehmung",
+        "Reflex"
+      ],
+      "hint": "Es geht um die Stabilisierung nach dem Lernen.",
+      "feedback": "Dies wird Konsolidierung genannt."
+    }
+  },
+  {
+    "id": "monosaccharide-building-block",
+    "node": "s27-t3-grundlagen",
+    "category": "concept",
+    "title": "Einfachzucker und aus mehreren Einheiten aufgebaute Zucker unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s27-t3-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein Monosaccharid ist ein einzelner Zuckerbaustein; Disaccharide bestehen aus zwei verknüpften Einfachzuckern.",
+    "alternative": "Zähle die miteinander verbundenen Zuckerbausteine.",
+    "example": "Glucose ist ein Monosaccharid.",
+    "counterexample": "Saccharose besteht aus Glucose und Fructose und ist kein Monosaccharid.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "molekülmodell",
+      "prompt": "Welches der beiden ist ein einzelner Zuckerbaustein?",
+      "options": [
+        "Saccharose",
+        "Glucose"
+      ],
+      "answers": [
+        "Glucose"
+      ],
+      "hint": "Saccharose enthält zwei Bausteine.",
+      "feedback": "Glucose ist ein Monosaccharid.",
+      "signals": [
+        "Saccharose"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "strukturvergleich",
+      "prompt": "Wie viele Monosaccharideinheiten enthält ein Disaccharid?",
+      "options": [
+        "Eine",
+        "Zwei"
+      ],
+      "answers": [
+        "Zwei"
+      ],
+      "hint": "Di bedeutet zwei.",
+      "feedback": "Zwei Zuckerbausteine sind verbunden."
+    },
+    "repair": {
+      "type": "number",
+      "context": "zuckermodell",
+      "prompt": "Drei Saccharosemoleküle bestehen insgesamt aus wie vielen Monosaccharideinheiten?",
+      "answers": [
+        "6"
+      ],
+      "hint": "Jedes enthält zwei Einheiten.",
+      "feedback": "3·2=6."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "kohlenhydratvergleich",
+      "prompt": "Wie heißt die Stoffklasse eines einzelnen Zuckerbausteins wie Fructose?",
+      "answers": [
+        "Monosaccharid",
+        "Einfachzucker"
+      ],
+      "wrong": [
+        "Disaccharid",
+        "Polysaccharid"
+      ],
+      "hint": "Mono bedeutet eins.",
+      "feedback": "Fructose ist ein Monosaccharid."
+    }
+  },
+  {
+    "id": "language-mediation-purpose",
+    "node": "s1-t11-grundlagen",
+    "category": "interpretation",
+    "title": "Sprachmittlung am Informationsbedarf ausrichten",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s1-t11-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Sprachmittlung überträgt relevante Inhalte adressaten- und situationsgerecht, nicht zwingend Wort für Wort.",
+    "alternative": "Bestimme zuerst, welche Informationen die andere Person für ihre Aufgabe benötigt.",
+    "example": "Bei einer Wegbeschreibung sind Ziel, Richtung und markante Orientierungspunkte wichtiger als Nebendetails.",
+    "counterexample": "Eine wörtliche Übertragung kann unverständlich sein, obwohl jedes einzelne Wort berücksichtigt wurde.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "bahnhof",
+      "prompt": "Eine Freundin benötigt Abfahrt und Gleis aus einer langen französischen Durchsage. Welche Strategie passt?",
+      "options": [
+        "Alle Nebensätze wörtlich übersetzen, auch wenn das Gleis unklar bleibt.",
+        "Die benötigten Informationen verständlich auf Deutsch wiedergeben."
+      ],
+      "answers": [
+        "Die benötigten Informationen verständlich auf Deutsch wiedergeben."
+      ],
+      "hint": "Was benötigt die Adressatin?",
+      "feedback": "Sprachmittlung richtet sich nach dem Informationsbedarf.",
+      "signals": [
+        "Alle Nebensätze wörtlich übersetzen, auch wenn das Gleis unklar bleibt."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "museum",
+      "prompt": "Ein französischer Aushang enthält Öffnungszeiten und Architekturgeschichte. Jemand fragt nur nach dem Eintrittsende. Was ist relevant?",
+      "options": [
+        "Zwingend den gesamten Aushang übersetzen.",
+        "Die Eintrittszeit verständlich übermitteln."
+      ],
+      "answers": [
+        "Die Eintrittszeit verständlich übermitteln."
+      ],
+      "hint": "Beachte die konkrete Frage.",
+      "feedback": "Die Aufgabe bestimmt den relevanten Inhalt."
+    },
+    "repair": {
+      "type": "free",
+      "context": "sprachlernbegriff",
+      "prompt": "Wie nennt man die bedarfsgerechte Übertragung relevanter Informationen zwischen Sprachen ohne Pflicht zur Wort-für-Wort-Übersetzung?",
+      "answers": [
+        "Sprachmittlung",
+        "Mediation"
+      ],
+      "wrong": [
+        "Diktat",
+        "Konjugation"
+      ],
+      "hint": "Der GER verwendet auch den Begriff Mediation.",
+      "feedback": "Es handelt sich um Sprachmittlung."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "schulausflug",
+      "prompt": "Ein Aushang sagt Dernière entrée à 16 h. Gesucht ist nur die Uhrzeit des letzten Einlasses. Gib sie im 24-Stunden-Format an.",
+      "answers": [
+        "16 Uhr",
+        "16:00",
+        "16 h",
+        "16"
+      ],
+      "wrong": [
+        "18 Uhr",
+        "6 Uhr"
+      ],
+      "hint": "Dernière entrée bedeutet letzter Einlass.",
+      "feedback": "Der letzte Einlass ist um 16 Uhr."
+    }
+  },
+  {
+    "id": "japanese-vowel-length",
+    "node": "s8-t7-grundlagen",
+    "category": "language",
+    "title": "Vokallänge als bedeutungsunterscheidend erkennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s8-t7-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Im Japanischen kann die Dauer eines Vokals lexikalisch relevant sein.",
+    "alternative": "Zähle Moren und behandle lange Vokale nicht nur als Betonung.",
+    "example": "おばさん (obasan) und おばあさん (obaasan) unterscheiden sich unter anderem durch die Vokallänge.",
+    "counterexample": "Das Verlängern eines Vokals ist daher nicht immer eine bloße Stilvariation.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "lautvergleich",
+      "prompt": "Welche Aussage zu おばさん und おばあさん trifft zu?",
+      "options": [
+        "Die zusätzliche Mora kann die Wortbedeutung unterscheiden.",
+        "Die Wörter unterscheiden sich grundsätzlich nie in der Bedeutung."
+      ],
+      "answers": [
+        "Die zusätzliche Mora kann die Wortbedeutung unterscheiden."
+      ],
+      "hint": "Beachte das zusätzliche あ.",
+      "feedback": "Die Länge kann lexikalisch relevant sein.",
+      "signals": [
+        "Die Wörter unterscheiden sich grundsätzlich nie in der Bedeutung."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "rhythmus",
+      "prompt": "Wird ein langer Vokal im japanischen Morenrhythmus typischerweise als eine oder zwei Moren gezählt?",
+      "options": [
+        "Eine Mora",
+        "Zwei Moren"
+      ],
+      "answers": [
+        "Zwei Moren"
+      ],
+      "hint": "Die Dauer wird als zusätzliche rhythmische Einheit erfasst.",
+      "feedback": "Ein langer Vokal umfasst typischerweise zwei Moren."
+    },
+    "repair": {
+      "type": "number",
+      "context": "silbenmodell",
+      "prompt": "Wie viele Moren hat おばあさん (o-ba-a-sa-n)?",
+      "answers": [
+        "5"
+      ],
+      "hint": "Zähle auch das zusätzliche あ und ん.",
+      "feedback": "o, ba, a, sa, n ergeben fünf Moren."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "wortvergleich",
+      "prompt": "Wie viele Moren hat おばさん (o-ba-sa-n)?",
+      "answers": [
+        "4"
+      ],
+      "hint": "Zähle jede angegebene rhythmische Einheit.",
+      "feedback": "Vier Moren."
+    }
+  },
+  {
+    "id": "russian-stress-variable",
+    "node": "s10-t6-grundlagen",
+    "category": "language",
+    "title": "Russischen Wortakzent als lexikalisch variabel erkennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s10-t6-grundlagen-i2",
+        "answers": [
+          "Ja"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Der russische Wortakzent ist nicht grundsätzlich auf eine feste Silbenposition beschränkt.",
+    "alternative": "Lerne den Akzent zusammen mit dem Wort und beachte mögliche Verschiebungen in Wortformen.",
+    "example": "молоко́ hat den Akzent auf der letzten Silbe.",
+    "counterexample": "Ein automatisch auf die erste Silbe gesetzter Akzent wäre hier falsch.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "leseübung",
+      "prompt": "Wo liegt der markierte Akzent in молоко́?",
+      "options": [
+        "Auf der ersten Silbe.",
+        "Auf der letzten Silbe."
+      ],
+      "answers": [
+        "Auf der letzten Silbe."
+      ],
+      "hint": "Das Akzentzeichen steht über dem letzten о.",
+      "feedback": "Die letzte Silbe ist betont.",
+      "signals": [
+        "Auf der ersten Silbe."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "wortvergleich",
+      "prompt": "Welche Strategie ist beim Erlernen russischer Wörter angemessen?",
+      "options": [
+        "Die Betonung des jeweiligen Wortes mitlernen.",
+        "Immer die erste Silbe betonen."
+      ],
+      "answers": [
+        "Die Betonung des jeweiligen Wortes mitlernen."
+      ],
+      "hint": "Es gibt keine allgemeine feste erste Silbe.",
+      "feedback": "Akzentpositionen sind wortabhängig."
+    },
+    "repair": {
+      "type": "number",
+      "context": "akzentposition",
+      "prompt": "In вода́ ist die zweite Silbe betont. Gib ihre Position als Zahl an.",
+      "answers": [
+        "2"
+      ],
+      "hint": "Lies во-да́.",
+      "feedback": "Der Akzent steht auf Position 2."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "lexikon",
+      "prompt": "In ма́ма liegt die markierte Betonung auf welcher Silbe? Gib die Position an.",
+      "answers": [
+        "1"
+      ],
+      "hint": "Das erste а trägt den Akzent.",
+      "feedback": "Die erste Silbe ist betont."
+    }
+  },
+  {
+    "id": "mandarin-tone-lexical",
+    "node": "s7-t7-grundlagen",
+    "category": "language",
+    "title": "Mandarin-Töne nicht nur als Satzmelodie behandeln",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s7-t7-grundlagen-i2",
+        "answers": [
+          "Nein"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Im Standardmandarin können Tonverläufe bei derselben segmentalen Silbe unterschiedliche Wörter unterscheiden.",
+    "alternative": "Lerne Silbe, Ton und Bedeutung gemeinsam.",
+    "example": "mā und mǎ unterscheiden sich im Ton und können unterschiedliche Wörter bezeichnen.",
+    "counterexample": "Der dritte Ton ist nicht einfach eine frei wählbare Betonung des ersten Tons.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "pinyin",
+      "prompt": "Welche Eigenschaft unterscheidet mā und mǎ in der Pinyin-Schreibung?",
+      "options": [
+        "Der Anfangskonsonant.",
+        "Der markierte lexikalische Ton."
+      ],
+      "answers": [
+        "Der markierte lexikalische Ton."
+      ],
+      "hint": "Vergleiche die Tonzeichen über a.",
+      "feedback": "Die Zeichen markieren unterschiedliche Töne.",
+      "signals": [
+        "Der Anfangskonsonant."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "hörmodell",
+      "prompt": "Kann derselbe Anfangs- und Endlaut bei geändertem Ton ein anderes Wort ergeben?",
+      "options": [
+        "Ja, der Ton kann bedeutungsunterscheidend sein.",
+        "Nein, der Ton dient nur der Lautstärke."
+      ],
+      "answers": [
+        "Ja, der Ton kann bedeutungsunterscheidend sein."
+      ],
+      "hint": "Betrachte den lexikalischen Kontrast.",
+      "feedback": "Tonverlauf und Wortbedeutung können zusammenhängen."
+    },
+    "repair": {
+      "type": "number",
+      "context": "tonzeichen",
+      "prompt": "Welcher Standardton wird in mā durch den waagerechten Strich angezeigt? Gib die Tonnummer an.",
+      "answers": [
+        "1"
+      ],
+      "hint": "Der Strich kennzeichnet den hohen ebenen Ton.",
+      "feedback": "Es ist der erste Ton."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "tonlexikon",
+      "prompt": "Welcher Standardton wird in mǎ durch das Häkchen über a angezeigt? Gib die Tonnummer an.",
+      "answers": [
+        "3"
+      ],
+      "hint": "Das Häkchen markiert den dritten Ton.",
+      "feedback": "Es ist der dritte Ton."
+    }
+  },
+  {
+    "id": "english-past-perfect-reference",
+    "node": "s2-evo07-past-perfect",
+    "category": "language",
+    "title": "Past perfect an einem vergangenen Bezugspunkt erkennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s2-evo07-past-perfect-q2",
+        "answers": [
+          "have"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Das Past perfect wird mit had und Past participle gebildet und kann einen Vorgang vor einem vergangenen Bezugspunkt ausdrücken.",
+    "alternative": "Zeichne zwei Zeitpunkte: früherer Vorgang und späterer vergangener Bezugspunkt.",
+    "example": "When we arrived, the film had started.",
+    "counterexample": "Has started verknüpft den Vorgang normalerweise mit der Gegenwart, nicht mit einem bereits vergangenen Bezugspunkt.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "kinobesuch",
+      "prompt": "By the time I reached the cinema, the film ___ begun. Welche Form passt?",
+      "options": [
+        "has",
+        "had"
+      ],
+      "answers": [
+        "had"
+      ],
+      "hint": "Reached setzt den Bezugspunkt in die Vergangenheit.",
+      "feedback": "Had begun bezeichnet den davor liegenden Beginn.",
+      "signals": [
+        "has"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "zeitvergleich",
+      "prompt": "Which sentence explicitly places the earlier action before a past reference?",
+      "options": [
+        "When she called, he had left.",
+        "He has left now."
+      ],
+      "answers": [
+        "When she called, he had left."
+      ],
+      "hint": "Vergleiche past und present reference.",
+      "feedback": "Had left ordnet das Gehen vor dem Anruf ein."
+    },
+    "repair": {
+      "type": "free",
+      "context": "reisebericht",
+      "prompt": "Complete: We ___ already packed when the taxi arrived.",
+      "answers": [
+        "had"
+      ],
+      "wrong": [
+        "have",
+        "has"
+      ],
+      "hint": "Gesucht ist nur das Hilfsverb.",
+      "feedback": "Had + packed bildet das Past perfect."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "projektbericht",
+      "prompt": "Complete: The team ___ finished the draft before the meeting began.",
+      "answers": [
+        "had"
+      ],
+      "wrong": [
+        "have",
+        "has"
+      ],
+      "hint": "Der Bezugspunkt began liegt in der Vergangenheit.",
+      "feedback": "Had markiert die frühere Handlung."
+    }
+  },
+  {
+    "id": "spanish-relative-person-place",
+    "node": "s3-evo07-relative",
+    "category": "language",
+    "title": "Spanische Relativformen nach Bezugswort und Präposition wählen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s3-evo07-relative-q2",
+        "answers": [
+          "donde"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Quien kann sich nach einer Präposition auf Personen beziehen; donde leitet eine Ortsbeziehung ein.",
+    "alternative": "Bestimme, ob das Bezugswort eine Person oder einen Ort bezeichnet.",
+    "example": "La amiga con quien hablo ist die Freundin, mit der ich spreche.",
+    "counterexample": "Donde passt als Ortsrelativ zu la ciudad donde vivo, nicht zur Person nach con.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "kollegin",
+      "prompt": "La mujer con ___ estudio es simpática. Welche Form passt?",
+      "options": [
+        "donde",
+        "quien"
+      ],
+      "answers": [
+        "quien"
+      ],
+      "hint": "La mujer ist eine Person.",
+      "feedback": "Con quien bezieht sich auf die Person.",
+      "signals": [
+        "donde"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "ort",
+      "prompt": "El barrio ___ vivo es tranquilo. Welche der beiden Formen drückt den Ort aus?",
+      "options": [
+        "quien",
+        "donde"
+      ],
+      "answers": [
+        "donde"
+      ],
+      "hint": "El barrio bezeichnet einen Ort.",
+      "feedback": "Donde leitet die Ortsbeziehung ein."
+    },
+    "repair": {
+      "type": "free",
+      "context": "dialog",
+      "prompt": "Completa: El profesor con ___ hablé ayer.",
+      "answers": [
+        "quien",
+        "el que",
+        "el cual"
+      ],
+      "wrong": [
+        "donde"
+      ],
+      "hint": "Die Präposition con bezieht sich auf eine Person.",
+      "feedback": "Quien oder eine passende präpositionale Relativform ist möglich."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "stadtplan",
+      "prompt": "Completa: La ciudad ___ nací. Gesucht ist ein Ortsrelativ ohne zusätzliche Präposition.",
+      "answers": [
+        "donde"
+      ],
+      "wrong": [
+        "quien"
+      ],
+      "hint": "Die Stadt ist der Ort der Geburt.",
+      "feedback": "Donde drückt den Ort aus."
+    }
+  },
+  {
+    "id": "italian-relative-after-preposition",
+    "node": "s4-evo07-relative",
+    "category": "language",
+    "title": "Italienisches cui nach Präpositionen verwenden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s4-evo07-relative-q2",
+        "answers": [
+          "che"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Che kann als Subjekt oder direktes Objekt eines Relativsatzes dienen; cui wird häufig nach Präpositionen verwendet.",
+    "alternative": "Suche die Präposition direkt vor der Lücke.",
+    "example": "La persona con cui lavoro ist die Person, mit der ich arbeite.",
+    "counterexample": "Con che ist in diesem standardsprachlichen Relativsatz nicht die entsprechende Personenform.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "büro",
+      "prompt": "Il collega con ___ parlo è qui. Welche Form passt in diesem Satz?",
+      "options": [
+        "cui",
+        "che"
+      ],
+      "answers": [
+        "cui"
+      ],
+      "hint": "Con ist eine Präposition.",
+      "feedback": "Con cui bildet die Relativkonstruktion.",
+      "signals": [
+        "che"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "objekt",
+      "prompt": "Il libro ___ leggo è interessante. Welche einfache Relativform passt ohne Präposition?",
+      "options": [
+        "che",
+        "cui"
+      ],
+      "answers": [
+        "che"
+      ],
+      "hint": "Leggere il libro hat ein direktes Objekt.",
+      "feedback": "Che übernimmt hier die Objektrolle."
+    },
+    "repair": {
+      "type": "free",
+      "context": "freundschaft",
+      "prompt": "Completa: L’amica a ___ scrivo vive a Roma.",
+      "answers": [
+        "cui"
+      ],
+      "wrong": [
+        "che"
+      ],
+      "hint": "A steht vor dem Relativpronomen.",
+      "feedback": "A cui bedeutet hier der bzw. an die."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "interesse",
+      "prompt": "Completa: L’argomento di ___ parliamo è interessante.",
+      "answers": [
+        "cui"
+      ],
+      "wrong": [
+        "che"
+      ],
+      "hint": "Di steht bereits vor der Lücke.",
+      "feedback": "Di cui ist die passende Relativform."
+    }
+  },
+  {
+    "id": "euclid-remainder-quotient",
+    "node": "s11-evo07-euclid",
+    "category": "arithmetic",
+    "title": "Divisionsrest und Quotient im euklidischen Algorithmus unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s11-evo07-euclid-q2",
+        "answers": [
+          "7"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei ganzzahliger Division gilt a=b·q+r mit 0≤r\u003cb. Der euklidische Algorithmus ersetzt das Zahlenpaar durch Divisor und Rest.",
+    "alternative": "Bestimme zunächst das größte Vielfache des Divisors, das nicht größer als der Dividend ist.",
+    "example": "98=35·2+28, der Rest ist 28.",
+    "counterexample": "7 ist ein später möglicher Rest im Algorithmus, aber nicht der erste Rest bei 98 durch 35.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "restschritt",
+      "prompt": "72 geteilt durch 25: Welcher Rest entsteht?",
+      "options": [
+        "22",
+        "2"
+      ],
+      "answers": [
+        "22"
+      ],
+      "hint": "25·2=50, 25·3=75 ist zu groß.",
+      "feedback": "72−50=22.",
+      "signals": [
+        "2"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "algorithmus",
+      "prompt": "84=30·2+24. Welches Zahlenpaar folgt im euklidischen Algorithmus?",
+      "options": [
+        "84 und 2",
+        "30 und 24"
+      ],
+      "answers": [
+        "30 und 24"
+      ],
+      "hint": "Verwende Divisor und Rest.",
+      "feedback": "Der nächste Schritt teilt 30 durch 24."
+    },
+    "repair": {
+      "type": "number",
+      "context": "teilungsrechnung",
+      "prompt": "Welcher Rest entsteht bei 137 geteilt durch 40?",
+      "answers": [
+        "17"
+      ],
+      "hint": "40·3=120.",
+      "feedback": "137−120=17."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "gruppenproblem",
+      "prompt": "Bestimme den größten gemeinsamen Teiler von 84 und 30.",
+      "answers": [
+        "6"
+      ],
+      "hint": "84 mod 30=24; 30 mod 24=6.",
+      "feedback": "24 mod 6=0, also ggT=6."
+    }
+  },
+  {
+    "id": "circle-center-sign",
+    "node": "s13-evo07-circle-equation",
+    "category": "rule",
+    "title": "Mittelpunkt aus der Kreisgleichung mit Vorzeichen lesen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s13-evo07-circle-equation-q2",
+        "answers": [
+          "(3, −2)"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die Kreisgleichung lautet (x−mₓ)²+(y−mᵧ)²=r². Die Koordinaten des Mittelpunkts sind die Werte, die die Klammern null machen.",
+    "alternative": "Setze gedanklich jede Klammer gleich null.",
+    "example": "Bei (x+3)²+(y−2)²=16 ist der Mittelpunkt (−3,2).",
+    "counterexample": "Die sichtbaren Vorzeichen in den Klammern direkt abzulesen ergibt die falschen Koordinaten.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "koordinatenmodell",
+      "prompt": "Welcher Mittelpunkt passt zu (x−5)²+(y+1)²=9?",
+      "options": [
+        "(−5, 1)",
+        "(5, −1)"
+      ],
+      "answers": [
+        "(5, −1)"
+      ],
+      "hint": "Welche Werte lassen beide Klammern verschwinden?",
+      "feedback": "x=5 und y=−1.",
+      "signals": [
+        "(−5, 1)"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "radiusvergleich",
+      "prompt": "Was bedeutet die rechte Seite 25 in einer Kreisgleichung?",
+      "options": [
+        "Der Radius beträgt 5.",
+        "Der Radius beträgt 25."
+      ],
+      "answers": [
+        "Der Radius beträgt 5."
+      ],
+      "hint": "Die rechte Seite ist r².",
+      "feedback": "Die Quadratwurzel ergibt den Radius."
+    },
+    "repair": {
+      "type": "number",
+      "context": "kreisplot",
+      "prompt": "Wie lautet die x-Koordinate des Mittelpunkts von (x+8)²+(y−4)²=36?",
+      "answers": [
+        "-8"
+      ],
+      "hint": "Setze x+8=0.",
+      "feedback": "x=−8."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "sensorbereich",
+      "prompt": "Ein Kreis ist durch (x−2)²+(y+6)²=49 definiert. Gib die y-Koordinate seines Mittelpunkts an.",
+      "answers": [
+        "-6"
+      ],
+      "hint": "Setze y+6=0.",
+      "feedback": "y=−6."
+    }
+  },
+  {
+    "id": "riemann-endpoint-width",
+    "node": "s14-evo07-riemann",
+    "category": "sequence",
+    "title": "Riemann-Summe mit richtigen Stützstellen und Breiten bilden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s14-evo07-riemann-q2",
+        "answers": [
+          "3"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine rechte Riemann-Summe multipliziert jede Rechteckhöhe am rechten Teilintervallende mit der Intervallbreite.",
+    "alternative": "Schreibe die Teilintervalle auf und markiere jeweils das rechte Ende.",
+    "example": "Bei f(x)=x auf [0,3] mit Breite 1 ergibt die rechte Summe 1+2+3=6.",
+    "counterexample": "Die linke Summe 0+1+2=3 ist hier eine andere Näherung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "rechtecke",
+      "prompt": "Für f(x)=x auf [0,4] mit zwei gleich breiten Intervallen: Welche Stützstellen nutzt die rechte Summe?",
+      "options": [
+        "2 und 4",
+        "0 und 2"
+      ],
+      "answers": [
+        "2 und 4"
+      ],
+      "hint": "Markiere die rechten Intervallgrenzen.",
+      "feedback": "[0,2] endet bei 2, [2,4] bei 4.",
+      "signals": [
+        "0 und 2"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "breitenfaktor",
+      "prompt": "Bei Breite 2 und Höhen 3 und 5: Welcher Summenausdruck passt?",
+      "options": [
+        "3+5",
+        "2·3+2·5"
+      ],
+      "answers": [
+        "2·3+2·5"
+      ],
+      "hint": "Jedes Rechteck benötigt Breite mal Höhe.",
+      "feedback": "Beide Höhen werden mit 2 multipliziert."
+    },
+    "repair": {
+      "type": "number",
+      "context": "integralnäherung",
+      "prompt": "Berechne die rechte Summe für f(x)=x auf [0,4] mit zwei gleich breiten Teilintervallen.",
+      "answers": [
+        "12"
+      ],
+      "hint": "Breite 2; Höhen 2 und 4.",
+      "feedback": "2·2+2·4=12."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "messreihe",
+      "prompt": "Ein Modell f(x)=2x auf [0,6] wird mit drei gleich breiten rechten Rechtecken angenähert. Welche Summe ergibt sich?",
+      "answers": [
+        "48"
+      ],
+      "hint": "Breite 2, Höhen 4, 8, 12.",
+      "feedback": "2·(4+8+12)=48."
+    }
+  },
+  {
+    "id": "projection-component-direction",
+    "node": "s15-evo07-gram-schmidt",
+    "category": "concept",
+    "title": "Projektion und orthogonalen Rest auseinanderhalten",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s15-evo07-gram-schmidt-q2",
+        "answers": [
+          "(0, 2)"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die orthogonale Projektion eines Vektors auf eine Richtung ist sein Anteil entlang dieser Richtung.",
+    "alternative": "Zerlege v in den parallelen Anteil und den senkrechten Rest.",
+    "example": "Die Projektion von (3,2) auf die x-Achse ist (3,0).",
+    "counterexample": "(0,2) ist der dazu senkrechte Rest, nicht die Projektion auf die x-Achse.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "vektorbild",
+      "prompt": "Welche Projektion erhältst du für (5,−2) auf die x-Achse?",
+      "options": [
+        "(5,0)",
+        "(0,−2)"
+      ],
+      "answers": [
+        "(5,0)"
+      ],
+      "hint": "Welche Koordinate liegt entlang der x-Achse?",
+      "feedback": "Nur die x-Komponente bleibt.",
+      "signals": [
+        "(0,−2)"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "zerlegung",
+      "prompt": "Wenn v=(4,3) und die Projektion auf x gleich (4,0) ist, welcher Rest bleibt?",
+      "options": [
+        "(4,0)",
+        "(0,3)"
+      ],
+      "answers": [
+        "(0,3)"
+      ],
+      "hint": "Subtrahiere die Projektion von v.",
+      "feedback": "Der senkrechte Rest ist (0,3)."
+    },
+    "repair": {
+      "type": "number",
+      "context": "achsenprojektion",
+      "prompt": "Projiziere (−7,4) auf (1,0). Welche erste Koordinate hat die Projektion?",
+      "answers": [
+        "-7"
+      ],
+      "hint": "Der Anteil entlang x bleibt.",
+      "feedback": "Die Projektion ist (−7,0)."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "geometriemodell",
+      "prompt": "Projiziere (2,9) auf die y-Achse. Wie groß ist die zweite Koordinate der Projektion?",
+      "answers": [
+        "9"
+      ],
+      "hint": "Der Anteil entlang y bleibt.",
+      "feedback": "Die Projektion ist (0,9)."
+    }
+  },
+  {
+    "id": "iqr-quartile-difference",
+    "node": "s16-evo07-iqr",
+    "category": "arithmetic",
+    "title": "Interquartilsabstand als Differenz statt Summe berechnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s16-evo07-iqr-q2",
+        "answers": [
+          "32"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Der Interquartilsabstand misst die Breite der mittleren Hälfte einer Verteilung: IQR=Q₃−Q₁.",
+    "alternative": "Zeichne Q₁ und Q₃ auf einen Zahlenstrahl und miss ihren Abstand.",
+    "example": "Bei Q₁=12 und Q₃=20 beträgt der IQR 8.",
+    "counterexample": "Die Summe 32 beschreibt nicht den Abstand der beiden Quartile.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "boxplot",
+      "prompt": "Q₁=5 und Q₃=17. Welcher Ausdruck beschreibt die Boxbreite?",
+      "options": [
+        "17−5",
+        "17+5"
+      ],
+      "answers": [
+        "17−5"
+      ],
+      "hint": "Die Box reicht von Q₁ bis Q₃.",
+      "feedback": "Ihre Breite ist die Differenz.",
+      "signals": [
+        "17+5"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "verschiebung",
+      "prompt": "Alle Daten werden um 10 erhöht. Was passiert mit dem IQR?",
+      "options": [
+        "Er bleibt gleich.",
+        "Er steigt um 20."
+      ],
+      "answers": [
+        "Er bleibt gleich."
+      ],
+      "hint": "Beide Quartile verschieben sich gleich stark.",
+      "feedback": "Die Differenz bleibt unverändert."
+    },
+    "repair": {
+      "type": "number",
+      "context": "messwerte",
+      "prompt": "Q₁=14 und Q₃=39. Berechne den IQR.",
+      "answers": [
+        "25"
+      ],
+      "hint": "Ziehe das untere Quartil ab.",
+      "feedback": "39−14=25."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "zeitdaten",
+      "prompt": "Zwei Quartile liegen bei −4 und 7. Welchen Interquartilsabstand ergibt das?",
+      "answers": [
+        "11"
+      ],
+      "hint": "7 minus −4.",
+      "feedback": "7−(−4)=11."
+    }
+  },
+  {
+    "id": "covariance-scale-factor",
+    "node": "s17-evo07-covariance",
+    "category": "model",
+    "title": "Kovarianz von normierter Korrelation unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s17-evo07-covariance-q2",
+        "answers": [
+          "Sie bleibt gleich"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Kovarianz ist von der Skalierung abhängig: Cov(aX,Y)=a·Cov(X,Y). Die Pearson-Korrelation bleibt bei positiver Skalierung einer Variablen unverändert.",
+    "alternative": "Trenne das Produkt zentrierter Abweichungen von der durch Standardabweichungen normierten Größe.",
+    "example": "Cov(2X,Y)=2Cov(X,Y).",
+    "counterexample": "Die Unveränderlichkeit bei positiver Skalierung betrifft die Korrelation, nicht allgemein die Kovarianz.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "skalierung",
+      "prompt": "Cov(X,Y)=5. Was ist Cov(3X,Y)?",
+      "options": [
+        "5",
+        "15"
+      ],
+      "answers": [
+        "15"
+      ],
+      "hint": "Die zentrierte X-Abweichung wird verdreifacht.",
+      "feedback": "3·5=15.",
+      "signals": [
+        "5"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "vergleich",
+      "prompt": "Welche Größe bleibt bei positiver Multiplikation einer Variablen unverändert, sofern sie definiert ist?",
+      "options": [
+        "Kovarianz",
+        "Pearson-Korrelation"
+      ],
+      "answers": [
+        "Pearson-Korrelation"
+      ],
+      "hint": "Welche Größe ist normiert?",
+      "feedback": "Die Korrelation teilt durch die Standardabweichungen."
+    },
+    "repair": {
+      "type": "number",
+      "context": "datenmodell",
+      "prompt": "Cov(X,Y)=−4. Berechne Cov(2X,Y).",
+      "answers": [
+        "-8"
+      ],
+      "hint": "Multipliziere mit 2.",
+      "feedback": "2·(−4)=−8."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "einheitenwechsel",
+      "prompt": "Cov(X,Y)=0,03. X wird mit 100 skaliert, Y bleibt gleich. Wie lautet die neue Kovarianz?",
+      "answers": [
+        "3"
+      ],
+      "hint": "Nur die X-Skalierung wirkt als Faktor.",
+      "feedback": "100·0,03=3."
+    }
+  },
+  {
+    "id": "proof-cases-zero-boundary",
+    "node": "s18-evo07-proof-cases",
+    "category": "sequence",
+    "title": "Fallunterscheidung vollständig einschließlich Randfällen machen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s18-evo07-proof-cases-q2",
+        "answers": [
+          "x>0 oder x\u003c0"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine Fallunterscheidung muss alle zulässigen Fälle abdecken, einschließlich der Grenzwerte.",
+    "alternative": "Suche Werte, die in keiner Fallbedingung enthalten sind.",
+    "example": "Für reelles x decken x≥0 und x\u003c0 gemeinsam alle Werte ab.",
+    "counterexample": "x>0 und x\u003c0 vergessen x=0.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "fallprüfung",
+      "prompt": "Welche Zweiteilung erfasst alle reellen x?",
+      "options": [
+        "x\u003c2 oder x>2",
+        "x≤2 oder x>2"
+      ],
+      "answers": [
+        "x≤2 oder x>2"
+      ],
+      "hint": "Was passiert genau bei x=2?",
+      "feedback": "Der erste Fall enthält den Randwert.",
+      "signals": [
+        "x\u003c2 oder x>2"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "parität",
+      "prompt": "Eine Aussage betrifft ganze Zahlen. Welche Fallaufteilung deckt alle ab?",
+      "options": [
+        "Positiv oder negativ, ohne Null.",
+        "Gerade oder ungerade."
+      ],
+      "answers": [
+        "Gerade oder ungerade."
+      ],
+      "hint": "Null ist eine ganze Zahl.",
+      "feedback": "Jede ganze Zahl ist gerade oder ungerade."
+    },
+    "repair": {
+      "type": "number",
+      "context": "randwert",
+      "prompt": "Welcher einzelne reelle Wert fehlt in der Aufteilung x\u003c−3 oder x>−3?",
+      "answers": [
+        "-3"
+      ],
+      "hint": "Die strikten Ungleichungen schließen den Grenzwert aus.",
+      "feedback": "−3 ist nicht abgedeckt."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "beweischeck",
+      "prompt": "Ein Beweis verwendet die Fälle x\u003c10 und x>10. Welcher Wert muss zusätzlich betrachtet werden?",
+      "answers": [
+        "10"
+      ],
+      "hint": "Prüfe die Grenze.",
+      "feedback": "x=10 fehlt."
+    }
+  },
+  {
+    "id": "torque-lever-product",
+    "node": "s19-evo07-momentum-angular",
+    "category": "arithmetic",
+    "title": "Drehmoment aus senkrechtem Hebelarm und Kraft berechnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s19-evo07-momentum-angular-q2",
+        "answers": [
+          "24 N·m"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei senkrechter Kraft ist der Drehmomentbetrag M=F·r. Bei anderem Winkel zählt der senkrechte Hebelarm.",
+    "alternative": "Prüfe die Einheit Newtonmeter und die Wirkung eines größeren Hebelarms.",
+    "example": "12 N bei 0,5 m ergeben 6 N·m.",
+    "counterexample": "12 durch 0,5 ergibt keine richtige Drehmomentrechnung.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "hebelmodell",
+      "prompt": "8 N wirken senkrecht bei 0,25 m. Welche Rechnung passt?",
+      "options": [
+        "8/0,25",
+        "8·0,25"
+      ],
+      "answers": [
+        "8·0,25"
+      ],
+      "hint": "Drehmoment ist Kraft mal Hebelarm.",
+      "feedback": "Das Ergebnis beträgt 2 N·m.",
+      "signals": [
+        "8/0,25"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "wirkungsvergleich",
+      "prompt": "Bei gleicher senkrechter Kraft wird der Hebelarm verdoppelt. Was passiert mit dem Drehmoment?",
+      "options": [
+        "Es halbiert sich.",
+        "Es verdoppelt sich."
+      ],
+      "answers": [
+        "Es verdoppelt sich."
+      ],
+      "hint": "Betrachte das Produkt.",
+      "feedback": "M ist proportional zum Hebelarm."
+    },
+    "repair": {
+      "type": "number",
+      "context": "virtueller-hebel",
+      "prompt": "Berechne das Drehmoment in N·m bei einer senkrechten Kraft von 15 N und einem Hebelarm von 0,4 m.",
+      "answers": [
+        "6"
+      ],
+      "hint": "Multipliziere 15 mit 0,4.",
+      "feedback": "15·0,4=6."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "gleichgewichtmodell",
+      "prompt": "Ein ideales Hebelmodell hat ein Drehmoment von 9 N·m bei 0,3 m senkrechtem Hebelarm. Wie groß ist die Kraft in N?",
+      "answers": [
+        "30"
+      ],
+      "hint": "Stelle M=F·r nach F um.",
+      "feedback": "9/0,3=30."
+    }
+  },
+  {
+    "id": "bond-energy-balance-sign",
+    "node": "s20-evo07-bond-energy",
+    "category": "rule",
+    "title": "Bindungsenergieaufnahme und Energieabgabe in der Bilanz trennen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s20-evo07-bond-energy-q2",
+        "answers": [
+          "+150 kJ/mol"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "In einer vereinfachten Bindungsenthalpiebilanz ist das Trennen von Bindungen ein positiver Energiebedarf und die Bildung von Bindungen eine negative Energiebilanz.",
+    "alternative": "Addiere die Beträge mit Vorzeichen: Bedarf minus freigesetzte Energie.",
+    "example": "400−550=−150 kJ/mol.",
+    "counterexample": "Das positive Vorzeichen würde bei dieser Bilanz fälschlich eine Nettoaufnahme ausdrücken.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "modellbilanz",
+      "prompt": "Ein fiktiver Bindungsumbau benötigt 200 Einheiten und setzt 350 frei. Welche Bilanz ergibt sich?",
+      "options": [
+        "−150",
+        "+150"
+      ],
+      "answers": [
+        "−150"
+      ],
+      "hint": "Setze die Freisetzung negativ an.",
+      "feedback": "200−350=−150.",
+      "signals": [
+        "+150"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "vorzeichen",
+      "prompt": "Was bedeutet eine negative Reaktionsenthalpie im betrachteten Modell?",
+      "options": [
+        "Netto wird Wärme abgegeben.",
+        "Netto muss Wärme aufgenommen werden."
+      ],
+      "answers": [
+        "Netto wird Wärme abgegeben."
+      ],
+      "hint": "Das Vorzeichen bezieht sich auf das System.",
+      "feedback": "Negative Enthalpieänderung bedeutet exotherm."
+    },
+    "repair": {
+      "type": "number",
+      "context": "rechenmodell",
+      "prompt": "Ein rein rechnerisches Modell hat 320 kJ/mol Bindungstrennungsbedarf und 500 kJ/mol Freisetzung. Gib die Bilanz an.",
+      "answers": [
+        "-180"
+      ],
+      "hint": "320−500.",
+      "feedback": "Die Bilanz ist −180 kJ/mol."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "virtuelle-energiebilanz",
+      "prompt": "Ein Modell benötigt 710 und setzt 560 Energieeinheiten frei. Wie groß ist die vorzeichenbehaftete Nettoänderung?",
+      "answers": [
+        "150"
+      ],
+      "hint": "Bedarf minus Freisetzung.",
+      "feedback": "710−560=150."
+    }
+  },
+  {
+    "id": "recombination-frequency-denominator",
+    "node": "s21-evo07-linkage",
+    "category": "arithmetic",
+    "title": "Rekombinationshäufigkeit als Anteil aller Nachkommen berechnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s21-evo07-linkage-q2",
+        "answers": [
+          "40 %"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Die beobachtete Rekombinationshäufigkeit ist die Zahl rekombinanter Nachkommen geteilt durch die Gesamtzahl, häufig in Prozent.",
+    "alternative": "Markiere Zähler und Nenner und multipliziere den Anteil erst am Ende mit 100.",
+    "example": "40 von 200 sind 20 %.",
+    "counterexample": "40 rekombinante Individuen sind nicht automatisch 40 %.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "kreuzungsmodell",
+      "prompt": "30 von 150 fiktiven Nachkommen sind rekombinant. Welche Häufigkeit folgt?",
+      "options": [
+        "20 %",
+        "30 %"
+      ],
+      "answers": [
+        "20 %"
+      ],
+      "hint": "Teile 30 durch 150.",
+      "feedback": "30/150=0,2.",
+      "signals": [
+        "30 %"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "nenner",
+      "prompt": "Wenn 12 von 80 Nachkommen rekombinant sind, welche Zahl ist der Nenner?",
+      "options": [
+        "80",
+        "12"
+      ],
+      "answers": [
+        "80"
+      ],
+      "hint": "Der Nenner enthält alle beobachteten Nachkommen.",
+      "feedback": "80 ist die Gesamtzahl."
+    },
+    "repair": {
+      "type": "number",
+      "context": "genetikdaten",
+      "prompt": "In einem fiktiven Datensatz sind 45 von 300 Nachkommen rekombinant. Gib die Häufigkeit in Prozent ohne Zeichen an.",
+      "answers": [
+        "15"
+      ],
+      "hint": "45/300·100.",
+      "feedback": "Das Ergebnis ist 15 %."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "datenvergleich",
+      "prompt": "60 von 240 Nachkommen sind rekombinant. Wie viel Prozent sind das?",
+      "answers": [
+        "25"
+      ],
+      "hint": "60 ist ein Viertel von 240.",
+      "feedback": "25 %."
+    }
+  },
+  {
+    "id": "magnitude-log-scale",
+    "node": "s22-evo07-magnitude",
+    "category": "model",
+    "title": "Astronomische Magnituden als logarithmische Helligkeitsskala lesen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s22-evo07-magnitude-q2",
+        "answers": [
+          "5"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Ein Unterschied von fünf Magnituden entspricht einem Faktor 100 im gemessenen Fluss; kleinere Magnituden bedeuten größere beobachtete Helligkeit.",
+    "alternative": "Trenne die Differenz der Skalenwerte vom Verhältnis physikalischer Flüsse.",
+    "example": "Magnitude 2 gegenüber 7 bedeutet hundertfachen Fluss des Objekts mit Magnitude 2.",
+    "counterexample": "Ein Unterschied von 5 bedeutet nicht nur fünffachen Fluss.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "sternvergleich",
+      "prompt": "Objekt A hat Magnitude 1, Objekt B Magnitude 6. Welches Flussverhältnis A/B gilt?",
+      "options": [
+        "5",
+        "100"
+      ],
+      "answers": [
+        "100"
+      ],
+      "hint": "Fünf Magnituden bedeuten Faktor 100.",
+      "feedback": "A hat 100-mal den Fluss von B.",
+      "signals": [
+        "5"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "richtung",
+      "prompt": "Welches Objekt ist bei gleicher Beobachtungsdefinition heller?",
+      "options": [
+        "Magnitude 3",
+        "Magnitude 8"
+      ],
+      "answers": [
+        "Magnitude 3"
+      ],
+      "hint": "Kleinere Magnitude bedeutet größeren Fluss.",
+      "feedback": "Magnitude 3 ist heller."
+    },
+    "repair": {
+      "type": "number",
+      "context": "messmodell",
+      "prompt": "Zwei Objekte haben Magnitude 4 und 9. Gib das Flussverhältnis heller zu schwächer an.",
+      "answers": [
+        "100"
+      ],
+      "hint": "Die Differenz beträgt fünf.",
+      "feedback": "Das Verhältnis ist 100."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "weitere-skala",
+      "prompt": "Ein Objekt hat Magnitude 0, ein anderes 10. Wie groß ist das Flussverhältnis heller zu schwächer?",
+      "answers": [
+        "10000"
+      ],
+      "hint": "Zwei Schritte à fünf Magnituden, also 100·100.",
+      "feedback": "Das Verhältnis ist 10000."
+    }
+  },
+  {
+    "id": "porosity-permeability-connectivity",
+    "node": "s23-evo07-porosity",
+    "category": "concept",
+    "title": "Porenvolumen von Durchlässigkeit unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s23-evo07-porosity-q2",
+        "answers": [
+          "Ein Material mit breiten verbundenen Poren"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Porosität misst den Anteil des Porenvolumens; Permeabilität beschreibt die Durchlässigkeit für Fluide.",
+    "alternative": "Prüfe neben dem Porenanteil die Verbindung und Größe der Fließwege.",
+    "example": "Ein Gestein kann viele isolierte Poren besitzen und dennoch kaum durchströmbar sein.",
+    "counterexample": "Hohe Porosität allein garantiert keine hohe Permeabilität.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "gesteinsmodell",
+      "prompt": "Ein Material besitzt zahlreiche voneinander isolierte Poren. Welche Aussage passt?",
+      "options": [
+        "Es muss sehr gut durchlässig sein.",
+        "Es kann porös und trotzdem schlecht durchlässig sein."
+      ],
+      "answers": [
+        "Es kann porös und trotzdem schlecht durchlässig sein."
+      ],
+      "hint": "Sind die Poren miteinander verbunden?",
+      "feedback": "Isolierte Poren bilden keine durchgehenden Fließwege.",
+      "signals": [
+        "Es muss sehr gut durchlässig sein."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "probenvergleich",
+      "prompt": "Zwei Proben besitzen gleich viel Porenvolumen. Was kann ihre Durchlässigkeit unterscheiden?",
+      "options": [
+        "Nur die Gesamtzahl der Proben.",
+        "Die Vernetzung der Poren."
+      ],
+      "answers": [
+        "Die Vernetzung der Poren."
+      ],
+      "hint": "Betrachte zusammenhängende Wege.",
+      "feedback": "Die Porengeometrie beeinflusst Permeabilität."
+    },
+    "repair": {
+      "type": "number",
+      "context": "volumenmodell",
+      "prompt": "Eine Probe hat 100 cm³ Gesamtvolumen und 25 cm³ Porenvolumen. Wie viel Prozent Porosität hat sie?",
+      "answers": [
+        "25"
+      ],
+      "hint": "Porenvolumen durch Gesamtvolumen.",
+      "feedback": "25/100=25 %."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "grundwassermodell",
+      "prompt": "Welche Eigenschaft beschreibt, wie leicht Wasser durch verbundene Poren eines Gesteins strömen kann?",
+      "answers": [
+        "Permeabilität",
+        "Durchlässigkeit"
+      ],
+      "wrong": [
+        "Porosität allein",
+        "Dichte"
+      ],
+      "hint": "Gesucht ist die Durchströmbarkeit.",
+      "feedback": "Diese wird durch Permeabilität beschrieben."
+    }
+  },
+  {
+    "id": "relative-humidity-ratio",
+    "node": "s24-evo07-humidity",
+    "category": "arithmetic",
+    "title": "Relative Luftfeuchte aus tatsächlichem und Sättigungsdampfdruck berechnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s24-evo07-humidity-q2",
+        "answers": [
+          "200 %"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Relative Luftfeuchte ist das Verhältnis des tatsächlichen Wasserdampfdrucks zum Sättigungsdampfdruck bei der betrachteten Temperatur.",
+    "alternative": "Der Sättigungsdampfdruck bildet den Bezugswert im Nenner.",
+    "example": "12 hPa geteilt durch 24 hPa entsprechen 50 %.",
+    "counterexample": "Der umgekehrte Quotient 24/12 ergibt hier einen falschen Anteil.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "wettermodell",
+      "prompt": "8 hPa tatsächlicher und 20 hPa Sättigungsdampfdruck. Welche relative Feuchte folgt?",
+      "options": [
+        "250 %",
+        "40 %"
+      ],
+      "answers": [
+        "40 %"
+      ],
+      "hint": "Tatsächlich geteilt durch Sättigung.",
+      "feedback": "8/20=0,4.",
+      "signals": [
+        "250 %"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "temperaturvergleich",
+      "prompt": "Der tatsächliche Dampfdruck bleibt konstant, der Sättigungsdampfdruck steigt. Was passiert mit der relativen Feuchte?",
+      "options": [
+        "Sie sinkt.",
+        "Sie steigt zwingend."
+      ],
+      "answers": [
+        "Sie sinkt."
+      ],
+      "hint": "Der Nenner wird größer.",
+      "feedback": "Bei konstantem Zähler sinkt der Quotient."
+    },
+    "repair": {
+      "type": "number",
+      "context": "messstation",
+      "prompt": "Tatsächlicher Dampfdruck 15 hPa, Sättigungsdampfdruck 30 hPa. Gib die relative Feuchte in Prozent an.",
+      "answers": [
+        "50"
+      ],
+      "hint": "15/30·100.",
+      "feedback": "50 %."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "raumluftmodell",
+      "prompt": "Bei 6 hPa tatsächlichem und 24 hPa Sättigungsdampfdruck: Wie viel Prozent relative Feuchte folgen?",
+      "answers": [
+        "25"
+      ],
+      "hint": "6 ist ein Viertel von 24.",
+      "feedback": "25 %."
+    }
+  },
+  {
+    "id": "albedo-absorbed-reflected",
+    "node": "s25-evo07-albedo",
+    "category": "rule",
+    "title": "Reflektierten und absorbierten Strahlungsanteil unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s25-evo07-albedo-q2",
+        "answers": [
+          "60 W/m²"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Albedo ist der reflektierte Anteil einfallender Strahlung. Im vereinfachten Modell ohne Transmission ist der absorbierte Anteil 1−Albedo.",
+    "alternative": "Berechne reflektierte und absorbierte Strahlung getrennt und prüfe die Bilanz.",
+    "example": "Bei 300 W/m² und Albedo 0,2 werden 60 reflektiert und 240 absorbiert.",
+    "counterexample": "60 W/m² als absorbierten Fluss zu bezeichnen vertauscht beide Anteile.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "oberflächenmodell",
+      "prompt": "Einfall 200 W/m², Albedo 0,3. Welcher Anteil wird absorbiert?",
+      "options": [
+        "60 W/m²",
+        "140 W/m²"
+      ],
+      "answers": [
+        "140 W/m²"
+      ],
+      "hint": "Absorption ist Einfall mal (1−0,3).",
+      "feedback": "200·0,7=140.",
+      "signals": [
+        "60 W/m²"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "vergleich",
+      "prompt": "Welche Oberfläche absorbiert bei gleichem Einfall im Modell mehr?",
+      "options": [
+        "Albedo 0,1",
+        "Albedo 0,8"
+      ],
+      "answers": [
+        "Albedo 0,1"
+      ],
+      "hint": "Kleinere Albedo bedeutet geringeren reflektierten Anteil.",
+      "feedback": "Die Oberfläche mit 0,1 absorbiert mehr."
+    },
+    "repair": {
+      "type": "number",
+      "context": "virtuelle-strahlungsbilanz",
+      "prompt": "Einfall 500 W/m² und Albedo 0,4. Berechne den absorbierten Fluss in W/m².",
+      "answers": [
+        "300"
+      ],
+      "hint": "500·0,6.",
+      "feedback": "300 W/m²."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "schneemodell",
+      "prompt": "Bei Einfall 250 W/m² und Albedo 0,6: Wie groß ist im Modell der reflektierte Fluss in W/m²?",
+      "answers": [
+        "150"
+      ],
+      "hint": "Hier ist Reflexion gefragt: 250·0,6.",
+      "feedback": "150 W/m²."
+    }
+  },
+  {
+    "id": "working-memory-externalization",
+    "node": "s26-evo07-working-memory",
+    "category": "model",
+    "title": "Arbeitsgedächtnisbelastung durch externe Zwischenschritte reduzieren",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s26-evo07-working-memory-q2",
+        "answers": [
+          "Alle Zwischenwerte gleichzeitig im Kopf behalten"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Das Arbeitsgedächtnis hält und verarbeitet begrenzt viele Informationen; sichtbare Zwischenschritte können unnötige Belastung reduzieren.",
+    "alternative": "Lagere nicht benötigte Zwischenwerte aus, ohne den eigentlichen Denkprozess zu ersetzen.",
+    "example": "Eine mehrstufige Gleichung schrittweise zu notieren kann die Verarbeitung erleichtern.",
+    "counterexample": "Alle Zwischenwerte im Kopf zu halten erhöht oft die Belastung, ohne zusätzliches fachliches Verständnis zu prüfen.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "rechenstrategie",
+      "prompt": "Eine Aufgabe hat vier Zwischenwerte. Welche Strategie kann unnötige Gedächtnisbelastung reduzieren?",
+      "options": [
+        "Alle vier Werte gleichzeitig im Kopf behalten.",
+        "Zwischenergebnisse beschriftet notieren."
+      ],
+      "answers": [
+        "Zwischenergebnisse beschriftet notieren."
+      ],
+      "hint": "Externe Notizen können Informationen verfügbar halten.",
+      "feedback": "Sichtbare Zwischenschritte entlasten die kurzfristige Verarbeitung.",
+      "signals": [
+        "Alle vier Werte gleichzeitig im Kopf behalten."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "lernsituation",
+      "prompt": "Was ist eine sinnvolle Grenze dieser Strategie?",
+      "options": [
+        "Notizen helfen, ersetzen aber nicht die fachliche Begründung.",
+        "Notizen garantieren automatisch vollständiges Verständnis."
+      ],
+      "answers": [
+        "Notizen helfen, ersetzen aber nicht die fachliche Begründung."
+      ],
+      "hint": "Verfügbarkeit und Verständnis sind nicht dasselbe.",
+      "feedback": "Die fachliche Prüfung bleibt erforderlich."
+    },
+    "repair": {
+      "type": "free",
+      "context": "lernplanung",
+      "prompt": "Wie heißt das Gedächtnissystem, das Informationen kurzzeitig verfügbar hält und verarbeitet?",
+      "answers": [
+        "Arbeitsgedächtnis",
+        "working memory"
+      ],
+      "wrong": [
+        "Langzeitgedächtnis allein",
+        "Reflex"
+      ],
+      "hint": "Es wird bei mehrstufigem Denken beansprucht.",
+      "feedback": "Gemeint ist das Arbeitsgedächtnis."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "projektaufgabe",
+      "prompt": "Wie nennt man das Auslagern eines Zwischenwerts in eine sichtbare Notiz, damit er nicht im Kopf gehalten werden muss?",
+      "answers": [
+        "Externalisierung",
+        "kognitive Auslagerung",
+        "Cognitive offloading",
+        "Offloading"
+      ],
+      "wrong": [
+        "Auswendiglernen",
+        "Verdrängung"
+      ],
+      "hint": "Der Wert wird außerhalb des Gedächtnisses verfügbar.",
+      "feedback": "Das ist eine Form kognitiver Auslagerung."
+    }
+  },
+  {
+    "id": "cambium-xylem-direction",
+    "node": "s29-evo10-cambium",
+    "category": "sequence",
+    "title": "Sekundäres Xylem und Phloem nach Bildungsrichtung unterscheiden",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s29-evo10-cambium-q2",
+        "answers": [
+          "Nach außen"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Das vaskuläre Kambium bildet bei typischem sekundärem Dickenwachstum sekundäres Xylem nach innen und sekundäres Phloem nach außen.",
+    "alternative": "Zeichne einen Stammquerschnitt und markiere die Richtung vom Kambium zur Mitte.",
+    "example": "Sekundäres Xylem bildet einen großen Teil des Holzes.",
+    "counterexample": "Das nach außen gebildete Gewebe ist nicht sekundäres Xylem, sondern typischerweise Phloem.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "stammquerschnitt",
+      "prompt": "Welche Gewebeschicht entsteht vom vaskulären Kambium aus zur Stammmitte hin?",
+      "options": [
+        "Sekundäres Xylem",
+        "Sekundäres Phloem"
+      ],
+      "answers": [
+        "Sekundäres Xylem"
+      ],
+      "hint": "Innen liegt die Holzseite.",
+      "feedback": "Sekundäres Xylem entsteht nach innen.",
+      "signals": [
+        "Sekundäres Phloem"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "geweberichtung",
+      "prompt": "Welche Richtung gilt für sekundäres Phloem?",
+      "options": [
+        "Nach außen",
+        "Nach innen"
+      ],
+      "answers": [
+        "Nach außen"
+      ],
+      "hint": "Es entsteht auf der anderen Seite des Kambiums.",
+      "feedback": "Phloem wird nach außen gebildet."
+    },
+    "repair": {
+      "type": "free",
+      "context": "holzmodell",
+      "prompt": "Wie heißt das beim sekundären Dickenwachstum nach innen gebildete Leitgewebe?",
+      "answers": [
+        "sekundäres Xylem",
+        "Xylem",
+        "Holz"
+      ],
+      "wrong": [
+        "Phloem",
+        "Rinde allein"
+      ],
+      "hint": "Es liegt zur Stammmitte hin.",
+      "feedback": "Es ist sekundäres Xylem."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "pflanzenquerschnitt",
+      "prompt": "Welches Leitgewebe wird beim typischen vaskulären Kambium nach außen neu gebildet?",
+      "answers": [
+        "sekundäres Phloem",
+        "Phloem",
+        "Bast"
+      ],
+      "wrong": [
+        "Xylem"
+      ],
+      "hint": "Die Richtung ist von der Mitte weg.",
+      "feedback": "Sekundäres Phloem entsteht außen."
+    }
+  },
+  {
+    "id": "allometry-volume-cubic",
+    "node": "s30-evo10-allometry",
+    "category": "transfer",
+    "title": "Lineare Größenfaktoren nicht direkt auf Volumen übertragen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s30-evo10-allometry-q2",
+        "answers": [
+          "Es verdoppelt sich"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Bei geometrisch ähnlichen Modellen skaliert Länge mit k, Fläche mit k² und Volumen mit k³.",
+    "alternative": "Zähle die drei Raumdimensionen, die sich gemeinsam verändern.",
+    "example": "Eine Verdopplung der Länge führt bei geometrischer Ähnlichkeit zum achtfachen Volumen.",
+    "counterexample": "Das Volumen nur mit 2 zu multiplizieren ignoriert zwei Dimensionen.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "würfelmodell",
+      "prompt": "Ein Modellwürfel wird in jeder Richtung um Faktor 3 vergrößert. Wie skaliert sein Volumen?",
+      "options": [
+        "Faktor 27",
+        "Faktor 3"
+      ],
+      "answers": [
+        "Faktor 27"
+      ],
+      "hint": "Drei Raumdimensionen ändern sich.",
+      "feedback": "3³=27.",
+      "signals": [
+        "Faktor 3"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "flächenvergleich",
+      "prompt": "Wie skaliert eine entsprechende Oberfläche bei Längenfaktor 2?",
+      "options": [
+        "Faktor 8",
+        "Faktor 4"
+      ],
+      "answers": [
+        "Faktor 4"
+      ],
+      "hint": "Eine Fläche besitzt zwei Dimensionen.",
+      "feedback": "2²=4."
+    },
+    "repair": {
+      "type": "number",
+      "context": "tiermodell",
+      "prompt": "Ein geometrisch ähnliches Modell besitzt anfangs 5 Volumeneinheiten. Bei Längenfaktor 2 beträgt das neue Volumen wie viel?",
+      "answers": [
+        "40"
+      ],
+      "hint": "5·2³.",
+      "feedback": "5·8=40."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "miniatur",
+      "prompt": "Ein geometrisch ähnliches Modell hat 216 cm³. Alle Längen werden halbiert. Welches Volumen hat die Miniatur in cm³?",
+      "answers": [
+        "27"
+      ],
+      "hint": "Volumenfaktor (1/2)³=1/8.",
+      "feedback": "216/8=27."
+    }
+  },
+  {
+    "id": "topological-prerequisite-order",
+    "node": "s31-evo10-topological-sort",
+    "category": "sequence",
+    "title": "Topologische Sortierung nach allen Voraussetzungen prüfen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s31-evo10-topological-sort-q2",
+        "answers": [
+          "C, A, B"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "In einer topologischen Sortierung steht bei jeder gerichteten Voraussetzung A→B der Knoten A vor B.",
+    "alternative": "Prüfe alle Kanten; unabhängige Knoten können unterschiedliche Positionen einnehmen.",
+    "example": "Bei A→C und B→C sind A,B,C und B,A,C beide zulässig.",
+    "counterexample": "C,A,B verletzt beide Voraussetzungen.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "projektgraph",
+      "prompt": "X muss vor Z, Y muss vor Z liegen. Welche Reihenfolge ist gültig?",
+      "options": [
+        "Z,X,Y",
+        "Y,X,Z"
+      ],
+      "answers": [
+        "Y,X,Z"
+      ],
+      "hint": "Beide Voraussetzungen müssen vor Z erfüllt sein.",
+      "feedback": "Y,X,Z erfüllt beide Kanten.",
+      "signals": [
+        "Z,X,Y"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "zyklus",
+      "prompt": "A muss vor B und B muss vor A stehen. Was folgt?",
+      "options": [
+        "Es gibt keine topologische Sortierung.",
+        "A,B ist trotzdem gültig."
+      ],
+      "answers": [
+        "Es gibt keine topologische Sortierung."
+      ],
+      "hint": "Die Bedingungen widersprechen sich.",
+      "feedback": "Ein gerichteter Zyklus verhindert die Sortierung."
+    },
+    "repair": {
+      "type": "free",
+      "context": "lernroute",
+      "prompt": "Für P→Q und Q→R: Gib eine zulässige Reihenfolge mit Leerzeichen an.",
+      "answers": [
+        "P Q R",
+        "P,Q,R",
+        "P, Q, R",
+        "PQR"
+      ],
+      "wrong": [
+        "R Q P",
+        "Q P R"
+      ],
+      "hint": "P ist Voraussetzung von Q, Q von R.",
+      "feedback": "P Q R ist die einzige Reihenfolge."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "bauplan",
+      "prompt": "Für A→B, A→C und B→C: Welcher Knoten muss zuletzt stehen?",
+      "answers": [
+        "C"
+      ],
+      "wrong": [
+        "A",
+        "B"
+      ],
+      "hint": "C benötigt beide anderen Knoten.",
+      "feedback": "C steht zuletzt."
+    }
+  },
+  {
+    "id": "property-test-sort-invariants",
+    "node": "s32-evo10-property-tests",
+    "category": "concept",
+    "title": "Sortiereigenschaften unabhängig von Einzelbeispielen prüfen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s32-evo10-property-tests-q2",
+        "answers": [
+          "Die Länge wird immer null"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine reine Sortierung verändert die Reihenfolge, soll aber die Anzahl und Multimenge der Elemente erhalten.",
+    "alternative": "Prüfe sowohl Ordnung als auch Erhaltung der Eingabewerte.",
+    "example": "Sortieren von [3,1,3] kann [1,3,3] ergeben.",
+    "counterexample": "[1,3] ist zwar geordnet, aber keine korrekte Sortierung dieser Eingabe, weil ein Element fehlt.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "duplikate",
+      "prompt": "Welche Ausgabe ist eine aufsteigende Sortierung von [2,1,2]?",
+      "options": [
+        "[1,2,2]",
+        "[1,2]"
+      ],
+      "answers": [
+        "[1,2,2]"
+      ],
+      "hint": "Duplikate dürfen nicht verschwinden.",
+      "feedback": "Die Multimenge bleibt erhalten.",
+      "signals": [
+        "[1,2]"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "testdesign",
+      "prompt": "Welche zusätzliche Eigenschaft ist neben aufsteigender Ordnung nötig?",
+      "options": [
+        "Die Eingabeelemente samt Häufigkeiten bleiben erhalten.",
+        "Die Ausgabeliste muss immer leer sein."
+      ],
+      "answers": [
+        "Die Eingabeelemente samt Häufigkeiten bleiben erhalten."
+      ],
+      "hint": "Eine leere Liste wäre trivial geordnet.",
+      "feedback": "Erhaltung verhindert diesen falschen Erfolg."
+    },
+    "repair": {
+      "type": "number",
+      "context": "listenprüfung",
+      "prompt": "Eine Liste enthält vor dem Sortieren 17 Einträge, einschließlich Duplikaten. Wie viele müssen danach vorhanden sein?",
+      "answers": [
+        "17"
+      ],
+      "hint": "Sortieren entfernt keine Einträge.",
+      "feedback": "Die Länge bleibt 17."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "multimengenprüfung",
+      "prompt": "Eine Eingabe enthält den Wert 5 viermal. Wie oft muss 5 nach korrekter Sortierung vorkommen?",
+      "answers": [
+        "4"
+      ],
+      "hint": "Die Häufigkeit jedes Werts bleibt erhalten.",
+      "feedback": "Vier Vorkommen."
+    }
+  },
+  {
+    "id": "progressive-enhancement-content-first",
+    "node": "s33-evo10-progressive-enhancement",
+    "category": "model",
+    "title": "Grundfunktion und optionale Erweiterung getrennt verfügbar halten",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s33-evo10-progressive-enhancement-q2",
+        "answers": [
+          "Ausschließlich eine leere Ladeanzeige"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Progressive Enhancement baut auf zugänglichen Grundinhalten auf und ergänzt zusätzliche Funktionen, sofern die Umgebung sie unterstützt.",
+    "alternative": "Prüfe zuerst die Basisaufgabe, dann die optionale Interaktion.",
+    "example": "Ein Artikel kann als Text lesbar sein, auch wenn ein interaktives Diagramm nicht lädt.",
+    "counterexample": "Eine leere Seite bis zum Laden einer optionalen Erweiterung macht die Grundfunktion davon abhängig.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "webdesign",
+      "prompt": "Eine optionale Kartenanimation ist nicht verfügbar. Was sollte weiterhin funktionieren?",
+      "options": [
+        "Nur ein leerer Animationsplatzhalter.",
+        "Die Ortsinformationen als zugänglicher Text."
+      ],
+      "answers": [
+        "Die Ortsinformationen als zugänglicher Text."
+      ],
+      "hint": "Der Inhalt ist die Basisfunktion.",
+      "feedback": "Grundinformationen bleiben nutzbar.",
+      "signals": [
+        "Nur ein leerer Animationsplatzhalter."
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "formular",
+      "prompt": "Welche Umsetzung entspricht dem Prinzip besser?",
+      "options": [
+        "Eine reine Animation ersetzt sämtliche Formularbeschriftungen.",
+        "Ein beschriftetes Formular funktioniert grundsätzlich, Zusatzfunktionen verbessern es."
+      ],
+      "answers": [
+        "Ein beschriftetes Formular funktioniert grundsätzlich, Zusatzfunktionen verbessern es."
+      ],
+      "hint": "Beginne mit der Kernfunktion.",
+      "feedback": "Erweiterungen sollen die Basis nicht verdecken."
+    },
+    "repair": {
+      "type": "free",
+      "context": "architekturbegriff",
+      "prompt": "Wie heißt der Webdesignansatz, der auf einer funktionierenden Basis aufbaut und verfügbare Zusatzfunktionen ergänzt?",
+      "answers": [
+        "Progressive Enhancement",
+        "progressive Verbesserung"
+      ],
+      "wrong": [
+        "Graceful degradation allein",
+        "Lazy Loading"
+      ],
+      "hint": "Der englische Begriff beginnt mit Progressive.",
+      "feedback": "Das Prinzip heißt Progressive Enhancement."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "offlineansicht",
+      "prompt": "Ein optionales Diagramm fehlt. Welche einfache Darstellungsform kann dieselben Werte barrierearm bereitstellen?",
+      "answers": [
+        "Tabelle",
+        "Datentabelle",
+        "Texttabelle",
+        "Liste",
+        "Text"
+      ],
+      "wrong": [
+        "Leere Fläche",
+        "Ladeanimation"
+      ],
+      "hint": "Die Werte selbst müssen zugänglich bleiben.",
+      "feedback": "Tabelle oder Text kann die Grundinformation erhalten."
+    }
+  },
+  {
+    "id": "focus-return-trigger",
+    "node": "s34-evo10-accessibility-focus",
+    "category": "sequence",
+    "title": "Tastaturfokus nach einem Dialog sinnvoll wiederherstellen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s34-evo10-accessibility-focus-q2",
+        "answers": [
+          "Zwangsläufig an den Anfang des gesamten Dokuments"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Nach Schließen eines modalen Dialogs kehrt der Fokus normalerweise zum auslösenden Element oder einem logisch passenden Nachfolger zurück.",
+    "alternative": "Frage, wo der Nutzer seine begonnene Aktion sinnvoll fortsetzen kann.",
+    "example": "Ein Einstellungsdialog wird von einem Button geöffnet; nach Schließen erhält dieser Button wieder den Fokus.",
+    "counterexample": "Ein Sprung an den Dokumentanfang kann die Orientierung unnötig erschweren.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "dialogablauf",
+      "prompt": "Ein Nutzer öffnet einen Hilfedialog mit der Tastatur. Wohin sollte der Fokus nach dem Schließen normalerweise zurückkehren?",
+      "options": [
+        "Zum Hilfebutton",
+        "Immer zum Seitenanfang"
+      ],
+      "answers": [
+        "Zum Hilfebutton"
+      ],
+      "hint": "Dort begann die Interaktion.",
+      "feedback": "Der Auslöser ist der übliche Rückkehrpunkt.",
+      "signals": [
+        "Immer zum Seitenanfang"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "sonderfall",
+      "prompt": "Der auslösende Button wurde beim Bestätigen gelöscht. Was ist sinnvoll?",
+      "options": [
+        "Den Fokus zwingend auf ein nicht mehr existierendes Element setzen.",
+        "Einen logisch passenden verbleibenden Fokuspunkt wählen."
+      ],
+      "answers": [
+        "Einen logisch passenden verbleibenden Fokuspunkt wählen."
+      ],
+      "hint": "Prüfe, welche Elemente noch vorhanden sind.",
+      "feedback": "Der nächste sinnvolle Fokuspunkt erhält Orientierung."
+    },
+    "repair": {
+      "type": "free",
+      "context": "barrierefreiheit",
+      "prompt": "Wie heißt der Zustand eines UI-Elements, das die aktuelle Tastatureingabe erhält?",
+      "answers": [
+        "Fokus",
+        "Tastaturfokus",
+        "Focus"
+      ],
+      "wrong": [
+        "Hover",
+        "Zoom"
+      ],
+      "hint": "Es geht um das aktive Tastaturziel.",
+      "feedback": "Das Element besitzt Fokus."
+    },
+    "transfer": {
+      "type": "free",
+      "context": "lernapp",
+      "prompt": "Eine Hilfekarte wird über den Button Hinweis geöffnet und geschlossen. Welches Element ist normalerweise das passende Rückkehrziel?",
+      "answers": [
+        "Hinweis",
+        "Hinweisbutton",
+        "Button Hinweis",
+        "auslösender Button",
+        "Auslöser"
+      ],
+      "wrong": [
+        "Seitenanfang",
+        "beliebiger Link"
+      ],
+      "hint": "Das Element, das die Karte geöffnet hat.",
+      "feedback": "Der Hinweisbutton erhält normalerweise den Fokus zurück."
+    }
+  },
+  {
+    "id": "baseline-imbalanced-accuracy",
+    "node": "s36-evo10-baseline-models",
+    "category": "arithmetic",
+    "title": "Mehrheitsklassen-Baseline bei ungleichen Klassenanteilen richtig berechnen",
+    "status": "author-draft",
+    "triggers": [
+      {
+        "item": "s36-evo10-baseline-models-q2",
+        "answers": [
+          "5 %"
+        ],
+        "type": "choice"
+      }
+    ],
+    "explanation": "Eine konstante Mehrheitsklassenvorhersage erzielt eine Genauigkeit entsprechend dem Anteil der Mehrheitsklasse.",
+    "alternative": "Zähle alle Beispiele, bei denen die immer gleiche Vorhersage tatsächlich stimmt.",
+    "example": "Bei 95 % Klasse A erzielt die konstante Vorhersage A 95 % Genauigkeit.",
+    "counterexample": "Hohe Accuracy allein zeigt bei stark ungleichen Klassen nicht, dass die Minderheitsklasse erkannt wird.",
+    "prerequisites": [],
+    "diagnostic": {
+      "type": "choice",
+      "context": "klassifikation",
+      "prompt": "90 von 100 Beispielen sind Klasse X. Ein Modell sagt immer X. Welche Accuracy ergibt sich?",
+      "options": [
+        "90 %",
+        "10 %"
+      ],
+      "answers": [
+        "90 %"
+      ],
+      "hint": "Wie viele der 100 Vorhersagen stimmen?",
+      "feedback": "90 sind korrekt.",
+      "signals": [
+        "10 %"
+      ]
+    },
+    "contrast": {
+      "type": "choice",
+      "context": "metriken",
+      "prompt": "Was sagt 90 % Accuracy bei einer konstanten Mehrheitsvorhersage über die Minderheitsklasse aus?",
+      "options": [
+        "Sie kann vollständig unerkannt bleiben.",
+        "Die Minderheitsklasse wird zwangsläufig gut erkannt."
+      ],
+      "answers": [
+        "Sie kann vollständig unerkannt bleiben."
+      ],
+      "hint": "Die Minderheitsklasse wird nie vorhergesagt.",
+      "feedback": "Accuracy allein reicht nicht für diese Beurteilung."
+    },
+    "repair": {
+      "type": "number",
+      "context": "datensatz",
+      "prompt": "In einem Datensatz sind 160 von 200 Beispielen Klasse A. Wie viel Prozent Accuracy erzielt immer A?",
+      "answers": [
+        "80"
+      ],
+      "hint": "160/200·100.",
+      "feedback": "80 %."
+    },
+    "transfer": {
+      "type": "number",
+      "context": "vergleichsmodell",
+      "prompt": "Ein Klassifikator sagt immer die Klasse voraus, die 420 von 600 Fällen umfasst. Welche Genauigkeit in Prozent erreicht er?",
+      "answers": [
+        "70"
+      ],
+      "hint": "420/600=0,7.",
+      "feedback": "70 %."
+    }
+  }
+]
  ];
 })();
 if(typeof module!=='undefined') module.exports=NovaDebuggerContent;

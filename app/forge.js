@@ -81,7 +81,7 @@ function forgeView(id) {
   '<section class="card"><h2>Deine Aufgabe</h2><p>'+esc(task.prompt)+'</p>'+
   forgeSequence(task,run)+forgeAssignments(task,run)+forgeRelations(task,run)+
   (run.hint?'<div class="callout"><strong>Hinweis</strong><p>'+esc(task.hint)+'</p></div>':'')+
-  (result?forgeFeedback(task,run,result)+knowledgeActivityFeedback(NovaKnowledge.activitySignal('forge',task,run,result)):'')+
+  (result?forgeFeedback(task,run,result)+activityCaseButton(run.eventId):'')+
   '<div class="actions">'+(run.checked ?
    ((result.correct?'':button('Weiter bearbeiten','forge-continue','primary'))+
     (result.correct?button('Zur Lernreise','kos-route','primary'):'')+
@@ -136,7 +136,7 @@ function forgeAction(action,id) {
    independent:task.type!=='concept',quality:result.complete?'rule-checked':'self-check',
    difficulty:task.difficulty ?? 2,uncertainty:result.complete?0:1
   },eventId);
-  knowledgeActivityDiagnosis('forge',task,store.runs[task.id],result);
+  storeActivityCase(NovaDebugger.forgeCase(task,store.runs[task.id],result,NovaDebuggerContent,{minutes:state.knowledgeOS?.route?.minutes||state.minutes}));
   if (result.correct) completeKnowledgeStep(task.id);
   persist();
   msg('');
