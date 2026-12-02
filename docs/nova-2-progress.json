@@ -2413,6 +2413,11 @@
         "note": "Das Paket ist nur eine Integrationsreserve, keine zusätzliche aktive Katalogmenge. Bei geänderten Branches erneut gegen den Zielkatalog prüfen. Keine semantische oder fachliche Freigabe."
       }
     },
-    "notes": "Keep curated main/#77 activity diagnosis and one transactional importer. Reserve overlaps outside active catalog."
+    "notes": "Keep curated main/#77 activity diagnosis and one transactional importer. Reserve overlaps outside active catalog.",
+    "cacheKey": {
+      "before": "1f39313f0b1d6525",
+      "after": "86570d056f6b9b61",
+      "verifiedBase": true
+    }
   }
 }
