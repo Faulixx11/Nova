@@ -128,7 +128,63 @@ function gradeFlashcard(state,node,cardId,known,now=Date.now()){
 
 function changeRetention(state,value,now=Date.now()){if(![.85,.9,.95].includes(value))return state;const adjust=records=>{let reviews={...records};for(const [id,r] of Object.entries(reviews)){if(recall(r,now)===null||r.lastResult==='Again')continue;reviews[id]={...r,due:new Date(Date.parse(r.last)+clamp(interval(r.stability,value,r.memory),.04,3650)*day).toISOString()}}return reviews};return {...state,retention:value,reviews:adjust(state.reviews),...(state.flashcardReviews?{flashcardReviews:adjust(state.flashcardReviews)}:{})}}
 function evidence(state,node){let results={};for(const d of DIM){let a=1,b=1;let es=state.attempts.filter(x=>x.node===node.id&&x.version===node.version&&(d==='Langzeitstabilität'?x.delayed===true:x.dimension===d)&&x.score!==null);for(const x of es){const w=d==='Langzeitstabilität'?1:x.weight;a+=w*x.score;b+=w*(1-x.score)}results[d]={value:a/(a+b),count:es.length,independent:new Set(es.filter(x=>(d==='Langzeitstabilität'||x.weight>=.99)&&x.score===1&&!x.hint).map(x=>x.family)).size};}return results;}
-function stateLabel(state,node){const es=evidence(state,node);if(!state.seen[node.id]&&!state.attempts.some(a=>a.node===node.id))return 'Unbekannt';if(es.Transfer.independent>=1&&es.Anwendung.independent>=2)return 'Transfer: vorläufig';if(es.Anwendung.independent>=2)return 'Anwendung: vorläufig';if(es.Abruf.independent>=2)return 'Abruf: vorläufig';return state.attempts.some(x=>x.node===node.id&&x.score===1)?'Erste Übungsnachweise':'Entdeckt';}
+const MASTERY_LABELS = ['Noch nicht überprüft', 'Entdeckt', 'Verstanden', 'Selbstständig abrufbar',
+ 'Praktisch anwendbar', 'Langfristig gefestigt', 'Auf neue Situationen übertragbar'];
+function mastery(state, node) {
+ const attempts = state.attempts.filter(a => a.node === node.id && a.version === node.version);
+ const successes = attempts.filter(a => a.score === 1 && !a.hint);
+ const independent = successes.filter(a => a.weight >= .99);
+ const families = list => new Set(list.map(a => a.family)).size;
+ const recallFamilies = families(independent);
+ const application = families(independent.filter(a => a.dimension === 'Anwendung'));
+ const transfer = families(independent.filter(a => a.dimension === 'Transfer'));
+ const earliest = new Map();
+ for (const a of successes) {
+  const at=Date.parse(a.at);earliest.set(a.family,Math.min(earliest.get(a.family)??Infinity,at));
+ }
+ const delayed = families(successes.filter(a => a.delayed === true && Date.parse(a.at)-earliest.get(a.family)>=7*day));
+ // Historical evidence survives a lapse. Only evidence for this content version contributes.
+ let level = state.seen[node.id] || attempts.length ? 1 : 0;
+ if (families(successes) >= 2 || independent.length) level = 2;
+ if (recallFamilies >= 2) level = 3;
+ if (level >= 3 && application >= 1) level = 4;
+ if (level >= 4 && delayed >= 2) level = 5;
+ if (level >= 5 && transfer >= 1) level = 6;
+ return {level, label: MASTERY_LABELS[level], recallFamilies, application, delayed, transfer};
+}
+function stateLabel(state,node){return mastery(state,node).label}
+function nextDiagnostic(nodes, history = [], filters = {}) {
+ // A skipped item constrains repetition, but supplies no evidence of ability.
+ if (history.length >= (filters.limit || 5)) return null;
+ if (history.length >= 3 && (history.every(t => t.score === null) || (new Set(history.map(t => t.node)).size >= 3 && history.every(t => t.score === 1 && !t.hint)))) return null;
+ const byId = new Map(nodes.map(n => [n.id, n]));
+ const attempted = new Set(), families = new Set(), visits = new Map();
+ let target = 1, prerequisites = [], previousType = null;
+ for (const t of history) {
+  const n = byId.get(t.node), q = n?.items.find(item => item.id === t.item);
+  if (!q) continue;
+  attempted.add(q.id); families.add(q.family); visits.set(n.id, (visits.get(n.id) || 0) + 1);
+  previousType = q.type;
+  if (t.score === 1 && !t.hint) {target = Math.min(5, (n.level ?? 1) + 1); prerequisites = []}
+  else if (t.score === 0 || (t.score !== null && t.hint)) {target = Math.max(0, (n.level ?? 1) - 1); prerequisites = n.prerequisites || []}
+ }
+ const candidates = [];
+ for (const n of nodes) {
+  if (filters.paused?.includes(n.id) || ['needs_review','rejected','archived'].includes(n.status)) continue;
+  if (filters.level != null && n.level !== filters.level) continue;
+  for (const q of n.items) {
+   if (q.type === 'open' || attempted.has(q.id) || families.has(q.family) || (filters.type && filters.type !== q.type)) continue;
+   const distance = Math.abs((n.level ?? 1) - target);
+   const rank = (prerequisites.includes(n.id) ? -12 : 0) + distance * 3 + (visits.get(n.id) || 0) * 4
+    + (q.type === previousType ? .5 : 0) + (isRetrieval(q) ? 0 : .25);
+   candidates.push({node:n.id, item:q.id, rank});
+  }
+ }
+ candidates.sort((a,b) => a.rank - b.rank || a.item.localeCompare(b.item));
+ if (!candidates.length) return null;
+ const {node,item} = candidates[0];
+ return {node,item};
+}
 function due(state,nodes,now=Date.now()){let map=new Map(nodes.map(n=>[n.id,n]));return Object.values(state.reviews).filter(r=>map.has(r.node)&&map.get(r.node).version===r.version&&!state.paused.includes(r.node)&&Date.parse(r.due)<=now).sort((a,b)=>a.due.localeCompare(b.due));}
 function buildLearningPlan(state,nodes,opts={}){
  const now=opts.now??Date.now(),limit=Number.isInteger(opts.minutes)?opts.minutes:state.minutes||15,minutes=Math.min(60,Math.max(5,limit));
@@ -150,7 +206,7 @@ function buildLearningPlan(state,nodes,opts={}){
  const mistakes=[...latest.values()].filter(a=>a.score===0&&lookup.has(a.node)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
  for(const a of mistakes){let n=lookup.get(a.node);add(n,n.items.find(q=>q.id===a.item),'Fehler korrigieren',0,Math.max(total,Math.floor(minutes*.55)))}
  // Prefer ready prerequisites and goals, never hard-lock a topic.
- const candidates=active.filter(n=>!encountered.has(n.id)).map(n=>({n,missing:(n.prerequisites||[]).filter(id=>!evidence.has(id)&&!encountered.has(id)).length})).sort((a,b)=>a.missing-b.missing||Number(state.goals.includes(b.n.subject))-Number(state.goals.includes(a.n.subject))||(a.n.level??1)-(b.n.level??1)||a.n.id.localeCompare(b.n.id));
+ const candidates=active.filter(n=>!encountered.has(n.id)).map(n=>({n,missing:(n.prerequisites||[]).filter(id=>!evidence.has(id)).length})).sort((a,b)=>a.missing-b.missing||Number(state.goals.includes(b.n.subject))-Number(state.goals.includes(a.n.subject))||(a.n.level??1)-(b.n.level??1)||a.n.id.localeCompare(b.n.id));
  for(const {n} of candidates){
   const intro=Math.max(2,Math.min(5,Math.round((n.minutes||8)/3))),qs=n.items.slice().sort((a,b)=>Number(a.type==='open')-Number(b.type==='open')||Number(a.type==='choice')-Number(b.type==='choice'));
   let started=false;for(const q of qs){if(add(n,q,'Neues verstehen und anwenden',started?0:intro,minutes)){started=true;if(total>=minutes-1)break}}
@@ -173,26 +229,112 @@ function buildLearningPlan(state,nodes,opts={}){
  for(const {n,q} of reviewCandidates){if(total>=minutes)break;add(n,q,'Weitere Wiederholungen')}
  return {minutes,estimatedMinutes:total,tasks,phases,unplannedDue:reviews.length-reviewCandidates.filter(({n,q})=>used.has(n.id+'\0'+q.id)).length};
 }
-function adaptiveRecommendations(state,nodes,now=Date.now()){
- const nodeMap=new Map(nodes.map(n=>[n.id,n])),byNode=new Map(),reviewMap=new Map(),evidence=new Set(),known=new Set(Object.keys(state.seen||{}));
- for(const a of state.attempts){const n=nodeMap.get(a.node);if(!n||a.version!==n.version)continue;known.add(n.id);if(a.score===1&&!a.hint&&a.weight>=.99)evidence.add(n.id);if(a.score===null)continue;let m=byNode.get(n.id)||new Map(),old=m.get(a.family);if(!old||Date.parse(a.at)>=Date.parse(old.at))m.set(a.family,a);byNode.set(n.id,m)}
- for(const r of Object.values(state.reviews||{})){const n=nodeMap.get(r.node);if(!n||n.version!==r.version||Date.parse(r.due)>now||state.paused.includes(n.id))continue;let rs=reviewMap.get(n.id)||[];rs.push(r);reviewMap.set(n.id,rs)}
- return nodes.filter(n=>!state.paused.includes(n.id)&&!['needs_review','archived','rejected'].includes(n.status)).map(n=>{
-  const rs=(reviewMap.get(n.id)||[]).sort((a,b)=>Date.parse(a.due)-Date.parse(b.due)),as=[...(byNode.get(n.id)?.values()||[])],wrong=as.filter(a=>a.score===0).length,independent=as.filter(a=>a.score===1&&!a.hint&&a.weight>=.99).length,missing=(n.prerequisites||[]).filter(id=>!evidence.has(id)&&!known.has(id)).length,goal=state.goals.includes(n.subject),newNode=!known.has(n.id);
-  let score=rs.length?100+Math.min(10,rs.length)+Math.min(20,Math.max(0,(now-Date.parse(rs[0].due))/86400000)):wrong?60+Math.min(10,wrong):newNode?30:Math.max(5,20-independent*2);
-  score+=goal?10:0;score-=Math.min(15,missing*5);score-=Math.max(0,(n.minutes||8)-(state.minutes||15))*.2;
-  let reason=rs.length?rs.length+' fällige Wiederholungen':wrong?wrong+' zuletzt falsch gelöste Aufgabenfamilien':missing?missing+' noch nicht erkundete Voraussetzungen':newNode?(goal?'Neues Thema in deinem Lernziel':'Neues Grundprinzip'):'Weitere Anwendung und Vertiefung möglich';
-  return {node:n,score,reason,review:rs[0]||null};
- }).sort((a,b)=>b.score-a.score||a.node.id.localeCompare(b.node.id)).slice(0,3)
+const recommendationWeights = {
+ balanced:{urgency:36,gap:20,goal:14,readiness:10,discovery:9,transfer:6,fit:5},
+ review:{urgency:52,gap:18,goal:7,readiness:8,discovery:4,transfer:6,fit:5},
+ exploration:{urgency:24,gap:12,goal:18,readiness:13,discovery:21,transfer:7,fit:5}
+};
+function recommend(state, nodes, now=Date.now()) {
+ const weights=Object.hasOwn(recommendationWeights,state.priorityMode)?recommendationWeights[state.priorityMode]:recommendationWeights.balanced;
+ const attempts=new Map(), independent=new Set(), versions=new Map(nodes.map(n=>[n.id,n.version]));
+ for(const a of state.attempts) {
+  if(versions.get(a.node)!==a.version || a.score===null)continue;
+  if(a.score===1 && !a.hint && a.weight>=.99)independent.add(a.node);
+  if(!attempts.has(a.node))attempts.set(a.node,new Map());
+  const families=attempts.get(a.node),old=families.get(a.family);
+  if(!old || Date.parse(old.at)<=Date.parse(a.at))families.set(a.family,a);
+ }
+ const overdue=new Map();
+ for(const r of due(state,nodes,now))if(!overdue.has(r.node))overdue.set(r.node,r);
+ const ranked=[];
+ for(const n of nodes) {
+  if(state.paused.includes(n.id) || !['factually_reviewed','released'].includes(n.status))continue;
+  const families=[...(attempts.get(n.id)?.values()||[])],review=overdue.get(n.id)||null;
+  const requirements=n.prerequisites||[],missing=requirements.filter(id=>!independent.has(id)).length;
+  if(missing && !review)continue;
+  const errors=families.filter(a=>a.score===0 || a.hint).length;
+  const factors={
+   urgency:review ? .75+.25*Math.min(1,(now-Date.parse(review.due))/(7*day)) : 0,
+   gap:families.length ? errors/families.length : 0,
+   goal:state.goals.includes(n.subject)?1:0,readiness:missing?0:1,
+   discovery:1/(1+families.length+(state.seen[n.id]?1:0)),
+   transfer:n.items.some(q=>q.dimension==='Transfer')?1:0,
+   fit:Math.min(1,(state.minutes||15)/Math.max(1,n.minutes||8))
+  };
+  const score=Object.keys(weights).reduce((sum,k)=>sum+weights[k]*factors[k],0);
+  const reason=review?'Dein Wiederholungstermin ist erreicht':errors?'Hier gab es zuletzt Fehler oder Hilfestellungen':
+   factors.goal?'Dieses Thema gehört zu deinem Lernziel':families.length?'Eine weitere Aufgabenfamilie vertieft deine Übung':'Du kannst dieses Grundprinzip neu erkunden';
+  ranked.push({node:n,score,reason,review});
+ }
+ return ranked.sort((a,b)=>b.score-a.score||a.node.id.localeCompare(b.node.id)).slice(0,3);
 }
-function recommend(state,nodes,now=Date.now()){return adaptiveRecommendations(state,nodes,now)}
-function validate(c,n){let errors=[],ids=new Set(),subjects=new Set(),topics=new Map(),nodes=new Map();const check=(id)=>{if(!id||ids.has(id))errors.push('Doppelte/fehlende ID '+id);ids.add(id)};if(c.schemaVersion!==1||n.schemaVersion!==1)errors.push('Schema-Version');for(const s of c.subjects||[]){check('subject:'+s.id);subjects.add(s.id);const walk=t=>{check(t.id);topics.set(t.id,s.id);(t.children||[]).forEach(walk)};(s.topics||[]).forEach(walk)}for(const x of n.nodes||[]){nodes.set(x.id,x);if(!subjects.has(x.subject)||topics.get(x.topic)!==x.subject||topics.get(x.id)!==x.subject)errors.push('Themenreferenz '+x.id);if(!x.title||!x.goal||!x.explanation||!x.source||!Number.isInteger(x.version)||!x.items?.length||!['draft','structurally_validated','source_checked','factually_reviewed','released','needs_review','rejected','archived'].includes(x.status))errors.push('Knoten '+x.id);for(const q of x.items||[]){check(q.id);if(!q.family||!q.answers?.length||!q.prompt||!['choice','number','free','open','multi','order','match','cloze'].includes(q.type)||!DIM.includes(q.dimension)||!validStructured(q))errors.push('Aufgabe '+q.id);if(q.type==='choice'&&!q.answers.every(a=>q.options.includes(a)))errors.push('Option '+q.id)}if(x.flashcards!==undefined&&!Array.isArray(x.flashcards))errors.push('Karteikartenformat '+x.id);else for(const c of x.flashcards||[]){check(c?.id);if(!c||typeof c.id!=='string'||!c.id.startsWith(x.id+'-')||typeof c.front!=='string'||!c.front.trim()||typeof c.back!=='string'||!c.back.trim()||normalize(c.front)===normalize(c.back))errors.push('Ungültige Karteikarte '+x.id)}}const v=vocabularyMetrics(c,n);if(v.invalid)errors.push('Ungültige Vokabeleinträge: '+v.invalid);let done=new Set(),visiting=new Set();function visit(id){if(visiting.has(id)){errors.push('Voraussetzungszyklus '+id);return}if(done.has(id))return;let x=nodes.get(id);if(!x){errors.push('Unbekannter Knoten '+id);return}visiting.add(id);(x.prerequisites||[]).forEach(visit);visiting.delete(id);done.add(id)}nodes.forEach(x=>visit(x.id));if(nodes.size!==(n.nodes||[]).length)errors.push('Doppelte Knoten');return errors;}
+function reviewRound(state,nodes,now=Date.now(),limit=5){
+ const subjects=new Map(nodes.map(n=>[n.id,n.subject])),buckets=new Map();
+ for(const r of due(state,nodes,now)){
+  const subject=subjects.get(r.node);
+  if(!buckets.has(subject))buckets.set(subject,[]);
+  buckets.get(subject).push(r);
+ }
+ const round=[];
+ for(let i=0;round.length<limit;i++){
+  const before=round.length;
+  for(const list of buckets.values()){if(list[i])round.push(list[i]);if(round.length===limit)break}
+  if(round.length===before)break;
+ }
+ return round;
+}
+function validate(c,n){let errors=[],ids=new Set(),subjects=new Set(),topics=new Map(),nodes=new Map();const check=(id)=>{if(!id||ids.has(id))errors.push('Doppelte/fehlende ID '+id);ids.add(id)};if(c.schemaVersion!==1||n.schemaVersion!==1)errors.push('Schema-Version');for(const s of c.subjects||[]){check('subject:'+s.id);subjects.add(s.id);const walk=t=>{check(t.id);topics.set(t.id,s.id);(t.children||[]).forEach(walk)};(s.topics||[]).forEach(walk)}for(const x of n.nodes||[]){nodes.set(x.id,x);if(!subjects.has(x.subject)||topics.get(x.topic)!==x.subject||topics.get(x.id)!==x.subject)errors.push('Themenreferenz '+x.id);if(!x.title||!x.goal||!x.explanation||!x.source||!Number.isInteger(x.version)||!x.items?.length||!['draft','structurally_validated','source_checked','factually_reviewed','released','needs_review','rejected','archived'].includes(x.status))errors.push('Knoten '+x.id);for(const q of x.items||[]){check(q.id);if(!q.family||!q.answers?.length||!q.prompt||!['choice','number','free','open','multi','order','match','cloze'].includes(q.type)||!DIM.includes(q.dimension)||!validStructured(q))errors.push('Aufgabe '+q.id);if(q.type==='choice'&&!q.answers.every(a=>q.options.includes(a)))errors.push('Option '+q.id)}if(x.flashcards!==undefined&&!Array.isArray(x.flashcards))errors.push('Karteikartenformat '+x.id);else for(const c of x.flashcards||[]){check(c?.id);if(!c||typeof c.id!=='string'||!c.id.startsWith(x.id+'-')||typeof c.front!=='string'||!c.front.trim()||typeof c.back!=='string'||!c.back.trim()||normalize(c.front)===normalize(c.back))errors.push('Ungültige Karteikarte '+x.id)}}const v=vocabularyMetrics(c,n);if(v.invalid)errors.push('Ungültige Vokabeleinträge: '+v.invalid);let done=new Set(),visiting=new Set();function visit(id){if(visiting.has(id)){errors.push('Voraussetzungszyklus '+id);return}if(done.has(id))return;let x=nodes.get(id);if(!x){errors.push('Unbekannter Knoten '+id);return}visiting.add(id);(x.prerequisites||[]).forEach(visit);visiting.delete(id);done.add(id)}nodes.forEach(x=>{visit(x.id);for(const id of x.related||[])if(!nodes.has(id)||id===x.id)errors.push('Ungültiger Querverweis '+x.id+' → '+id)});if(nodes.size!==(n.nodes||[]).length)errors.push('Doppelte Knoten');return errors;}
 function validAdventureRuns(runs){
  if(!runs||typeof runs!=='object'||Array.isArray(runs)||Object.keys(runs).length>100)return false;
  return Object.entries(runs).every(([id,r])=>/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['constructor','prototype'].includes(id)&&r&&typeof r==='object'&&Number.isInteger(r.version)&&r.version>=1&&r.version<=100&&Array.isArray(r.answers)&&r.answers.length<=100&&r.answers.every(v=>Number.isInteger(v)&&v>=0&&v<10)&&(r.picked===null||Number.isInteger(r.picked)&&r.picked>=0&&r.picked<10));
 }
 function validAssessmentResults(results){return !!(results&&typeof results==='object'&&!Array.isArray(results)&&Object.keys(results).length<=1000&&Object.entries(results).every(([id,r])=>/^(?:case|test|final)-[a-z0-9-]+$/.test(id)&&r&&Number.isInteger(r.version)&&r.version>=1&&r.version<=100&&Number.isInteger(r.total)&&r.total>=2&&r.total<=100&&Number.isInteger(r.score)&&r.score>=0&&r.score<=r.total&&Number.isInteger(r.skipped)&&r.skipped>=0&&r.skipped+r.score<=r.total&&Number.isInteger(r.attempts)&&r.attempts>=1&&r.attempts<=100000&&Number.isFinite(Date.parse(r.at))))}
-function validBackup(s){return !!(s&&s.schemaVersion===1&&Array.isArray(s.goals)&&s.goals.every(Number.isInteger)&&Array.isArray(s.paused)&&s.paused.every(x=>typeof x==='string')&&s.seen&&typeof s.seen==='object'&&Array.isArray(s.attempts)&&s.attempts.length<100000&&s.attempts.every(a=>typeof a.id==='string'&&typeof a.node==='string'&&typeof a.item==='string'&&typeof a.family==='string'&&Number.isInteger(a.version)&&DIM.includes(a.dimension)&&[0,1,null].includes(a.score)&&Number.isFinite(a.weight)&&a.weight>=0&&a.weight<=1&&Number.isFinite(Date.parse(a.at)))&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&s.reviews&&typeof s.reviews==='object'&&Object.values(s.reviews).every(r=>typeof r.node==='string'&&typeof r.item==='string'&&Number.isInteger(r.version)&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isFinite(Date.parse(r.due)))&&Array.isArray(s.notes)&&s.notes.every(n=>typeof n.title==='string'&&typeof n.text==='string')&&Number.isInteger(s.minutes)&&s.minutes>=5&&s.minutes<=60&&(!('playEnabled' in s)||typeof s.playEnabled==='boolean')&&(!('retention' in s)||[.85,.9,.95].includes(s.retention))&&Object.values(s.reviews).every(r=>!r.memory||(['adaptive-v1','fsrs6-v1'].includes(r.memory)&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))))&&(!('favorites' in s)||Array.isArray(s.favorites)&&s.favorites.every(x=>typeof x==='string'))&&(!('theme' in s)||['light','dark'].includes(s.theme))&&(!('reduced' in s)||typeof s.reduced==='boolean')&&(!('flashcardReviews' in s)||validFlashcardReviews(s.flashcardReviews))&&(!('adventureRuns' in s)||validAdventureRuns(s.adventureRuns))&&(!('assessmentResults' in s)||validAssessmentResults(s.assessmentResults))&&(!s.resume||typeof s.resume.nid==='string'&&Array.isArray(s.resume.tasks)&&s.resume.tasks.length>0&&s.resume.tasks.length<=1000&&s.resume.tasks.every(t=>typeof t.node==='string'&&typeof t.item==='string')&&Number.isInteger(s.resume.index)&&s.resume.index>=0&&s.resume.index<s.resume.tasks.length&&['intro','question','feedback'].includes(s.resume.stage)&&typeof s.resume.answer==='string'&&Array.isArray(s.resume.answers))); }
+function validPrivateDecks(decks) {
+ if (!Array.isArray(decks) || decks.length > 100) return false;
+ const ids = new Set();
+ let count = 0;
+ const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+ for (const d of decks) {
+  if (!d || !/^private-[0-9a-f-]{36}$/.test(d.id) || ids.has(d.id) || d.version !== 1 ||
+   !Number.isInteger(d.subject) || d.subject < 1 || !text(d.title,160) || !Array.isArray(d.flashcards) || !d.flashcards.length) return false;
+  ids.add(d.id);
+  for (const c of d.flashcards) {
+   if (!c || typeof c.id !== 'string' || !c.id.startsWith(d.id+'-') || !/^\d+$/.test(c.id.slice(d.id.length+1)) ||
+    ids.has(c.id) || !text(c.front,500) || !text(c.back,2000) || ++count > 2000) return false;
+   ids.add(c.id);
+  }
+ }
+ return true;
+}
+function parsePrivateCards(input, decks, subject) {
+ const cards = [];
+ let duplicates = 0;
+ const fail = error => ({cards:[], duplicates, error});
+ if (typeof input !== 'string' || input.length > 250000) return fail('Der Text ist zu lang.');
+ const key = c => JSON.stringify([normalize(c.front),normalize(c.back)]);
+ const seen = new Set(decks.filter(d => d.subject === subject).flatMap(d => d.flashcards.map(key)));
+ const lines = input.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/);
+ for (const [index,line] of lines.entries()) {
+  if (!line.trim()) continue;
+  const fields = line.split('\t').map(v => v.trim());
+  if (fields.length !== 2 || !fields[0] || !fields[1] || fields[0].length > 500 || fields[1].length > 2000)
+   return fail('Zeile '+(index+1)+' braucht eine Frage (bis 500 Zeichen) und eine Antwort (bis 2.000 Zeichen), getrennt durch einen Tabulator.');
+  const card = {front:fields[0],back:fields[1]}, identity = key(card);
+  if (seen.has(identity)) {duplicates++;continue}
+  seen.add(identity);cards.push(card);
+ }
+ if (!cards.length && !duplicates) return fail('Füge zuerst mindestens eine Karte ein.');
+ return {cards,duplicates,error:null};
+}
+function validDiagnosticResume(resume) {
+ if(!Object.hasOwn(resume,'diagnostic'))return true;
+ const check=resume.diagnostic;
+ return !!(check && resume.mode==='diagnostic' && Number.isInteger(check.subject) && check.subject>0 &&
+  Number.isInteger(check.limit) && check.limit>=1 && check.limit<=5 && Array.isArray(check.history) &&
+  check.history.length===resume.index && check.history.every((t,i)=>t && t.node===resume.tasks?.[i]?.node &&
+   t.item===resume.tasks?.[i]?.item && [0,1,null].includes(t.score) && typeof t.hint==='boolean' && typeof t.skipped==='boolean'));
+}
+function validBackup(s){return !!(s&&s.schemaVersion===1&&(!('priorityMode' in s)||Object.hasOwn(recommendationWeights,s.priorityMode))&&(!('privateDecks' in s)||validPrivateDecks(s.privateDecks))&&Array.isArray(s.goals)&&s.goals.every(Number.isInteger)&&Array.isArray(s.paused)&&s.paused.every(x=>typeof x==='string')&&s.seen&&typeof s.seen==='object'&&Array.isArray(s.attempts)&&s.attempts.length<100000&&s.attempts.every(a=>typeof a.id==='string'&&typeof a.node==='string'&&typeof a.item==='string'&&typeof a.family==='string'&&Number.isInteger(a.version)&&DIM.includes(a.dimension)&&[0,1,null].includes(a.score)&&Number.isFinite(a.weight)&&a.weight>=0&&a.weight<=1&&Number.isFinite(Date.parse(a.at)))&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&s.reviews&&typeof s.reviews==='object'&&Object.values(s.reviews).every(r=>typeof r.node==='string'&&typeof r.item==='string'&&Number.isInteger(r.version)&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isFinite(Date.parse(r.due)))&&Array.isArray(s.notes)&&s.notes.every(n=>typeof n.title==='string'&&typeof n.text==='string')&&Number.isInteger(s.minutes)&&s.minutes>=5&&s.minutes<=60&&(!('playEnabled' in s)||typeof s.playEnabled==='boolean')&&(!('retention' in s)||[.85,.9,.95].includes(s.retention))&&Object.values(s.reviews).every(r=>!r.memory||(['adaptive-v1','fsrs6-v1'].includes(r.memory)&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))))&&(!('favorites' in s)||Array.isArray(s.favorites)&&s.favorites.every(x=>typeof x==='string'))&&(!('theme' in s)||['light','dark'].includes(s.theme))&&(!('reduced' in s)||typeof s.reduced==='boolean')&&(!('flashcardReviews' in s)||validFlashcardReviews(s.flashcardReviews))&&(!('adventureRuns' in s)||validAdventureRuns(s.adventureRuns))&&(!('assessmentResults' in s)||validAssessmentResults(s.assessmentResults))&&(!('savedRevision' in s)||Number.isSafeInteger(s.savedRevision)&&s.savedRevision>=0)&&(!s.resume||validDiagnosticResume(s.resume)&&typeof s.resume.nid==='string'&&Array.isArray(s.resume.tasks)&&s.resume.tasks.length>0&&s.resume.tasks.length<=1000&&s.resume.tasks.every(t=>typeof t.node==='string'&&typeof t.item==='string')&&Number.isInteger(s.resume.index)&&s.resume.index>=0&&s.resume.index<s.resume.tasks.length&&['intro','question','feedback'].includes(s.resume.stage)&&typeof s.resume.answer==='string'&&Array.isArray(s.resume.answers))); }
 function auditMetrics(catalog,data){
  // Fixed 10X baseline: commit 8af2caa0ad01c92746071344371228b0e88ea745. Subjects are retained; all existing domains must expand.
  const targets={"subjects":205,"nodes":21440,"tasks":72200,"mainTopics":19130,"uniqueWords":2549370,"studySections":57330,"selfChecks":14820,"visualNodes":400,"flashcards":42880};
@@ -253,5 +395,5 @@ function auditMetrics(catalog,data){
  return {stats,targets,gaps,allNumericalTargetsReached:Object.values(gaps).every(n=>n===0),subjects,quality:{countedTasks,countedTopics,exactDuplicateTaskCount:stats.tasks-countedTasks,exactDuplicateTaskGroups:exactDuplicateTaskGroups.length,exactDuplicateTaskExamples:exactDuplicateTaskGroups.slice(0,20),duplicateTopicLabels:topicDuplicates.length,duplicateTopicExamples:topicDuplicates.slice(0,20),depth,difficulty,taskTypes,qualityCounts,repeatedPromptGroups:repeatedPromptGroups.length,repeatedPromptExamples:repeatedPromptGroups.slice(0,20),method:"Unique words count exact normalized teaching blocks once globally, in storage order; semantic duplicates require human review. Source links are not verified citations. Reference per subject is an indicative prioritization, not a curriculum requirement. Missing prerequisite count includes legitimate introductory nodes. Repeated prompts are review candidates, not automatically duplicates. Targets use exact normalized task signatures and distinct nonempty main-topic labels per subject, not raw stored counts. Different phrasing and cross-format duplicates still require editorial review. Depth counts all teaching words per node including repeated blocks; source_checked is a stored status, not independent evidence."}};
 }
 
-return {auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,displayAnswer,record,evidence,stateLabel,due,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
+return {parsePrivateCards,validPrivateDecks,auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,displayAnswer,record,evidence,mastery,nextDiagnostic,stateLabel,due,reviewRound,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
 if(typeof module!=='undefined')module.exports=Engine;

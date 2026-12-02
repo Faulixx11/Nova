@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "id": "feldbuch",
+  "nodes": [
+    {
+      "id": "s1-feldbuch-depuis",
+      "subject": 1,
+      "topic": "s1-feldbuch-depuis-t",
+      "title": "Depuis quand ? Über ein laufendes Projekt sprechen",
+      "goal": "In einem Gespräch den Beginn oder die Dauer einer fortlaufenden Tätigkeit angeben.",
+      "source": "https://www.laits.utexas.edu/tex/pr/pred1.html",
+      "explanation": "Am Stand der Umweltgruppe fragt eine Besucherin: « Depuis quand observez-vous le jardin ? » Die Beobachtung läuft noch. Mit depuis kannst du sagen, wann sie begonnen hat, oder wie lange sie schon dauert. Für eine Tätigkeit, die bis jetzt andauert, steht das Verb im Französischen gewöhnlich im Präsens.",
+      "example": "« Nous observons le jardin depuis mars. » März ist der Startpunkt. « Nous observons le jardin depuis trois mois. » Drei Monate sind die bisherige Dauer. Beide Antworten passen zur Leitfrage. Mit « Depuis combien de temps ? » fragst du gezielt nach einer Dauer.",
+      "trap": "« Nous avons commencé il y a trois mois » verortet den Beginn in der Vergangenheit. Der Satz allein verrät dir noch nicht, ob heute jemand beobachtet. Bei « Nous observons le jardin depuis trois mois » gehört das Weiterlaufen zur Aussage.",
+      "deepening": "Zeichne eine Zeitlinie. Markiere den ersten Beobachtungstag und den heutigen Tag. Für die laufende Beobachtung verbindest du beide mit einem Strich. Überprüfe beim Formulieren, ob dein Verb den Strich beschreibt oder nur das einzelne Ereignis am Anfang.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 8,
+      "level": 2,
+      "prerequisites": [],
+      "related": [],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Am Stand der Umweltgruppe fragt eine Besucherin: « Depuis quand observez-vous le jardin ? » Die Beobachtung läuft noch. Mit depuis kannst du sagen, wann sie begonnen hat, oder wie lange sie schon dauert. Für eine Tätigkeit, die bis jetzt andauert, steht das Verb im Französischen gewöhnlich im Präsens."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "« Nous observons le jardin depuis mars. » März ist der Startpunkt. « Nous observons le jardin depuis trois mois. » Drei Monate sind die bisherige Dauer. Beide Antworten passen zur Leitfrage. Mit « Depuis combien de temps ? » fragst du gezielt nach einer Dauer."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "« Nous avons commencé il y a trois mois » verortet den Beginn in der Vergangenheit. Der Satz allein verrät dir noch nicht, ob heute jemand beobachtet. Bei « Nous observons le jardin depuis trois mois » gehört das Weiterlaufen zur Aussage."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Zeichne eine Zeitlinie. Markiere den ersten Beobachtungstag und den heutigen Tag. Für die laufende Beobachtung verbindest du beide mit einem Strich. Überprüfe beim Formulieren, ob dein Verb den Strich beschreibt oder nur das einzelne Ereignis am Anfang.",
+          "check": [
+            "Wie fragst du auf Französisch, seit wann die Gruppe etwas beobachtet?",
+            "Depuis quand observez-vous le jardin ?"
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s1-feldbuch-depuis-card1",
+          "front": "Wie fragst du auf Französisch, seit wann die Gruppe etwas beobachtet?",
+          "back": "Depuis quand observez-vous le jardin ?"
+        }
+      ],
+      "items": [
+        {
+          "id": "s1-feldbuch-depuis-q1",
+          "family": "s1-feldbuch-depuis-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welches einzelne Wort verbindet « Nous observons » mit dem Beginn einer bis heute laufenden Beobachtung?",
+          "answers": [
+            "depuis"
+          ],
+          "hint": "Gesucht ist die Entsprechung zu „seit“.",
+          "feedback": "Depuis verbindet die laufende Tätigkeit mit ihrem Beginn oder ihrer bisherigen Dauer.",
+          "points": 1
+        },
+        {
+          "id": "s1-feldbuch-depuis-q2",
+          "family": "s1-feldbuch-depuis-f2",
+          "type": "free",
+          "dimension": "Anwendung",
+          "prompt": "Ergänze observer: « J’___ le jardin depuis lundi. » Die Beobachtung dauert an. Schreibe nur die Verbform.",
+          "answers": [
+            "observe"
+          ],
+          "hint": "Die Tätigkeit dauert heute an.",
+          "feedback": "Die Form ist observe. Im vollständigen Satz verschmilzt je mit dem Vokal: J’observe le jardin depuis lundi.",
+          "points": 1
+        },
+        {
+          "id": "s1-feldbuch-depuis-q3",
+          "family": "s1-feldbuch-depuis-f3",
+          "type": "choice",
+          "dimension": "Verständnis",
+          "prompt": "Welcher Satz sagt ausdrücklich, dass die Gruppe noch immer zählt?",
+          "answers": [
+            "Nous comptons les oiseaux depuis avril."
+          ],
+          "hint": "Achte auf die Verbindung zwischen Verb und Zeitraum.",
+          "feedback": "Présent und depuis verbinden den Beginn im April mit der Gegenwart.",
+          "points": 1,
+          "options": [
+            "Nous avons commencé en avril.",
+            "Nous comptons les oiseaux depuis avril.",
+            "Nous avons terminé en avril."
+          ]
+        },
+        {
+          "id": "s1-feldbuch-depuis-q4",
+          "family": "s1-feldbuch-depuis-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine Austauschpartnerin spielt seit einem Jahr Klavier. Frage nach der Dauer und antworte aus ihrer Sicht.",
+          "answers": [
+            "Depuis combien de temps joues-tu du piano ? Je joue du piano depuis un an."
+          ],
+          "hint": "Die Antwort soll eine laufende Tätigkeit ausdrücken.",
+          "feedback": "Vergleiche Fragewort, Präsens und Dauer. « Ça fait un an que je joue du piano » ist ebenfalls möglich.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s109-feldbuch-quadrat",
+      "subject": 109,
+      "topic": "s109-feldbuch-quadrat-t",
+      "title": "Wie häufig wächst Klee auf der Wiese?",
+      "goal": "Vorkommen in Probeflächen von der bedeckten Fläche unterscheiden.",
+      "source": "https://www.field-studies-council.org/resources/16-18-biology/fieldwork-techniques/vegetation-sampling/using-quadrats/",
+      "explanation": "Zwei Teams wollen beschreiben, wie weit Klee über eine Wiese verteilt ist. Sie betrachten gleich große Probeflächen und tragen je Fläche ein, ob sie mindestens eine Kleepflanze gefunden haben. Eine Fläche erhält genau eine Stimme. So lässt sich die Häufigkeit des Vorkommens in der Stichprobe berechnen.",
+      "example": "Von acht untersuchten Quadraten enthalten sechs Klee. Die beobachtete Frequenz beträgt sechs geteilt durch acht, also 75 Prozent. In einem der Quadrate steht nur ein einzelner Trieb. In einem anderen wächst ein dichter Teppich. Beide zählen bei dieser Frage gleich.",
+      "trap": "75 Prozent Frequenz bedeutet keineswegs, dass drei Viertel der Wiesenfläche von Klee bedeckt sind. Dafür müsste das Team zusätzlich die Deckung messen. Auch die Größe der Quadrate gehört ins Protokoll: Ein großer Rahmen trifft eher mindestens eine Pflanze als ein sehr kleiner.",
+      "deepening": "Lege vor der Untersuchung fest, wie die Positionen ausgewählt werden. Für einen Vergleich zweier Tage behältst du Rahmengröße und Erfassungsregel bei. Notiere getrennt, welche Flächen tatsächlich untersucht wurden und wo eine Beobachtung fehlt. Eine ausgelassene Fläche liefert keinen Nachweis der Abwesenheit.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 8,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s16-feldbuch-grenzen"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Zwei Teams wollen beschreiben, wie weit Klee über eine Wiese verteilt ist. Sie betrachten gleich große Probeflächen und tragen je Fläche ein, ob sie mindestens eine Kleepflanze gefunden haben. Eine Fläche erhält genau eine Stimme. So lässt sich die Häufigkeit des Vorkommens in der Stichprobe berechnen."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Von acht untersuchten Quadraten enthalten sechs Klee. Die beobachtete Frequenz beträgt sechs geteilt durch acht, also 75 Prozent. In einem der Quadrate steht nur ein einzelner Trieb. In einem anderen wächst ein dichter Teppich. Beide zählen bei dieser Frage gleich."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "75 Prozent Frequenz bedeutet keineswegs, dass drei Viertel der Wiesenfläche von Klee bedeckt sind. Dafür müsste das Team zusätzlich die Deckung messen. Auch die Größe der Quadrate gehört ins Protokoll: Ein großer Rahmen trifft eher mindestens eine Pflanze als ein sehr kleiner."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Lege vor der Untersuchung fest, wie die Positionen ausgewählt werden. Für einen Vergleich zweier Tage behältst du Rahmengröße und Erfassungsregel bei. Notiere getrennt, welche Flächen tatsächlich untersucht wurden und wo eine Beobachtung fehlt. Eine ausgelassene Fläche liefert keinen Nachweis der Abwesenheit.",
+          "check": [
+            "Warum zählt ein Quadrat mit hundert Kleeblättern nur einmal?",
+            "Gemessen wird das Vorkommen pro Fläche. Die Menge innerhalb einer besetzten Fläche geht nicht in diese Kennzahl ein."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s109-feldbuch-quadrat-card1",
+          "front": "Warum zählt ein Quadrat mit hundert Kleeblättern nur einmal?",
+          "back": "Gemessen wird das Vorkommen pro Fläche. Die Menge innerhalb einer besetzten Fläche geht nicht in diese Kennzahl ein."
+        }
+      ],
+      "items": [
+        {
+          "id": "s109-feldbuch-quadrat-q1",
+          "family": "s109-feldbuch-quadrat-f1",
+          "type": "number",
+          "dimension": "Abruf",
+          "prompt": "Wie viele Stimmen erhält eine Probefläche mit zwölf Kleetrieben bei einer reinen Anwesenheitszählung?",
+          "answers": [
+            "1"
+          ],
+          "hint": "Die Beobachtungseinheit ist der Rahmen.",
+          "feedback": "Ein Rahmen liefert einen Anwesenheitswert, unabhängig von der Triebzahl.",
+          "points": 1
+        },
+        {
+          "id": "s109-feldbuch-quadrat-q2",
+          "family": "s109-feldbuch-quadrat-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Von 15 tatsächlich untersuchten Quadraten enthalten 9 Klee. Wie hoch ist die beobachtete Frequenz in Prozent?",
+          "answers": [
+            "60"
+          ],
+          "hint": "Teile besetzte durch untersuchte Flächen.",
+          "feedback": "9 / 15 = 0,6. Auf hundert Flächen umgerechnet entspricht das 60 Prozent.",
+          "points": 1
+        },
+        {
+          "id": "s109-feldbuch-quadrat-q3",
+          "family": "s109-feldbuch-quadrat-f3",
+          "type": "number",
+          "dimension": "Transfer",
+          "prompt": "Vier von zehn geplanten Rahmen wurden ausgelassen. In drei der übrigen wurde Moos gefunden. Wie viel Prozent der untersuchten Rahmen waren besetzt?",
+          "answers": [
+            "50"
+          ],
+          "hint": "Bestimme zuerst den Nenner der beobachteten Stichprobe.",
+          "feedback": "Nur sechs Rahmen wurden untersucht. Drei von sechs ergeben 50 Prozent; über die vier übrigen fehlt eine Beobachtung.",
+          "points": 1
+        },
+        {
+          "id": "s109-feldbuch-quadrat-q4",
+          "family": "s109-feldbuch-quadrat-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Team A nutzt 20-cm-Rahmen, Team B 1-m-Rahmen. Wie würdest du den Vergleich neu planen?",
+          "answers": [
+            "Gleiche Rahmengröße und Auswahlregel festlegen und die Erhebung wiederholen."
+          ],
+          "hint": "Überlege, was schon die Chance auf einen einzelnen Treffer verändert.",
+          "feedback": "Größere Rahmen erfassen mehr Fläche. Ein neuer Vergleich vereinheitlicht die Rahmengröße und dokumentiert die Auswahl.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s16-feldbuch-grenzen",
+      "subject": 16,
+      "topic": "s16-feldbuch-grenzen-t",
+      "title": "Was verraten die fehlenden Stimmen?",
+      "goal": "Für eine vollständig eingeladene Gruppe den möglichen Ja-Anteil bei fehlenden Antworten eingrenzen.",
+      "source": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch6/nse-endae/5214806-eng.htm",
+      "explanation": "Alle Mitglieder einer Gruppe werden nach einer Ja-oder-Nein-Entscheidung gefragt. Einige antworten nicht. Für die Antwortenden kannst du den Ja-Anteil genau angeben. Für die gesamte eingeladene Gruppe kannst du ohne Annahmen zunächst nur Grenzen angeben. Dazu spielst du durch, wie die fehlenden Stimmen verteilt sein könnten.",
+      "example": "Eine Gruppe umfasst zwanzig Personen. Acht stimmen zu, sechs lehnen ab, sechs antworten nicht. Unter den Antwortenden stimmen acht von vierzehn zu. Für die gesamte Gruppe sind mindestens acht und höchstens vierzehn Ja-Stimmen möglich. Das ergibt einen Bereich von 40 bis 70 Prozent.",
+      "trap": "Eine fehlende Antwort automatisch als Nein zu zählen liefert den niedrigsten möglichen Ja-Anteil. Sie als Durchschnitt der Antwortenden zu behandeln setzt dagegen voraus, dass sich die fehlenden Stimmen passend verteilen. Beide Annahmen können das Ergebnis verschieben, wenn etwa besonders interessierte Personen häufiger antworten.",
+      "deepening": "Schreibe für die Untergrenze nur die sicheren Ja-Stimmen in den Zähler. Addiere für die Obergrenze alle unbekannten Stimmen. Der Nenner bleibt in beiden Rechnungen die Größe der gesamten Gruppe. Die Breite dieses Bereichs zeigt die Ungewissheit durch fehlende Antworten in genau dieser Gruppe.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 8,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s109-feldbuch-quadrat"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Alle Mitglieder einer Gruppe werden nach einer Ja-oder-Nein-Entscheidung gefragt. Einige antworten nicht. Für die Antwortenden kannst du den Ja-Anteil genau angeben. Für die gesamte eingeladene Gruppe kannst du ohne Annahmen zunächst nur Grenzen angeben. Dazu spielst du durch, wie die fehlenden Stimmen verteilt sein könnten."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Eine Gruppe umfasst zwanzig Personen. Acht stimmen zu, sechs lehnen ab, sechs antworten nicht. Unter den Antwortenden stimmen acht von vierzehn zu. Für die gesamte Gruppe sind mindestens acht und höchstens vierzehn Ja-Stimmen möglich. Das ergibt einen Bereich von 40 bis 70 Prozent."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Eine fehlende Antwort automatisch als Nein zu zählen liefert den niedrigsten möglichen Ja-Anteil. Sie als Durchschnitt der Antwortenden zu behandeln setzt dagegen voraus, dass sich die fehlenden Stimmen passend verteilen. Beide Annahmen können das Ergebnis verschieben, wenn etwa besonders interessierte Personen häufiger antworten."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Schreibe für die Untergrenze nur die sicheren Ja-Stimmen in den Zähler. Addiere für die Obergrenze alle unbekannten Stimmen. Der Nenner bleibt in beiden Rechnungen die Größe der gesamten Gruppe. Die Breite dieses Bereichs zeigt die Ungewissheit durch fehlende Antworten in genau dieser Gruppe.",
+          "check": [
+            "Was steht bei beiden Grenzen im Nenner?",
+            "Die Anzahl aller eingeladenen Personen der betrachteten Gruppe."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s16-feldbuch-grenzen-card1",
+          "front": "Was steht bei beiden Grenzen im Nenner?",
+          "back": "Die Anzahl aller eingeladenen Personen der betrachteten Gruppe."
+        }
+      ],
+      "items": [
+        {
+          "id": "s16-feldbuch-grenzen-q1",
+          "family": "s16-feldbuch-grenzen-f1",
+          "type": "number",
+          "dimension": "Abruf",
+          "prompt": "Eine Gruppe hat 32 Mitglieder. 24 geben einen Stimmzettel ab. Welchen Nenner nutzt du für die Grenzen des Ja-Anteils aller Mitglieder?",
+          "answers": [
+            "32"
+          ],
+          "hint": "Auf welche Gruppe bezieht sich der Anteil?",
+          "feedback": "Die Grenzen beziehen sich auf alle 32 Personen.",
+          "points": 1
+        },
+        {
+          "id": "s16-feldbuch-grenzen-q2",
+          "family": "s16-feldbuch-grenzen-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Von 40 Eingeladenen stimmen 18 mit Ja, 14 mit Nein. Wie groß ist der höchstmögliche Ja-Anteil in Prozent?",
+          "answers": [
+            "65"
+          ],
+          "hint": "Acht Stimmen sind unbekannt.",
+          "feedback": "Im oberen Grenzfall sind alle acht unbekannten Stimmen Ja-Stimmen. 26 / 40 = 65 Prozent.",
+          "points": 1
+        },
+        {
+          "id": "s16-feldbuch-grenzen-q3",
+          "family": "s16-feldbuch-grenzen-f3",
+          "type": "number",
+          "dimension": "Transfer",
+          "prompt": "In einer Klasse mit 25 Personen sind noch fünf Stimmen unbekannt. Wie viele Prozentpunkte liegen zwischen unterer und oberer Grenze?",
+          "answers": [
+            "20"
+          ],
+          "hint": "Vergleiche die beiden Extremfälle.",
+          "feedback": "Nur die fünf unbekannten Stimmen trennen die Grenzen. 5 / 25 = 0,20, also 20 Prozentpunkte.",
+          "points": 1
+        },
+        {
+          "id": "s16-feldbuch-grenzen-q4",
+          "family": "s16-feldbuch-grenzen-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine Umfrage läuft nur auf dem Fahrradparkplatz. Was bleibt selbst dann offen, wenn alle Angesprochenen antworten?",
+          "answers": [
+            "Die angesprochenen Personen können sich von der gesamten Schulgemeinschaft unterscheiden."
+          ],
+          "hint": "Trenne Auswahl der Personen und Ausbleiben einer Antwort.",
+          "feedback": "Eine vollständige Antwortquote auf dem Parkplatz behebt die Auswahlverzerrung für die gesamte Schule nicht.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s62-feldbuch-rastermitte",
+      "subject": 62,
+      "topic": "s62-feldbuch-rastermitte-t",
+      "title": "Wo liegt die Mitte eines Rasterfelds?",
+      "goal": "Ecke, Zellmitte und Zeilenrichtung eines nordorientierten Rasters auseinanderhalten.",
+      "source": "https://gdal.org/en/stable/tutorials/geotransforms_tut.html",
+      "explanation": "Eine Rasterkarte besteht aus Zeilen und Spalten. Für unser nordorientiertes Raster ist die obere linke Ecke der ersten Zelle der Bezugspunkt. Spalte und Zeile beginnen bei null. Gesucht ist häufig der Ort, den eine Zelle repräsentiert. Die Mitte liegt dann eine halbe Zellbreite nach rechts und eine halbe Zellhöhe nach unten versetzt.",
+      "example": "Die linke obere Ecke hat die Koordinaten Ost 100 Meter und Nord 200 Meter. Jedes Quadrat ist zehn Meter breit und hoch. Die Mitte der ersten Zelle hat damit Ost 105 und Nord 195. Einen Schritt nach unten nimmt die Nordkoordinate ab, obwohl die Zeilennummer zunimmt.",
+      "trap": "Index null ist eine gültige Position. Wer für die erste Spalte eins einsetzt, verschiebt alles um eine volle Zellbreite. Wer vom korrekten Index ausgeht, aber den halben Zellschritt vergisst, zeichnet die Punkte auf die Ecken. An einer groben Rasterkarte fällt das besonders deutlich auf.",
+      "deepening": "Kontrolliere deine Rechnung zuerst an der linken oberen Zelle. Gehe dann getrennt eine Spalte nach rechts und eine Zeile nach unten. Diese Probe zeigt, welche Koordinate sich ändert und welches Vorzeichen gilt. Für gedrehte Raster brauchst du zusätzliche Angaben über die Richtung beider Achsen.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 8,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s109-feldbuch-quadrat"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Eine Rasterkarte besteht aus Zeilen und Spalten. Für unser nordorientiertes Raster ist die obere linke Ecke der ersten Zelle der Bezugspunkt. Spalte und Zeile beginnen bei null. Gesucht ist häufig der Ort, den eine Zelle repräsentiert. Die Mitte liegt dann eine halbe Zellbreite nach rechts und eine halbe Zellhöhe nach unten versetzt."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Die linke obere Ecke hat die Koordinaten Ost 100 Meter und Nord 200 Meter. Jedes Quadrat ist zehn Meter breit und hoch. Die Mitte der ersten Zelle hat damit Ost 105 und Nord 195. Einen Schritt nach unten nimmt die Nordkoordinate ab, obwohl die Zeilennummer zunimmt."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Index null ist eine gültige Position. Wer für die erste Spalte eins einsetzt, verschiebt alles um eine volle Zellbreite. Wer vom korrekten Index ausgeht, aber den halben Zellschritt vergisst, zeichnet die Punkte auf die Ecken. An einer groben Rasterkarte fällt das besonders deutlich auf."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Kontrolliere deine Rechnung zuerst an der linken oberen Zelle. Gehe dann getrennt eine Spalte nach rechts und eine Zeile nach unten. Diese Probe zeigt, welche Koordinate sich ändert und welches Vorzeichen gilt. Für gedrehte Raster brauchst du zusätzliche Angaben über die Richtung beider Achsen.",
+          "check": [
+            "Was geschieht mit der Nordkoordinate beim Wechsel in die nächste tiefer liegende Zeile?",
+            "Sie nimmt im nordorientierten Raster um eine Zellhöhe ab."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s62-feldbuch-rastermitte-card1",
+          "front": "Was geschieht mit der Nordkoordinate beim Wechsel in die nächste tiefer liegende Zeile?",
+          "back": "Sie nimmt im nordorientierten Raster um eine Zellhöhe ab."
+        }
+      ],
+      "items": [
+        {
+          "id": "s62-feldbuch-rastermitte-q1",
+          "family": "s62-feldbuch-rastermitte-f1",
+          "type": "number",
+          "dimension": "Abruf",
+          "prompt": "Um welchen Bruchteil einer Zellbreite liegt die Mitte rechts von der linken Kante? Gib eine Dezimalzahl ein.",
+          "answers": [
+            "0.5"
+          ],
+          "hint": "Die Mitte liegt zwischen beiden Kanten.",
+          "feedback": "Die Strecke von der Kante bis zur Mitte ist eine halbe Zellbreite.",
+          "points": 1
+        },
+        {
+          "id": "s62-feldbuch-rastermitte-q2",
+          "family": "s62-feldbuch-rastermitte-f2",
+          "type": "number",
+          "dimension": "Anwendung",
+          "prompt": "Bei Ost 40 beginnt Spalte 0. Die Zellen sind 8 Meter breit. Welche Ostkoordinate hat die Mitte von Spalte 2?",
+          "answers": [
+            "60"
+          ],
+          "hint": "Gehe zwei ganze Zellen und eine halbe Zelle nach rechts.",
+          "feedback": "40 + (2 + 0,5) × 8 = 60 Meter.",
+          "points": 1
+        },
+        {
+          "id": "s62-feldbuch-rastermitte-q3",
+          "family": "s62-feldbuch-rastermitte-f3",
+          "type": "number",
+          "dimension": "Transfer",
+          "prompt": "Die obere Kante liegt bei Nord 500. Eine nordorientierte Karte hat 20 Meter hohe Zellen. Welche Nordkoordinate besitzt die Mitte der Zeile 3 bei Zählung ab null?",
+          "answers": [
+            "430"
+          ],
+          "hint": "Höhere Zeilennummern liegen hier weiter südlich.",
+          "feedback": "500 − (3 + 0,5) × 20 = 430 Meter.",
+          "points": 1
+        },
+        {
+          "id": "s62-feldbuch-rastermitte-q4",
+          "family": "s62-feldbuch-rastermitte-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine Karte zeichnet jeden Messpunkt fünf Meter nach Westen und fünf Meter nach Norden versetzt. Welche Erklärung passt zu einem 10-Meter-Raster?",
+          "answers": [
+            "Die oberen linken Zellecken könnten anstelle der Mittelpunkte eingetragen worden sein."
+          ],
+          "hint": "Vergleiche Richtung und Größe der Verschiebung.",
+          "feedback": "Der Versatz entspricht je einer halben Zellseite. Prüfe die Definition des Bezugspunkts, bevor du die Messungen änderst.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s214-feldbuch-diagrammtext",
+      "subject": 214,
+      "topic": "s214-feldbuch-diagrammtext-t",
+      "title": "Ein Diagramm zum Hören",
+      "goal": "Die Aussage einer Grafik mit Kurzbeschreibung, Zahlen und sichtbaren Beziehungen zugänglich machen.",
+      "source": "https://www.w3.org/WAI/tutorials/images/complex/",
+      "explanation": "Stell dir vor, du erklärst ein Diagramm am Telefon. Die Zuhörerin möchte wissen, was verglichen wird und welche Erkenntnis die Grafik vermittelt. Eine kurze Beschreibung nennt das Thema. Ein längerer Text oder eine zugängliche Tabelle macht die nötigen Werte und Beziehungen nachvollziehbar.",
+      "example": "Die Garten-AG zählt besuchte Probeflächen. Im April sind es sechs, im Mai zwölf, im Juni neun. Eine knappe Zusammenfassung lautet: Die Zahl verdoppelte sich von April auf Mai und sank im Juni wieder auf neun. Mit den Monatswerten kann die Leserin die Aussage selbst überprüfen.",
+      "trap": "Ein Satz wie »Die blaue Linie liegt über der grünen« hängt von Farbe und Sehen ab. Er lässt unklar, welche Größen verglichen werden. Auch eine Liste von Zahlen ohne Einheiten kann die Aussage verfälschen. Drei Besuche und drei besuchte Flächen sind verschiedene Größen.",
+      "deepening": "Prüfe zuerst die Frage, die die Grafik beantworten soll. Nenne dann Reihen, Einheiten, Zeitraum und auffällige Wechsel. Wenn einzelne Zahlen wichtig sind, ergänze direkt daneben eine beschriftete Tabelle. Verweise aus der kurzen Bildbeschreibung auf diese ausführliche Darstellung.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 8,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s109-feldbuch-quadrat",
+        "s16-feldbuch-grenzen"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Stell dir vor, du erklärst ein Diagramm am Telefon. Die Zuhörerin möchte wissen, was verglichen wird und welche Erkenntnis die Grafik vermittelt. Eine kurze Beschreibung nennt das Thema. Ein längerer Text oder eine zugängliche Tabelle macht die nötigen Werte und Beziehungen nachvollziehbar."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Die Garten-AG zählt besuchte Probeflächen. Im April sind es sechs, im Mai zwölf, im Juni neun. Eine knappe Zusammenfassung lautet: Die Zahl verdoppelte sich von April auf Mai und sank im Juni wieder auf neun. Mit den Monatswerten kann die Leserin die Aussage selbst überprüfen."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Ein Satz wie »Die blaue Linie liegt über der grünen« hängt von Farbe und Sehen ab. Er lässt unklar, welche Größen verglichen werden. Auch eine Liste von Zahlen ohne Einheiten kann die Aussage verfälschen. Drei Besuche und drei besuchte Flächen sind verschiedene Größen."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Prüfe zuerst die Frage, die die Grafik beantworten soll. Nenne dann Reihen, Einheiten, Zeitraum und auffällige Wechsel. Wenn einzelne Zahlen wichtig sind, ergänze direkt daneben eine beschriftete Tabelle. Verweise aus der kurzen Bildbeschreibung auf diese ausführliche Darstellung.",
+          "check": [
+            "Was hilft, wenn jemand einen exakten Monatswert nachschlagen möchte?",
+            "Eine zugängliche Datentabelle mit beschrifteten Zeilen, Spalten und Einheiten."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s214-feldbuch-diagrammtext-card1",
+          "front": "Was hilft, wenn jemand einen exakten Monatswert nachschlagen möchte?",
+          "back": "Eine zugängliche Datentabelle mit beschrifteten Zeilen, Spalten und Einheiten."
+        }
+      ],
+      "items": [
+        {
+          "id": "s214-feldbuch-diagrammtext-q1",
+          "family": "s214-feldbuch-diagrammtext-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche tabellarische Ergänzung bietet beschriftete Einzelwerte eines Diagramms zum Nachschlagen?",
+          "answers": [
+            "Datentabelle",
+            "Tabelle",
+            "eine Datentabelle"
+          ],
+          "hint": "Die gesuchte Darstellung ordnet Werte in Zeilen und Spalten.",
+          "feedback": "Eine Datentabelle macht einzelne Werte gezielt auffindbar.",
+          "points": 1
+        },
+        {
+          "id": "s214-feldbuch-diagrammtext-q2",
+          "family": "s214-feldbuch-diagrammtext-f2",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Welche Beschreibung passt zu 6, 12 und 9 besuchten Flächen in drei aufeinanderfolgenden Monaten?",
+          "answers": [
+            "Vom ersten zum zweiten Monat verdoppelt sich die Zahl, im dritten sinkt sie auf neun."
+          ],
+          "hint": "Prüfe auch den Richtungswechsel.",
+          "feedback": "Der Verlauf steigt zunächst und fällt danach. Die Werte beziehen sich auf besuchte Flächen.",
+          "points": 1,
+          "options": [
+            "Die Flächenzahl steigt jeden Monat.",
+            "Die blaue Linie ist am schönsten.",
+            "Vom ersten zum zweiten Monat verdoppelt sich die Zahl, im dritten sinkt sie auf neun."
+          ]
+        },
+        {
+          "id": "s214-feldbuch-diagrammtext-q3",
+          "family": "s214-feldbuch-diagrammtext-f3",
+          "type": "number",
+          "dimension": "Transfer",
+          "prompt": "Eine lesbare Tabelle nennt 8 besetzte von 20 untersuchten Flächen. Welchen Prozentwert sollte die Beschreibung dafür nennen?",
+          "answers": [
+            "40"
+          ],
+          "hint": "Verknüpfe Anteil und benannte Bezugsgröße.",
+          "feedback": "8 von 20 Flächen sind 40 Prozent. Die Beschreibung sollte sagen, wovon der Anteil berechnet wurde.",
+          "points": 1
+        },
+        {
+          "id": "s214-feldbuch-diagrammtext-q4",
+          "family": "s214-feldbuch-diagrammtext-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Zwei Reihen unterscheiden sich nur durch Rot und Grün. Beschreibe zwei Änderungen für eine verständliche Veröffentlichung.",
+          "answers": [
+            "Reihen direkt benennen oder zusätzliche Formen einsetzen und die Aussage mit Daten als Text bereitstellen."
+          ],
+          "hint": "Denke an Menschen mit und ohne Bildzugang.",
+          "feedback": "Direkte Beschriftung hilft beim visuellen Lesen. Eine Textbeschreibung mit den wesentlichen Beziehungen erschließt die Information unabhängig vom Bild.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s220-feldbuch-anleitungstest",
+      "subject": 220,
+      "topic": "s220-feldbuch-anleitungstest-t",
+      "title": "Eine Anleitung ohne Zuruf testen",
+      "goal": "Eine beobachtete Hürde in eine prüfbare Verbesserung der Anleitung übersetzen.",
+      "source": "https://developers.google.com/tech-writing/one/audience",
+      "explanation": "Wer eine Anleitung schreibt, kennt das Ziel und ergänzt fehlende Schritte oft unbewusst. Ein Versuch mit einer Person aus der Zielgruppe zeigt, wo der Text dieses Vorwissen voraussetzt. Lege eine Aufgabe und ein beobachtbares Erfolgskriterium fest, bevor die Person beginnt.",
+      "example": "Eine Mitschülerin soll aus einem Messblatt die erste Probefläche auf einer Rasterkarte markieren. Sie findet den Ursprung, setzt den Punkt aber auf die Ecke. Notiere die konkrete Handlung. Die Aussage »Sie kann keine Karten lesen« wäre bereits eine Deutung und hilft beim Überarbeiten wenig.",
+      "trap": "Wenn du während des Tests sofort »noch fünf Meter weiter« zurufst, erfährst du nur, ob deine zusätzliche Erklärung hilft. Dokumentiere deshalb, an welcher Stelle Hilfe nötig war. Unterscheide selbstständig erledigte Schritte von solchen, die erst nach einem Hinweis gelangen.",
+      "deepening": "Überarbeite die fragliche Stelle so, dass Ausgangspunkt, Handlung und erwartetes Ergebnis zu erkennen sind. Lass eine weitere Person mit vergleichbarem Vorwissen die geänderte Fassung ausprobieren. Wer die Aufgabe bereits gelöst hat, kann sich beim zweiten Versuch an die Antwort erinnern.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 8,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s62-feldbuch-rastermitte"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Wer eine Anleitung schreibt, kennt das Ziel und ergänzt fehlende Schritte oft unbewusst. Ein Versuch mit einer Person aus der Zielgruppe zeigt, wo der Text dieses Vorwissen voraussetzt. Lege eine Aufgabe und ein beobachtbares Erfolgskriterium fest, bevor die Person beginnt."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Eine Mitschülerin soll aus einem Messblatt die erste Probefläche auf einer Rasterkarte markieren. Sie findet den Ursprung, setzt den Punkt aber auf die Ecke. Notiere die konkrete Handlung. Die Aussage »Sie kann keine Karten lesen« wäre bereits eine Deutung und hilft beim Überarbeiten wenig."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Wenn du während des Tests sofort »noch fünf Meter weiter« zurufst, erfährst du nur, ob deine zusätzliche Erklärung hilft. Dokumentiere deshalb, an welcher Stelle Hilfe nötig war. Unterscheide selbstständig erledigte Schritte von solchen, die erst nach einem Hinweis gelangen."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Überarbeite die fragliche Stelle so, dass Ausgangspunkt, Handlung und erwartetes Ergebnis zu erkennen sind. Lass eine weitere Person mit vergleichbarem Vorwissen die geänderte Fassung ausprobieren. Wer die Aufgabe bereits gelöst hat, kann sich beim zweiten Versuch an die Antwort erinnern.",
+          "check": [
+            "Woran erkennst du einen erfolgreichen Test der überarbeiteten Kartenanleitung?",
+            "Eine Person aus der Zielgruppe setzt den Punkt mit der neuen Anleitung selbstständig an die definierte Position."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s220-feldbuch-anleitungstest-card1",
+          "front": "Woran erkennst du einen erfolgreichen Test der überarbeiteten Kartenanleitung?",
+          "back": "Eine Person aus der Zielgruppe setzt den Punkt mit der neuen Anleitung selbstständig an die definierte Position."
+        }
+      ],
+      "items": [
+        {
+          "id": "s220-feldbuch-anleitungstest-q1",
+          "family": "s220-feldbuch-anleitungstest-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die Gruppe von Personen, deren Vorwissen beim Schreiben einer Anleitung berücksichtigt wird?",
+          "answers": [
+            "Zielgruppe",
+            "die Zielgruppe"
+          ],
+          "hint": "Gesucht ist der übliche Begriff für die vorgesehenen Leserinnen und Leser.",
+          "feedback": "Die Zielgruppe bestimmt, welche Vorkenntnisse und Begriffe du voraussetzen kannst.",
+          "points": 1
+        },
+        {
+          "id": "s220-feldbuch-anleitungstest-q2",
+          "family": "s220-feldbuch-anleitungstest-f2",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Welche Testnotiz beschreibt unmittelbar beobachtetes Verhalten?",
+          "answers": [
+            "Die Testperson markierte die obere linke Ecke des Feldes."
+          ],
+          "hint": "Suche eine Aussage, die eine zweite Person sehen könnte.",
+          "feedback": "Die Markierung lässt sich beobachten. Über Motivation oder grundsätzliches Können wird damit noch nichts ausgesagt.",
+          "points": 1,
+          "options": [
+            "Die Aufgabe war der Person egal.",
+            "Die Testperson markierte die obere linke Ecke des Feldes.",
+            "Die Person versteht grundsätzlich keine Raster."
+          ]
+        },
+        {
+          "id": "s220-feldbuch-anleitungstest-q3",
+          "family": "s220-feldbuch-anleitungstest-f3",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine zweite Person löst die geänderte Aufgabe nach einem Zuruf. Formuliere ein genaueres Erfolgskriterium für den nächsten Test.",
+          "answers": [
+            "Die Person markiert anhand der schriftlichen Anleitung ohne mündlichen Hinweis die Mitte der benannten Zelle."
+          ],
+          "hint": "Nenne das beobachtbare Ergebnis und die erlaubte Hilfe.",
+          "feedback": "Ein prüfbares Kriterium legt Zielposition, selbstständige Ausführung und verfügbare Unterlagen vorab fest.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}

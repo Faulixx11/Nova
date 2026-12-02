@@ -80,3 +80,10 @@ nav button.active{background:var(--active);color:var(--accent);border-color:var(
 .active-match>div{display:grid;align-content:start;gap:.45rem;min-width:0}.active-match .active-tile{width:100%}
 .active-prediction input{max-width:16rem;display:block;margin:.5rem 0}
 @media(max-width:420px){.active-match{grid-template-columns:1fr}}
+
+.material-form{display:grid;gap:.65rem;margin-top:1rem;max-width:44rem}.material-form input,.material-form textarea,.material-form select{min-width:0;max-width:100%}.material-form button{justify-self:start}.diagnostic-results{padding-inline-start:1.4rem}.diagnostic-results li{margin-block:.8rem}
+
+.section-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1.25rem}
+.skip-content{position:fixed;z-index:10;top:.5rem;left:.5rem;padding:.75rem 1rem;border-radius:.5rem;background:var(--surface);color:var(--text);transform:translateY(-160%)}
+.skip-content:focus{transform:none}
+@media(max-width:760px){body>aside #nav{display:grid;min-width:0;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}body>aside #nav button{min-width:0;width:100%;padding:5px 0;font-size:clamp(9px,2.6vw,12px)}}
