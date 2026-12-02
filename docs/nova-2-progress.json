@@ -532,7 +532,8 @@
       ],
       "tests": [
         "node scripts/test-reality.cjs",
-        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)"
+        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)",
+        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)"
       ],
       "limitations": [
         "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
@@ -1044,7 +1045,8 @@
       ],
       "tests": [
         "node scripts/test-forge.cjs",
-        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)"
+        "node scripts/test-knowledge-os.cjs (new assertions; CI pending)",
+        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)"
       ],
       "limitations": [
         "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
@@ -1520,17 +1522,20 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-import.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs"
+        "node scripts/audit.cjs",
+        "node scripts/test-knowledge-import.cjs (CI pending)"
       ],
       "limitations": [
-        "JSON-Paketvorschau ist schreibfrei. Geprüfte Pakete werden im Repository redaktionell übernommen."
+        "Schreibender Import mit temporärer Validierung implementiert; unabhängige Fachprüfung und CI-Nachweis noch offen."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "remainingEffort": "Fachliche Prüfung und CI-Nachweis",
+      "nextStep": "CI abwarten; unabhängige Fachprüfung neuer Pakete."
     },
     {
       "id": "NOVA2-076",
@@ -1988,17 +1993,20 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-import.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs"
+        "node scripts/audit.cjs",
+        "node scripts/test-knowledge-import.cjs (CI pending)"
       ],
       "limitations": [
-        "Automatisierter schreibender Import und Fachfreigaben fehlen."
+        "Schreibender Import mit temporärer Validierung implementiert; unabhängige Fachprüfung und CI-Nachweis noch offen."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "remainingEffort": "Fachliche Prüfung und CI-Nachweis",
+      "nextStep": "CI abwarten; unabhängige Fachprüfung neuer Pakete."
     },
     {
       "id": "NOVA2-099",
@@ -2112,7 +2120,8 @@
       ],
       "tests": [
         "node scripts/browser-smoke.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)"
       ],
       "limitations": [
         "Nicht jede neue Lernreise im Browser separat komplett durchlaufen."

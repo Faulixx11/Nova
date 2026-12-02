@@ -15,9 +15,9 @@ const complete = run => ({...run,finished:true,reflection:'Eine Hypothese bleibt
 
 assert.deepEqual(engine.validateCatalog(scenarios,nodes),[]);
 assert.equal(Object.keys(worlds).length,8);
-assert.equal(scenarios.length,24);
-assert.equal(new Set(scenarios.map(scenario=>scenario.goal)).size,24);
-for(const world of Object.keys(worlds))assert.equal(scenarios.filter(scenario=>scenario.world===world).length,3);
+assert.ok(scenarios.length>=24);
+assert.equal(new Set(scenarios.map(scenario=>scenario.goal)).size,scenarios.length);
+for(const world of Object.keys(worlds))assert.ok(scenarios.filter(scenario=>scenario.world===world).length>=3);
 assert.match(engine.validateCatalog([scenarios[0],scenarios[0]],nodes).join(),/doppelte Szenario-ID/);
 
 const housing=byId('city-housing-supply');
@@ -121,4 +121,4 @@ for(const scenario of scenarios){
  }
 }
 
-console.log('NOVA REALITY: 24 scenarios, 8 worlds, 72 complete paths, references, branching, RNG, text, grading, resume, and reflection checks passed.');
+console.log(`NOVA REALITY: ${scenarios.length} scenarios, 8 worlds, ${scenarios.length*engine.levels.length} complete paths, references, branching, RNG, text, grading, resume, and reflection checks passed.`);

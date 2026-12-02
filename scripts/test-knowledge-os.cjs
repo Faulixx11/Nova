@@ -152,3 +152,5 @@ assert.deepEqual(K.learningEvaluation([{...echoed,id:'too-early',at:new Date(now
  assert.equal(K.activitySignal('reality',world,run,R.snapshot(world,run).results[0],0),null);
  assert.equal(E.validBackup({...profile,knowledgeOS:{...K.fresh(),cases:{[realitySignal.id]:{...D.open(realitySignal,errors),origin:realitySignal.origin}}}}),true);
  console.log('FORGE/REALITY diagnostic signals: contradictions, neutral decisions, omission, persistence, no additional evidence passed.');
+
+require('./test-knowledge-import.cjs');

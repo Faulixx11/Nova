@@ -1,0 +1,37 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const I=require('./import-knowledge-os.cjs');
+const root=path.resolve(__dirname,'..');
+const base=I.loadCatalog(root);
+const goal={id:'import-fixture-prozent-und-angebot',title:'Prozentgrundlagen und Wohnungsangebot gemeinsam erklären (Importtest)',targets:['s11-n1','s71-n1'],aliases:['import fixture prozent wohnungsangebot']};
+const pkg={version:1,goals:[goal]};
+assert.equal(I.prepare(pkg,base).additions.goals.length,1);
+assert.equal(I.prepare({version:1,goals:[base.goals[0]]},base).skipped.goals,1);
+assert.throws(()=>I.prepare({version:1,goals:[{...base.goals[0],title:'Konflikt'}]},base),/ID-Konflikt/);
+assert.throws(()=>I.prepare({version:1,goals:[goal,goal]},base),/doppelte ID/);
+assert.throws(()=>I.prepare({version:1,transfers:[{id:'echo-new'}]},base),/Prüffall erforderlich/);
+assert.throws(()=>I.prepare({version:1,journeys:[{id:'new-journey'}]},base),/Prüffall erforderlich/);
+assert.throws(()=>I.prepare({version:2},base),/Paketversion/);
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nova-import-test-'));
+try{
+ I.copyWorkspace(root,dir);
+ const source=path.join(dir,'atlas/genesis-content.js');
+ const before=fs.readFileSync(source,'utf8');
+ const preview=I.run(dir,pkg);
+ assert.equal(preview.added.goals,1);
+ assert.equal(preview.tests.length,8);
+ assert.equal(fs.readFileSync(source,'utf8'),before,'preview must not write');
+ assert.throws(()=>I.run(dir,{version:1,goals:[{...goal,targets:['not-a-real-node']}]}),/fehlgeschlagen/);
+ assert.equal(fs.readFileSync(source,'utf8'),before,'invalid package must not write');
+ const applied=I.run(dir,pkg,{apply:true});
+ assert.equal(applied.added.goals,1);
+ assert.deepEqual(I.loadCatalog(dir).goals.at(-1),goal);
+ assert.equal(I.run(dir,pkg,{apply:true}).skipped.goals,1);
+ assert.equal(I.run(dir,pkg,{apply:true}).files.length,0);
+ assert.ok(fs.existsSync(path.join(dir,'NOVA.html')));
+ assert.equal(I.loadCatalog(root).goals.some(x=>x.id===goal.id),false);
+ console.log('Knowledge OS import: validated preview, atomic preparation, apply, replay and rejected invalid data passed.');
+}finally{fs.rmSync(dir,{recursive:true,force:true});}

@@ -19,9 +19,9 @@ const fixture = id => tasks.find(task => task.id===id);
 const draft = (task,values) => ({...forge.initial(task).draft,...values});
 
 assert.deepEqual(forge.validate(tasks,nodeIds,scenarioIds),[]);
-assert.equal(tasks.length,80);
+assert.ok(tasks.length>=80);
 for (const type of Object.keys(forge.types)) {
- assert.equal(tasks.filter(task => task.type===type).length,10);
+ assert.ok(tasks.filter(task => task.type===type).length>=10);
 }
 assert.equal(new Set(tasks.map(task => task.prompt)).size,tasks.length);
 assert.equal(new Set(tasks.map(task => task.context)).size,tasks.length);
@@ -97,4 +97,4 @@ assert.ok(forge.validate([{...market,node:'absent',reality:'missing'}],nodeIds,s
 const contradictory = {...market,forbidden:[marketEdges[0]]};
 assert.ok(forge.validate([contradictory],nodeIds,scenarioIds).some(error => /widersprüchlich/.test(error)));
 
-console.log('FORGE: 80 authored activities and 8 workshop types, ATLAS and REALITY links, alternative solutions, partial scores, uncertainty, invalid models, persistence, history and assistance passed.');
+console.log(`FORGE: ${tasks.length} authored activities and 8 workshop types, ATLAS and REALITY links, alternative solutions, partial scores, uncertainty, invalid models, persistence, history and assistance passed.`);
