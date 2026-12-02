@@ -121,7 +121,7 @@ assert(library.some(row=>row.label==='Ursache offen'));
 console.log('DEBUGGER checks passed: ATLAS references, ambiguity, arithmetic vs. changing bases, repair, delayed transfer and library.');
 
 const expanded=profiles.filter(p=>p.id.startsWith('nova2-'));
-assert.equal(expanded.length,50);
+assert.equal(expanded.length,52);
 assert(profiles.length>=100);
 for(const p of expanded){
  const trigger=p.triggers[0];
@@ -155,7 +155,7 @@ for(const p of expanded){
  assert.equal(D.verify(current,{...verified,hint:true},catalog),current);
  assert.equal(D.verify(current,verified,catalog).status,'resolved',p.id);
 }
-console.log('50 additional DEBUGGER profiles: exact triggers, diagnosis, repair, early/assisted verification rejection and delayed transfer passed.');
+console.log(expanded.length+' additional DEBUGGER profiles: exact triggers, diagnosis, repair, early/assisted verification rejection and delayed transfer passed.');
 
 // Distinct profiles from a parallel authoring branch; preserve all main fixtures.
 const reconciledIds=["argument-claim-evidence","sample-selection-bias","counterexample-universal","photon-frequency-energy","mass-closed-system","dna-chromosome-level","bacteria-no-nuclear-membrane","pollination-fertilization-sequence","pure-function-hidden-state","encoding-not-encryption","acceptance-measurable","actuator-sensor-direction","vm-container-boundary","continuous-limit-value","vector-space-zero","spectral-lines-not-color-only","precipitation-phase","climate-ocean-coupling","memory-hippocampus-not-all-storage","monosaccharide-building-block","language-mediation-purpose","japanese-vowel-length","russian-stress-variable","mandarin-tone-lexical","english-past-perfect-reference","spanish-relative-person-place","italian-relative-after-preposition","euclid-remainder-quotient","circle-center-sign","riemann-endpoint-width","projection-component-direction","iqr-quartile-difference","covariance-scale-factor","proof-cases-zero-boundary","torque-lever-product","bond-energy-balance-sign","recombination-frequency-denominator","magnitude-log-scale","porosity-permeability-connectivity","relative-humidity-ratio","albedo-absorbed-reflected","working-memory-externalization","cambium-xylem-direction","allometry-volume-cubic","topological-prerequisite-order","property-test-sort-invariants","progressive-enhancement-content-first","focus-return-trigger","baseline-imbalanced-accuracy"];

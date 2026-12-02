@@ -858,6 +858,13 @@ for(const [id,signals] of Object.entries({
       "reason": "Du hast den Mietpreis direkt mit einer Erhöhung der gesamten Nachfrage verknüpft. Prüfe, ob du Kurvenverschiebung und Bewegung entlang der Kurve unterscheidest."
     }
   ],
+  "forge-median-mean": [
+    {
+      "profile": "nova2-median-mean-separation",
+      "field": ["rule", "large"],
+      "reason": "22 ist das arithmetische Mittel der veränderten Reihe. Eine Folgeaufgabe prüft, ob du die beiden Lagewerte auseinanderhältst."
+    }
+  ],
   "forge-event-loop": [
     {
       "profile": "javascript-zero-timer",

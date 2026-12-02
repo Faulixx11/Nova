@@ -534,7 +534,7 @@
         "node scripts/test-reality.cjs"
       ],
       "limitations": [
-        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
+        "Sechs konkrete Fehlersignale sind verknüpft. Weitere Aktivitätstypen benötigen eigene fachlich begründete Signale."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
@@ -636,7 +636,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -782,7 +782,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -1049,7 +1049,7 @@
         "node scripts/test-forge.cjs"
       ],
       "limitations": [
-        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
+        "Sechs konkrete Fehlersignale sind verknüpft. Weitere Aktivitätstypen benötigen eigene fachlich begründete Signale."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
@@ -1889,7 +1889,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -2152,7 +2152,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -2406,5 +2406,12 @@
       "after": "86570d056f6b9b61",
       "verifiedBase": true
     }
+  },
+  "continuation": {
+    "branch": "nova-2-release-followup",
+    "pullRequest": 80,
+    "baseCommit": "eec1675",
+    "numericTargetsMet": true,
+    "independentReview": "Offen"
   }
 }
