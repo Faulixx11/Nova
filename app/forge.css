@@ -1,0 +1,22 @@
+.forge-workshop { max-width: 62rem; }
+.forge-workshop > .ghost { margin-bottom: 1.5rem; }
+.forge-builder { border: 1px solid var(--border, #67708a); border-radius: .75rem; min-width: 0; margin: 1.25rem 0; padding: 1rem; }
+.forge-builder legend { font-weight: 650; padding: 0 .4rem; }
+.forge-select { display: grid; gap: .35rem; min-width: 0; }
+.forge-select select { width: 100%; min-height: 2.75rem; }
+.forge-filter { max-width: 24rem; margin-bottom: 1.5rem; }
+.forge-edge-input, .forge-assignments { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .75rem; align-items: end; }
+.forge-edge-input > button { justify-self: start; }
+.forge-edges { list-style: none; padding: 0; }
+.forge-edges li { display: flex; gap: .65rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: .4rem; padding: .5rem; border-inline-start: .2rem solid var(--accent, #8cb4ef); }
+.forge-edges li > span { min-width: 0; overflow-wrap: anywhere; }
+.forge-relation { color: var(--muted); }
+.forge-tiles { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; padding-inline: 0; }
+.forge-sequence { list-style-position: inside; }
+.forge-sequence > li { border: 1px solid var(--border, #67708a); border-radius: .5rem; padding: .45rem .65rem; }
+.forge-workshop button { min-height: 2.75rem; }
+.forge-workshop .ghost:focus-visible, .forge-workshop button:focus-visible, .forge-workshop select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 36rem) {
+ .forge-builder { padding: .75rem; }
+ .forge-edge-input, .forge-assignments { grid-template-columns: minmax(0,1fr); }
+}

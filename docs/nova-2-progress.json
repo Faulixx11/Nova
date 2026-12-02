@@ -1,0 +1,2220 @@
+{
+  "version": 1,
+  "baselineCommit": "ff491e2",
+  "branch": "nova-2-knowledge-os",
+  "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
+  "weighting": {
+    "3": "Kernfunktion oder Release-Abnahme",
+    "2": "Substantielle Funktion",
+    "1": "Arbeitsweise"
+  },
+  "requirements": [
+    {
+      "id": "NOVA2-001",
+      "system": "Projekt",
+      "priority": 3,
+      "acceptanceCriterion": "Alle fünf Systeme in das bestehende NOVA integrieren.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-002",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Funktionale Lernabläufe und gemeinsamen Lernnutzen vor Release prüfen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-003",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Architektur und parallele Änderungen vor der Implementierung prüfen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-004",
+      "system": "Projekt",
+      "priority": 3,
+      "acceptanceCriterion": "Offene Kriterien, Tests und Fortsetzung im Entwicklungsbranch dokumentieren.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [
+        "Gewichtete Gesamtquote ist ohne feinere unabhängige Abnahme nicht ermittelt."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-005",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "ATLAS-IDs und gemeinsame Lernereignisse nutzen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Integriert",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-006",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "Acht Kompetenzdimensionen mit nachvollziehbarer und unsicherer Evidenz abbilden.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [
+        "Für Erklären und freie Reflexion sind unabhängige Beurteilungen begrenzt."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-007",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "Doppelte Lernereignisse abweisen und Teilbewertungen speichern.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-008",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "Statischer und Offline-Build mit Altprofil und ohne API-Pflicht.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-009",
+      "system": "GENESIS",
+      "priority": 2,
+      "acceptanceCriterion": "Persönliche Ziele mit nutzbaren Atlasaufgaben verbinden.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-010",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "Strukturierte Ziele und lokale Textzuordnung mit Abdeckungslücken.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-011",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "Voraussetzungen, Zyklen, Vorwissen und Fälligkeit im Compiler prüfen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-012",
+      "system": "GENESIS",
+      "priority": 2,
+      "acceptanceCriterion": "Express, Standard, Deep Dive, Praktisch und Prüfung mit unterschiedlichen Schritten.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-013",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "Route bei neuer Evidenz aktualisieren und begonnene Schritte sichern.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-014",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "Persönliches Minutenbudget und Lerneinheit zusammenstellen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-015",
+      "system": "GENESIS",
+      "priority": 2,
+      "acceptanceCriterion": "Empfehlungen mit dokumentierter Heuristik und verständlicher Begründung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-016",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "Zielvorlagen, Varianten, Speicherung, Abdeckung und Adaption automatisch prüfen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-017",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Entscheidungen und Modellkonsequenzen als interaktive Lernsequenzen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-018",
+      "system": "REALITY",
+      "priority": 3,
+      "acceptanceCriterion": "Wiederaufnahme, reproduzierbarer Seed und neue Simulation unter geänderten Bedingungen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-019",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "City Lab mit drei Szenarien und nachvollziehbaren Zielkonflikten.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-020",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Global Summit mit drei Verhandlungsszenarien.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-021",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "The Detective mit drei aus Hinweisen lösbaren Fällen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-022",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Time Machine mit drei historischen Szenarien und ausgewiesenen Modellannahmen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-023",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Ecosystem mit drei Modelluntersuchungen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-024",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Language Adventure mit drei französischen Dialogen und akzeptierten Varianten.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-025",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Science Lab mit drei sicheren virtuellen Experimenten.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-026",
+      "system": "REALITY",
+      "priority": 2,
+      "acceptanceCriterion": "Life Lab mit drei Alltagssimulationen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-027",
+      "system": "REALITY",
+      "priority": 3,
+      "acceptanceCriterion": "Schrittweise Hinweise und Rückkehr nach einer passenden Atlasübung.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [
+        "Spezifische DEBUGGER-Hypothesen aus Simulationsantworten ergänzen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-028",
+      "system": "REALITY",
+      "priority": 3,
+      "acceptanceCriterion": "Datengetriebene Szenarien auf Referenzen, Regeln und Erreichbarkeit prüfen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-029",
+      "system": "REALITY",
+      "priority": 3,
+      "acceptanceCriterion": "Acht Welten und 24 Szenarien mit Auswertung, Speicherung und Browserprüfung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-030",
+      "system": "DEBUGGER",
+      "priority": 2,
+      "acceptanceCriterion": "Fachliche Fehlerhypothesen anhand konkreter Folgeaufgaben prüfen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-031",
+      "system": "DEBUGGER",
+      "priority": 2,
+      "acceptanceCriterion": "Universelle Fehlertaxonomie mit fachspezifischen Profilen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-032",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Graph mit konkret ausgearbeiteten und verknüpften Fehlerprofilen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-033",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Konkurrierende Hypothesen und unbekannte Ursachen unterscheiden.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-034",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Kurze, fachlich trennende Diagnoseaufgaben auswählen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-035",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Voraussetzungen im Profil und begrenzte Diagnosetiefe berücksichtigen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Noch keine umfassende fachübergreifende Suche nach Aufgaben zu Voraussetzungen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-036",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Kontrast, Reparatur und optionale alternative Erklärung anbieten.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-037",
+      "system": "DEBUGGER",
+      "priority": 2,
+      "acceptanceCriterion": "Lokale Fehlerbibliothek mit Verlauf und neutralem Status.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-038",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Verifikation nur nach Lernabstand, neuer Aufgabe und selbstständiger Lösung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-039",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Abnahmetests, zwölf Wissensgebiete, 100 Profile und vollständige Integration.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Aktuellen Profilumfang und Teststand im Audit prüfen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-040",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Wissen durch Konstruktion und Rückmeldung üben.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-041",
+      "system": "FORGE",
+      "priority": 3,
+      "acceptanceCriterion": "Gemeinsame Editier- und Konstruktionsengine für Beziehungen, Gruppen, Folge und Eigenschaften.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-042",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Model Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-043",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Argument Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-044",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Language Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-045",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Timeline Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-046",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Logic Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-047",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Experiment Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-048",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im Concept Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-049",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Zehn Aufgaben im System Builder.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-050",
+      "system": "FORGE",
+      "priority": 3,
+      "acceptanceCriterion": "Regeln für alternative Modelle, Teilbewertung und freie Selbstüberprüfung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-051",
+      "system": "FORGE",
+      "priority": 2,
+      "acceptanceCriterion": "Konstruktion per Tastatur und Touch mit Rückgängig, Wiederholen und Zwischenstand.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [
+        "Drag-and-drop, Layout und Zoom sind nicht für den allgemeinen Editor umgesetzt."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-052",
+      "system": "FORGE",
+      "priority": 3,
+      "acceptanceCriterion": "80 Aufgaben, acht Werkstätten und Anbindung an die fünf Systeme.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [
+        "Direkte Ursachenhypothesen aus freien FORGE-Konstruktionen fehlen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-053",
+      "system": "ECHO",
+      "priority": 2,
+      "acceptanceCriterion": "Langfristige Erinnerung über Recall und neue Anwendungen verbinden.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-054",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Bestehendes FSRS und komplexe Überprüfung mit unterschiedlichen Schemata.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-055",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Fachlich passende Wiederholungen in Lernaktivitäten integrieren.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Wiederholungen werden in GENESIS und ECHO geplant. Einbettung mitten in laufende Aktivitäten ist punktuell."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-056",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Transfergraph über fachliche Verbindungen und Grenzen von Analogien.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-057",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Neue Kontexte, Familien, Zeitbudget und Ziele für Transfer berücksichtigen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-058",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Historische Nachweise und geplante Überprüfung von Modellschätzungen unterscheiden.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-059",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Fälligkeit, Ziele, Pause und Wiederholungszeit berücksichtigen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-060",
+      "system": "ECHO",
+      "priority": 2,
+      "acceptanceCriterion": "Wiedereinstieg nach Lernpause priorisieren.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-061",
+      "system": "ECHO",
+      "priority": 2,
+      "acceptanceCriterion": "Freiwillige EVOLVE-Vergleiche mit verzögertem Abruf und Unsicherheit.",
+      "baseline": "Offen",
+      "status": "Offen",
+      "files": [],
+      "tests": [],
+      "limitations": [
+        "Methodenvergleich und Auswertung sind nicht implementiert."
+      ],
+      "remainingEffort": "separates Entwicklungspaket",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-062",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "100 Transferverbindungen, 50 Aktivitäten und Integration mit allen fünf Systemen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-063",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Orchestrator koordiniert unterschiedliche Aktivitätstypen im Lernpfad.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-064",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Fachübergreifende Lernaktivitäten mit zugeordneten Kompetenznachweisen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-065",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Zehn Lernreisen mit Diagnose, Rekonstruktion, Anwendung und geplantem Transfer.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-066",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Rückkopplung von Bewertung auf Evidenz, Transfer und Lernpfad prüfen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-067",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Wirtschaftsablauf im Browser über alle fünf Systeme, Neuladen und Verzögerung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-068",
+      "system": "UX",
+      "priority": 2,
+      "acceptanceCriterion": "Designsystem nutzen und Interaktionen gezielt verbessern.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [
+        "Keine vollständige gestalterische Neubewertung aller Altansichten."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-069",
+      "system": "UX",
+      "priority": 3,
+      "acceptanceCriterion": "Sechs Hauptbereiche erhalten und Lernwerkzeuge kontextbezogen integrieren.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-070",
+      "system": "UX",
+      "priority": 2,
+      "acceptanceCriterion": "Relevante Aufgabe, Hinweise, Fortschritt und Feedback anzeigen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-071",
+      "system": "UX",
+      "priority": 2,
+      "acceptanceCriterion": "Modelle, Rückmeldung und visuelles Feedback für neue Aktivitäten.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [
+        "Keine umfassende Überarbeitung von Animationen und visuellen Modellen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-072",
+      "system": "UX",
+      "priority": 2,
+      "acceptanceCriterion": "Lernerfolg und praktische Anwendung in neuen Aktivitäten sichtbar machen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Integriert",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-073",
+      "system": "Inhalte",
+      "priority": 3,
+      "acceptanceCriterion": "Alle ATLAS-Inhalte erhalten und alle bestehenden Ausbauziele weiterführen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "scripts/audit-knowledge-os.cjs",
+        "scripts/build.py",
+        "atlas/journeys.js"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs",
+        "node scripts/audit.cjs"
+      ],
+      "limitations": [
+        "Gesamtkatalogziele sind langfristige Ausbauziele."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+    },
+    {
+      "id": "NOVA2-074",
+      "system": "Inhalte",
+      "priority": 3,
+      "acceptanceCriterion": "Versionierte Aktivitäten und optionale Profile mit referenziertem ATLAS.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "scripts/audit-knowledge-os.cjs",
+        "scripts/build.py",
+        "atlas/journeys.js"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs",
+        "node scripts/audit.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+    },
+    {
+      "id": "NOVA2-075",
+      "system": "Inhalte",
+      "priority": 3,
+      "acceptanceCriterion": "Maschinenlesbare Inhaltsformate, Validierung und Importvorschau.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "scripts/audit-knowledge-os.cjs",
+        "scripts/build.py",
+        "atlas/journeys.js"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs",
+        "node scripts/audit.cjs"
+      ],
+      "limitations": [
+        "JSON-Paketvorschau ist schreibfrei. Geprüfte Pakete werden im Repository redaktionell übernommen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+    },
+    {
+      "id": "NOVA2-076",
+      "system": "Inhalte",
+      "priority": 2,
+      "acceptanceCriterion": "Katalogzählung ohne künstliche Vervielfachung oder Zählung von Kanten als Lernknoten.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "scripts/audit-knowledge-os.cjs",
+        "scripts/build.py",
+        "atlas/journeys.js"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs",
+        "node scripts/audit.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+    },
+    {
+      "id": "NOVA2-077",
+      "system": "Qualität",
+      "priority": 2,
+      "acceptanceCriterion": "Lernmethoden begründet und ohne unbelegte Wirksamkeitszahlen einsetzen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "docs/nova-2-genesis.md",
+        "scripts/audit-knowledge-os.cjs"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Keine vollständige wissenschaftliche Literaturrecherche oder Wirksamkeitsstudie."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachfreigabe und unabhängige Lernwirksamkeitsmessung organisieren."
+    },
+    {
+      "id": "NOVA2-078",
+      "system": "Qualität",
+      "priority": 2,
+      "acceptanceCriterion": "Späteren Abruf, Nutzung von Hinweisen, Transfer und Lernhistorie messbar machen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "docs/nova-2-genesis.md",
+        "scripts/audit-knowledge-os.cjs"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Lernwirksamkeitsstudie mit Nutzenden steht aus."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachfreigabe und unabhängige Lernwirksamkeitsmessung organisieren."
+    },
+    {
+      "id": "NOVA2-079",
+      "system": "Qualität",
+      "priority": 3,
+      "acceptanceCriterion": "Fachliche Angaben, Lösungen, Quellen und Modellgrenzen prüfen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "docs/nova-2-genesis.md",
+        "scripts/audit-knowledge-os.cjs"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Automatisierte und redaktionelle Strukturprüfung. Unabhängige Fachfreigabe steht aus."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachfreigabe und unabhängige Lernwirksamkeitsmessung organisieren."
+    },
+    {
+      "id": "NOVA2-080",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "Modulgrenzen, gemeinsames Ereignisformat und Datenversionierung.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Integriert",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-081",
+      "system": "Core",
+      "priority": 2,
+      "acceptanceCriterion": "Leistungsrelevante Datenpfade indexieren und Leistungsgrenzen prüfen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [
+        "Kein realistischer Startbenchmark mit 22.500 echten Lernknoten."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-082",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "Lokale Profilablage, Backup, Export, Validierung und Wiederherstellung.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [
+        "Persistierung in mehreren gleichzeitig schreibenden Tabs noch nicht zusammengeführt."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-083",
+      "system": "UX",
+      "priority": 3,
+      "acceptanceCriterion": "Beschriftete Eingaben, Tastatur, Touch und responsive Bedienung prüfen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [
+        "Umfassende manuelle Prüfung mit Screenreader steht aus."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-084",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "Tests für Ziele, Voraussetzungskanten, Vorwissen, Budget, Adaption und Neustart.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-085",
+      "system": "REALITY",
+      "priority": 3,
+      "acceptanceCriterion": "Tests für Regeln, Szenariostart, Seed, Wege, Fortsetzung und Evidenz.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-086",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "Tests für trennende und unbekannte Muster, Reparatur und verzögerte Verifikation.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-087",
+      "system": "FORGE",
+      "priority": 3,
+      "acceptanceCriterion": "Tests für alternative und teilrichtige Modelle, Speichern und Bedienung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-088",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "Tests für Fälligkeit, verschiedene Inhalte, FSRS, Transfer, Pausen und Wiederholung.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-089",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Systemkette, Altverhalten, Profil, mobile Navigation und Offline-Einstieg testen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-090",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Basisbranch, Status und vorhandene Tests prüfen und separaten Branch verwenden.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Getestet",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-091",
+      "system": "Core",
+      "priority": 3,
+      "acceptanceCriterion": "Gemeinsamen Knowledge Core und frühen durchgängigen Ablauf integrieren.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/core.js",
+        "engine/knowledge.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-learning-evidence.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+    },
+    {
+      "id": "NOVA2-092",
+      "system": "GENESIS",
+      "priority": 3,
+      "acceptanceCriterion": "GENESIS-Entwicklungsphase mit Oberfläche und Tests ausführen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/genesis.js",
+        "atlas/genesis-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-genesis.cjs",
+        "node scripts/test-journeys.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+    },
+    {
+      "id": "NOVA2-093",
+      "system": "DEBUGGER",
+      "priority": 3,
+      "acceptanceCriterion": "DEBUGGER-Entwicklungsphase mit Profilen, Reparatur, Tests und Bibliothek ausführen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/debugger.js",
+        "atlas/debugger-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-debugger.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Vollständige Fachabnahme steht aus."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+    },
+    {
+      "id": "NOVA2-094",
+      "system": "ECHO",
+      "priority": 3,
+      "acceptanceCriterion": "ECHO-Entwicklungsphase mit Wiederholungen, Transfergraph und Tests ausführen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/echo.js",
+        "atlas/echo-content.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-echo.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+    },
+    {
+      "id": "NOVA2-095",
+      "system": "FORGE",
+      "priority": 3,
+      "acceptanceCriterion": "FORGE-Entwicklungsphase mit Engine, Aufgaben, acht Typen und Tests ausführen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/forge.js",
+        "atlas/forge-content.js",
+        "app/forge.js",
+        "app/forge.css"
+      ],
+      "tests": [
+        "node scripts/test-forge.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+    },
+    {
+      "id": "NOVA2-096",
+      "system": "REALITY",
+      "priority": 3,
+      "acceptanceCriterion": "REALITY-Entwicklungsphase mit Engine, Szenarien, acht Welten und Tests ausführen.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/reality.js",
+        "atlas/reality-content.js",
+        "app/reality.js"
+      ],
+      "tests": [
+        "node scripts/test-reality.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+    },
+    {
+      "id": "NOVA2-097",
+      "system": "Integration",
+      "priority": 3,
+      "acceptanceCriterion": "Geführte Lernreisen, Orchestrator und Rückkopplung integrieren.",
+      "baseline": "Offen",
+      "status": "Getestet",
+      "files": [
+        "engine/knowledge.js",
+        "atlas/journeys.js",
+        "app/knowledge.js"
+      ],
+      "tests": [
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-journeys.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere fachübergreifende Kontexte und Datenflüsse in Browserprüfungen aufnehmen."
+    },
+    {
+      "id": "NOVA2-098",
+      "system": "Inhalte",
+      "priority": 3,
+      "acceptanceCriterion": "Neue Systeme mit validierten Inhalten und Autorenvorschau skalieren.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "scripts/audit-knowledge-os.cjs",
+        "scripts/build.py",
+        "atlas/journeys.js"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs",
+        "node scripts/audit.cjs"
+      ],
+      "limitations": [
+        "Automatisierter schreibender Import und Fachfreigaben fehlen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+    },
+    {
+      "id": "NOVA2-099",
+      "system": "UX",
+      "priority": 2,
+      "acceptanceCriterion": "Neue Ansichten, mobile Bedienung, Tastatur und Performance prüfen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/app.js",
+        "app/extras.js",
+        "app/knowledge.js",
+        "app/style.css"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs"
+      ],
+      "limitations": [
+        "Erweiterter Barrierefreiheitstest und Vorher-Nachher-Messung offen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+    },
+    {
+      "id": "NOVA2-100",
+      "system": "Test",
+      "priority": 3,
+      "acceptanceCriterion": "Alle Testebenen, Datenkompatibilität und Integrationsbereitschaft prüfen.",
+      "baseline": "Teilweise vorhanden",
+      "status": "Teilweise implementiert",
+      "files": [
+        ".github/workflows/nova-checks.yml",
+        "scripts/browser-smoke.cjs",
+        "scripts/test-knowledge-os.cjs"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Produktionsfreigabe und unabhängige Fachfreigabe offen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "CI-Ergebnisse am Pull Request prüfen."
+    },
+    {
+      "id": "NOVA2-101",
+      "system": "Projekt",
+      "priority": 1,
+      "acceptanceCriterion": "Arbeitsschwerpunkte auf Implementierung, Integrationen und Prüfung legen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-102",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Unabhängige Teilaufgaben parallel bearbeiten und gemeinsame Schnittstellen nutzen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-103",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Implementieren, prüfen, sichern und am nächsten Arbeitspaket weiterarbeiten.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-104",
+      "system": "Test",
+      "priority": 3,
+      "acceptanceCriterion": "Tatsächliche Lernaktivitäten durch automatisierte und praktische Abläufe nachweisen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        ".github/workflows/nova-checks.yml",
+        "scripts/browser-smoke.cjs",
+        "scripts/test-knowledge-os.cjs"
+      ],
+      "tests": [
+        "node scripts/browser-smoke.cjs",
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Nicht jede neue Lernreise im Browser separat komplett durchlaufen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "CI-Ergebnisse am Pull Request prüfen."
+    },
+    {
+      "id": "NOVA2-105",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Maschinenlesbaren Anforderungskatalog mit Status und Fortsetzung pflegen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-106",
+      "system": "Inhalte",
+      "priority": 3,
+      "acceptanceCriterion": "Alle messbaren initialen Release-Ziele auditiert prüfen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "scripts/audit-knowledge-os.cjs",
+        "scripts/build.py",
+        "atlas/journeys.js"
+      ],
+      "tests": [
+        "node scripts/audit-knowledge-os.cjs",
+        "node scripts/audit.cjs"
+      ],
+      "limitations": [
+        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+    },
+    {
+      "id": "NOVA2-107",
+      "system": "Projekt",
+      "priority": 3,
+      "acceptanceCriterion": "Vollständige Definition of Done prüfen.",
+      "baseline": "Offen",
+      "status": "Teilweise implementiert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [
+        "Vollständige Fach-, Produkt- und Releaseabnahme offen."
+      ],
+      "remainingEffort": "gezielte Folgearbeit",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-108",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Offene Arbeit über die ersten Systemimplementierungen hinaus fortsetzen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-109",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Ergebnisse in eigenem Branch sichern und Fortsetzung festhalten.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    },
+    {
+      "id": "NOVA2-110",
+      "system": "Projekt",
+      "priority": 2,
+      "acceptanceCriterion": "Überprüfbaren Ergebnisbericht mit Test- und Veröffentlichungsstand erstellen.",
+      "baseline": "Offen",
+      "status": "Integriert",
+      "files": [
+        "docs/nova-2-progress.json",
+        "README.md"
+      ],
+      "tests": [
+        "git diff --check"
+      ],
+      "limitations": [],
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
+    }
+  ]
+}
