@@ -57,14 +57,19 @@ cat = catalog()
 raw = raw_data()
 data = json.loads(raw)
 json.loads(cat)
-runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js"]))
+runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js"]))
 write("app/runtime.js", runtime)
+content_paths = ["atlas/genesis-content.js", "atlas/debugger-content.js", "atlas/forge-content.js",
+                 "atlas/reality-content.js", "atlas/echo-content.js", "atlas/journeys.js"]
+engine_paths = ["engine/core.js", "engine/infinity.js", "engine/knowledge.js", "engine/genesis.js",
+                "engine/debugger.js", "engine/forge.js", "engine/reality.js", "engine/echo.js"]
+style_paths = ["app/style.css", "app/forge.css"]
 template = read("app/index.html")
-offline = template.replace("/*STYLE*/",read("app/style.css")).replace("/*DATA*/","const CAT="+cat+";const DATA="+raw+";").replace("/*ENGINE*/",read("engine/core.js")).replace("/*INFINITYENGINE*/",read("engine/infinity.js")).replace("/*APP*/",runtime)
+offline = template.replace("/*STYLE*/","\n".join(read(p) for p in style_paths)).replace("/*DATA*/","const CAT="+cat+";const DATA="+raw+";\n"+"\n".join(read(p) for p in content_paths)).replace("/*ENGINE*/","\n".join(read(p) for p in engine_paths)).replace("/*APP*/",runtime)
 write("NOVA.html",offline)
 paths = ["atlas/catalog.js","atlas/init.js"]+["atlas/"+p.name for p in sorted(atlas.glob("data-*.js"), key=lambda p: int(p.stem.split("-")[-1]))]+["atlas/load.js"]
 # All generated entry-point assets use the same content-derived cache key.
-asset_paths = paths + ["app/style.css", "engine/core.js", "engine/infinity.js", "app/runtime.js", "app/index.html", "sw.js", "manifest.webmanifest", "app/nova-icon.svg"]
+asset_paths = paths + content_paths + engine_paths + style_paths + ["app/runtime.js", "app/index.html", "sw.js", "manifest.webmanifest", "app/nova-icon.svg"]
 asset_hash = hashlib.sha256()
 for p in asset_paths:
     asset_hash.update(p.encode("utf-8"))
@@ -72,8 +77,11 @@ for p in asset_paths:
     asset_hash.update(read(p).encode("utf-8"))
     asset_hash.update(b"\0")
 cache_key = asset_hash.hexdigest()[:16]
-tags = "\n".join(f'<script src="{p}?v={cache_key}"></script>' for p in paths)
-index = template.replace("<style>/*STYLE*/</style>",f'<link rel="stylesheet" href="app/style.css?v={cache_key}">').replace("<script>/*DATA*/</script>",tags).replace("<script>/*ENGINE*/</script>",f'<script src="engine/core.js?v={cache_key}"></script>').replace("<script>/*INFINITYENGINE*/</script>",f'<script src="engine/infinity.js?v={cache_key}"></script>').replace("<script>/*APP*/</script>",f'<script src="app/runtime.js?v={cache_key}"></script>')
+def scripts(assets):
+    return "\n".join(f'<script src="{p}?v={cache_key}"></script>' for p in assets)
+
+styles = "\n".join(f'<link rel="stylesheet" href="{p}?v={cache_key}">' for p in style_paths)
+index = template.replace("<style>/*STYLE*/</style>",styles).replace("<script>/*DATA*/</script>",scripts(paths+content_paths)).replace("<script>/*ENGINE*/</script>",scripts(engine_paths)).replace("<script>/*APP*/</script>",scripts(["app/runtime.js"]))
 # Only the served modular entry registers offline caching; the single offline HTML remains standalone.
 registration = "<script>if(location.protocol!=='file:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=" + cache_key + "').catch(e=>console.warn('NOVA offline registration:',e)));}</script>"
 index = index.replace("</head>", '<link rel="manifest" href="manifest.webmanifest"></head>').replace("</body>", registration+"</body>")

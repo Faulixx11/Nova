@@ -32,6 +32,39 @@ const NovaKnowledge = (() => {
   });
  }
 
+ function learningEvaluation(attempts) {
+  const priorByNode=new Map(), samples=new Set(), methods=new Map();
+  const day=86400000;
+  const chronological=attempts.map(attempt=>({attempt,time:Date.parse(attempt.at)}))
+   .filter(entry=>Number.isFinite(entry.time)).sort((a,b)=>a.time-b.time);
+  for(const entry of chronological){
+   const {attempt,time}=entry;
+   const key=attempt.node+'@'+attempt.version;
+   const training=priorByNode.get(key)||[];
+   if(attempt.kind==='echo'&&Number.isFinite(attempt.score)){
+    const prior=training.findLast(item=>time-item.time>=day&&item.attempt.family!==attempt.family&&
+     item.attempt.context!==attempt.context);
+    if(!prior)continue;
+    const pair=JSON.stringify([key,prior.attempt.id,attempt.family]);
+    if(samples.has(pair))continue;
+    samples.add(pair);
+    const category=prior.attempt.kind||'atlas';
+    const stats=methods.get(category)||{category,checks:0,independent:0,successful:0,withHelp:0};
+    stats.checks++;
+    if(attempt.hint)stats.withHelp++;
+    if(!attempt.hint&&attempt.weight>=.99){
+     stats.independent++;
+     if(attempt.score===1)stats.successful++;
+    }
+    methods.set(category,stats);
+   }else if(attempt.score===1&&!attempt.hint&&attempt.weight>=.99){
+    training.push(entry);
+    priorByNode.set(key,training);
+   }
+  }
+  return [...methods.values()].sort((a,b)=>b.checks-a.checks||a.category.localeCompare(b.category));
+ }
+
  function validateJourneys(journeys,nodes,activities) {
   const nodeIndex=new Map(nodes.map(node=>[node.id,node]));
   const activityIndex=new Map(activities.map(activity=>[activity.id,activity]));
@@ -56,6 +89,6 @@ const NovaKnowledge = (() => {
   return errors;
  }
 
- return {fresh,read,routeStart,complete,journeySteps,validateJourneys};
+ return {fresh,read,routeStart,complete,journeySteps,validateJourneys,learningEvaluation};
 })();
 if(typeof module!=='undefined')module.exports=NovaKnowledge;

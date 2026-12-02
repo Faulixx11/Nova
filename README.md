@@ -46,3 +46,9 @@ Ergänzende 2×-Ziele auf derselben festen CI-Ausgangsbasis: 9.954 Lernabschnitt
 ## NOVA 10X – fester Ausgangsbestand
 
 Siehe [10X-Baseline](docs/10x-baseline.json) und [Fortschritt](docs/10x-progress.md). 10×-Ziele gelten ab Commit `8af2caa0ad01c92746071344371228b0e88ea745`: 21.440 Lernknoten, 72.200 exakt dublettenbereinigte Aufgaben, 19.130 Hauptthemen, 2.549.370 Lehrwörter, 57.330 Lernabschnitte, 14.820 Selbstchecks und 400 Knoten mit interaktivem Modell. Alle 205 bestehenden Wissensgebiete sind zu vertiefen. Die früheren 2×-Angaben sind historische Ziele. Ergänzende Kategorien werden mit `node scripts/audit-10x.cjs` aus der unveränderlichen Git-Baseline ermittelt; dafür muss diese in der lokalen Historie vorliegen. Fünf neue freiwillige Learning Adventures stehen unter NOVA PLAY als redaktionelle Entwürfe bereit. Das 10×-Ziel ist noch nicht abgeschlossen.
+
+## NOVA 2.0
+
+GENESIS, REALITY, DEBUGGER, FORGE und ECHO verwenden gemeinsame Lernknoten und Kompetenznachweise. Lernziele, Lernreisen, Simulationen und Werkstätten findest du unter **Entdecken**. Geplante Transfers stehen unter **Wiederholen**.
+
+Der [Entwicklungsstand](docs/nova-2-development.md) enthält Build, Abnahme und Inhaltsprüfung. Der [Anforderungskatalog](docs/nova-2-progress.json) hält den Umsetzungsstand für NOVA 2.0 fest.
