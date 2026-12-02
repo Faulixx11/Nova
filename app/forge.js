@@ -10,6 +10,7 @@ function forgeState() {
  return profile.forge;
 }
 let forgeFilter = '';
+let draggingForgeTile = null;
 
 function forgeSelect(id,label,options,selected='',disabled=false,extra='') {
  return '<label class="forge-select"><span>'+esc(label)+'</span><select id="'+esc(id)+'"'+extra+(disabled?' disabled':'')+
@@ -17,8 +18,8 @@ function forgeSelect(id,label,options,selected='',disabled=false,extra='') {
    '<option value="'+esc(key)+'"'+(selected===key?' selected':'')+'>'+esc(title)+'</option>').join('')+'</select></label>';
 }
 
-function forgeEditorButton(label,action,id='',disabled=false) {
- return '<button type="button" class="ghost" data-action="'+esc(action)+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+function forgeEditorButton(label,action,id='',disabled=false,extra='') {
+ return '<button type="button" class="ghost" data-action="'+esc(action)+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+extra+'>'+esc(label)+'</button>';
 }
 
 function forgeRelations(task,run) {
@@ -35,10 +36,15 @@ function forgeRelations(task,run) {
 function forgeSequence(task,run) {
  if (!task.sequence?.length) return '';
  return '<fieldset class="forge-builder"><legend>'+ (task.type==='language'?'Satz zusammenbauen':'Reihenfolge')+'</legend>'+
-  (run.draft.order.length ? '<ol class="forge-tiles forge-sequence">'+run.draft.order.map(id => '<li>'+esc(task.tiles[id])+'</li>').join('')+'</ol>' :
-    '<p class="muted">Wähle die Bausteine nacheinander.</p>')+
+  '<ol class="forge-tiles forge-sequence"'+(run.checked?'':' data-forge-drop="" aria-label="Deine Reihenfolge"')+'>'+
+  run.draft.order.map((id,index) => '<li'+(run.checked?'':' draggable="true" data-forge-tile="'+esc(id)+'" data-forge-drop="'+esc(id)+'"')+'>'+esc(task.tiles[id])+
+   (run.checked?'':'<span class="forge-reposition">'+
+    forgeEditorButton('←','forge-left',id,index===0,' aria-label="'+esc(task.tiles[id])+' nach vorne"')+
+    forgeEditorButton('→','forge-right',id,index===run.draft.order.length-1,' aria-label="'+esc(task.tiles[id])+' nach hinten"')+'</span>')+'</li>').join('')+
+  '</ol>'+
+  (!run.draft.order.length ? '<p class="muted">Wähle die Bausteine nacheinander oder ziehe sie in die Reihenfolge.</p>' : '')+
   (run.checked?'':'<div class="forge-tiles" aria-label="Verfügbare Bausteine">'+task.sequence.map(id =>
-   forgeEditorButton(task.tiles[id],'forge-append',id,run.draft.order.includes(id))).join('')+'</div>'+
+   forgeEditorButton(task.tiles[id],'forge-append',id,run.draft.order.includes(id),' draggable="true" data-forge-tile="'+esc(id)+'"')).join('')+'</div>'+
    forgeEditorButton('Letzten Baustein entfernen','forge-pop','',!run.draft.order.length))+'</fieldset>';
 }
 
@@ -59,7 +65,8 @@ function forgeFeedback(task,run,result) {
    '<li>'+covered+' von '+required+' '+labels[category]+' stimmen.'+(extras?' '+extras+' weitere Verbindung(en) passen nicht zur Aufgabenregel.':'')+'</li>').join('')+'</ul>'+
   (result.forbidden.length?'<p>Mindestens eine Verbindung widerspricht der Aufgabenregel.</p>':'')+
   '<p>'+esc(result.complete?task.explanation:'Du kannst die Konstruktion nach dieser Zwischenprüfung ergänzen.')+'</p>'+
-  (result.complete?'<details><summary>Reflexionsfrage zur Selbstkontrolle</summary><p>'+esc(task.reflection)+'</p></details>':'')+
+  (result.complete?'<details'+(run.reflection?' open':'')+'><summary>Reflexionsfrage zur Selbstkontrolle</summary><p>'+esc(task.reflection)+'</p>'+
+   '<label for="forge-reflection">Deine private Reflexion</label><textarea id="forge-reflection" rows="3" maxlength="1000">'+esc(run.reflection)+'</textarea></details>':'')+
   (result.correct && run.assisted?'<small>Dieser Versuch wurde mit Hilfestellung gelöst.</small>':'')+'</section>';
 }
 
@@ -84,9 +91,10 @@ function forgeView(id) {
   (result?forgeFeedback(task,run,result)+activityCaseButton(run.eventId):'')+
   '<div class="actions">'+(run.checked ?
    ((result.correct?'':button('Weiter bearbeiten','forge-continue','primary'))+
-    (result.correct?button('Zur Lernreise','kos-route','primary'):'')+
+    (button('Zur Lernreise','kos-route',result.correct?'primary':'ghost'))+
     (result.correct&&task.reality?button('In Simulation anwenden','reality-start','',task.reality):'')+
-    button('Neu konstruieren','forge-restart','ghost')) :
+    button('Neu konstruieren','forge-restart','ghost')+
+    (state.knowledgeOS?.cases[run.eventId]?.hypotheses.length?button('Fehler genauer prüfen','kos-debug','ghost',run.eventId):'')) :
    button('Konstruktion prüfen','forge-check','primary')+
    forgeEditorButton('Hinweis','forge-hint','',run.hint)+
    forgeEditorButton('Rückgängig','forge-undo','',!run.past.length)+
@@ -116,7 +124,7 @@ function forgeAction(action,id) {
  const run = NovaForge.restore(task,store.runs[task.id]);
  const command = action.slice(6);
  if (command==='restart') {
-  store.runs[task.id] = {...NovaForge.initial(task),assisted:run.checked||run.assisted};
+  store.runs[task.id] = {...NovaForge.initial(task),assisted:run.checked||run.assisted,reflection:run.reflection??''};
   persist();
   render();
   document.querySelector('#app h1')?.setAttribute('tabindex','-1');
@@ -144,8 +152,15 @@ function forgeAction(action,id) {
   $('forge-result')?.focus();
   return true;
  }
- const arg = command==='add' ? ['forge-from','forge-relation','forge-to'].map(key => $(key)?.value ?? '') : command==='remove'?Number(id):id;
- const next = NovaForge.edit(task,run,command,arg);
+ let arg = command==='add' ? ['forge-from','forge-relation','forge-to'].map(key => $(key)?.value ?? '') : command==='remove'?Number(id):id;
+ const isMove = command==='left'||command==='right';
+ if (isMove) {
+  const index = run.draft.order.indexOf(id);
+  if (index<0 || (command==='left'&&index===0) || (command==='right'&&index===run.draft.order.length-1)) return true;
+  const target = run.draft.order[index+(command==='left'?-1:2)]??null;
+  arg = [id,target];
+ }
+ const next = NovaForge.edit(task,run,isMove?'place':command,arg);
  if (next===run) {
   if (command==='add') msg('Wähle zwei verschiedene Bausteine und eine Beziehungsart. Jede Verbindung ist einmal möglich.');
   return true;
@@ -161,6 +176,42 @@ function forgeAction(action,id) {
  else focus?.focus();
  return true;
 }
+
+document.addEventListener('dragstart',event => {
+ const tile = event.target.closest('[data-forge-tile]');
+ if (!tile || page!=='forge'||tile.disabled) return;
+ draggingForgeTile = {activity:forgeState().active,tile:tile.dataset.forgeTile};
+ event.dataTransfer.setData('text/plain',draggingForgeTile.tile);
+ event.dataTransfer.effectAllowed = 'move';
+});
+document.addEventListener('dragover',event => {
+ if (draggingForgeTile&&event.target.closest('[data-forge-drop]')) event.preventDefault();
+});
+document.addEventListener('dragend',() => {draggingForgeTile=null;});
+document.addEventListener('drop',event => {
+ const destination = event.target.closest('[data-forge-drop]');
+ if (page!=='forge'||!draggingForgeTile||!destination) return;
+ event.preventDefault();
+ const store = forgeState();
+ const task = forgeTasksById.get(store.active);
+ if (task?.id!==draggingForgeTile.activity) return;
+ const run = NovaForge.restore(task,store.runs[task.id]);
+ const next = NovaForge.edit(task,run,'place',[draggingForgeTile.tile,destination.dataset.forgeDrop||null]);
+ draggingForgeTile = null;
+ if (next===run) return;
+ store.runs[task.id] = next;
+ persist();
+ render();
+});
+
+document.addEventListener('input',event => {
+ if (page!=='forge'||event.target.id!=='forge-reflection') return;
+ const store = forgeState();
+ const run = store.runs[store.active];
+ if (!run?.checked) return;
+ run.reflection = event.target.value.slice(0,1000);
+ persist();
+});
 
 document.addEventListener('change',event => {
  const input = event.target;

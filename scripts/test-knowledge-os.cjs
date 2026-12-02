@@ -50,6 +50,12 @@ assert.ok(initialPlan.steps.some(s=>s.node===percent.id));
 
 let repair=D.open({...profile.attempts.at(-1),answer:'100'},errors);
 assert.ok(repair.hypotheses.length>=2);
+const checkToSkip=D.next(repair,errors);
+const skipped=D.respond(repair,checkToSkip,'',errors,{skipped:true,at:now+1000});
+assert.equal(skipped.result.score,null);
+assert.equal(skipped.caseState.history.at(-1).score,null);
+assert.notEqual(D.next(skipped.caseState,errors)?.id,checkToSkip.id);
+
 const repairAnswers=['50 €','14','150 + 0,20 · 150','72'];
 for(let i=0;i<repairAnswers.length;i++){
  const task=D.next(repair,errors);
@@ -129,8 +135,6 @@ const echoed=profile.attempts.at(-1);
 assert.deepEqual(K.learningEvaluation([...profile.attempts,{...echoed,id:'duplicate-practice'}]),comparison);
 assert.deepEqual(K.learningEvaluation([{...echoed,id:'too-early',at:new Date(now+10000).toISOString()},...profile.attempts.slice(0,-1)]),[]);
 
-require('./test-knowledge-import.cjs');
-
 assert.deepEqual(D.validateActivitySignals(activities,errors),[]);
 const badDraft={edges:[['incoming','increases','demand'],['rent','increases','demand'],['rent','increases','supply']],groups:{},facts:{},order:[]};
 const badAssessment=F.assess(model,badDraft);
@@ -164,3 +168,33 @@ assert.equal(D.realityCase(world,wrongWorld,R.snapshot(world,wrongWorld),errors,
 const badSignal={...model,diagnosticSignals:[{profile:'demand-shift-confusion',edge:construction.correct?model.solutions[0].edges[0]:[],reason:'invalid'}]};
 assert(D.validateActivitySignals([badSignal],errors).length>0,'correct edges cannot be diagnosis triggers');
 console.log('FORGE/REALITY diagnosis bridges: exact signals, uncertainty, persistence identifiers, and safe negatives passed.');
+
+const baseProfile={...E.initial(),profileWrite:'base',savedRevision:5};
+const tabX=E.record({...baseProfile,profileWrite:'x',savedRevision:6,seen:{[percent.id]:'heard'}},percent,baseline,'96',false,now,'tab-x');
+const otherItem=market.items.find(item=>item.type==='number');
+const tabY=E.record({...baseProfile,profileWrite:'y',savedRevision:6,minutes:20},market,otherItem,otherItem.answers[0],false,now+1,'tab-y');
+const combined=K.mergeProfile(baseProfile,tabX,tabY);
+assert.deepEqual(combined.attempts.map(a=>a.id),['tab-x','tab-y']);
+assert.equal(combined.minutes,20);
+assert.equal(combined.seen[percent.id],'heard');
+assert.equal(Object.keys(combined.reviews).length,2);
+assert.ok(combined.savedRevision>tabX.savedRevision);
+assert.equal(E.validBackup(combined),true);
+assert.equal(K.mergeProfile(baseProfile,tabX,combined).attempts.length,2);
+
+const median=forgeContent.find(task=>task.id==='forge-median-mean');
+const wrongMedian={edges:[],order:[],groups:{...median.solutions[0].groups},facts:{rule:'large'}};
+const medianAssessment=F.assess(median,wrongMedian);
+assert.ok(medianAssessment.complete&&medianAssessment.ratio===.75&&medianAssessment.score===0);
+const medianRun={draft:wrongMedian,eventId:'median-case'};
+assert.equal(D.forgeCase(median,medianRun,medianAssessment,errors,{at:now}).hypotheses[0].profile,'nova2-median-mean-separation');
+assert.equal(D.forgeCase(median,{...medianRun,draft:{...wrongMedian,facts:{rule:'four'}}},medianAssessment,errors),null);
+const plant=realityContent.scenarios.find(s=>s.id==='science-survey-design');
+let plantRun=R.makeRun(plant,41,'standard','plants-case');
+plantRun=R.choose(plant,plantRun,'add');
+plantRun=R.choose(plant,plantRun,'no');
+assert.equal(D.realityCase(plant,plantRun,R.snapshot(plant,plantRun),errors,{at:now}).hypotheses[0].profile,'nova2-allocated-units');
+const correctPlants=R.choose(plant,R.choose(plant,R.makeRun(plant,41,'standard','plants-correct'),'add'),'yes');
+assert.equal(D.realityCase(plant,correctPlants,R.snapshot(plant,correctPlants),errors),null);
+const acceptingMedian={...median,diagnosticSignals:[{...median.diagnosticSignals[0],field:['rule','three']}]};
+assert.ok(D.validateActivitySignals([acceptingMedian],errors).length>0,'A correct field is never a diagnosis trigger');

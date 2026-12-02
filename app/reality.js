@@ -136,7 +136,11 @@ function realityAction(action,id) {
   const store = realityStore();
   const scenario = realityLookup.get(id);
   store.selected = action==='reality-start' && scenario ? id : null;
-  if (store.selected && !realityCurrent(id).run) store.runs[id]=realityStart(scenario);
+  if(store.selected){
+   const {run}=realityCurrent(id);
+   if(!run)store.runs[id]=realityStart(scenario);
+   else if(run.finished)completeKnowledgeStep(scenario.id);
+  }
   persist();
   nav('reality');
   return true;

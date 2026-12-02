@@ -22,9 +22,9 @@ const NovaForge = (() => {
  const key = edge => edge.join('|');
  const blank = () => ({edges:[],order:[],groups:{},facts:{}});
  const enableOrder = task => (task.sequence?.length ?? 0) > 0;
- const relationAllowed = (task,edge) => Array.isArray(edge) && edge.length === 3 &&
+ const relationAllowed = (task,edge) => Array.isArray(edge) && edge.length === 3 && Array.isArray(task.relations) &&
   Object.hasOwn(task.tiles,edge[0]) && Object.hasOwn(task.tiles,edge[2]) &&
-  edge[0] !== edge[2] && task.relations?.includes(edge[1]);
+  edge[0] !== edge[2] && task.relations.includes(edge[1]);
 
  function validDraft(task,draft) {
   return object(draft) && Array.isArray(draft.edges) && draft.edges.length <= 60 &&
@@ -38,9 +38,11 @@ const NovaForge = (() => {
  }
 
  function validate(tasks,nodeIds,scenarioIds) {
+  if (!Array.isArray(tasks)) return ['FORGE-Inhaltspaket muss eine Aufgabenliste enthalten'];
   const issues = [];
   const seen = new Set();
   for (const task of tasks) {
+   if (!object(task)) {issues.push('FORGE-Aufgabe muss ein Objekt sein');continue;}
    const issue = message => issues.push(task.id + ' — ' + message);
    if (!validId(task.id) || seen.has(task.id)) issue('Ungültige oder doppelte Aktivitäts-ID');
    seen.add(task.id);
@@ -51,12 +53,14 @@ const NovaForge = (() => {
     issue('Unvollständige Aufgabenbeschreibung');
     continue;
    }
+   const before = issues.length;
    if (task.relations && (!listIds(task.relations) || task.relations.some(id => !Object.hasOwn(relationNames,id)))) issue('Unbekannte Beziehungsart');
    if (task.sequence && (!listIds(task.sequence) || task.sequence.some(id => !Object.hasOwn(task.tiles,id)))) issue('Ungültige Schritte');
    if (task.groupTiles && (!listIds(task.groupTiles) || !validLabels(task.groupLabels) || task.groupTiles.some(id => !Object.hasOwn(task.tiles,id)))) issue('Ungültige Gruppenkarten');
    if (task.fields && (!object(task.fields) || Object.entries(task.fields).some(([id,field]) => !validId(id) || !text(field?.label) || !validLabels(field.options)))) issue('Ungültige Eigenschaften');
+   if (issues.length!==before) continue;
    if (!Array.isArray(task.solutions) || !task.solutions.length ||
-       (task.forbidden ?? []).some(edge => !relationAllowed(task,edge))) {
+       !Array.isArray(task.forbidden ?? []) || (task.forbidden ?? []).some(edge => !relationAllowed(task,edge))) {
     issue('Lösungsregeln fehlen oder sind ungültig');
     continue;
    }
@@ -107,7 +111,7 @@ const NovaForge = (() => {
  }
 
  function initial(task) {
-  return {version:task.version,draft:blank(),past:[],future:[],hint:false,assisted:false,checked:false,eventId:null};
+  return {version:task.version,draft:blank(),past:[],future:[],hint:false,assisted:false,checked:false,eventId:null,reflection:''};
  }
 
  function restore(task,run) {
@@ -115,6 +119,7 @@ const NovaForge = (() => {
       !Array.isArray(run.future) || run.past.length > 40 || run.future.length > 40 ||
       ![...run.past,...run.future].every(draft => validDraft(task,draft)) ||
       typeof run.hint !== 'boolean' || typeof run.assisted !== 'boolean' || typeof run.checked !== 'boolean' ||
+      (run.reflection!==undefined&&(typeof run.reflection!=='string'||run.reflection.length>1000)) ||
       (run.eventId !== null && (!text(run.eventId) || run.eventId.length > 180)) ||
       (run.checked && (!run.eventId || !assess(task,run.draft)))) return initial(task);
   return run;
@@ -133,6 +138,14 @@ const NovaForge = (() => {
   if (command === 'remove' && Number.isInteger(argument)) updated = {...draft,edges:draft.edges.filter((_,index) => index !== argument)};
   if (command === 'append') updated = {...draft,order:[...draft.order,argument]};
   if (command === 'pop') updated = {...draft,order:draft.order.slice(0,-1)};
+  if (command === 'place' && Array.isArray(argument)) {
+   const [id,target] = argument;
+   if (id===target || !task.sequence?.includes(id) || (target!==null&&!draft.order.includes(target))) return run;
+   const order = draft.order.filter(current => current!==id);
+   const index = target===null?order.length:order.indexOf(target);
+   order.splice(index,0,id);
+   updated = {...draft,order};
+  }
   if ((command === 'groups' || command === 'facts') && Array.isArray(argument)) {
    updated = {...draft,[command]:{...draft[command]}};
    const [id,value] = argument;

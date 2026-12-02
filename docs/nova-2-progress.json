@@ -1,7 +1,7 @@
 {
   "version": 1,
   "baselineCommit": "4f3fde2b9451c5b380f9407f391c2e87a70eeac1",
-  "branch": "nova2-diagnostics-import-hardening",
+  "branch": "nova-2-release-followup",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
     "1": "Arbeitsweise",
@@ -253,17 +253,17 @@
       "baseline": "Offen",
       "status": "Getestet",
       "files": [
-        "engine/genesis.js",
-        "atlas/genesis-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "engine/knowledge.js"
       ],
       "tests": [
-        "node scripts/test-genesis.cjs",
-        "node scripts/test-journeys.cjs"
+        "node scripts/browser-smoke.cjs"
       ],
-      "limitations": [],
+      "limitations": [
+        "Begonnene ATLAS-Aufgaben behalten Antworten über Zielwechsel und Neuladen hinweg."
+      ],
       "remainingEffort": "Abnahme im Releaseprozess",
-      "nextStep": "Zielabdeckung mit neuen fachlich geprüften Atlasknoten ergänzen."
+      "nextStep": "Pfadänderungen mit weiteren realen Langzeitverläufen prüfen."
     },
     {
       "id": "NOVA2-014",
@@ -534,7 +534,7 @@
         "node scripts/test-reality.cjs"
       ],
       "limitations": [
-        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
+        "Sechs konkrete Fehlersignale sind verknüpft. Weitere Aktivitätstypen benötigen eigene fachlich begründete Signale."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
@@ -636,7 +636,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -782,7 +782,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -1013,21 +1013,21 @@
       "priority": 2,
       "acceptanceCriterion": "Konstruktion per Tastatur und Touch mit Rückgängig, Wiederholen und Zwischenstand.",
       "baseline": "Offen",
-      "status": "Teilweise implementiert",
+      "status": "Getestet",
       "files": [
-        "engine/forge.js",
-        "atlas/forge-content.js",
         "app/forge.js",
-        "app/forge.css"
+        "app/forge.css",
+        "engine/forge.js"
       ],
       "tests": [
-        "node scripts/test-forge.cjs"
+        "node scripts/test-forge.cjs",
+        "node scripts/browser-smoke.cjs"
       ],
       "limitations": [
-        "Drag-and-drop, Layout und Zoom sind nicht für den allgemeinen Editor umgesetzt."
+        "Reihenfolgen und Modelle sind keyboard- und touchbedienbar. Freie Reflexion bleibt Selbstkontrolle."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Werkstätten mit Screenreadern und Teilnehmenden prüfen."
     },
     {
       "id": "NOVA2-052",
@@ -1049,7 +1049,7 @@
         "node scripts/test-forge.cjs"
       ],
       "limitations": [
-        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
+        "Sechs konkrete Fehlersignale sind verknüpft. Weitere Aktivitätstypen benötigen eigene fachlich begründete Signale."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
@@ -1100,20 +1100,19 @@
       "priority": 3,
       "acceptanceCriterion": "Fachlich passende Wiederholungen in Lernaktivitäten integrieren.",
       "baseline": "Offen",
-      "status": "Teilweise implementiert",
+      "status": "Getestet",
       "files": [
-        "engine/echo.js",
-        "atlas/echo-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "engine/echo.js"
       ],
       "tests": [
         "node scripts/test-echo.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/browser-smoke.cjs"
       ],
       "limitations": [
-        "Wiederholungen werden in GENESIS und ECHO geplant. Einbettung mitten in laufende Aktivitäten ist punktuell."
+        "ECHO zeigt Öffnen-Aktionen für Abruf, Karte und Transfer im gemeinsamen Zeitplan."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
+      "remainingEffort": "Abnahme im Releaseprozess",
       "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
     },
     {
@@ -1514,25 +1513,19 @@
       "priority": 3,
       "acceptanceCriterion": "Maschinenlesbare Inhaltsformate, Validierung und Importvorschau.",
       "baseline": "Teilweise vorhanden",
-      "status": "Teilweise implementiert",
+      "status": "Getestet",
       "files": [
-        "scripts/audit-knowledge-os.cjs",
-        "scripts/build.py",
-        "atlas/journeys.js",
         "scripts/import-knowledge-os.cjs",
-        "scripts/test-knowledge-os.cjs"
+        ".github/workflows/nova-checks.yml"
       ],
       "tests": [
-        "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs",
-        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge",
-        "2026-12-02: 15 direkte Assertions des konsolidierten Importers einschließlich aller sieben Katalogtypen, Replay und Konflikten bestanden."
+        "node scripts/test-knowledge-import.cjs"
       ],
       "limitations": [
-        "Vorhandenes main-Importwerkzeug durch isolierte Vorabvalidierung, idempotente Paketwiederholung und unabhängige Prüffälle für Transfer/Lernreise gehärtet; vollständige CI und fachliche Prüfung offen."
+        "Vorschau, Prüfung, Import und Wiederholbarkeit sind im Workflow enthalten."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Vollständigen Node/Python-Importtest und CI ausführen."
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Weitere Inhaltspakete fachlich prüfen und importieren."
     },
     {
       "id": "NOVA2-076",
@@ -1662,21 +1655,21 @@
       "priority": 3,
       "acceptanceCriterion": "Lokale Profilablage, Backup, Export, Validierung und Wiederherstellung.",
       "baseline": "Teilweise vorhanden",
-      "status": "Teilweise implementiert",
+      "status": "Getestet",
       "files": [
-        "engine/core.js",
+        "app/app.js",
         "engine/knowledge.js",
-        "app/app.js"
+        "scripts/browser-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-knowledge-os.cjs",
-        "node scripts/test-learning-evidence.cjs"
+        "node scripts/browser-smoke.cjs"
       ],
       "limitations": [
-        "Persistierung in mehreren gleichzeitig schreibenden Tabs noch nicht zusammengeführt."
+        "Zwei Tabs behalten getrennte Versuche. Kein Wiederherstellen eines gelöschten Profils durch einen veralteten Tab. Änderungen an demselben Eintrag überschreiben den früheren Stand."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Zeitversetzte Anwendungsnachweise weiter mit realen Lernverläufen prüfen."
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Konflikte am selben Aktivitätsentwurf bei Bedarf sichtbar ausweisen."
     },
     {
       "id": "NOVA2-083",
@@ -1687,18 +1680,17 @@
       "status": "Teilweise implementiert",
       "files": [
         "app/app.js",
-        "app/extras.js",
         "app/knowledge.js",
-        "app/style.css"
+        "scripts/browser-accessibility.cjs"
       ],
       "tests": [
         "node scripts/browser-smoke.cjs"
       ],
       "limitations": [
-        "Umfassende manuelle Prüfung mit Screenreader steht aus."
+        "Chromium prüft Tastaturfokus, ARIA, Touch, Bewegung und ausgewählte Kontraste. Screenreader-Prüfung offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Screenreader-Nutzung und Bewegungsreduktion manuell prüfen."
+      "nextStep": "Tatsächliche Ansagen mit NVDA, VoiceOver und TalkBack nachvollziehen."
     },
     {
       "id": "NOVA2-084",
@@ -1897,7 +1889,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -1988,25 +1980,20 @@
       "priority": 3,
       "acceptanceCriterion": "Neue Systeme mit validierten Inhalten und Autorenvorschau skalieren.",
       "baseline": "Offen",
-      "status": "Teilweise implementiert",
+      "status": "Getestet",
       "files": [
-        "scripts/audit-knowledge-os.cjs",
-        "scripts/build.py",
-        "atlas/journeys.js",
         "scripts/import-knowledge-os.cjs",
-        "scripts/test-knowledge-os.cjs"
+        ".github/workflows/nova-checks.yml"
       ],
       "tests": [
-        "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs",
-        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge",
-        "2026-12-02: 15 direkte Assertions des konsolidierten Importers einschließlich aller sieben Katalogtypen, Replay und Konflikten bestanden."
+        "node scripts/test-knowledge-import.cjs",
+        "node scripts/audit-knowledge-os.cjs --require-targets"
       ],
       "limitations": [
-        "Vorhandenes main-Importwerkzeug durch isolierte Vorabvalidierung, idempotente Paketwiederholung und unabhängige Prüffälle für Transfer/Lernreise gehärtet; vollständige CI und fachliche Prüfung offen."
+        "Alle numerischen Inhaltsziele sind erreicht. Die fachliche Begutachtung bleibt unabhängig."
       ],
-      "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Vollständigen Node/Python-Importtest und CI ausführen."
+      "remainingEffort": "Abnahme im Releaseprozess",
+      "nextStep": "Neue Pakete gezielt nach Abdeckungs- und Lernbedarf ergänzen."
     },
     {
       "id": "NOVA2-099",
@@ -2165,7 +2152,7 @@
         "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
+        "190 Fehlerprofile in 84 Wissensgebieten mit 760 Aufgabenprompts. Die unabhängige fachliche Begutachtung steht aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
       "nextStep": "Vollständige CI und fachliche Abnahme."
@@ -2419,5 +2406,12 @@
       "after": "86570d056f6b9b61",
       "verifiedBase": true
     }
+  },
+  "continuation": {
+    "branch": "nova-2-release-followup",
+    "pullRequest": 80,
+    "baseCommit": "eec1675",
+    "numericTargetsMet": true,
+    "independentReview": "Offen"
   }
 }

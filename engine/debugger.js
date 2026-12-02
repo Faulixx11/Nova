@@ -120,7 +120,7 @@ const NovaDebugger = (() => {
    for(const signal of activity.diagnosticSignals){
     const fail=()=>errors.push(activity.id+': invalid diagnostic signal '+(signal?.profile||''));
     if(!signal||byId.get(signal.profile)?.node!==activity.node||!safeText(signal.reason)){fail();continue;}
-    const modes=['edge','before','stage'].filter(k=>Object.hasOwn(signal,k));
+    const modes=['edge','before','field','stage'].filter(k=>Object.hasOwn(signal,k));
     if(modes.length!==1){fail();continue;}
     if(modes[0]==='edge'){
      const e=signal.edge;
@@ -130,6 +130,10 @@ const NovaDebugger = (() => {
      const p=signal.before;
      if(!Array.isArray(p)||p.length!==2||p[0]===p[1]||!p.every(x=>activity.sequence?.includes(x))||
         activity.solutions?.some(s=>s.order&&s.order.indexOf(p[0])<s.order.indexOf(p[1])))fail();
+    }else if(modes[0]==='field'){
+     const [id,value]=Array.isArray(signal.field)?signal.field:[];
+     if(!Array.isArray(signal.field)||signal.field.length!==2||!Object.hasOwn(activity.fields?.[id]?.options||{},value)||
+        activity.solutions?.some(solution=>solution.facts?.[id]===value))fail();
     }else{
      if(!activity.stages?.[signal.stage]?.options?.some(o=>o.id===signal.option&&o.correct===false))fail();
     }
@@ -159,6 +163,7 @@ const NovaDebugger = (() => {
   const draft=run.draft;
   if(!draft)return null;
   const signals=task.diagnosticSignals.filter(s=>{
+   if(Array.isArray(s.field))return draft.facts?.[s.field[0]]===s.field[1];
    if(s.edge)return draft.edges?.some(e=>JSON.stringify(e)===JSON.stringify(s.edge));
    if(s.before&&Array.isArray(draft.order)){
     const a=draft.order.indexOf(s.before[0]),b=draft.order.indexOf(s.before[1]);
@@ -203,11 +208,11 @@ const NovaDebugger = (() => {
   return {score,feedback:task.feedback};
  }
 
- function respond(caseState, task, answer, profiles, {hint=false, at=Date.now()} = {}) {
+ function respond(caseState, task, answer, profiles, {hint=false, skipped=false, at=Date.now()} = {}) {
   const expected = next(caseState,profiles);
   if(!task || expected?.id!==task.id || !Number.isFinite(time(at))) return {caseState,result:null};
-  const result = evaluate(expected,answer);
-  if(result.score===null) return {caseState,result};
+  const result = skipped ? {score:null,feedback:expected.feedback} : evaluate(expected,answer);
+  if(result.score===null&&!skipped) return {caseState,result};
   const stamp = new Date(time(at)).toISOString();
   const entry = {
    item:expected.id,profile:expected.profile,context:expected.context,family:expected.family,
@@ -238,7 +243,9 @@ const NovaDebugger = (() => {
    const independent = result.score===1 && !hint;
    return {caseState:{...caseState,history,phase:'done',status:independent?'awaiting-transfer':'needs-review',
     due:independent?new Date(time(at)+day).toISOString():undefined,
-    reason:independent?'Selbstständig angewendet. Eine spätere Aufgabe in einem anderen Kontext kann den Fortschritt bestätigen.':
+    reason:independent?(expected.type==='choice'?'Passende Antwort gewählt. Eine spätere Aufgabe prüft die eigenständige Anwendung.':
+     'Selbstständig angewendet. Eine spätere Aufgabe in einem anderen Kontext kann den Fortschritt bestätigen.'):
+
      'Der Ansatz bleibt ein Übungsthema. Die Erklärung steht weiterhin am Lernknoten zur Verfügung.'},result};
   }
   return {caseState,result};

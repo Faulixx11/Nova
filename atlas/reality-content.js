@@ -381,6 +381,14 @@ const NovaRealityContent = (() => {
 })();
 // Explicit diagnosis links; the authoring audit checks their actual task and profile references.
 for(const [id,signals] of Object.entries({
+  "science-survey-design": [
+    {
+      "profile": "nova2-allocated-units",
+      "stage": "check",
+      "option": "no",
+      "reason": "Die Blätter teilen die Lichtbedingung ihrer Pflanze. Eine Folgeaufgabe prüft, welche Einheiten unabhängig zugeteilt wurden."
+    }
+  ],
   "city-housing-supply": [
     {
       "profile": "demand-shift-confusion",

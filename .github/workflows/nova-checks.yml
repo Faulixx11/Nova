@@ -35,7 +35,8 @@ jobs:
           node scripts/test-reality.cjs
           node scripts/test-knowledge-os.cjs
           node scripts/test-journeys.cjs
-          node scripts/audit-knowledge-os.cjs
+          node scripts/test-knowledge-import.cjs
+          node scripts/audit-knowledge-os.cjs --require-targets
           node scripts/test-memory.cjs
           node scripts/test-structured.cjs
           node scripts/test-import-batch.cjs
@@ -55,7 +56,7 @@ jobs:
       - name: Check generated build
         run: |
           python scripts/build.py
-          git diff --exit-code -- app/runtime.js
+          git diff --exit-code -- app/runtime.js index.html
           node --check app/runtime.js
           node scripts/audit.cjs
       - name: Install browser test dependency

@@ -12,8 +12,11 @@
 .forge-edges li > span { min-width: 0; overflow-wrap: anywhere; }
 .forge-relation { color: var(--muted); }
 .forge-tiles { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; padding-inline: 0; }
-.forge-sequence { list-style-position: inside; }
+.forge-sequence { list-style-position: inside; min-height: 3.25rem; }
+.forge-sequence[data-forge-drop] { border: 1px dashed var(--border, #67708a); border-radius: .5rem; padding: .5rem; }
 .forge-sequence > li { border: 1px solid var(--border, #67708a); border-radius: .5rem; padding: .45rem .65rem; }
+.forge-reposition { display: inline-flex; gap: .3rem; margin-inline-start: .45rem; }
+.forge-reposition button { min-width: 2.75rem; }
 .forge-workshop button { min-height: 2.75rem; }
 .forge-workshop .ghost:focus-visible, .forge-workshop button:focus-visible, .forge-workshop select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 36rem) {

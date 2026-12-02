@@ -1,15 +1,33 @@
 'use strict';
 const $=id=>document.getElementById(id), E=Engine, esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const config={name:'NOVA',version:'0.13-dev',preview:true};let state=E.initial(), db=null, durable=false, page='heute', selected=null, session=null, category='all', query='', available=false, pending=null;
+const config={name:'NOVA',version:'2.0-dev',preview:true};let state=E.initial(), db=null, durable=false, page='heute', selected=null, session=null, category='all', query='', available=false, pending=null;
 let learnListLimit=80;const categories=CAT.categories, subjects=CAT.subjects, nodes=DATA.nodes.filter(n=>!['rejected','archived','needs_review'].includes(n.status)), subjectIndex=new Map(subjects.map(s=>[s.id,s])), nodeIndex=new Map(nodes.map(n=>[n.id,n])), categoryIndex=new Map(categories.map(c=>[c.id,c])), subjectNodes=new Map(subjects.map(s=>[s.id,[]])), subject=id=>subjectIndex.get(Number(id)), node=id=>nodeIndex.get(id), cat=id=>categoryIndex.get(id), bySubject=id=>(subjectNodes.get(id)||[]).slice(), navs=[['heute','Heute','◉'],['entdecken','Entdecken','◇'],['lernen','Lernen','▤'],['training','Training','▷'],['play','NOVA PLAY','✦'],['lab','Knowledge Lab','◈'],['wiederholen','Wiederholen','↻'],['karten','Karteikarten','▤'],['atlas','Wissensatlas','◇'],['wissen','Wissen','⌘'],['analyse','Analyse','▥'],['profil','Profil','◌'],['settings','Einstellungen','⚙'],['lernreise','Lernpfad','▤'],['forge','Werkstätten','◇'],['reality','Simulationen','◈'],['fehler','Fehlerbibliothek','▥'],['transfer','Transfer','↻']];
 for(const n of nodes)subjectNodes.get(n.subject)?.push(n);
 const button=(text,action,cls='',id='')=>`<button type="button" class="${cls}" data-action="${esc(action)}" data-id="${esc(id)}">${esc(text)}</button>`;const heading=(k,t,desc)=>`<div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(desc)}</p>`;const banner=()=>`<div class="banner">Entwicklungsstand: Lerninhalte sind lokale Entwürfe. Übungsergebnisse sind keine fachlich freigegebenen Kompetenznachweise.</div>`;
 const sourceLink=n=>/^https?:\/\//.test(n.source||'')?`<a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${n.sourceStatus==='general_research_pointer'?'Allgemeiner Rechercheeinstieg (kein Einzelbeleg)':'Quellenhinweis (ungeprüft)'}</a>`:'<span class="muted">Fachquelle noch nicht recherchiert.</span>';
-const fmt=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}), nav=(p)=>{courseSelection=null;page=p;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;selected=null;query='';location.hash=p;render();window.scrollTo(0,0)};
+const fmt=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
+function focusHeading() {
+ const heading=$('app').querySelector('h1');
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+function nav(p) {
+ courseSelection=null;
+ page=p;
+ session=null;
+ if(p!=='karten')flashRun=null;
+ if(p!=='play')adventureOpenId=null;
+ if(p!=='training')assessmentRun=null;
+ selected=null;
+ query='';
+ location.hash=p;
+ render();
+ window.scrollTo(0,0);
+ focusHeading();
+}
 function msg(s){$('notice').hidden=!s;$('notice').textContent=s||''}
 function readLocal(){try{const d=JSON.parse(localStorage.getItem('nova-os-v1'));if(E.validBackup(d)){state=d;durable=true;return true}return false}catch{return false}}
 // IndexedDB commits asynchronously. Keep only an unfinished write across a tab reload.
-let pendingWrite = null;
+let pendingWrite=null, committedLocal=null, saveLoop=null;
 const recoveryKey = 'nova-pending-profile-v1';
 function keepPendingWrite() {
  if (!pendingWrite) return;
@@ -32,34 +50,90 @@ async function openDB() {
  } catch {db=null}
  if (E.validBackup(stored)) {state=stored;durable=true}
  else readLocal();
- let recovered=false;
+ committedLocal=structuredClone(state);
  try {
   const raw=sessionStorage.getItem(recoveryKey);
-  if (raw) {
-   const copy=JSON.parse(raw);
-   if(E.validBackup(copy) && Number.isSafeInteger(copy.savedRevision) && copy.savedRevision>(state.savedRevision||0)){
-    state=copy;recovered=true;
+  const saved=raw&&JSON.parse(raw);
+  if(E.validBackup(saved?.base)&&E.validBackup(saved?.snapshot)){
+   if(saved.snapshot.profileWrite!==state.profileWrite&&saved.base.profileGeneration===state.profileGeneration){
+    state=saved.snapshot;
+    committedLocal=saved.base;
+    await persist(saved.replace===true);
+    return;
    }
-   if(!recovered)sessionStorage.removeItem(recoveryKey);
+  }else if(E.validBackup(saved)&&saved.savedRevision>(state.savedRevision||0)&&!state.profileGeneration){
+   state=saved;
+   await persist();
+   return;
   }
+  sessionStorage.removeItem(recoveryKey);
  } catch {}
- if(recovered || !durable) await persist();
+ if(!durable)await persist();
 }
-async function persist() {
- state.savedRevision=Math.max(Date.now(),(Number.isSafeInteger(state.savedRevision)?state.savedRevision:0)+1);
- const snapshot=structuredClone(state);
- pendingWrite=snapshot;
- try {
-  if(db) await new Promise((ok,no)=>{
-   const t=db.transaction('user','readwrite');t.objectStore('user').put(snapshot,'profile');
-   t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error);
-  });
-  else localStorage.setItem('nova-os-v1',JSON.stringify(snapshot));
-  durable=true;
-  if(pendingWrite===snapshot){pendingWrite=null;try{sessionStorage.removeItem(recoveryKey)}catch{}}
- } catch {
-  keepPendingWrite();durable=false;msg('Speicherung fehlgeschlagen. Exportiere dein Profil, um Datenverlust zu vermeiden.');
- }
+function resolveProfileWrite(write,latest){
+ if(!E.validBackup(latest))return write.snapshot;
+ if(write.replace)return {...write.snapshot,savedRevision:Math.max(write.snapshot.savedRevision,(latest.savedRevision||0)+1)};
+ if(write.base.profileGeneration!==latest.profileGeneration)throw Error('Profil wurde in einem anderen Tab ersetzt.');
+ return NovaKnowledge.mergeProfile(write.base,write.snapshot,latest);
+}
+async function writeProfile(write){
+ if(db)return new Promise((ok,no)=>{
+  const transaction=db.transaction('user','readwrite');
+  const user=transaction.objectStore('user');
+  const lookup=user.get('profile');
+  let resolved;
+  transaction.oncomplete=()=>ok(resolved);
+  transaction.onabort=transaction.onerror=()=>no(transaction.error);
+  lookup.onsuccess=()=>{
+   try{
+    resolved=resolveProfileWrite(write,lookup.result);
+    user.put(resolved,'profile');
+   }catch(error){no(error);transaction.abort()}
+  };
+ });
+ const writeLocal=()=>{
+  let latest=null;
+  try{latest=JSON.parse(localStorage.getItem('nova-os-v1'))}catch{}
+  const resolved=resolveProfileWrite(write,latest);
+  localStorage.setItem('nova-os-v1',JSON.stringify(resolved));
+  return resolved;
+ };
+ if(navigator.locks)return navigator.locks.request('nova-write-profile',writeLocal);
+ return writeLocal();
+}
+async function flushProfileWrites(){
+ try{
+  while(pendingWrite){
+   const write=pendingWrite;
+   const saved=await writeProfile(write);
+   committedLocal=write.snapshot;
+   if(pendingWrite===write){
+    state=saved;
+    committedLocal=structuredClone(saved);
+    pendingWrite=null;
+    try{sessionStorage.removeItem(recoveryKey)}catch{}
+   }else{
+    pendingWrite={...pendingWrite,base:committedLocal,
+     replace:pendingWrite.replace&&pendingWrite.snapshot.profileGeneration!==write.snapshot.profileGeneration};
+   }
+   durable=true;
+  }
+ }catch(error){
+  keepPendingWrite();
+  durable=false;
+  msg(error?.message==='Profil wurde in einem anderen Tab ersetzt.'
+   ?'Das Profil wurde in einem anderen Tab ersetzt. Exportiere diesen Stand oder lade den Tab neu.'
+   :'Speicherung fehlgeschlagen. Exportiere dein Profil, um Datenverlust zu vermeiden.');
+ }finally{saveLoop=null}
+}
+function persist(replace=false) {
+ rememberKnowledgeAtlas(session);
+ state.savedRevision=Math.max(Date.now(),(state.savedRevision||0)+1);
+ state.profileWrite=knowledgeEventId();
+ if(replace)state.profileGeneration=state.profileWrite;
+ pendingWrite={base:pendingWrite?.base||committedLocal||E.initial(),snapshot:structuredClone(state),replace:replace||pendingWrite?.replace===true};
+ saveLoop??=flushProfileWrites();
+ return saveLoop;
 }
 function metric(label,v,desc){return `<div class="card"><span class="muted">${esc(label)}</span><div class="metric">${esc(v)}</div><small>${esc(desc)}</small></div>`}
 function nodeLine(n,extra=''){return `<div class="line row between"><div><strong>${esc(n.title)}</strong><div class="muted">${esc(subject(n.subject).title)} · ${esc(E.stateLabel(state,n))} · ${n.items.length} Aufgaben</div>${extra}</div>${button('Öffnen','start','',n.id)}</div>`}
@@ -112,8 +186,8 @@ function sectionTools(id){
  return links.length?'<div class="section-tools" aria-label="Weitere Ansichten">'+links.map(([key,label])=>button(label,'nav','ghost',key)).join('')+'</div>':'';
 }
 function render(){let views={heute:enhancedHome,play:playView,lab:labView,entdecken:()=>selected?detail():discover().replace('<div class="toolbar">',knowledgeDiscovery()+'<div class="toolbar">'),lernen:learning,wiederholen:reviews,karten:flashcardView,wissen:()=>knowledge()+knowledgeConnections()+materialLibrary(),profil:()=>profile()+knowledgeProfile(),training:training,atlas:atlas,analyse:()=>analytics()+knowledgeEvaluation()+universeCoverage(),settings:settings,lernreise:knowledgeRouteView,forge:()=>forgeView(),reality:()=>realityView(),fehler:debuggerView,transfer:echoView};const mainPage=sectionFor(page);$('nav').innerHTML=navs.filter(n=>sectionFor(n[0])===n[0]).map(([id,label,ico])=>`<button class="${mainPage===id?'active':''}" data-action="nav" data-id="${id}" ${mainPage===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${ico}</span>${label}</button>`).join('');$('crumb').textContent='Lernraum / '+(navs.find(n=>n[0]===page)?.[1]||'Heute');$('app').innerHTML=views[page]();const h=$('app').querySelector('h1');if(h && !(session||selected||assessmentRun||flashRun||adventureOpenId)){const after=h.nextElementSibling?.tagName==='P'?h.nextElementSibling:h;after.insertAdjacentHTML('afterend',sectionTools(page))}applyPreferences();if(session){state.resume=session.stage==='done'?null:structuredClone(session);persist();}}
-function change(action,id){if(knowledgeAction(action,id)||forgeAction(action,id)||realityAction(action,id)||materialAction(action,id)||assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'toggleDailyDiscovery':state.dailyDiscovery=!state.dailyDiscovery;persist();render();document.querySelector('[data-action="toggleDailyDiscovery"]')?.focus();break;case 'priorityMode':if(['balanced','review','exploration'].includes(id)){state.priorityMode=id;persist();render()}break;case 'reviewRound':startReviewRound();break;case 'fieldMission':startFieldMission();break;case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);location.hash='entdecken';render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':startDiagnostic(Number(id));break;case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg(q.type==='estimate'?'Gib zwei Zahlen ein. Die Untergrenze muss kleiner als die Obergrenze sein.':'Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';const before=state;state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);if(state!==before)knowledgeAtlasEvent(s,s.tasks[s.index].node,q.id,state.attempts.at(-1));s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);if(s.diagnostic){advanceDiagnostic(s,action==='skip');break}const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){const revision=state.savedRevision;state={...pending,savedRevision:revision};pending=null;adventureOpenId=null;assessmentRun=null;persist();msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state={...E.initial(),savedRevision:state.savedRevision};adventureOpenId=null;assessmentRun=null;persist();render()}break;}}
-document.addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='assessmentSubject'){assessmentAction('assessmentSubject',e.target.value);return}if(e.target.id==='cardsKind'){flashcardAction('cardsKind',e.target.value);return}if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='assessmentAnswer'){change('assessmentSubmit','');return}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;render()}});
+function change(action,id){if(knowledgeAction(action,id)||forgeAction(action,id)||realityAction(action,id)||materialAction(action,id)||assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'toggleDailyDiscovery':state.dailyDiscovery=!state.dailyDiscovery;persist();render();document.querySelector('[data-action="toggleDailyDiscovery"]')?.focus();break;case 'priorityMode':if(['balanced','review','exploration'].includes(id)){state.priorityMode=id;persist();render()}break;case 'reviewRound':startReviewRound();break;case 'fieldMission':startFieldMission();break;case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();document.querySelector('[data-action="motion"]')?.focus();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);location.hash='entdecken';render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':startDiagnostic(Number(id));break;case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg(q.type==='estimate'?'Gib zwei Zahlen ein. Die Untergrenze muss kleiner als die Obergrenze sein.':'Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';const before=state;state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);if(state!==before)knowledgeAtlasEvent(s,s.tasks[s.index].node,q.id,state.attempts.at(-1));s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();const feedback=$('app').querySelector('.feedback');if(feedback){feedback.tabIndex=-1;feedback.focus()}break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);if(s.diagnostic){advanceDiagnostic(s,action==='skip');break}const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){const revision=state.savedRevision;state={...pending,savedRevision:revision};pending=null;adventureOpenId=null;assessmentRun=null;persist(true);msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state={...E.initial(),savedRevision:state.savedRevision};adventureOpenId=null;assessmentRun=null;persist(true);render()}break;}}
+document.addEventListener('click',e=>{if(e.target.closest('.skip-content')){e.preventDefault();$('mainContent').focus();$('mainContent').scrollIntoView();return}let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='assessmentSubject'){assessmentAction('assessmentSubject',e.target.value);return}if(e.target.id==='cardsKind'){flashcardAction('cardsKind',e.target.value);return}if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='assessmentAnswer'){change('assessmentSubmit','');return}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;render()}});
 /* Extended product surfaces; no network or private telemetry. */
 let libraryLimit=60, atlasSubject=1;
 function applyPreferences(){document.documentElement.dataset.theme=state.theme==='light'?'light':'dark';document.documentElement.dataset.motion=state.reduced?'reduced':'normal';}
@@ -17378,6 +17452,8 @@ function completeKnowledgeStep(activity){
  const store=knowledgeState();
  const updated=NovaKnowledge.complete(store,activity);
  if(updated===store)return false;
+ const key=JSON.stringify([store.route?.goal,store.route?.journey,store.active?.step]);
+ if(updated.atlasRuns)delete updated.atlasRuns[key];
  state.knowledgeOS=updated;
  persist();
  return true;
@@ -17387,7 +17463,7 @@ function knowledgeCatalog(){
  return [...NovaForgeContent,...realityActivities(),...NovaEchoContent.activities];
 }
 function knowledgeEcho(goalNodes=[],onlyActivities){
- return NovaEcho.plan({engine:E,state,nodes,content:NovaEchoContent,minutes:state.knowledgeOS?.route?.minutes||state.minutes,goalNodes,onlyActivities,resolveItem:getItem});
+ return NovaEcho.plan({engine:E,state,nodes:flashNodes(),content:NovaEchoContent,minutes:state.knowledgeOS?.route?.minutes||state.minutes,goalNodes,onlyActivities,resolveItem:getItem});
 }
 function knowledgeJourney(){
  return NovaJourneys.find(j=>j.id===state.knowledgeOS?.route?.journey);
@@ -17499,8 +17575,8 @@ function knowledgeRouteView(){
  };
  return heading('GENESIS','Dein Lernpfad','Wähle ein Ziel. NOVA stellt Übungen, Anwendungen und Wiederholungen zusammen.')
  + (route?`<section class="card kos-entry">
-  <h2>${esc(journey?.title||NovaGenesis.templates.find(t=>t.id===route.goal)?.title||route.goal)}</h2>
-  ${journey?`<p>${esc(journey.description)}</p><p>${route.completed.length} von ${journey.steps.length} Stationen bearbeitet</p>`:`<p>${route.minutes} Minuten verfügbar · ${route.completed.length} abgeschlossene Schritte</p>`}
+  <h2 id="kos-active-route" tabindex="-1">${esc(journey?.title||NovaGenesis.templates.find(t=>t.id===route.goal)?.title||route.goal)}</h2>
+  ${journey?`<p>${esc(journey.description)}</p>${journey.prerequisites?.length?`<details><summary>Grundlagen</summary><ul>${journey.prerequisites.map(id=>`<li>${esc(node(id)?.title||id)}</li>`).join('')}</ul></details>`:''}<p>${route.completed.length} von ${journey.steps.length} Stationen bearbeitet</p>`:`<p>${route.minutes} Minuten verfügbar · ${route.completed.length} abgeschlossene Schritte</p>`}
   ${steps.length?`<ol class="kos-steps">${steps.map((step,i)=>stepRow(step,!!journey&&i>0||!!active&&active.step!==step.id)).join('')}</ol>`:'<p>Für diese Einheit stehen aktuell keine weiteren Schritte an.</p>'}
   ${active&&!steps.some(step=>step.id===active.step)?button('Begonnene Aktivität fortsetzen','kos-step','primary',active.step):''}
   ${active?button('Begonnene Aktivität verlassen','kos-leave','ghost'):''}
@@ -17525,6 +17601,16 @@ function rememberKnowledgeRoute(goal,variant,minutes,journey=null,interests=''){
  }
  persist();
  render();
+ $('kos-active-route')?.focus();
+}
+
+function rememberKnowledgeAtlas(run){
+ if(!run?.knowledgeStep||!run.knowledgeRouteKey)return;
+ const store=knowledgeState();
+ const drafts=store.atlasRuns??={};
+ const current=JSON.stringify([store.route?.goal,store.route?.journey,store.active?.step]);
+ if(run.stage==='done'||current!==run.knowledgeRouteKey)delete drafts[run.knowledgeRouteKey];
+ else drafts[run.knowledgeRouteKey]=structuredClone(run);
 }
 
 function startKnowledgeStep(id){
@@ -17536,18 +17622,25 @@ function startKnowledgeStep(id){
  if(!step||step.id!==id||step.available===false||store.active&&store.active.step!==id)return;
  const activity=step.activity||(step.kind==='atlas'||step.kind==='review'||step.kind==='diagnostic'?step.item:step.id);
  const kind=step.kind;
- store.active={step:id,activity,goal:route.goal,descriptor:step};
+ store.active={step:id,activity,goal:route.goal,journey:route.journey,descriptor:step};
  persist();
  if(kind==='forge')return forgeAction('forge-start',activity);
  if(kind==='reality')return realityAction('reality-start',activity);
  if(kind==='echo')return startEcho(activity);
  if(kind==='debugger'){debuggerId=activity;store.debuggerId=activity;persist();return nav('fehler')}
- if(state.resume?.knowledgeStep===id)return resumeSession();
+ const resumeKey=JSON.stringify([route.goal,route.journey,id]);
+ const previous=state.resume;
+ const legacy=!previous?.knowledgeRouteKey&&previous?.knowledgeStep===id&&previous.tasks?.[0]?.node===step.node&&previous.tasks[0].item===step.item;
+ const saved=store.atlasRuns?.[resumeKey]||(previous?.knowledgeRouteKey===resumeKey||legacy?previous:null);
+ if(saved){state.resume={...saved,knowledgeRouteKey:resumeKey};return resumeSession()}
  if(getItem(node(step.node),step.item)){
   const mode=route.journey&&kind==='diagnostic'?'kos-diagnostic':kind==='review'?'review':'adaptive';
   start(step.node,mode,null,[{node:step.node,item:step.item,intro:!!step.intro}]);
   session.knowledgeStep=id;
-  return render();
+  session.knowledgeRouteKey=resumeKey;
+  render();
+  focusHeading();
+  return;
  }
  store.active=null;
  persist();
@@ -17595,12 +17688,13 @@ function debuggerView(){
   return heading('DEBUGGER',node(current.node)?.title||'Fehler untersuchen','Eine einzelne Antwort lässt mehrere Erklärungen zu.')
  + `<section class="card kos-entry">${current.reason?`<p>${esc(current.reason)}</p>`:''}
   ${current.hypotheses.length?`<details><summary>Mögliche Ursachen</summary><ul>${current.hypotheses.map(h=>`<li><strong>${esc(NovaDebuggerContent.find(p=>p.id===h.profile)?.title||h.profile)}</strong> · ${esc(h.reason)}</li>`).join('')}</ul></details>`:''}
-  ${feedback?`<p class="callout" role="status">${esc(feedback)}</p>${button(task?'Weiter':'Auswertung ansehen','kos-debug-next','primary',current.id)}`:
+  ${feedback?`<p id="kos-debug-status" class="callout" role="status" tabindex="-1">${esc(feedback)}</p>${button(task?'Weiter':'Auswertung ansehen','kos-debug-next','primary',current.id)}`:
   task?`<h2>${task.kind==='diagnostic'?'Ursache eingrenzen':'Zusammenhang üben'}</h2>${task.explanation?`<p>${esc(task.explanation)}</p><details><summary>Anderer Erklärungsweg</summary><p>${esc(task.alternative)}</p><p>${esc(task.example)}</p><p>${esc(task.counterexample)}</p></details>`:''}
   <label for="kos-debug-answer">${esc(task.prompt)}</label>
   ${task.options?.length?`<select id="kos-debug-answer"><option value="">Antwort wählen</option>${task.options.map(o=>`<option value="${esc(o)}"${draft.answer===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:
   `<input id="kos-debug-answer" ${task.type==='number'?'inputmode="decimal"':''} value="${esc(draft.answer||'')}">`}
-  ${draft.hint?`<p class="callout">${esc(task.hint)}</p>`:''}<div class="actions">${button('Antwort prüfen','kos-debug-check','primary',current.id)}${task.hint?button('Hinweis','kos-debug-hint','ghost',current.id):''}</div>`:
+  ${draft.hint?`<p id="kos-debug-visible-hint" class="callout" tabindex="-1">${esc(task.hint)}</p>`:''}<div class="actions">${button('Antwort prüfen','kos-debug-check','primary',current.id)}${task.hint?button('Hinweis','kos-debug-hint','ghost',current.id):''}
+  ${task.kind!=='transfer'?button('Überspringen und Erklärung lesen','kos-debug-skip','ghost',current.id):''}</div>`:
   `<p>${current.due&&current.status==='awaiting-transfer'?'Nächste Prüfung ab '+esc(fmt(current.due)):''}</p>${node(current.node)?button('Passende Erklärung lesen','start','',current.node):''}`}
   ${activityCaseReturn(current)}${button('Zur Lernreise','kos-route','ghost')}${button('Zur Fehlerübersicht','kos-debug','ghost','')}
  </section>`;
@@ -17609,6 +17703,14 @@ function debuggerView(){
 function debuggerTask(entry){
  return NovaDebugger.next(entry,NovaDebuggerContent,{minutes:state.knowledgeOS?.route?.minutes||state.minutes}) ||
   NovaDebugger.reviewTask(entry,NovaDebuggerContent);
+}
+
+function echoSessionView(session){
+ const types={review:'Aktiver Abruf',flashcard:'Karte',echo:'Transfer'};
+ if(!session.length)return '';
+ return `<details class="kos-review-plan"><summary>Fällige Einheiten kombinieren · ${session.reduce((sum,entry)=>sum+entry.minutes,0)} Min.</summary><ol class="kos-steps">
+ ${session.map(entry=>`<li class="line"><strong>${esc(entry.title)}</strong><p>${esc(types[entry.kind])} · ${esc(entry.minutes)} Min. · ${esc(entry.reason)}</p>
+ ${button('Öffnen','kos-review-step','',entry.id)}</li>`).join('')}</ol></details>`;
 }
 
 function echoPanel(){
@@ -17621,6 +17723,7 @@ function echoPanel(){
   return task&&!due.some(a=>NovaEchoContent.activities.find(x=>x.id===a.id)?.verifies?.includes(c.profile));
  });
  return `<section class="card kos-entry"><h2>Wissen erneut anwenden</h2>
+ ${echoSessionView(plan.session)}
  ${due.length?due.slice(0,8).map(a=>`<div class="line row between"><div><strong>${esc(a.title)}</strong><p>${esc(a.reason)}</p></div>${button('Transferaufgabe öffnen','kos-echo','',a.id)}</div>`).join(''):'<p>Aktuell ist keine Transferaufgabe fällig.</p>'}
  ${future.length?`<details><summary>Geplante Anwendungen</summary><ul>${future.slice(0,12).map(a=>`<li>${esc(a.title)} · ${esc(fmt(a.due))}</li>`).join('')}</ul></details>`:''}
  ${alternate.slice(0,8).map(c=>`<div class="line row between"><span>${esc(node(c.node)?.title||'Verzögerte Überprüfung')}</span>${button('Fehler später überprüfen','kos-debug','',c.id)}</div>`).join('')}
@@ -17648,7 +17751,7 @@ function echoView(){
  <label for="kos-echo-answer">${esc(activity.prompt)}</label>
  <input id="kos-echo-answer" ${activity.type==='number'?'inputmode="decimal"':''} value="${esc(draft.answer||'')}" ${draft.feedback?'readonly':''}>
  ${draft.hint?`<p class="callout">${esc(activity.hint)}</p>`:''}
- ${draft.feedback?`<p class="callout" role="status">${esc(draft.feedback)}</p>`:`<div class="actions">${button('Antwort prüfen','kos-echo-check','primary',id)}${activity.hint?button('Hinweis','kos-echo-hint','ghost',id):''}${activity.type==='free'?button('Mit Musterlösung vergleichen','kos-echo-model','ghost',id):''}</div>`}
+ ${draft.feedback?`<p id="kos-echo-status" class="callout" role="status" tabindex="-1">${esc(draft.feedback)}</p>`:`<div class="actions">${button('Antwort prüfen','kos-echo-check','primary',id)}${activity.hint?button('Hinweis','kos-echo-hint','ghost',id):''}${activity.type==='free'?button('Mit Musterlösung vergleichen','kos-echo-model','ghost',id):''}</div>`}
  ${button('Zur Lernreise','kos-route','ghost')}${button('Zu den Wiederholungen','nav','ghost','wiederholen')}
  </section>`;
 }
@@ -17682,8 +17785,25 @@ function knowledgeAction(action,id){
   if(step.kind==='forge')forgeAction('forge-restart','');
   if(step.kind==='reality'&&state.knowledgeOS?.reality?.runs?.[step.activity]?.finished)realityAction('reality-reset-options','');
  }
- if(action==='kos-leave'){if(state.resume?.knowledgeStep===store.active?.step)state.resume=null;store.active=null;persist();render()}
+ if(action==='kos-leave'){
+  if(state.resume?.knowledgeStep===store.active?.step)state.resume=null;
+  if(store.atlasRuns)delete store.atlasRuns[JSON.stringify([store.route?.goal,store.route?.journey,store.active?.step])];
+  store.active=null;
+  persist();
+  render();
+ }
  if(action==='kos-debug'){debuggerId=id||null;store.debuggerId=debuggerId;msg('');persist();nav('fehler')}
+ if(action==='kos-review-step'){
+  const entry=knowledgeEcho().session.find(item=>item.id===id);
+  if(entry?.kind==='echo')return knowledgeAction('kos-echo',entry.id);
+  if(entry?.kind==='review'){start(entry.node,'review',entry.item);return true}
+  if(entry?.kind==='flashcard'){
+   const source=flashNodes().find(target=>target.id===entry.node);
+   const card=source?.flashcards.find(item=>item.id===entry.item);
+   if(card){flashRun={entries:[{node:source,card}],index:0,known:0,revealed:false};nav('karten')}
+  }
+  return true;
+ }
  if(action==='kos-echo'){
   store.echoId=id;
   persist();
@@ -17696,9 +17816,11 @@ function knowledgeAction(action,id){
   const key='debug:'+id,draft=store.drafts[key]??={};
   if(action==='kos-debug-hint')draft.hint=true;
   if(action==='kos-debug-next')delete store.drafts[key];
-  if(action==='kos-debug-check'&&task&&!draft.feedback){
+  if(['kos-debug-check','kos-debug-skip'].includes(action)&&task&&!draft.feedback){
+   const skipped=action==='kos-debug-skip';
+   if(skipped&&task.kind==='transfer')return true;
    const answer=$('kos-debug-answer')?.value.trim();
-   if(!answer){msg('Gib deine Antwort ein.');return true}
+   if(!answer&&!skipped){msg('Gib deine Antwort ein.');$('kos-debug-answer')?.focus();return true}
    if(task.kind==='transfer'){
     const graded=NovaDebugger.evaluate(task,answer);
     if(graded.score===null){msg(graded.feedback);return true}
@@ -17711,10 +17833,11 @@ function knowledgeAction(action,id){
     draft.feedback=graded.feedback;
     persist();
     render();
+    $('kos-debug-status')?.focus();
     return true;
    }
-   const updated=NovaDebugger.respond(entry,task,answer,NovaDebuggerContent,{hint:!!draft.hint,at:Date.now()});
-   if(updated.caseState===entry){msg('Prüfe die Eingabe und versuche es erneut.');return true}
+   const updated=NovaDebugger.respond(entry,task,answer,NovaDebuggerContent,{hint:!!draft.hint,skipped,at:Date.now()});
+   if(updated.caseState===entry){msg(updated.result?.feedback||'Prüfe die Eingabe und versuche es erneut.');$('kos-debug-answer')?.focus();return true}
    store.cases[id]=updated.caseState;
    draft.feedback=updated.result?.feedback||'Antwort ausgewertet.';
    recordKnowledge({activity:id,node:task.node,item:task.id,family:task.id,
@@ -17728,6 +17851,8 @@ function knowledgeAction(action,id){
   msg('');
   persist();
   render();
+  const focus=action==='kos-debug-hint'?'kos-debug-visible-hint':['kos-debug-check','kos-debug-skip'].includes(action)?'kos-debug-status':'kos-debug-answer';
+  if($(focus))$(focus).focus();else focusHeading();
  }
  if(action.startsWith('kos-echo-')){
   const activity=NovaEchoContent.activities.find(a=>a.id===id);
@@ -17757,6 +17882,7 @@ function knowledgeAction(action,id){
   msg('');
   persist();
   render();
+  ($('kos-echo-status')||$('kos-echo-answer'))?.focus();
  }
  return true;
 }
@@ -17796,6 +17922,7 @@ function forgeState() {
  return profile.forge;
 }
 let forgeFilter = '';
+let draggingForgeTile = null;
 
 function forgeSelect(id,label,options,selected='',disabled=false,extra='') {
  return '<label class="forge-select"><span>'+esc(label)+'</span><select id="'+esc(id)+'"'+extra+(disabled?' disabled':'')+
@@ -17803,8 +17930,8 @@ function forgeSelect(id,label,options,selected='',disabled=false,extra='') {
    '<option value="'+esc(key)+'"'+(selected===key?' selected':'')+'>'+esc(title)+'</option>').join('')+'</select></label>';
 }
 
-function forgeEditorButton(label,action,id='',disabled=false) {
- return '<button type="button" class="ghost" data-action="'+esc(action)+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+function forgeEditorButton(label,action,id='',disabled=false,extra='') {
+ return '<button type="button" class="ghost" data-action="'+esc(action)+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+extra+'>'+esc(label)+'</button>';
 }
 
 function forgeRelations(task,run) {
@@ -17821,10 +17948,15 @@ function forgeRelations(task,run) {
 function forgeSequence(task,run) {
  if (!task.sequence?.length) return '';
  return '<fieldset class="forge-builder"><legend>'+ (task.type==='language'?'Satz zusammenbauen':'Reihenfolge')+'</legend>'+
-  (run.draft.order.length ? '<ol class="forge-tiles forge-sequence">'+run.draft.order.map(id => '<li>'+esc(task.tiles[id])+'</li>').join('')+'</ol>' :
-    '<p class="muted">Wähle die Bausteine nacheinander.</p>')+
+  '<ol class="forge-tiles forge-sequence"'+(run.checked?'':' data-forge-drop="" aria-label="Deine Reihenfolge"')+'>'+
+  run.draft.order.map((id,index) => '<li'+(run.checked?'':' draggable="true" data-forge-tile="'+esc(id)+'" data-forge-drop="'+esc(id)+'"')+'>'+esc(task.tiles[id])+
+   (run.checked?'':'<span class="forge-reposition">'+
+    forgeEditorButton('←','forge-left',id,index===0,' aria-label="'+esc(task.tiles[id])+' nach vorne"')+
+    forgeEditorButton('→','forge-right',id,index===run.draft.order.length-1,' aria-label="'+esc(task.tiles[id])+' nach hinten"')+'</span>')+'</li>').join('')+
+  '</ol>'+
+  (!run.draft.order.length ? '<p class="muted">Wähle die Bausteine nacheinander oder ziehe sie in die Reihenfolge.</p>' : '')+
   (run.checked?'':'<div class="forge-tiles" aria-label="Verfügbare Bausteine">'+task.sequence.map(id =>
-   forgeEditorButton(task.tiles[id],'forge-append',id,run.draft.order.includes(id))).join('')+'</div>'+
+   forgeEditorButton(task.tiles[id],'forge-append',id,run.draft.order.includes(id),' draggable="true" data-forge-tile="'+esc(id)+'"')).join('')+'</div>'+
    forgeEditorButton('Letzten Baustein entfernen','forge-pop','',!run.draft.order.length))+'</fieldset>';
 }
 
@@ -17845,7 +17977,8 @@ function forgeFeedback(task,run,result) {
    '<li>'+covered+' von '+required+' '+labels[category]+' stimmen.'+(extras?' '+extras+' weitere Verbindung(en) passen nicht zur Aufgabenregel.':'')+'</li>').join('')+'</ul>'+
   (result.forbidden.length?'<p>Mindestens eine Verbindung widerspricht der Aufgabenregel.</p>':'')+
   '<p>'+esc(result.complete?task.explanation:'Du kannst die Konstruktion nach dieser Zwischenprüfung ergänzen.')+'</p>'+
-  (result.complete?'<details><summary>Reflexionsfrage zur Selbstkontrolle</summary><p>'+esc(task.reflection)+'</p></details>':'')+
+  (result.complete?'<details'+(run.reflection?' open':'')+'><summary>Reflexionsfrage zur Selbstkontrolle</summary><p>'+esc(task.reflection)+'</p>'+
+   '<label for="forge-reflection">Deine private Reflexion</label><textarea id="forge-reflection" rows="3" maxlength="1000">'+esc(run.reflection)+'</textarea></details>':'')+
   (result.correct && run.assisted?'<small>Dieser Versuch wurde mit Hilfestellung gelöst.</small>':'')+'</section>';
 }
 
@@ -17870,9 +18003,10 @@ function forgeView(id) {
   (result?forgeFeedback(task,run,result)+activityCaseButton(run.eventId):'')+
   '<div class="actions">'+(run.checked ?
    ((result.correct?'':button('Weiter bearbeiten','forge-continue','primary'))+
-    (result.correct?button('Zur Lernreise','kos-route','primary'):'')+
+    (button('Zur Lernreise','kos-route',result.correct?'primary':'ghost'))+
     (result.correct&&task.reality?button('In Simulation anwenden','reality-start','',task.reality):'')+
-    button('Neu konstruieren','forge-restart','ghost')) :
+    button('Neu konstruieren','forge-restart','ghost')+
+    (state.knowledgeOS?.cases[run.eventId]?.hypotheses.length?button('Fehler genauer prüfen','kos-debug','ghost',run.eventId):'')) :
    button('Konstruktion prüfen','forge-check','primary')+
    forgeEditorButton('Hinweis','forge-hint','',run.hint)+
    forgeEditorButton('Rückgängig','forge-undo','',!run.past.length)+
@@ -17902,7 +18036,7 @@ function forgeAction(action,id) {
  const run = NovaForge.restore(task,store.runs[task.id]);
  const command = action.slice(6);
  if (command==='restart') {
-  store.runs[task.id] = {...NovaForge.initial(task),assisted:run.checked||run.assisted};
+  store.runs[task.id] = {...NovaForge.initial(task),assisted:run.checked||run.assisted,reflection:run.reflection??''};
   persist();
   render();
   document.querySelector('#app h1')?.setAttribute('tabindex','-1');
@@ -17930,8 +18064,15 @@ function forgeAction(action,id) {
   $('forge-result')?.focus();
   return true;
  }
- const arg = command==='add' ? ['forge-from','forge-relation','forge-to'].map(key => $(key)?.value ?? '') : command==='remove'?Number(id):id;
- const next = NovaForge.edit(task,run,command,arg);
+ let arg = command==='add' ? ['forge-from','forge-relation','forge-to'].map(key => $(key)?.value ?? '') : command==='remove'?Number(id):id;
+ const isMove = command==='left'||command==='right';
+ if (isMove) {
+  const index = run.draft.order.indexOf(id);
+  if (index<0 || (command==='left'&&index===0) || (command==='right'&&index===run.draft.order.length-1)) return true;
+  const target = run.draft.order[index+(command==='left'?-1:2)]??null;
+  arg = [id,target];
+ }
+ const next = NovaForge.edit(task,run,isMove?'place':command,arg);
  if (next===run) {
   if (command==='add') msg('Wähle zwei verschiedene Bausteine und eine Beziehungsart. Jede Verbindung ist einmal möglich.');
   return true;
@@ -17947,6 +18088,42 @@ function forgeAction(action,id) {
  else focus?.focus();
  return true;
 }
+
+document.addEventListener('dragstart',event => {
+ const tile = event.target.closest('[data-forge-tile]');
+ if (!tile || page!=='forge'||tile.disabled) return;
+ draggingForgeTile = {activity:forgeState().active,tile:tile.dataset.forgeTile};
+ event.dataTransfer.setData('text/plain',draggingForgeTile.tile);
+ event.dataTransfer.effectAllowed = 'move';
+});
+document.addEventListener('dragover',event => {
+ if (draggingForgeTile&&event.target.closest('[data-forge-drop]')) event.preventDefault();
+});
+document.addEventListener('dragend',() => {draggingForgeTile=null;});
+document.addEventListener('drop',event => {
+ const destination = event.target.closest('[data-forge-drop]');
+ if (page!=='forge'||!draggingForgeTile||!destination) return;
+ event.preventDefault();
+ const store = forgeState();
+ const task = forgeTasksById.get(store.active);
+ if (task?.id!==draggingForgeTile.activity) return;
+ const run = NovaForge.restore(task,store.runs[task.id]);
+ const next = NovaForge.edit(task,run,'place',[draggingForgeTile.tile,destination.dataset.forgeDrop||null]);
+ draggingForgeTile = null;
+ if (next===run) return;
+ store.runs[task.id] = next;
+ persist();
+ render();
+});
+
+document.addEventListener('input',event => {
+ if (page!=='forge'||event.target.id!=='forge-reflection') return;
+ const store = forgeState();
+ const run = store.runs[store.active];
+ if (!run?.checked) return;
+ run.reflection = event.target.value.slice(0,1000);
+ persist();
+});
 
 document.addEventListener('change',event => {
  const input = event.target;
@@ -18108,7 +18285,11 @@ function realityAction(action,id) {
   const store = realityStore();
   const scenario = realityLookup.get(id);
   store.selected = action==='reality-start' && scenario ? id : null;
-  if (store.selected && !realityCurrent(id).run) store.runs[id]=realityStart(scenario);
+  if(store.selected){
+   const {run}=realityCurrent(id);
+   if(!run)store.runs[id]=realityStart(scenario);
+   else if(run.finished)completeKnowledgeStep(scenario.id);
+  }
   persist();
   nav('reality');
   return true;
