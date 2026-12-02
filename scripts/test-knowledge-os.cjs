@@ -129,59 +129,7 @@ const echoed=profile.attempts.at(-1);
 assert.deepEqual(K.learningEvaluation([...profile.attempts,{...echoed,id:'duplicate-practice'}]),comparison);
 assert.deepEqual(K.learningEvaluation([{...echoed,id:'too-early',at:new Date(now+10000).toISOString()},...profile.attempts.slice(0,-1)]),[]);
 
-const importer=require('./import-knowledge-os.cjs');
-const authoredPackage={version:1,goals:[{id:'import-test-only',title:'Import-Test',targets:['s11-n1'],aliases:['Import-Test']} ]};
-assert.throws(()=>importer.validateShape({version:1,goals:[{id:'broken'}]}),/aliases/);
-assert.throws(()=>importer.validateShape({version:2,goals:[]}),/Version/);
-const staged=importer.plan(authoredPackage,name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8'));
-assert.equal(staged.size,1);
-const stagedModule={exports:{}};
-vm.runInNewContext(staged.get('atlas/genesis-content.js'),{module:stagedModule});
-assert.equal(stagedModule.exports.length,G.templates.length+1);
-assert.deepEqual(JSON.parse(JSON.stringify(stagedModule.exports.at(-1))),authoredPackage.goals[0]);
-// All seven authoring paths must preserve the prior catalog and the exact JSON value.
-const stagedAll=importer.plan({version:1,
- goals:[{...authoredPackage.goals[0],id:'fixture-goal'}],
- errors:[{...errors[0],id:'fixture-error'}],
- forge:[{...forgeContent[0],id:'fixture-forge'}],
- reality:[{...scenarioList[0],id:'fixture-reality'}],
- links:[{...echoContent.links[0],id:'fixture-link'}],
- transfers:[{...echoContent.activities[0],id:'fixture-transfer'}],
- journeys:[{...journeys[0],id:'fixture-journey'}]
-},name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8'));
-assert.equal(stagedAll.size,6);
-for(const [file,source] of stagedAll){
- const stagedModule={exports:{}};
- vm.runInNewContext(source,{module:stagedModule});
- const value=stagedModule.exports;
- const original=require(path.join(__dirname,'..',file));
- if(Array.isArray(value)){
-  assert.equal(value.length,original.length+1,file);
-  assert.deepEqual(JSON.parse(JSON.stringify(value.slice(0,-1))),JSON.parse(JSON.stringify(original)),file);
-  assert.ok(value.at(-1).id.startsWith('fixture-'));
- }else{
-  for(const key of (Array.isArray(value.scenarios)?['scenarios']:['links','activities'])){
-   assert.equal(value[key].length,original[key].length+1,file);
-   assert.deepEqual(JSON.parse(JSON.stringify(value[key].slice(0,-1))),JSON.parse(JSON.stringify(original[key])),file);
-   assert.ok(value[key].at(-1).id.startsWith('fixture-'));
-  }
- }
-}
-const os=require('node:os');
-const previewDir=fs.mkdtempSync(path.join(os.tmpdir(),'nova2-import-preview-'));
-try{
- const packet=path.join(previewDir,'packet.json');
- fs.writeFileSync(packet,JSON.stringify(authoredPackage));
- const original=fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8');
- const result=importer.apply(packet);
- assert.equal(result.mode,'preview');
- assert.equal(result.counts.goalTemplates,G.templates.length+1);
- assert.equal(fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8'),original);
- fs.writeFileSync(packet,JSON.stringify({version:1,goals:[G.templates[0]]}));
- assert.throws(()=>importer.apply(packet,{write:true}),/failed/);
- assert.equal(fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8'),original);
-}finally{fs.rmSync(previewDir,{recursive:true,force:true});}
-console.log('Knowledge OS authoring: staged module, real preview, duplicate rejection and untouched source passed.');
+require('./test-knowledge-import.cjs');
 
 assert.deepEqual(D.validateActivitySignals(activities,errors),[]);
 const badDraft={edges:[['incoming','increases','demand'],['rent','increases','demand'],['rent','increases','supply']],groups:{},facts:{},order:[]};

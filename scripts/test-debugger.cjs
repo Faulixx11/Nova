@@ -156,3 +156,30 @@ for(const p of expanded){
  assert.equal(D.verify(current,verified,catalog).status,'resolved',p.id);
 }
 console.log('50 additional DEBUGGER profiles: exact triggers, diagnosis, repair, early/assisted verification rejection and delayed transfer passed.');
+
+// Distinct profiles from a parallel authoring branch; preserve all main fixtures.
+const reconciledIds=["argument-claim-evidence","sample-selection-bias","counterexample-universal","photon-frequency-energy","mass-closed-system","dna-chromosome-level","bacteria-no-nuclear-membrane","pollination-fertilization-sequence","pure-function-hidden-state","encoding-not-encryption","acceptance-measurable","actuator-sensor-direction","vm-container-boundary","continuous-limit-value","vector-space-zero","spectral-lines-not-color-only","precipitation-phase","climate-ocean-coupling","memory-hippocampus-not-all-storage","monosaccharide-building-block","language-mediation-purpose","japanese-vowel-length","russian-stress-variable","mandarin-tone-lexical","english-past-perfect-reference","spanish-relative-person-place","italian-relative-after-preposition","euclid-remainder-quotient","circle-center-sign","riemann-endpoint-width","projection-component-direction","iqr-quartile-difference","covariance-scale-factor","proof-cases-zero-boundary","torque-lever-product","bond-energy-balance-sign","recombination-frequency-denominator","magnitude-log-scale","porosity-permeability-connectivity","relative-humidity-ratio","albedo-absorbed-reflected","working-memory-externalization","cambium-xylem-direction","allometry-volume-cubic","topological-prerequisite-order","property-test-sort-invariants","progressive-enhancement-content-first","focus-return-trigger","baseline-imbalanced-accuracy"];
+for(const id of reconciledIds){
+ const p=profiles.find(x=>x.id===id);
+ assert(p,id);
+ const t=p.triggers[0];
+ const event={id:'reconciled-'+id,node:p.node,item:t.item,family:t.item,score:0,answer:t.answers[0],at:stamp(0)};
+ let current=D.open(event,profiles,{minutes:1});
+ assert.equal(current.hypotheses[0].profile,id);
+ let task=D.next(current,profiles);
+ let result=D.respond(current,task,task.signals[0],profiles,{at:base});
+ assert.equal(result.result.score,0,id);
+ assert.equal(result.caseState.profile,id);
+ current=result.caseState;
+ for(const kind of ['contrast','repair']){
+  task=D.next(current,profiles);assert.equal(task.kind,kind,id);
+  result=D.respond(current,task,task.answers[0],profiles,{at:base+60000});assert.equal(result.result.score,1,id);current=result.caseState;
+ }
+ assert.equal(current.status,'awaiting-transfer',id);
+ const due=Date.parse(current.due);assert.equal(D.reviewTask(current,profiles,due-1),null);
+ task=D.reviewTask(current,profiles,due);assert.equal(D.evaluate(task,task.answers[0]).score,1,id);
+ const proof={id:'reconciled-verified-'+id,node:p.node,item:task.id,family:task.family,context:task.context,score:1,kind:'echo',hint:false,weight:1,at:new Date(due).toISOString()};
+ assert.equal(D.verify(current,{...proof,hint:true},profiles),current);
+ assert.equal(D.verify(current,proof,profiles).status,'resolved',id);
+}
+console.log('49 additional non-overlapping DEBUGGER profiles: full learning cycles passed.');

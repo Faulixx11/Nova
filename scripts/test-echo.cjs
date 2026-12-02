@@ -46,6 +46,13 @@ const expected = new Map(Object.entries({
   'queue-shuttle': '5', 'library-error-budget': '1', 'image-measure': '3', 'clinic-access': '36',
   'french-ticket': 'Pourrais-je avoir un billet', 'print-context': 'die Auflage'
 }));
+const fs=require('node:fs');
+const checksFile=require('node:path').join(__dirname,'../atlas/knowledge-import-checks.json');
+const importedChecks=fs.existsSync(checksFile)?JSON.parse(fs.readFileSync(checksFile,'utf8')).transfers:{};
+for(const [id,answer] of Object.entries(importedChecks)){
+ assert.ok(id.startsWith('echo-')&&!expected.has(id.slice(5)),id);
+ expected.set(id.slice(5),answer);
+}
 assert.equal(content.activities.length, expected.size);
 for (const activity of content.activities) {
   const oracle = expected.get(activity.id.slice(5));
