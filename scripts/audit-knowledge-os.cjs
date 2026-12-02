@@ -61,6 +61,7 @@ for(const goal of pkg.goals){
 const scenarioIds=new Set(pkg.reality.map(s=>s.id));
 problems.push(
  ...D.validate(pkg.errors,nodes),
+ ...D.validateActivitySignals(activities,pkg.errors),
  ...F.validate(pkg.forge,nodeIds,scenarioIds),
  ...R.validateCatalog(pkg.reality,nodes),
  ...E.validate({version:1,links:pkg.links,activities:pkg.transfers},nodes),

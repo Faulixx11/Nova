@@ -79,6 +79,7 @@ function realityView(id) {
   ${heading(world,scenario.title,scenario.goal)}<div class="card"><p>${esc(scenario.intro)}</p><small>${view.results.length} Entscheidungen · ${esc(level)}</small></div>`;
  const feedback = previous && !view.stage.terminal ? `<section class="card" aria-label="Rückmeldung"><h3>${esc(previous.label)}</h3><p>${esc(previous.feedback)}</p>${previous.event?`<p>${esc(previous.event)}</p>`:''}</section>` : '';
  const model = realityModel(scenario,view,run);
+ const diagnostic = activityCaseButton('reality-diagnose-'+run.id+'-'+run.history.length);
  if (view.stage.terminal) {
   const evidence = NovaReality.evidence(scenario,run);
   const audit = view.results.map((result,index) => `<li><strong>${esc(result.label)}</strong><p>${esc(result.feedback)}</p>${result.event?`<p>${esc(result.event)}</p>`:''}${realityCompare(scenario,run,result,index)}</li>`).join('');
@@ -88,7 +89,7 @@ function realityView(id) {
    <div class="actions">${button('Zur Lernreise','kos-route','primary')}${button('Erneut simulieren','reality-reset-options')}</div>` :
    `<form id="reality-reflect-form"><label for="reality-reflection">${esc(scenario.reflection)}</label>
    <textarea id="reality-reflection" data-reality-field="reflection" maxlength="1600" rows="4" required>${esc(run.reflection)}</textarea><button type="submit" class="primary">Simulation abschließen</button></form>`;
-  return top + model + `<section class="card">${selectedStage}<p>${esc(view.stage.prompt)}</p><ol>${audit}</ol>${recap}${help}</section>` + (run.restarting ? realitySettings(scenario,run) : '');
+  return top + model + `<section class="card">${selectedStage}<p>${esc(view.stage.prompt)}</p><ol>${audit}</ol>${recap}${help}${diagnostic}</section>` + (run.restarting ? realitySettings(scenario,run) : '');
  }
  const rule = view.stage.text;
  const numeric = Boolean(rule?.metric);
@@ -105,7 +106,7 @@ function realityView(id) {
   </div>`;
  const scaffold = hints.slice(0,run.hints).map(text => `<p class="muted">${esc(text)}</p>`).join('');
  const startOptions = !view.results.length ? realitySettings(scenario,run) : '';
- return top + feedback + model + `<section class="card">${selectedStage}<p>${esc(view.stage.prompt)}</p>${answerForm}${options}${help}${scaffold}</section>` + startOptions;
+ return top + feedback + model + `<section class="card">${selectedStage}<p>${esc(view.stage.prompt)}</p>${answerForm}${options}${help}${diagnostic}${scaffold}</section>` + startOptions;
 }
 
 function realitySettings(scenario,run) {
@@ -122,6 +123,7 @@ function realityStart(scenario, level='standard', seed=Math.floor(Math.random()*
 
 function realitySave(scenario,run) {
  realityStore().runs[scenario.id]=run;
+ storeActivityCase(NovaDebugger.realityCase(scenario,run,NovaReality.snapshot(scenario,run),NovaDebuggerContent,{minutes:state.knowledgeOS?.route?.minutes||state.minutes}));
  msg('');
  persist();
  render();

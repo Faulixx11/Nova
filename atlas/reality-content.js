@@ -379,4 +379,19 @@ const NovaRealityContent = (() => {
  ];
  return {worlds, scenarios};
 })();
+// Explicit diagnosis links; the authoring audit checks their actual task and profile references.
+for(const [id,signals] of Object.entries({
+  "city-housing-supply": [
+    {
+      "profile": "demand-shift-confusion",
+      "stage": "added",
+      "option": "down",
+      "reason": "Du erwartest bei zusätzlicher Nachfrage und unverändertem Angebot weniger Preisdruck. Eine Folgeaufgabe prüft, ob die Nachfrageänderung richtig eingeordnet wird."
+    }
+  ]
+})){
+ const activity=NovaRealityContent.scenarios.find(entry=>entry.id===id);
+ if(!activity)throw Error('Missing diagnosis activity: '+id);
+ activity.diagnosticSignals=signals;
+}
 if (typeof module !== 'undefined') module.exports = NovaRealityContent;

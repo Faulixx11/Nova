@@ -109,6 +109,73 @@ const NovaDebugger = (() => {
   };
  }
 
+
+ // Curated, activity-specific hints are deliberately kept separate from competence evidence.
+ // A construction or simulation error suggests a hypothesis, never a confirmed cause.
+ function validateActivitySignals(activities,profiles){
+  const errors=[],byId=indexes(profiles).byId;
+  for(const activity of activities){
+   if(activity.diagnosticSignals===undefined)continue;
+   if(!Array.isArray(activity.diagnosticSignals)){errors.push(activity.id+': invalid diagnostic signals');continue;}
+   for(const signal of activity.diagnosticSignals){
+    const fail=()=>errors.push(activity.id+': invalid diagnostic signal '+(signal?.profile||''));
+    if(!signal||byId.get(signal.profile)?.node!==activity.node||!safeText(signal.reason)){fail();continue;}
+    const modes=['edge','before','stage'].filter(k=>Object.hasOwn(signal,k));
+    if(modes.length!==1){fail();continue;}
+    if(modes[0]==='edge'){
+     const e=signal.edge;
+     if(!Array.isArray(e)||e.length!==3||!Object.hasOwn(activity.tiles||{},e[0])||!Object.hasOwn(activity.tiles||{},e[2])||e[0]===e[2]||
+        !activity.relations?.includes(e[1])||activity.solutions?.some(s=>s.edges?.some(x=>JSON.stringify(x)===JSON.stringify(e))))fail();
+    }else if(modes[0]==='before'){
+     const p=signal.before;
+     if(!Array.isArray(p)||p.length!==2||p[0]===p[1]||!p.every(x=>activity.sequence?.includes(x))||
+        activity.solutions?.some(s=>s.order&&s.order.indexOf(p[0])<s.order.indexOf(p[1])))fail();
+    }else{
+     if(!activity.stages?.[signal.stage]?.options?.some(o=>o.id===signal.option&&o.correct===false))fail();
+    }
+   }
+  }
+  return errors;
+ }
+ function fromActivity(activity,kind,id,signals,profiles,options={}){
+  const diagnosisBudget=budget(options.minutes);
+  if(!diagnosisBudget||!safeText(id)||id.length>240)return null;
+  const byId=indexes(profiles).byId,seen=new Set(),hypotheses=[];
+  for(const s of signals){
+   if(byId.get(s.profile)?.node!==activity.node||seen.has(s.profile))continue;
+   seen.add(s.profile);
+   hypotheses.push({profile:s.profile,strength:2,confidence:'open',prerequisites:[],reason:s.reason});
+  }
+  if(!hypotheses.length)return null;
+  const at=time(options.at);
+  return {version:1,id,node:activity.node,item:activity.id,phase:'diagnose',status:'open',
+   reason:'Ein beobachteter Fehler passt zu einer möglichen fachlichen Ursache. Erst eine Folgeaufgabe kann diese Hypothese prüfen.',
+   hypotheses:hypotheses.slice(0,3),diagnosisBudget,profile:null,history:[],
+   createdAt:new Date(Number.isFinite(at)?at:Date.now()).toISOString(),
+   source:{kind,activity:activity.id}};
+ }
+ function forgeCase(task,run,result,profiles,options={}){
+  if(!task||!run||run.assisted||!result?.complete||result.score!==0||!Array.isArray(task.diagnosticSignals))return null;
+  const draft=run.draft;
+  if(!draft)return null;
+  const signals=task.diagnosticSignals.filter(s=>{
+   if(s.edge)return draft.edges?.some(e=>JSON.stringify(e)===JSON.stringify(s.edge));
+   if(s.before&&Array.isArray(draft.order)){
+    const a=draft.order.indexOf(s.before[0]),b=draft.order.indexOf(s.before[1]);
+    return a>=0&&b>=0&&a<b;
+   }
+   return false;
+  });
+  return fromActivity(task,'forge',run.eventId,signals,profiles,options);
+ }
+ function realityCase(scenario,run,view,profiles,options={}){
+  const latest=view?.results?.at(-1),decision=run?.history?.at(-1);
+  if(!scenario||!run||!latest||!decision||!safeText(run.id)||latest.score!==0||latest.hinted||
+     view.results.length!==run.history.length||!Array.isArray(scenario.diagnosticSignals))return null;
+  const signals=scenario.diagnosticSignals.filter(s=>s.stage===latest.stage&&s.option===decision.option);
+  return fromActivity(scenario,'reality','reality-diagnose-'+run.id+'-'+run.history.length,signals,profiles,options);
+ }
+
  function next(caseState,profiles,{minutes}={}) {
   if(!caseState) return null;
   const {byId} = indexes(profiles);
@@ -251,6 +318,6 @@ const NovaDebugger = (() => {
   }
   return errors;
  }
- return {taxonomy,analyze,open,next,respond,reviewTask,verify,library,validate,evaluate,tasks:profiles=>indexes(profiles).tasks};
+ return {taxonomy,analyze,open,next,respond,reviewTask,verify,library,validate,evaluate,validateActivitySignals,forgeCase,realityCase,tasks:profiles=>indexes(profiles).tasks};
 })();
 if(typeof module!=='undefined') module.exports=NovaDebugger;

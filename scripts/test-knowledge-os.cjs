@@ -128,3 +128,91 @@ assert.deepEqual(comparison,[{category:'repair',checks:1,independent:1,successfu
 const echoed=profile.attempts.at(-1);
 assert.deepEqual(K.learningEvaluation([...profile.attempts,{...echoed,id:'duplicate-practice'}]),comparison);
 assert.deepEqual(K.learningEvaluation([{...echoed,id:'too-early',at:new Date(now+10000).toISOString()},...profile.attempts.slice(0,-1)]),[]);
+
+const importer=require('./import-knowledge-os.cjs');
+const authoredPackage={version:1,goals:[{id:'import-test-only',title:'Import-Test',targets:['s11-n1'],aliases:['Import-Test']} ]};
+assert.throws(()=>importer.validateShape({version:1,goals:[{id:'broken'}]}),/aliases/);
+assert.throws(()=>importer.validateShape({version:2,goals:[]}),/Version/);
+const staged=importer.plan(authoredPackage,name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8'));
+assert.equal(staged.size,1);
+const stagedModule={exports:{}};
+vm.runInNewContext(staged.get('atlas/genesis-content.js'),{module:stagedModule});
+assert.equal(stagedModule.exports.length,G.templates.length+1);
+assert.deepEqual(JSON.parse(JSON.stringify(stagedModule.exports.at(-1))),authoredPackage.goals[0]);
+// All seven authoring paths must preserve the prior catalog and the exact JSON value.
+const stagedAll=importer.plan({version:1,
+ goals:[{...authoredPackage.goals[0],id:'fixture-goal'}],
+ errors:[{...errors[0],id:'fixture-error'}],
+ forge:[{...forgeContent[0],id:'fixture-forge'}],
+ reality:[{...scenarioList[0],id:'fixture-reality'}],
+ links:[{...echoContent.links[0],id:'fixture-link'}],
+ transfers:[{...echoContent.activities[0],id:'fixture-transfer'}],
+ journeys:[{...journeys[0],id:'fixture-journey'}]
+},name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8'));
+assert.equal(stagedAll.size,6);
+for(const [file,source] of stagedAll){
+ const stagedModule={exports:{}};
+ vm.runInNewContext(source,{module:stagedModule});
+ const value=stagedModule.exports;
+ const original=require(path.join(__dirname,'..',file));
+ if(Array.isArray(value)){
+  assert.equal(value.length,original.length+1,file);
+  assert.deepEqual(JSON.parse(JSON.stringify(value.slice(0,-1))),JSON.parse(JSON.stringify(original)),file);
+  assert.ok(value.at(-1).id.startsWith('fixture-'));
+ }else{
+  for(const key of (Array.isArray(value.scenarios)?['scenarios']:['links','activities'])){
+   assert.equal(value[key].length,original[key].length+1,file);
+   assert.deepEqual(JSON.parse(JSON.stringify(value[key].slice(0,-1))),JSON.parse(JSON.stringify(original[key])),file);
+   assert.ok(value[key].at(-1).id.startsWith('fixture-'));
+  }
+ }
+}
+const os=require('node:os');
+const previewDir=fs.mkdtempSync(path.join(os.tmpdir(),'nova2-import-preview-'));
+try{
+ const packet=path.join(previewDir,'packet.json');
+ fs.writeFileSync(packet,JSON.stringify(authoredPackage));
+ const original=fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8');
+ const result=importer.apply(packet);
+ assert.equal(result.mode,'preview');
+ assert.equal(result.counts.goalTemplates,G.templates.length+1);
+ assert.equal(fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8'),original);
+ fs.writeFileSync(packet,JSON.stringify({version:1,goals:[G.templates[0]]}));
+ assert.throws(()=>importer.apply(packet,{write:true}),/failed/);
+ assert.equal(fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8'),original);
+}finally{fs.rmSync(previewDir,{recursive:true,force:true});}
+console.log('Knowledge OS authoring: staged module, real preview, duplicate rejection and untouched source passed.');
+
+assert.deepEqual(D.validateActivitySignals(activities,errors),[]);
+const badDraft={edges:[['incoming','increases','demand'],['rent','increases','demand'],['rent','increases','supply']],groups:{},facts:{},order:[]};
+const badAssessment=F.assess(model,badDraft);
+assert.equal(badAssessment.score,0);
+const badRun={draft:badDraft,eventId:'forge-mapped-case',assisted:false};
+const mapped=D.forgeCase(model,badRun,badAssessment,errors,{at:now,minutes:5});
+assert.equal(mapped.hypotheses[0].profile,'demand-shift-confusion');
+assert.equal(mapped.hypotheses[0].confidence,'open');
+assert.deepEqual(mapped.source,{kind:'forge',activity:model.id});
+assert.equal(D.forgeCase(model,{...badRun,assisted:true},badAssessment,errors),null);
+assert.equal(D.forgeCase(model,badRun,construction,errors),null);
+assert.equal(D.forgeCase(model,badRun,{...badAssessment,complete:false},errors),null);
+assert.equal(D.forgeCase(model,{...badRun,draft:{...badDraft,edges:[]}},badAssessment,errors),null);
+const timer=forgeContent.find(t=>t.id==='forge-event-loop');
+const timerDraft={edges:[],order:['start','timer','end','promise'],facts:{},groups:{}};
+const timerCase=D.forgeCase(timer,{draft:timerDraft,eventId:'timer-case'},F.assess(timer,timerDraft),errors,{at:now});
+assert.equal(timerCase.hypotheses[0].profile,'javascript-zero-timer');
+const logic=forgeContent.find(t=>t.id==='forge-valid-unsound');
+const logicDraft={edges:[['premises','implies','result'],['stone','disproves','result']],order:[],facts:{},groups:{}};
+const logicCase=D.forgeCase(logic,{draft:logicDraft,eventId:'logic-case'},F.assess(logic,logicDraft),errors,{at:now});
+assert.equal(logicCase.hypotheses[0].profile,'nova2-soundness');
+let wrongWorld=R.choose(world,R.makeRun(world,42,'standard','wrong-world'),'convert');
+wrongWorld=R.choose(world,wrongWorld,'down');
+const scenarioCase=D.realityCase(world,wrongWorld,R.snapshot(world,wrongWorld),errors,{at:now});
+assert.equal(scenarioCase.hypotheses[0].profile,'demand-shift-confusion');
+assert.deepEqual(scenarioCase.source,{kind:'reality',activity:world.id});
+assert.equal(D.realityCase(world,run,R.snapshot(world,run),errors),null);
+const helpedWorld={...wrongWorld,history:wrongWorld.history.map((x,i)=>i===1?{...x,hints:1}:x)};
+assert.equal(D.realityCase(world,helpedWorld,R.snapshot(world,helpedWorld),errors),null);
+assert.equal(D.realityCase(world,wrongWorld,R.snapshot(world,wrongWorld),errors,{at:now}).id,scenarioCase.id);
+const badSignal={...model,diagnosticSignals:[{profile:'demand-shift-confusion',edge:construction.correct?model.solutions[0].edges[0]:[],reason:'invalid'}]};
+assert(D.validateActivitySignals([badSignal],errors).length>0,'correct edges cannot be diagnosis triggers');
+console.log('FORGE/REALITY diagnosis bridges: exact signals, uncertainty, persistence identifiers, and safe negatives passed.');

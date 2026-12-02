@@ -4,9 +4,9 @@
   "branch": "nova-2-knowledge-os",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
-    "3": "Kernfunktion oder Release-Abnahme",
+    "1": "Arbeitsweise",
     "2": "Substantielle Funktion",
-    "1": "Arbeitsweise"
+    "3": "Kernfunktion oder Release-Abnahme"
   },
   "requirements": [
     {
@@ -525,16 +525,19 @@
       "files": [
         "engine/reality.js",
         "atlas/reality-content.js",
-        "app/reality.js"
+        "app/reality.js",
+        "engine/debugger.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-reality.cjs"
       ],
       "limitations": [
-        "Spezifische DEBUGGER-Hypothesen aus Simulationsantworten ergänzen."
+        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+      "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
     },
     {
       "id": "NOVA2-028",
@@ -631,10 +634,10 @@
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus."
+        "100 redaktionelle Fehlerprofile mit 400 Aufgaben vorhanden; unabhängige fachliche Begutachtung und weitere Diagnosesignale bleiben offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade unabhängig prüfen; FORGE/REALITY-Diagnosen weiter ausbauen."
     },
     {
       "id": "NOVA2-033",
@@ -775,10 +778,10 @@
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Aktuellen Profilumfang und Teststand im Audit prüfen."
+        "100 redaktionelle Fehlerprofile mit 400 Aufgaben vorhanden; unabhängige fachliche Begutachtung und weitere Diagnosesignale bleiben offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade unabhängig prüfen; FORGE/REALITY-Diagnosen weiter ausbauen."
     },
     {
       "id": "NOVA2-040",
@@ -1033,16 +1036,19 @@
         "engine/forge.js",
         "atlas/forge-content.js",
         "app/forge.js",
-        "app/forge.css"
+        "app/forge.css",
+        "engine/debugger.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-forge.cjs"
       ],
       "limitations": [
-        "Direkte Ursachenhypothesen aus freien FORGE-Konstruktionen fehlen."
+        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+      "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
     },
     {
       "id": "NOVA2-053",
@@ -1212,14 +1218,20 @@
       "priority": 2,
       "acceptanceCriterion": "Freiwillige EVOLVE-Vergleiche mit verzögertem Abruf und Unsicherheit.",
       "baseline": "Offen",
-      "status": "Offen",
-      "files": [],
-      "tests": [],
-      "limitations": [
-        "Methodenvergleich und Auswertung sind nicht implementiert."
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/knowledge.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
-      "remainingEffort": "separates Entwicklungspaket",
-      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+      "tests": [
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Freiwilliger deskriptiver Vergleich verzögerter Anwendungen mit Anzahl unabhängiger Versuche und Hinweisen vorhanden. Keine randomisierte Vergleichsstudie und kein kausaler Nachweis einer optimalen Lernmethode."
+      ],
+      "remainingEffort": "Fachliche Evaluation",
+      "nextStep": "Vergleichbarkeit, Unsicherheit und echte Langzeitverläufe unabhängig untersuchen."
     },
     {
       "id": "NOVA2-062",
@@ -1502,17 +1514,19 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "JSON-Paketvorschau ist schreibfrei. Geprüfte Pakete werden im Repository redaktionell übernommen."
+        "Schreibender, validierter Import für sieben Pakettypen ergänzt; vollständige Fachfreigaben und praktischer Freigabeprozess stehen aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Weitere Pakete importieren und fachlich begutachten."
     },
     {
       "id": "NOVA2-076",
@@ -1875,10 +1889,10 @@
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Vollständige Fachabnahme steht aus."
+        "100 redaktionelle Fehlerprofile mit 400 Aufgaben vorhanden; unabhängige fachliche Begutachtung und weitere Diagnosesignale bleiben offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade unabhängig prüfen; FORGE/REALITY-Diagnosen weiter ausbauen."
     },
     {
       "id": "NOVA2-094",
@@ -1970,17 +1984,19 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "Automatisierter schreibender Import und Fachfreigaben fehlen."
+        "Schreibender, validierter Import für sieben Pakettypen ergänzt; vollständige Fachfreigaben und praktischer Freigabeprozess stehen aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Weitere Pakete importieren und fachlich begutachten."
     },
     {
       "id": "NOVA2-099",
@@ -2137,10 +2153,10 @@
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe."
+        "Alle elf numerischen Knowledge-OS-Katalogziele sind im Entwicklungsbranch erreicht. Vollständigen Katalogaudit und unabhängige fachliche Freigabe vor Veröffentlichung nachweisen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Vollständigen CI-Katalogaudit ausführen und Fachprüfung fortsetzen."
     },
     {
       "id": "NOVA2-107",
