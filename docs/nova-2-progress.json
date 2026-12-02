@@ -525,16 +525,19 @@
       "files": [
         "engine/reality.js",
         "atlas/reality-content.js",
-        "app/reality.js"
+        "app/reality.js",
+        "engine/debugger.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-reality.cjs"
       ],
       "limitations": [
-        "Spezifische DEBUGGER-Hypothesen aus Simulationsantworten ergänzen."
+        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+      "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
     },
     {
       "id": "NOVA2-028",
@@ -1033,16 +1036,19 @@
         "engine/forge.js",
         "atlas/forge-content.js",
         "app/forge.js",
-        "app/forge.css"
+        "app/forge.css",
+        "engine/debugger.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-forge.cjs"
       ],
       "limitations": [
-        "Direkte Ursachenhypothesen aus freien FORGE-Konstruktionen fehlen."
+        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+      "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
     },
     {
       "id": "NOVA2-053",

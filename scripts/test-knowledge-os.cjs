@@ -154,3 +154,37 @@ try{
  assert.equal(fs.readFileSync(path.join(__dirname,'../atlas/genesis-content.js'),'utf8'),original);
 }finally{fs.rmSync(previewDir,{recursive:true,force:true});}
 console.log('Knowledge OS authoring: staged module, real preview, duplicate rejection and untouched source passed.');
+
+assert.deepEqual(D.validateActivitySignals(activities,errors),[]);
+const badDraft={edges:[['incoming','increases','demand'],['rent','increases','demand'],['rent','increases','supply']],groups:{},facts:{},order:[]};
+const badAssessment=F.assess(model,badDraft);
+assert.equal(badAssessment.score,0);
+const badRun={draft:badDraft,eventId:'forge-mapped-case',assisted:false};
+const mapped=D.forgeCase(model,badRun,badAssessment,errors,{at:now,minutes:5});
+assert.equal(mapped.hypotheses[0].profile,'demand-shift-confusion');
+assert.equal(mapped.hypotheses[0].confidence,'open');
+assert.deepEqual(mapped.source,{kind:'forge',activity:model.id});
+assert.equal(D.forgeCase(model,{...badRun,assisted:true},badAssessment,errors),null);
+assert.equal(D.forgeCase(model,badRun,construction,errors),null);
+assert.equal(D.forgeCase(model,badRun,{...badAssessment,complete:false},errors),null);
+assert.equal(D.forgeCase(model,{...badRun,draft:{...badDraft,edges:[]}},badAssessment,errors),null);
+const timer=forgeContent.find(t=>t.id==='forge-event-loop');
+const timerDraft={edges:[],order:['start','timer','end','promise'],facts:{},groups:{}};
+const timerCase=D.forgeCase(timer,{draft:timerDraft,eventId:'timer-case'},F.assess(timer,timerDraft),errors,{at:now});
+assert.equal(timerCase.hypotheses[0].profile,'javascript-zero-timer');
+const logic=forgeContent.find(t=>t.id==='forge-valid-unsound');
+const logicDraft={edges:[['premises','implies','result'],['stone','disproves','result']],order:[],facts:{},groups:{}};
+const logicCase=D.forgeCase(logic,{draft:logicDraft,eventId:'logic-case'},F.assess(logic,logicDraft),errors,{at:now});
+assert.equal(logicCase.hypotheses[0].profile,'nova2-soundness');
+let wrongWorld=R.choose(world,R.makeRun(world,42,'standard','wrong-world'),'convert');
+wrongWorld=R.choose(world,wrongWorld,'down');
+const scenarioCase=D.realityCase(world,wrongWorld,R.snapshot(world,wrongWorld),errors,{at:now});
+assert.equal(scenarioCase.hypotheses[0].profile,'demand-shift-confusion');
+assert.deepEqual(scenarioCase.source,{kind:'reality',activity:world.id});
+assert.equal(D.realityCase(world,run,R.snapshot(world,run),errors),null);
+const helpedWorld={...wrongWorld,history:wrongWorld.history.map((x,i)=>i===1?{...x,hints:1}:x)};
+assert.equal(D.realityCase(world,helpedWorld,R.snapshot(world,helpedWorld),errors),null);
+assert.equal(D.realityCase(world,wrongWorld,R.snapshot(world,wrongWorld),errors,{at:now}).id,scenarioCase.id);
+const badSignal={...model,diagnosticSignals:[{profile:'demand-shift-confusion',edge:construction.correct?model.solutions[0].edges[0]:[],reason:'invalid'}]};
+assert(D.validateActivitySignals([badSignal],errors).length>0,'correct edges cannot be diagnosis triggers');
+console.log('FORGE/REALITY diagnosis bridges: exact signals, uncertainty, persistence identifiers, and safe negatives passed.');

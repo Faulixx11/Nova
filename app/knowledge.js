@@ -29,6 +29,22 @@ function recordKnowledge(event,id=knowledgeEventId()){
  return recorded;
 }
 
+function storeActivityCase(entry){
+ if(!entry)return null;
+ const store=knowledgeState();
+ if(!Object.hasOwn(store.cases,entry.id))store.cases[entry.id]=entry;
+ return store.cases[entry.id];
+}
+function activityCaseButton(id){
+ return id&&Object.hasOwn(knowledgeState().cases,id)?button('Mögliche Fehlerursache prüfen','kos-debug','ghost',id):'';
+}
+function activityCaseReturn(entry){
+ const source=entry?.source;
+ if(source?.kind==='forge'&&NovaForgeContent.some(t=>t.id===source.activity))return button('Zurück zur Werkstatt','forge-start','ghost',source.activity);
+ if(source?.kind==='reality'&&NovaRealityContent.scenarios.some(t=>t.id===source.activity))return button('Zurück zur Simulation','reality-start','ghost',source.activity);
+ return '';
+}
+
 function completeKnowledgeStep(activity){
  const store=knowledgeState();
  const updated=NovaKnowledge.complete(store,activity);
@@ -257,7 +273,7 @@ function debuggerView(){
   `<input id="kos-debug-answer" ${task.type==='number'?'inputmode="decimal"':''} value="${esc(draft.answer||'')}">`}
   ${draft.hint?`<p class="callout">${esc(task.hint)}</p>`:''}<div class="actions">${button('Antwort prüfen','kos-debug-check','primary',current.id)}${task.hint?button('Hinweis','kos-debug-hint','ghost',current.id):''}</div>`:
   `<p>${current.due&&current.status==='awaiting-transfer'?'Nächste Prüfung ab '+esc(fmt(current.due)):''}</p>${node(current.node)?button('Passende Erklärung lesen','start','',current.node):''}`}
-  ${button('Zur Lernreise','kos-route','ghost')}${button('Zur Fehlerübersicht','kos-debug','ghost','')}
+  ${activityCaseReturn(current)}${button('Zur Lernreise','kos-route','ghost')}${button('Zur Fehlerübersicht','kos-debug','ghost','')}
  </section>`;
 }
 
