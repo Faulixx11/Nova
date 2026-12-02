@@ -845,4 +845,43 @@ const NovaForgeContent = (() => {
    'Wie verändert sich der Kreislauf im Winter, wenn der mikrobielle Abbau vorübergehend langsamer ist?'),
  ];
 })();
+// Explicit diagnosis links; the authoring audit checks their actual task and profile references.
+for(const [id,signals] of Object.entries({
+  "forge-market-demand": [
+    {
+      "profile": "demand-shift-confusion",
+      "edge": [
+        "rent",
+        "increases",
+        "demand"
+      ],
+      "reason": "Du hast den Mietpreis direkt mit einer Erhöhung der gesamten Nachfrage verknüpft. Prüfe, ob du Kurvenverschiebung und Bewegung entlang der Kurve unterscheidest."
+    }
+  ],
+  "forge-event-loop": [
+    {
+      "profile": "javascript-zero-timer",
+      "before": [
+        "timer",
+        "end"
+      ],
+      "reason": "Der Timer wurde vor dem Ende des synchronen Skripts eingeordnet. Eine Folgeaufgabe prüft, wann ein Timer tatsächlich ausgeführt wird."
+    }
+  ],
+  "forge-valid-unsound": [
+    {
+      "profile": "nova2-soundness",
+      "edge": [
+        "stone",
+        "disproves",
+        "result"
+      ],
+      "reason": "Das Gegenbeispiel wurde direkt der Schlussfolgerung zugeordnet. Prüfe, wie sich gültige Schlussform und wahre Prämissen unterscheiden."
+    }
+  ]
+})){
+ const activity=NovaForgeContent.find(entry=>entry.id===id);
+ if(!activity)throw Error('Missing diagnosis activity: '+id);
+ activity.diagnosticSignals=signals;
+}
 if (typeof module !== 'undefined' && module.exports) module.exports = NovaForgeContent;

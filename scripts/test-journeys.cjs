@@ -36,9 +36,36 @@ const modelDrafts = {
  'science-build': { edges: [['result', 'supports', 'bundle'], ['feedback', 'qualifies', 'task']] }
 };
 
-function prove(step, state) {
+function prove(step, state, imported) {
  const node = byNode.get(step.node);
  const at = new Date(now).toISOString();
+ if(imported){
+  assert.equal(imported.kind,step.kind,step.id);
+  if(step.kind==='forge'){
+   const task=forged.get(step.activity);
+   const assessment=Forge.assess(task,{...Forge.initial(task).draft,...imported.draft});
+   assert.equal(assessment.score,1,step.id);
+   return Engine.recordEvent(state,node,{id:step.id,item:task.id,family:task.id,dimension:'Anwendung',kind:'forge',score:1,at,independent:true});
+  }
+  if(step.kind==='reality'){
+   const scenario=worlds.get(step.activity);
+   let run=Reality.makeRun(scenario,imported.seed,imported.level,step.id);
+   assert.ok(run&&Array.isArray(imported.actions),step.id);
+   for(const action of imported.actions){
+    assert.ok(action&&['choice','answer'].includes(action.kind)&&typeof action.value==='string',step.id);
+    run=action.kind==='choice'?Reality.choose(scenario,run,action.value):Reality.answer(scenario,run,action.value);
+    assert.ok(run,step.id);
+   }
+   const event=Reality.evidence(scenario,{...run,finished:true,reflection:imported.reflection});
+   assert.equal(event?.score,1,step.id);
+   assert.equal(event?.independent,true,step.id);
+   return Engine.recordEvent(state,node,{...event,id:step.id,at});
+  }
+  const item=node.items.find(candidate=>candidate.id===step.item);
+  assert.equal(typeof imported.answer,'string',step.id);
+  assert.equal(Engine.grade(item,imported.answer),1,step.id);
+  return Engine.record(state,node,item,imported.answer,false,now,step.id);
+ }
  if (step.kind === 'forge') {
   const task = forged.get(step.activity);
   const assessment = Forge.assess(task, { ...Forge.initial(task).draft, ...modelDrafts[step.id] });
@@ -63,7 +90,11 @@ function prove(step, state) {
  return Engine.record(state, node, item, readinessAnswers[step.id], false, now, step.id);
 }
 
-assert.equal(journeys.length, 10);
+const fs=require('node:fs');
+const checksFile=require('node:path').join(__dirname,'../atlas/knowledge-import-checks.json');
+const importedChecks=fs.existsSync(checksFile)?JSON.parse(fs.readFileSync(checksFile,'utf8')).journeys:{};
+assert.ok(journeys.length>=10);
+assert.equal(journeys.length,10+Object.keys(importedChecks).length);
 assert.deepEqual(Knowledge.validateJourneys(journeys, nodes, catalog), []);
 const typeCounts = new Set();
 for (const journey of journeys) {
@@ -89,7 +120,7 @@ for (const journey of journeys) {
   const activity = step.activity ?? step.item;
   profile = Knowledge.complete({ ...profile, route: profile.route ?? route, active: { activity, goal: journey.goal, step: step.id } }, activity);
  }
- state = prove(readiness, state);
+ state = prove(readiness, state, importedChecks[journey.id]);
  assert.equal(state.attempts.at(-1).weight, 1, journey.id);
  state = JSON.parse(JSON.stringify({ ...state, knowledgeOS: profile }));
  assert.ok(Engine.validBackup(state), journey.id);
@@ -105,4 +136,4 @@ for (const journey of journeys) {
  assert.equal(Knowledge.journeySteps(journey, profile.route, echoPlan(now + 7 * day))[0].available, true, journey.id);
 }
 
-console.log('Zehn Lernreisen mit gültiger Zuordnung, eigenständiger Evidenz, Neustart und fälliger Anwendung geprüft.');
+console.log(`${journeys.length} Lernreisen mit gültiger Zuordnung, eigenständiger Evidenz, Neustart und fälliger Anwendung geprüft.`);

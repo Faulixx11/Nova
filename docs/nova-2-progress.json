@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "baselineCommit": "ff491e2",
-  "branch": "nova-2-knowledge-os",
+  "baselineCommit": "4f3fde2b9451c5b380f9407f391c2e87a70eeac1",
+  "branch": "nova2-diagnostics-import-hardening",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
     "1": "Arbeitsweise",
@@ -525,16 +525,19 @@
       "files": [
         "engine/reality.js",
         "atlas/reality-content.js",
-        "app/reality.js"
+        "app/reality.js",
+        "engine/debugger.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-reality.cjs"
       ],
       "limitations": [
-        "Spezifische DEBUGGER-Hypothesen aus Simulationsantworten ergänzen."
+        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Modellannahmen und Entscheidungskonsequenzen fachlich begutachten."
+      "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
     },
     {
       "id": "NOVA2-028",
@@ -624,19 +627,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js",
-        "scripts/audit-knowledge-os.cjs"
+        "app/knowledge.js"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus.",
-        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
+        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
+      "nextStep": "Vollständige CI und fachliche Abnahme."
     },
     {
       "id": "NOVA2-033",
@@ -770,19 +773,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js",
-        "scripts/audit-knowledge-os.cjs"
+        "app/knowledge.js"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "Aktuellen Profilumfang und Teststand im Audit prüfen.",
-        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
+        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
+      "nextStep": "Vollständige CI und fachliche Abnahme."
     },
     {
       "id": "NOVA2-040",
@@ -1037,16 +1040,19 @@
         "engine/forge.js",
         "atlas/forge-content.js",
         "app/forge.js",
-        "app/forge.css"
+        "app/forge.css",
+        "engine/debugger.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-forge.cjs"
       ],
       "limitations": [
-        "Direkte Ursachenhypothesen aus freien FORGE-Konstruktionen fehlen."
+        "Vier explizite, fachlich zugeordnete Fehlersignale aus FORGE und REALITY ergänzt; flächendeckende Zuordnung und unabhängige Fachprüfung fehlen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Komplexe Konstruktionen mit Nutzenden und assistiven Technologien testen."
+      "nextStep": "Weitere konkrete Fehlersignale mit validierten Aufgaben und unabhängiger Fachprüfung ergänzen."
     },
     {
       "id": "NOVA2-053",
@@ -1216,14 +1222,20 @@
       "priority": 2,
       "acceptanceCriterion": "Freiwillige EVOLVE-Vergleiche mit verzögertem Abruf und Unsicherheit.",
       "baseline": "Offen",
-      "status": "Offen",
-      "files": [],
-      "tests": [],
-      "limitations": [
-        "Methodenvergleich und Auswertung sind nicht implementiert."
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/knowledge.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
-      "remainingEffort": "separates Entwicklungspaket",
-      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+      "tests": [
+        "node scripts/test-knowledge-os.cjs"
+      ],
+      "limitations": [
+        "Freiwilliger deskriptiver Vergleich verzögerter Anwendungen mit Anzahl unabhängiger Versuche und Hinweisen vorhanden. Keine randomisierte Vergleichsstudie und kein kausaler Nachweis einer optimalen Lernmethode."
+      ],
+      "remainingEffort": "Fachliche Evaluation",
+      "nextStep": "Vergleichbarkeit, Unsicherheit und echte Langzeitverläufe unabhängig untersuchen."
     },
     {
       "id": "NOVA2-062",
@@ -1508,18 +1520,19 @@
         "scripts/build.py",
         "atlas/journeys.js",
         "scripts/import-knowledge-os.cjs",
-        "scripts/test-knowledge-import.cjs"
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "node scripts/test-knowledge-import.cjs"
+        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge",
+        "2026-12-02: 15 direkte Assertions des konsolidierten Importers einschließlich aller sieben Katalogtypen, Replay und Konflikten bestanden."
       ],
       "limitations": [
-        "Schreibender additiver Import implementiert; isolierte JS-Fixtures bestanden, vollständige CI und unabhängige Fachprüfung ausstehend."
+        "Vorhandenes main-Importwerkzeug durch isolierte Vorabvalidierung, idempotente Paketwiederholung und unabhängige Prüffälle für Transfer/Lernreise gehärtet; vollständige CI und fachliche Prüfung offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Import in vollständigem Checkout und CI prüfen, danach Inhalte skalieren."
+      "nextStep": "Vollständigen Node/Python-Importtest und CI ausführen."
     },
     {
       "id": "NOVA2-076",
@@ -1875,19 +1888,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js",
-        "scripts/audit-knowledge-os.cjs"
+        "app/knowledge.js"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "Vollständige Fachabnahme steht aus.",
-        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
+        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
+      "nextStep": "Vollständige CI und fachliche Abnahme."
     },
     {
       "id": "NOVA2-094",
@@ -1981,18 +1994,19 @@
         "scripts/build.py",
         "atlas/journeys.js",
         "scripts/import-knowledge-os.cjs",
-        "scripts/test-knowledge-import.cjs"
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "node scripts/test-knowledge-import.cjs"
+        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge",
+        "2026-12-02: 15 direkte Assertions des konsolidierten Importers einschließlich aller sieben Katalogtypen, Replay und Konflikten bestanden."
       ],
       "limitations": [
-        "Schreibender additiver Import implementiert; isolierte JS-Fixtures bestanden, vollständige CI und unabhängige Fachprüfung ausstehend."
+        "Vorhandenes main-Importwerkzeug durch isolierte Vorabvalidierung, idempotente Paketwiederholung und unabhängige Prüffälle für Transfer/Lernreise gehärtet; vollständige CI und fachliche Prüfung offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Import in vollständigem Checkout und CI prüfen, danach Inhalte skalieren."
+      "nextStep": "Vollständigen Node/Python-Importtest und CI ausführen."
     },
     {
       "id": "NOVA2-099",
@@ -2142,20 +2156,19 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js",
-        "atlas/debugger-content.js"
+        "atlas/journeys.js"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "node scripts/test-debugger.cjs"
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
-        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe.",
-        "100 Fehlerprofile vorhanden; 50 neue redaktionelle Entwürfe mit gezielten Engine-Fixtures. Vollständige CI und unabhängige Fachprüfung ausstehend."
+        "188 aktive Profile, 11 Varianten separat als Reserve. Fachprüfung und vollständige CI offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Vollständige CI und unabhängige Fachprüfung; Verknüpfungen zu FORGE/REALITY ausbauen."
+      "nextStep": "Vollständige CI und fachliche Abnahme."
     },
     {
       "id": "NOVA2-107",
@@ -2232,102 +2245,174 @@
       "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
     }
   ],
-  "followUp": {
-    "branch": "nova-2-quality-content",
-    "baselineCommit": "5c06e93752d3ae2927c1e8bd8689c7f8e19a98c9",
-    "baselineCI": "success",
-    "newErrorProfiles": 50,
-    "totalErrorProfiles": 100,
-    "newTasks": 200,
-    "localChecks": [
-      "50 neue Profile: D.validate ohne Fehler in den beiden Inhaltsbatches",
-      "50 vollständige Diagnose-, Reparatur- und verzögerte Verifikationsabläufe einschließlich Ablehnung von Hinweisen",
-      "Import: isolierte JS-Fixtures"
+  "conflictResolution": {
+    "pr77": "7230e9ca566957c814ebd02c97f94846545b2fcc",
+    "pr79": "05851865cc4d376c1ba72661cc0d917c25bdd085",
+    "baseProfiles": 149,
+    "addedFrom79": 39,
+    "activeProfiles": 188,
+    "activeTasks": 752,
+    "reserveProfiles": [
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "sine-opposite-pair",
+        "node": "s13-n1"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "chromatid-duplication-count",
+        "node": "s21-n1"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "mitosis-cell-count-confusion",
+        "node": "s21-n2"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "percent-rate-is-not-amount",
+        "node": "s11-n1"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "mean-middle-value-confusion",
+        "node": "s16-n1"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "javascript-assignment-updates",
+        "node": "s32-n1"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "bacteria-no-nucleus",
+        "node": "s28-t1-grundlagen"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "pollination-not-fertilization",
+        "node": "s29-t4-grundlagen"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "pure-function-randomness",
+        "node": "s32-t5-grundlagen"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "encoding-is-not-encryption",
+        "node": "s37-t1-grundlagen"
+      },
+      {
+        "reason": "Lernknoten-Überschneidung",
+        "id": "acceptance-criterion-measurability",
+        "node": "s39-t1-grundlagen"
+      }
     ],
-    "fullCI": "not confirmed for this branch",
-    "next": "Einen konsolidierten PR aus den drei parallelen Branches erstellen: präzise FORGE/REALITY-Diagnosesignale aus #78, transaktionalen Import aus #77 prüfen und geeignete eigenständige Profile über das Reservepaket ergänzen. Danach vollständige CI und fachliche Abnahme.",
-    "cacheKey": {
-      "before": "c20d4a945d7a8dff",
-      "after": "58faeff7329c5043",
-      "method": "SHA256 über die vorhandenen Build-Assets; ursprünglicher Schlüssel exakt reproduziert"
-    },
-    "parallelIntegration": {
-      "checkedHeads": {
-        "77": "618975457f98e4e0879579066b2f88e5118617b4",
-        "78": "32674d0616f757689330803508c7208b136a9f55",
-        "79": "b4d5c8ea92052d08a2124a02e65de231ce08aaba"
-      },
-      "counts": {
-        "base": 50,
-        "pr77": 100,
-        "pr78": 100,
-        "pr79": 100
-      },
-      "conservativeCandidateCount": 38,
-      "excluded": [
-        {
-          "id": "sine-opposite-pair",
-          "node": "s13-n1",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "chromatid-duplication-count",
-          "node": "s21-n1",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "mitosis-cell-count-confusion",
-          "node": "s21-n2",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "percent-rate-is-not-amount",
-          "node": "s11-n1",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "mean-middle-value-confusion",
-          "node": "s16-n1",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "javascript-assignment-updates",
-          "node": "s32-n1",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "sine-ratio-inversion",
-          "node": "s13-t4-grundlagen",
-          "reason": "ID collision"
-        },
-        {
-          "id": "bacteria-no-nucleus",
-          "node": "s28-t1-grundlagen",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "pollination-not-fertilization",
-          "node": "s29-t4-grundlagen",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "pure-function-randomness",
-          "node": "s32-t5-grundlagen",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "encoding-is-not-encryption",
-          "node": "s37-t1-grundlagen",
-          "reason": "parallel node overlap"
-        },
-        {
-          "id": "acceptance-criterion-measurability",
-          "node": "s39-t1-grundlagen",
-          "reason": "parallel node overlap"
-        }
+    "checks": [
+      "88 combined profile cycles using the current engine: passed",
+      "Normalized prompt uniqueness: 752 distinct prompts",
+      "JS syntax checks"
+    ],
+    "ci": "not yet confirmed",
+    "prior79": {
+      "branch": "nova-2-quality-content",
+      "baselineCommit": "5c06e93752d3ae2927c1e8bd8689c7f8e19a98c9",
+      "baselineCI": "success",
+      "newErrorProfiles": 50,
+      "totalErrorProfiles": 100,
+      "newTasks": 200,
+      "localChecks": [
+        "50 neue Profile: D.validate ohne Fehler in den beiden Inhaltsbatches",
+        "50 vollständige Diagnose-, Reparatur- und verzögerte Verifikationsabläufe einschließlich Ablehnung von Hinweisen",
+        "Import: isolierte JS-Fixtures"
       ],
-      "package": "docs/nova-2-debugger-followup-package.json",
-      "note": "Das Paket ist nur eine Integrationsreserve, keine zusätzliche aktive Katalogmenge. Bei geänderten Branches erneut gegen den Zielkatalog prüfen. Keine semantische oder fachliche Freigabe."
-    }
+      "fullCI": "not confirmed for this branch",
+      "next": "Einen konsolidierten PR aus den drei parallelen Branches erstellen: präzise FORGE/REALITY-Diagnosesignale aus #78, transaktionalen Import aus #77 prüfen und geeignete eigenständige Profile über das Reservepaket ergänzen. Danach vollständige CI und fachliche Abnahme.",
+      "cacheKey": {
+        "before": "c20d4a945d7a8dff",
+        "after": "58faeff7329c5043",
+        "method": "SHA256 über die vorhandenen Build-Assets; ursprünglicher Schlüssel exakt reproduziert"
+      },
+      "parallelIntegration": {
+        "checkedHeads": {
+          "77": "618975457f98e4e0879579066b2f88e5118617b4",
+          "78": "32674d0616f757689330803508c7208b136a9f55",
+          "79": "b4d5c8ea92052d08a2124a02e65de231ce08aaba"
+        },
+        "counts": {
+          "base": 50,
+          "pr77": 100,
+          "pr78": 100,
+          "pr79": 100
+        },
+        "conservativeCandidateCount": 38,
+        "excluded": [
+          {
+            "id": "sine-opposite-pair",
+            "node": "s13-n1",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "chromatid-duplication-count",
+            "node": "s21-n1",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "mitosis-cell-count-confusion",
+            "node": "s21-n2",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "percent-rate-is-not-amount",
+            "node": "s11-n1",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "mean-middle-value-confusion",
+            "node": "s16-n1",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "javascript-assignment-updates",
+            "node": "s32-n1",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "sine-ratio-inversion",
+            "node": "s13-t4-grundlagen",
+            "reason": "ID collision"
+          },
+          {
+            "id": "bacteria-no-nucleus",
+            "node": "s28-t1-grundlagen",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "pollination-not-fertilization",
+            "node": "s29-t4-grundlagen",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "pure-function-randomness",
+            "node": "s32-t5-grundlagen",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "encoding-is-not-encryption",
+            "node": "s37-t1-grundlagen",
+            "reason": "parallel node overlap"
+          },
+          {
+            "id": "acceptance-criterion-measurability",
+            "node": "s39-t1-grundlagen",
+            "reason": "parallel node overlap"
+          }
+        ],
+        "package": "docs/nova-2-debugger-followup-package.json",
+        "note": "Das Paket ist nur eine Integrationsreserve, keine zusätzliche aktive Katalogmenge. Bei geänderten Branches erneut gegen den Zielkatalog prüfen. Keine semantische oder fachliche Freigabe."
+      }
+    },
+    "notes": "Keep curated main/#77 activity diagnosis and one transactional importer. Reserve overlaps outside active catalog."
   }
 }

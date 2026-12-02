@@ -56,14 +56,15 @@ const duplicates=(entries,label,key='id')=>{
 duplicates(pkg.goals,'GENESIS');
 duplicates(activities,'Aktivität');
 duplicates(pkg.forge,'FORGE', 'prompt');
+duplicates(D.tasks(pkg.errors).map(task=>({prompt:task.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')})),'DEBUGGER','prompt');
 for(const goal of pkg.goals){
  if(typeof goal.title!=='string'||!goal.title.trim()||!Array.isArray(goal.targets)||!goal.targets.length||
-    !goal.targets.every(id=>nodeIds.has(id))||!Array.isArray(goal.aliases)||
-    !goal.aliases.every(alias=>typeof alias==='string'&&alias.trim()))problems.push('GENESIS: Lernziel unvollständig oder ungültiger Atlas-Verweis '+goal.id);
+    !goal.targets.every(id=>nodeIds.has(id))||!Array.isArray(goal.aliases)||!goal.aliases.every(alias=>typeof alias==='string'&&alias.trim()))problems.push('GENESIS: Lernziel unvollständig oder ungültiger Atlas-Verweis '+goal.id);
 }
 const scenarioIds=new Set(pkg.reality.map(s=>s.id));
 problems.push(
  ...D.validate(pkg.errors,nodes),
+ ...D.validateActivitySignals(activities,pkg.errors),
  ...F.validate(pkg.forge,nodeIds,scenarioIds),
  ...R.validateCatalog(pkg.reality,nodes),
  ...E.validate({version:1,links:pkg.links,activities:pkg.transfers},nodes),
@@ -77,9 +78,7 @@ for(const activity of pkg.transfers){
 for(const journey of pkg.journeys){
  if(!pkg.goals.some(goal=>goal.id===journey.goal))problems.push('Lernreise: fehlende Zielvorlage '+journey.id);
  if(!Array.isArray(journey.prerequisites)||!journey.prerequisites.every(id=>nodeIds.has(id)))problems.push('Lernreise: ungültige Voraussetzungen '+journey.id);
- for(const [index,step] of journey.steps.entries()){
-  if(step.kind==='echo'&&!journey.steps.slice(0,index).some(prior=>prior.id===step.readinessStep&&prior.node===step.node))problems.push('Lernreise: fehlender vorgelagerter Transfer-Nachweis '+step.id);
- }
+ for(const [index,step] of journey.steps.entries())if(step.kind==='echo'&&!journey.steps.slice(0,index).some(prior=>prior.id===step.readinessStep&&prior.node===step.node))problems.push('Lernreise: fehlender vorgelagerter Transfer-Nachweis '+step.id);
 }
 const distinct=(entries,key)=>new Set(entries.map(key)).size;
 const counts={
