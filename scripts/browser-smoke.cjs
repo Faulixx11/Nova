@@ -32,7 +32,8 @@ const server=http.createServer(async(req,res)=>{
   };
   const solveStructured=async q=>{
    const fields=page.locator('[data-structured]');
-   if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
+   if(q.type==='estimate'){await fields.nth(0).fill(String(q.target-1));await fields.nth(1).fill(String(q.target+1))}
+   else if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
    else if(q.type==='cloze'){for(let i=0;i<q.blanks.length;i++)await fields.nth(i).fill(q.blanks[i][0])}
    else if(q.type==='order'){for(const i of q.solution)await page.locator('[data-action="activeOrder"][data-id="'+i+'"]').click()}
    else if(q.type==='match'){for(let i=0;i<q.solution.length;i++){await page.locator('[data-action="activeMatchLeft"][data-id="'+i+'"]').click();await page.locator('[data-action="activeMatchRight"][data-id="'+q.solution[i]+'"]').click()}}
@@ -169,7 +170,7 @@ const server=http.createServer(async(req,res)=>{
   const q=await page.evaluate(()=>getItem(node(session.tasks[session.index].node),session.tasks[session.index].item));
   if(q.type==='choice'){
    await page.locator('[data-action="choose"]').filter({hasText:q.answers[0]}).first().click();
-  }else if(['multi','order','match','cloze'].includes(q.type)){await solveStructured(q)}else await page.locator('#answer').fill(q.answers[0]);
+  }else if(['multi','order','match','cloze','estimate'].includes(q.type)){await solveStructured(q)}else await page.locator('#answer').fill(q.answers[0]);
   await page.locator('[data-action="submit"]').click();
   await page.waitForFunction(()=>session.stage==='feedback');
   assert.equal(await page.evaluate(()=>session.result),1);
@@ -360,6 +361,28 @@ const server=http.createServer(async(req,res)=>{
    await exportPage.waitForFunction(()=>state.privateDecks?.length===1 && !!db);
    assert.deepEqual(await exportPage.evaluate(()=>({decks:state.privateDecks,reviews:state.flashcardReviews})),privateData);
   } finally {await exportPage.close()}
+  await nav('settings');
+  await page.locator('[data-action="toggleDailyDiscovery"]').click();
+  await nav('heute');
+  const daily=page.getByRole('heading',{name:'Entdeckung des Tages'}).locator('..');
+  const dailyLink=await daily.locator('[data-action="start"]').getAttribute('data-id');
+  await page.reload({waitUntil:'load'});
+  assert.equal(await daily.locator('[data-action="start"]').getAttribute('data-id'),dailyLink);
+
+  await nav('training');
+  await page.locator('#trainSubject').selectOption('11');
+  await page.locator('#trainType').selectOption('estimate');
+  await page.locator('[data-action="train"][data-id="subject"]').click();
+  const estimate=await page.evaluate(()=>getItem(node(session.tasks[0].node),session.tasks[0].item));
+  const bounds=page.locator('[data-structured="estimate"]');
+  await bounds.first().fill('500');
+  await bounds.last().fill('1');
+  await page.locator('[data-action="submit"]').click();
+  assert.match(await page.locator('#notice').textContent(),/Untergrenze muss kleiner/);
+  await bounds.first().fill(String(estimate.target-1));
+  await bounds.last().fill(String(estimate.target+1));
+  await page.locator('[data-action="submit"]').click();
+  assert.match(await page.locator('#app').textContent(),/Dein Bereich umfasst den tatsächlichen Wert/);
   assert.deepEqual(errors,[]);
   const offlineContext=await browser.newContext();
   try{

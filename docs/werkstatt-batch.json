@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "id": "werkstatt",
+  "nodes": [
+    {
+      "id": "s11-werkstatt-schaetzbereich",
+      "subject": 11,
+      "topic": "s11-werkstatt-schaetzbereich-t",
+      "title": "Mit zwei Grenzen überschlagen",
+      "goal": "Eine Entscheidung mit einem überprüfbaren Schätzbereich vorbereiten.",
+      "source": "https://openstax.org/books/prealgebra/pages/1-1-introduction-to-whole-numbers",
+      "explanation": "Du sollst für eine Veranstaltung genug Plätze einplanen, kennst aber nur ungefähre Zahlen. Statt eines einzelnen Schätzwerts kannst du eine Untergrenze und eine Obergrenze angeben. Bei nichtnegativen Stückzahlen erhältst du eine sichere Spanne für eine Summe, wenn du jeden Summanden einzeln nach unten und nach oben begrenzt.",
+      "example": "Drei Gruppen bringen 28, 41 und 36 Leute. Runde für die Untergrenze auf 20, 40 und 30 ab, für die Obergrenze auf 30, 50 und 40 auf. Damit liegt die Summe zwischen 90 und 120. Hat die Aula 125 Plätze, genügt diese grobe Rechnung bereits.",
+      "trap": "Bei einer Grenze von 110 Plätzen hilft die grobe Spanne noch nicht. Ein Schätzwert von 100 wäre ebenfalls kein Beleg dafür, dass alle Platz haben. Die tatsächliche Summe könnte bei einer solchen Spanne auf beiden Seiten der Kapazität liegen. Engere Grenzen oder die genaue Rechnung schaffen Klarheit.",
+      "deepening": "Vergleiche die ganze Spanne mit der Kapazität. Liegt die Obergrenze höchstens bei der Kapazität, reicht der Platz. Liegt schon die Untergrenze darüber, reicht er nicht. Schneidet die Entscheidungsgrenze die Spanne, schärfst du zuerst den Summanden mit der größten Unsicherheit.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 9,
+      "level": 1,
+      "prerequisites": [],
+      "related": [
+        "s16-feldbuch-grenzen"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Du sollst für eine Veranstaltung genug Plätze einplanen, kennst aber nur ungefähre Zahlen. Statt eines einzelnen Schätzwerts kannst du eine Untergrenze und eine Obergrenze angeben. Bei nichtnegativen Stückzahlen erhältst du eine sichere Spanne für eine Summe, wenn du jeden Summanden einzeln nach unten und nach oben begrenzt."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Drei Gruppen bringen 28, 41 und 36 Leute. Runde für die Untergrenze auf 20, 40 und 30 ab, für die Obergrenze auf 30, 50 und 40 auf. Damit liegt die Summe zwischen 90 und 120. Hat die Aula 125 Plätze, genügt diese grobe Rechnung bereits."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Bei einer Grenze von 110 Plätzen hilft die grobe Spanne noch nicht. Ein Schätzwert von 100 wäre ebenfalls kein Beleg dafür, dass alle Platz haben. Die tatsächliche Summe könnte bei einer solchen Spanne auf beiden Seiten der Kapazität liegen. Engere Grenzen oder die genaue Rechnung schaffen Klarheit."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Vergleiche die ganze Spanne mit der Kapazität. Liegt die Obergrenze höchstens bei der Kapazität, reicht der Platz. Liegt schon die Untergrenze darüber, reicht er nicht. Schneidet die Entscheidungsgrenze die Spanne, schärfst du zuerst den Summanden mit der größten Unsicherheit.",
+          "check": [
+            "Wann reicht ein Schätzbereich aus, um die Platzfrage sicher mit Ja zu beantworten?",
+            "Wenn seine Obergrenze höchstens so groß ist wie die Zahl der Plätze."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s11-werkstatt-schaetzbereich-card1",
+          "front": "Wann reicht ein Schätzbereich aus, um die Platzfrage sicher mit Ja zu beantworten?",
+          "back": "Wenn seine Obergrenze höchstens so groß ist wie die Zahl der Plätze."
+        }
+      ],
+      "items": [
+        {
+          "id": "s11-werkstatt-schaetzbereich-q1",
+          "family": "s11-werkstatt-schaetzbereich-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt der höchste Wert, den ein Schätzbereich noch umfasst?",
+          "answers": [
+            "Obergrenze",
+            "die Obergrenze"
+          ],
+          "hint": "Gesucht ist die obere Seite des Bereichs.",
+          "feedback": "Die Obergrenze beschreibt den höchsten enthaltenen Wert.",
+          "points": 1
+        },
+        {
+          "id": "s11-werkstatt-schaetzbereich-q2",
+          "family": "s11-werkstatt-schaetzbereich-f2",
+          "type": "estimate",
+          "dimension": "Anwendung",
+          "prompt": "Drei Klassen bringen 23, 38 und 41 Personen. Gib einen Schätzbereich für die Gesamtsumme mit höchstens 30 Plätzen Abstand zwischen den Grenzen an.",
+          "answers": [
+            "90 bis 120"
+          ],
+          "hint": "Begrenze jede Klassenstärke mit benachbarten Zehnern.",
+          "feedback": "20 + 30 + 40 und 30 + 40 + 50 ergeben 90 bis 120. Der genaue Wert ist 102.",
+          "points": 1,
+          "target": 102,
+          "maxWidth": 30
+        },
+        {
+          "id": "s11-werkstatt-schaetzbereich-q3",
+          "family": "s11-werkstatt-schaetzbereich-f3",
+          "type": "estimate",
+          "dimension": "Transfer",
+          "prompt": "Eine Strecke besteht aus 4,6 km, 6,3 km und 8,8 km. Gib einen Schätzbereich von höchstens 3 km Breite an.",
+          "answers": [
+            "18 bis 21"
+          ],
+          "hint": "Begrenze jeden Abschnitt auf ganze Kilometer. Gib die Zahlen ohne Einheit ein.",
+          "feedback": "4 + 6 + 8 = 18 und 5 + 7 + 9 = 21. Der genaue Wert 19,7 liegt dazwischen.",
+          "points": 1,
+          "target": 19.7,
+          "maxWidth": 3
+        },
+        {
+          "id": "s11-werkstatt-schaetzbereich-q4",
+          "family": "s11-werkstatt-schaetzbereich-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Ein Bereich von 90 bis 120 Plätzen trifft auf einen Raum mit 110 Plätzen. Wie würdest du mit möglichst wenig Zusatzaufwand entscheiden?",
+          "answers": [
+            "Engere Grenzen bilden. Falls die Spanne weiterhin 110 überschneidet, die Summe genau berechnen."
+          ],
+          "hint": "Vergleiche die Zahl 110 mit beiden Grenzen.",
+          "feedback": "Der Bereich umfasst Zahlen unter und über 110. Ohne genauere Werte ist die Raumwahl offen.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s1-werkstatt-ce-qui-ce-que",
+      "subject": 1,
+      "topic": "s1-werkstatt-ce-qui-ce-que-t",
+      "title": "Was meinst du? Aussagen mit ce qui und ce que",
+      "goal": "In Aussagen über Eindrücke zwischen Subjekt und direktem Objekt der Relativkonstruktion unterscheiden.",
+      "source": "https://www.laits.utexas.edu/tex/gr/pror2.html",
+      "explanation": "Nach einem Konzert fragst du, was jemandem gefallen hat. Im Französischen kannst du über etwas Unbenanntes sprechen, indem du ce qui oder ce que verwendest. Prüfe den Nebensatz: Führt das unbenannte Etwas die Handlung aus, steht ce qui. Hat das Verb schon ein Subjekt und richtet sich die Handlung auf das Etwas, steht ce que.",
+      "example": "« Ce qui me plaît, c’est le rythme. » Der Rhythmus gefällt mir. Das Etwas ist also das Subjekt von plaît. « Ce que j’aime, c’est le silence avant le début. » Hier steht mit j’ bereits ein Subjekt. Das Etwas ist das direkte Objekt von aime.",
+      "trap": "Im Deutschen können beide Formen mit »was« übersetzt werden. Diese Übersetzung löst die französische Formwahl noch nicht. Setze das benannte Ding probeweise in einen einfachen Satz ein. Vor einem Vokal oder stummen h wird ce que zu ce qu’. Ce qui behält vor solchen Lauten seine Form.",
+      "deepening": "Nimm eine kleine Ausstellung als Anlass. Benenne erst, was dich überrascht, und dann, was du selbst besonders magst. Bei « Ce qui me surprend » führt der Gegenstand die Handlung aus. Bei « Ce qu’on remarque » ist on das Subjekt. Lies den Nebensatz einmal ohne den gesamten Rahmensatz.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 9,
+      "level": 3,
+      "prerequisites": [],
+      "related": [
+        "s1-feldbuch-depuis"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Nach einem Konzert fragst du, was jemandem gefallen hat. Im Französischen kannst du über etwas Unbenanntes sprechen, indem du ce qui oder ce que verwendest. Prüfe den Nebensatz: Führt das unbenannte Etwas die Handlung aus, steht ce qui. Hat das Verb schon ein Subjekt und richtet sich die Handlung auf das Etwas, steht ce que."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "« Ce qui me plaît, c’est le rythme. » Der Rhythmus gefällt mir. Das Etwas ist also das Subjekt von plaît. « Ce que j’aime, c’est le silence avant le début. » Hier steht mit j’ bereits ein Subjekt. Das Etwas ist das direkte Objekt von aime."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Im Deutschen können beide Formen mit »was« übersetzt werden. Diese Übersetzung löst die französische Formwahl noch nicht. Setze das benannte Ding probeweise in einen einfachen Satz ein. Vor einem Vokal oder stummen h wird ce que zu ce qu’. Ce qui behält vor solchen Lauten seine Form."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Nimm eine kleine Ausstellung als Anlass. Benenne erst, was dich überrascht, und dann, was du selbst besonders magst. Bei « Ce qui me surprend » führt der Gegenstand die Handlung aus. Bei « Ce qu’on remarque » ist on das Subjekt. Lies den Nebensatz einmal ohne den gesamten Rahmensatz.",
+          "check": [
+            "Woran erkennst du ce que in « Ce que je lis »?",
+            "Je ist das Subjekt von lis. Gesucht ist das direkte Objekt, also das, was ich lese."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s1-werkstatt-ce-qui-ce-que-card1",
+          "front": "Woran erkennst du ce que in « Ce que je lis »?",
+          "back": "Je ist das Subjekt von lis. Gesucht ist das direkte Objekt, also das, was ich lese."
+        }
+      ],
+      "items": [
+        {
+          "id": "s1-werkstatt-ce-qui-ce-que-q1",
+          "family": "s1-werkstatt-ce-qui-ce-que-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welche Form setzt du ein, wenn die unbenannte Sache selbst das Subjekt des Relativsatzes ist?",
+          "answers": [
+            "ce qui"
+          ],
+          "hint": "Die Form endet wie das französische Subjektrelativpronomen.",
+          "feedback": "Ce qui übernimmt die Subjektrolle.",
+          "points": 1
+        },
+        {
+          "id": "s1-werkstatt-ce-qui-ce-que-q2",
+          "family": "s1-werkstatt-ce-qui-ce-que-f2",
+          "type": "cloze",
+          "dimension": "Anwendung",
+          "prompt": "Zwei Eindrücke von einer Ausstellung. Ergänze jeweils das passende Relativpronomen.",
+          "answers": [
+            "Ce qui",
+            "ce que"
+          ],
+          "hint": "Achte darauf, ob der folgende Satzteil schon ein Subjekt hat.",
+          "feedback": "Ce qui illumine: das Unbenannte beleuchtet. Ce que nous regardons: nous ist Subjekt.",
+          "points": 1,
+          "parts": [
+            "",
+            " illumine la salle, c’est la grande fenêtre. Et ",
+            " nous regardons, c’est la maquette."
+          ],
+          "blanks": [
+            [
+              "Ce qui"
+            ],
+            [
+              "ce que"
+            ]
+          ]
+        },
+        {
+          "id": "s1-werkstatt-ce-qui-ce-que-q3",
+          "family": "s1-werkstatt-ce-qui-ce-que-f3",
+          "type": "cloze",
+          "dimension": "Transfer",
+          "prompt": "Eine Gruppe plant einen Ausflug. Ergänze die beiden fehlenden Satzteile.",
+          "answers": [
+            "ce qu’",
+            "ce qui"
+          ],
+          "hint": "Sieh bei il nach dem Subjekt. Prüfe außerdem die Verbindung vor dem Vokallaut.",
+          "feedback": "Ce qu’il propose hat schon il als Subjekt. In ce qui attire bildet das Unbenannte das Subjekt.",
+          "points": 1,
+          "parts": [
+            "Écoute ",
+            "il propose. Voilà ",
+            " attire le groupe."
+          ],
+          "blanks": [
+            [
+              "ce qu’"
+            ],
+            [
+              "ce qui"
+            ]
+          ]
+        },
+        {
+          "id": "s1-werkstatt-ce-qui-ce-que-q4",
+          "family": "s1-werkstatt-ce-qui-ce-que-f4",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Schreibe als Kommentar zu einem Museumsbesuch zwei Sätze. Sag, was dich überrascht, und was du gern ansiehst.",
+          "answers": [
+            "Ce qui me surprend, c’est la taille des statues. Ce que j’aime regarder, ce sont les dessins."
+          ],
+          "hint": "Baue einmal me surprend und einmal j’aime regarder ein.",
+          "feedback": "Überprüfe, dass ce qui die Handlung trägt und dass ce que auf das Objekt von regarder verweist.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s112-werkstatt-fotoarchiv",
+      "subject": 112,
+      "topic": "s112-werkstatt-fotoarchiv-t",
+      "title": "Ein Fotoarchiv, das sich wiederfinden lässt",
+      "goal": "Private Fotos mit stabilen Namen, Kontext und getrennten Kopien organisieren.",
+      "source": "https://digitalpreservation.gov/personalarchiving/photos.html",
+      "explanation": "Auf dem alten Telefon heißen Bilder oft nur IMG_001 oder ähnlich. Solche Namen können auf dem nächsten Gerät erneut vorkommen. Für ein privates Archiv hilft ein kurzer, einheitlicher Name, etwa mit Datum, Anlass und einer laufenden Nummer. Ergänzende Angaben wie Ort, Urheberin oder Bildbeschreibung können in einem Inventar stehen.",
+      "example": "Von einem Schulfest gibt es drei Aufnahmen des Standes. Die Einträge 2026-06-05_schulfest_stand_01, 02 und 03 sortieren sich zusammen und bleiben getrennt. Das Inventar hält fest, wer die Aufnahmen gemacht hat und welche Ansicht jede zeigt. Es kann gesucht werden, ohne jedes Bild zu öffnen.",
+      "trap": "Ein Ordner und eine Kopie direkt daneben schützen kaum gegen den Ausfall des Laufwerks. Lege weitere Kopien an einem unabhängigen Ort ab und prüfe sie gelegentlich. Trenne interne Beschreibungen von öffentlichen Informationen. Ein guter Archivname rechtfertigt keine Veröffentlichung von Namen oder Orten.",
+      "deepening": "Teste dein System mit einem Fundauftrag. Gib einer anderen Person mit berechtigtem Zugriff eine neutrale Beschreibung und lass sie das passende Bild in einer Kopie finden. Vergleiche danach Dateinamen und Inventareintrag. Erst wenn das Bild auffindbar und lesbar ist, hat die Ablage ihren Zweck erfüllt.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 9,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s220-feldbuch-anleitungstest"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Auf dem alten Telefon heißen Bilder oft nur IMG_001 oder ähnlich. Solche Namen können auf dem nächsten Gerät erneut vorkommen. Für ein privates Archiv hilft ein kurzer, einheitlicher Name, etwa mit Datum, Anlass und einer laufenden Nummer. Ergänzende Angaben wie Ort, Urheberin oder Bildbeschreibung können in einem Inventar stehen."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Von einem Schulfest gibt es drei Aufnahmen des Standes. Die Einträge 2026-06-05_schulfest_stand_01, 02 und 03 sortieren sich zusammen und bleiben getrennt. Das Inventar hält fest, wer die Aufnahmen gemacht hat und welche Ansicht jede zeigt. Es kann gesucht werden, ohne jedes Bild zu öffnen."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Ein Ordner und eine Kopie direkt daneben schützen kaum gegen den Ausfall des Laufwerks. Lege weitere Kopien an einem unabhängigen Ort ab und prüfe sie gelegentlich. Trenne interne Beschreibungen von öffentlichen Informationen. Ein guter Archivname rechtfertigt keine Veröffentlichung von Namen oder Orten."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Teste dein System mit einem Fundauftrag. Gib einer anderen Person mit berechtigtem Zugriff eine neutrale Beschreibung und lass sie das passende Bild in einer Kopie finden. Vergleiche danach Dateinamen und Inventareintrag. Erst wenn das Bild auffindbar und lesbar ist, hat die Ablage ihren Zweck erfüllt.",
+          "check": [
+            "Warum helfen bei einem Laufwerksausfall zwei Ordner auf demselben Laufwerk kaum?",
+            "Beide Ordner können durch denselben Ausfall gleichzeitig verloren gehen."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s112-werkstatt-fotoarchiv-card1",
+          "front": "Warum helfen bei einem Laufwerksausfall zwei Ordner auf demselben Laufwerk kaum?",
+          "back": "Beide Ordner können durch denselben Ausfall gleichzeitig verloren gehen."
+        }
+      ],
+      "items": [
+        {
+          "id": "s112-werkstatt-fotoarchiv-q1",
+          "family": "s112-werkstatt-fotoarchiv-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Wie heißt die durchsuchbare Liste, die Bilddateien mit zusätzlichen Kontextangaben verbindet?",
+          "answers": [
+            "Inventar",
+            "Bildinventar",
+            "Foto-Inventar",
+            "Fotoarchiv-Inventar"
+          ],
+          "hint": "Gesucht ist eine Bestandsliste.",
+          "feedback": "Ein Inventar dokumentiert, welche Bilder vorhanden sind und welcher Kontext zu ihnen gehört.",
+          "points": 1
+        },
+        {
+          "id": "s112-werkstatt-fotoarchiv-q2",
+          "family": "s112-werkstatt-fotoarchiv-f2",
+          "type": "choice",
+          "dimension": "Anwendung",
+          "prompt": "Welcher Dateiname passt zu einem wiederholbaren Schema mit Datum, Anlass und Bildnummer?",
+          "answers": [
+            "2026-06-05_schulfest_stand_02.jpg"
+          ],
+          "hint": "Der Name soll sortierbar sein und den Inhalt erkennen lassen.",
+          "feedback": "Datum, Anlass und laufende Nummer ergeben eine eindeutige und lesbare Zuordnung.",
+          "points": 1,
+          "options": [
+            "bestes_bild_final_wirklich.jpg",
+            "2026-06-05_schulfest_stand_02.jpg",
+            "IMG_001.jpg"
+          ]
+        },
+        {
+          "id": "s112-werkstatt-fotoarchiv-q3",
+          "family": "s112-werkstatt-fotoarchiv-f3",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine Gruppe möchte ihr Fotoarchiv einer Schule übergeben. Welche zwei konkreten Prüfungen führst du vor der Übergabe durch?",
+          "answers": [
+            "Eine unabhängige Kopie öffnen und Stichproben auf Lesbarkeit prüfen. Namen, Zuordnung und Berechtigungen für sensible Angaben kontrollieren."
+          ],
+          "hint": "Prüfe Wiederauffindbarkeit und verantwortlichen Zugriff.",
+          "feedback": "Eine Stichprobe verknüpft Inventar und Datei. Ein getrennter Check stellt sicher, dass nur vorgesehenen Personen Zugriff auf private Beschreibungen erhalten.",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "s214-werkstatt-seitenumriss",
+      "subject": 214,
+      "topic": "s214-werkstatt-seitenumriss-t",
+      "title": "Eine Seite, die sich über Überschriften erschließt",
+      "goal": "Überschriften nach Inhalt ordnen und die Struktur unabhängig von Schriftgröße prüfen.",
+      "source": "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+      "explanation": "Wenn du eine lange Seite nur anhand ihrer Überschriften liest, sollten die wichtigsten Schritte verständlich bleiben. In HTML drückt die Überschriftenebene die Gliederung aus. Ein Unterthema steht gewöhnlich eine Ebene tiefer als sein Hauptabschnitt. Die Schriftgröße lässt sich getrennt davon gestalten.",
+      "example": "Eine Seite über den Gartenbericht hat die Hauptüberschrift »Gartenbericht«. Auf Ebene zwei stehen »Messung« und »Ergebnisse«. Unter »Messung« stehen »Material« und »Durchführung« auf Ebene drei. So kann man direkt zur Beschreibung der Durchführung springen und erkennt ihren Platz im Bericht.",
+      "trap": "Ein großer fett gesetzter Absatz ist für das Auge auffällig, liefert aber allein keine Überschrift für die Navigation mit Hilfstechnik. Ebenso kann eine Ebene vier unter einer Ebene zwei einen fehlenden Zwischenabschnitt andeuten. Beim Wechsel zum nächsten Hauptabschnitt ist der Rücksprung zu Ebene zwei dagegen erwartbar.",
+      "deepening": "Schreibe die Ebenen und Titel einer Seite untereinander auf. Prüfe, ob Geschwister auf derselben Ebene stehen und ob ihre Überschriften die Fragen der Lesenden beantworten. Vergib anschließend die passende HTML-Auszeichnung. Teste danach die Reihenfolge erneut, ohne Größe oder Farbe zur Orientierung zu verwenden.",
+      "version": 1,
+      "status": "draft",
+      "sourceStatus": "unreviewed",
+      "minutes": 9,
+      "level": 2,
+      "prerequisites": [],
+      "related": [
+        "s214-feldbuch-diagrammtext"
+      ],
+      "studySections": [
+        {
+          "kind": "understand",
+          "title": "Die Idee",
+          "text": "Wenn du eine lange Seite nur anhand ihrer Überschriften liest, sollten die wichtigsten Schritte verständlich bleiben. In HTML drückt die Überschriftenebene die Gliederung aus. Ein Unterthema steht gewöhnlich eine Ebene tiefer als sein Hauptabschnitt. Die Schriftgröße lässt sich getrennt davon gestalten."
+        },
+        {
+          "kind": "example",
+          "title": "Ein Beispiel",
+          "text": "Eine Seite über den Gartenbericht hat die Hauptüberschrift »Gartenbericht«. Auf Ebene zwei stehen »Messung« und »Ergebnisse«. Unter »Messung« stehen »Material« und »Durchführung« auf Ebene drei. So kann man direkt zur Beschreibung der Durchführung springen und erkennt ihren Platz im Bericht."
+        },
+        {
+          "kind": "understand",
+          "title": "Eine häufige Verwechslung",
+          "text": "Ein großer fett gesetzter Absatz ist für das Auge auffällig, liefert aber allein keine Überschrift für die Navigation mit Hilfstechnik. Ebenso kann eine Ebene vier unter einer Ebene zwei einen fehlenden Zwischenabschnitt andeuten. Beim Wechsel zum nächsten Hauptabschnitt ist der Rücksprung zu Ebene zwei dagegen erwartbar."
+        },
+        {
+          "kind": "method",
+          "title": "Selbst prüfen",
+          "text": "Schreibe die Ebenen und Titel einer Seite untereinander auf. Prüfe, ob Geschwister auf derselben Ebene stehen und ob ihre Überschriften die Fragen der Lesenden beantworten. Vergib anschließend die passende HTML-Auszeichnung. Teste danach die Reihenfolge erneut, ohne Größe oder Farbe zur Orientierung zu verwenden.",
+          "check": [
+            "Darf nach einer Unterüberschrift auf Ebene drei der nächste Hauptabschnitt auf Ebene zwei folgen?",
+            "Ja. Die tiefere Untergliederung ist abgeschlossen, der nächste Abschnitt beginnt wieder auf Ebene zwei."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "s214-werkstatt-seitenumriss-card1",
+          "front": "Darf nach einer Unterüberschrift auf Ebene drei der nächste Hauptabschnitt auf Ebene zwei folgen?",
+          "back": "Ja. Die tiefere Untergliederung ist abgeschlossen, der nächste Abschnitt beginnt wieder auf Ebene zwei."
+        }
+      ],
+      "items": [
+        {
+          "id": "s214-werkstatt-seitenumriss-q1",
+          "family": "s214-werkstatt-seitenumriss-f1",
+          "type": "free",
+          "dimension": "Abruf",
+          "prompt": "Welches HTML-Element markiert eine Abschnittsüberschrift auf Ebene zwei? Gib den Elementnamen ein.",
+          "answers": [
+            "h2",
+            "<h2>"
+          ],
+          "hint": "Der Name besteht aus h und der Ebenennummer.",
+          "feedback": "h2 ist das HTML-Element für eine Überschrift zweiter Ebene.",
+          "points": 1
+        },
+        {
+          "id": "s214-werkstatt-seitenumriss-q2",
+          "family": "s214-werkstatt-seitenumriss-f2",
+          "type": "order",
+          "dimension": "Anwendung",
+          "prompt": "Ordne die Gliederung so, dass »Öffnungszeiten« zu »Besuch« gehört und »Kontakt« danach als eigener Hauptabschnitt folgt.",
+          "answers": [
+            "h1 Ausstellung",
+            "h2 Besuch",
+            "h3 Öffnungszeiten",
+            "h2 Kontakt"
+          ],
+          "hint": "Beginne bei der Seitenüberschrift und prüfe, welche Überschrift ein Unterthema ist.",
+          "feedback": "Nur Öffnungszeiten gehört eine Ebene tiefer in den Abschnitt Besuch.",
+          "points": 1,
+          "options": [
+            "h2 Kontakt",
+            "h3 Öffnungszeiten",
+            "h1 Ausstellung",
+            "h2 Besuch"
+          ],
+          "solution": [
+            2,
+            3,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "s214-werkstatt-seitenumriss-q3",
+          "family": "s214-werkstatt-seitenumriss-f3",
+          "type": "open",
+          "dimension": "Transfer",
+          "prompt": "Eine Teamseite hat »Projekte« als h2 und drei Projekttitel als fett gedruckte Absätze. Formuliere einen Umbau und einen dazugehörigen Test.",
+          "answers": [
+            "Die drei Projekttitel als h3 auszeichnen und prüfen, ob sie unter Projekte in der Überschriftennavigation auftauchen."
+          ],
+          "hint": "Trenne visuelle Gestaltung und strukturelle Navigation.",
+          "feedback": "Die h3-Auszeichnung macht die Titel als gleichrangige Unterabschnitte erkennbar. Ein Test über die Überschriftenliste prüft ihre Erreichbarkeit.",
+          "points": 1
+        }
+      ]
+    }
+  ]
+}
