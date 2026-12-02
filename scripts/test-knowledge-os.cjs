@@ -128,3 +128,5 @@ assert.deepEqual(comparison,[{category:'repair',checks:1,independent:1,successfu
 const echoed=profile.attempts.at(-1);
 assert.deepEqual(K.learningEvaluation([...profile.attempts,{...echoed,id:'duplicate-practice'}]),comparison);
 assert.deepEqual(K.learningEvaluation([{...echoed,id:'too-early',at:new Date(now+10000).toISOString()},...profile.attempts.slice(0,-1)]),[]);
+
+require('./test-knowledge-import.cjs');

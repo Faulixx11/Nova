@@ -4,9 +4,9 @@
   "branch": "nova-2-knowledge-os",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
-    "3": "Kernfunktion oder Release-Abnahme",
+    "1": "Arbeitsweise",
     "2": "Substantielle Funktion",
-    "1": "Arbeitsweise"
+    "3": "Kernfunktion oder Release-Abnahme"
   },
   "requirements": [
     {
@@ -624,17 +624,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "scripts/audit-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus."
+        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus.",
+        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
     },
     {
       "id": "NOVA2-033",
@@ -768,17 +770,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "scripts/audit-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Aktuellen Profilumfang und Teststand im Audit prüfen."
+        "Aktuellen Profilumfang und Teststand im Audit prüfen.",
+        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
     },
     {
       "id": "NOVA2-040",
@@ -1502,17 +1506,20 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-import.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs"
+        "node scripts/audit.cjs",
+        "node scripts/test-knowledge-import.cjs"
       ],
       "limitations": [
-        "JSON-Paketvorschau ist schreibfrei. Geprüfte Pakete werden im Repository redaktionell übernommen."
+        "Schreibender additiver Import implementiert; isolierte JS-Fixtures bestanden, vollständige CI und unabhängige Fachprüfung ausstehend."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Import in vollständigem Checkout und CI prüfen, danach Inhalte skalieren."
     },
     {
       "id": "NOVA2-076",
@@ -1868,17 +1875,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "scripts/audit-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Vollständige Fachabnahme steht aus."
+        "Vollständige Fachabnahme steht aus.",
+        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
     },
     {
       "id": "NOVA2-094",
@@ -1970,17 +1979,20 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-import.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs"
+        "node scripts/audit.cjs",
+        "node scripts/test-knowledge-import.cjs"
       ],
       "limitations": [
-        "Automatisierter schreibender Import und Fachfreigaben fehlen."
+        "Schreibender additiver Import implementiert; isolierte JS-Fixtures bestanden, vollständige CI und unabhängige Fachprüfung ausstehend."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Import in vollständigem Checkout und CI prüfen, danach Inhalte skalieren."
     },
     {
       "id": "NOVA2-099",
@@ -2130,17 +2142,19 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "atlas/debugger-content.js"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe."
+        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe.",
+        "70 von 100 Fehlerprofilen; 30 fehlen. Neue Profile sind redaktionelle Entwürfe."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "30 weitere eigenständige Fehlerprofile und vollständige Fachprüfung."
     },
     {
       "id": "NOVA2-107",
@@ -2216,5 +2230,20 @@
       "remainingEffort": "Abnahme im Releaseprozess",
       "nextStep": "Abnahmestatus und offene Punkte weiter am Entwicklungsbranch aktualisieren."
     }
-  ]
+  ],
+  "followUp": {
+    "branch": "nova-2-quality-content",
+    "baselineCommit": "5c06e93752d3ae2927c1e8bd8689c7f8e19a98c9",
+    "baselineCI": "success",
+    "newErrorProfiles": 20,
+    "totalErrorProfiles": 70,
+    "newTasks": 80,
+    "localChecks": [
+      "20 neue Profile: D.validate ohne Fehler",
+      "Hypothesen für 20 hinterlegte Auslöser",
+      "Import: isolierte JS-Fixtures"
+    ],
+    "fullCI": "pending",
+    "next": "30 weitere fachlich eigenständige Fehlerprofile ergänzen; vollständigen Build inklusive Cache-Key generieren und CI prüfen."
+  }
 }
