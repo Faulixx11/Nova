@@ -35,7 +35,7 @@ function prepare(pkg,current,previousChecks={version:1,transfers:{},journeys:{}}
     Object.values(incomingChecks).some(x=>!isObject(x)))fail('checks darf nur transfer- und lernreisebezogene Prüffälle enthalten.');
  const additions={},skipped={},checks={version:1,transfers:{...previousChecks.transfers},journeys:{...previousChecks.journeys}};
  for(const k of keys){
-  const values=pkg[k]??[];
+  const values=Object.hasOwn(pkg,k)?pkg[k]:[];
   if(!Array.isArray(values)||values.length>5000)fail(k+': Liste mit höchstens 5000 Einträgen erwartet.');
   const existing=new Map(current[k].map(entry=>[entry.id,entry])),seen=new Set();
   additions[k]=[];skipped[k]=0;

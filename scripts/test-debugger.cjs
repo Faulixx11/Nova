@@ -183,3 +183,28 @@ for(const id of reconciledIds){
  assert.equal(D.verify(current,proof,profiles).status,'resolved',id);
 }
 console.log('49 additional non-overlapping DEBUGGER profiles: full learning cycles passed.');
+
+ // PR #79: preserve independently authored profiles without interfering with existing hypotheses.
+ const pr79Ids=["polynomial-degree-count","system-elimination-missing-division","triangle-angle-sum-not-third","cuboid-volume-addition","sine-ratio-inversion","arithmetic-sequence-multiplying","geometric-series-ratio-not-sum","integral-height-without-width","vector-sign-loss","determinant-diagonal-sum","quadrat-presence-versus-abundance","survey-denominator-missing-members","raster-cell-center-edge","linear-forcing-ignore-coefficient","climate-weather-single-day","climate-proxy-not-thermometer","ocean-expansion-sea-level","weather-heat-wave-duration","cell-signaling-external-receptor","virus-host-dependence","homology-function-confusion","loop-iterations-not-elements-sum","fairness-aggregate-accuracy","missing-is-not-zero","index-write-cost","series-resistance-parallel-rule","and-or-gate-confusion","federal-states-not-agencies","mediation-not-adjudication","ownership-possession-confusion","social-norm-not-statute","depopulation-density-denominator","migration-internal-international","gdp-development-dimensions","map-projection-tradeoffs","heuristic-not-optimum-guarantee","outcome-not-decision-quality","encoding-retrieval-distinction","transfer-not-identical-repetition"];
+ for(const id of pr79Ids){
+  const p=profiles.find(x=>x.id===id);
+  assert.ok(p,id);
+  const t=p.triggers[0];
+  let current=D.open({id:'pr79-'+id,node:p.node,item:t.item,answer:t.answers[0],score:0,at:stamp(0)},profiles,{minutes:1});
+  for(const [kind,value,score] of [['diagnostic',p.diagnostic.signals[0],0],['contrast',p.contrast.answers[0],1],['repair',p.repair.answers[0],1]]){
+   const task=D.next(current,profiles);
+   assert.equal(task?.profile,id,id);
+   assert.equal(task.kind,kind,id);
+   const update=D.respond(current,task,value,profiles,{at:base});
+   assert.equal(update.result?.score,score,id);
+   current=update.caseState;
+  }
+  assert.equal(current.status,'awaiting-transfer',id);
+  assert.equal(D.reviewTask(current,profiles,base+day-1),null,id);
+  const task=D.reviewTask(current,profiles,base+day);
+  assert.equal(D.evaluate(task,p.transfer.answers[0]).score,1,id);
+  const event={id:'pr79-later-'+id,kind:'echo',score:1,independent:true,node:p.node,item:task.id,family:task.family,context:task.context,at:stamp(day)};
+  assert.equal(D.verify(current,{...event,hint:true},profiles),current,id);
+  assert.equal(D.verify(current,event,profiles).status,'resolved',id);
+ }
+ console.log('39 PR #79 profiles: complete diagnosis, repair and delayed-transfer cycles passed.');

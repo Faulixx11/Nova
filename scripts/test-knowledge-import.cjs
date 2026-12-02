@@ -55,3 +55,5 @@ try{
  assert.equal(I.loadCatalog(root).goals.some(x=>x.id===goal.id),false);
  console.log('Knowledge OS import: validated preview, atomic preparation, apply, replay and rejected invalid data passed.');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
+
+assert.throws(()=>I.prepare({version:1,goals:null},base),/Liste/);

@@ -1,0 +1,813 @@
+{
+  "version": 1,
+  "base": "7230e9ca566957c814ebd02c97f94846545b2fcc",
+  "entries": [
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "sine-opposite-pair",
+        "node": "s13-n1",
+        "category": "concept",
+        "title": "Gegenüberliegende Seite erkennen",
+        "status": "author-draft",
+        "triggers": [
+          {
+            "item": "s13-n1-i1",
+            "answers": [
+              "b"
+            ],
+            "type": "choice"
+          }
+        ],
+        "explanation": "Im Sinussatz gehören Winkel und gegenüberliegende Seite zusammen.",
+        "alternative": "Suche die Seite ohne den Scheitelpunkt des Winkels.",
+        "example": "a liegt A gegenüber.",
+        "counterexample": "Eine an A anliegende Seite kann nicht a sein.",
+        "prerequisites": [],
+        "diagnostic": {
+          "type": "choice",
+          "context": "Skizze",
+          "prompt": "Welche Seite liegt dem Winkel bei B gegenüber? (a, b oder c)",
+          "answers": [
+            "b"
+          ],
+          "hint": "Suche die Seite ohne B.",
+          "feedback": "b verbindet A und C.",
+          "signals": [
+            "a"
+          ],
+          "options": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "contrast": {
+          "type": "choice",
+          "context": "Skizzenvergleich",
+          "prompt": "Welche Seite liegt C gegenüber? (a, b oder c)",
+          "answers": [
+            "c"
+          ],
+          "hint": "Suche die Seite ohne C.",
+          "feedback": "c verbindet A und B.",
+          "options": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "repair": {
+          "type": "number",
+          "context": "Berechnung",
+          "prompt": "a=8, α=30°, β=90°. Berechne b.",
+          "answers": [
+            "16"
+          ],
+          "hint": "a·sin β/sin α.",
+          "feedback": "8/0,5=16."
+        },
+        "transfer": {
+          "type": "number",
+          "context": "Vermessung",
+          "prompt": "c=12, γ=90°, α=30°. Wie lang ist a?",
+          "answers": [
+            "6"
+          ],
+          "hint": "c·sin α/sin γ.",
+          "feedback": "12·0,5=6."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "chromatid-duplication-count",
+        "node": "s21-n1",
+        "category": "concept",
+        "title": "Chromosom und Chromatid unterscheiden",
+        "status": "author-draft",
+        "triggers": [
+          {
+            "item": "s21-n1-i2",
+            "answers": [
+              "Eine"
+            ],
+            "type": "choice"
+          }
+        ],
+        "explanation": "Ein repliziertes Chromosom besteht bis zur Trennung aus zwei Schwesterchromatiden.",
+        "alternative": "Zähle DNA-Kopien getrennt von Chromosomen.",
+        "example": "Vier replizierte Chromosomen enthalten acht Chromatiden.",
+        "counterexample": "Die DNA-Verdopplung verdoppelt vor der Trennung nicht die Chromosomenzahl.",
+        "prerequisites": [],
+        "diagnostic": {
+          "type": "number",
+          "context": "DNA-Kopie",
+          "prompt": "Sechs replizierte Chromosomen: Anzahl Chromatiden?",
+          "answers": [
+            "12"
+          ],
+          "hint": "Jedes enthält zwei Kopien.",
+          "feedback": "6·2=12.",
+          "signals": [
+            "6"
+          ]
+        },
+        "contrast": {
+          "type": "number",
+          "context": "Zellzyklus",
+          "prompt": "Fünf unverdoppelte Chromosomen: Anzahl Chromatiden?",
+          "answers": [
+            "5"
+          ],
+          "hint": "Vor der S-Phase je eine.",
+          "feedback": "Fünf."
+        },
+        "repair": {
+          "type": "number",
+          "context": "Replikation",
+          "prompt": "Zehn Chromosomen nach der S-Phase: Chromatidenzahl?",
+          "answers": [
+            "20"
+          ],
+          "hint": "Verdopple die Kopien.",
+          "feedback": "10·2=20."
+        },
+        "transfer": {
+          "type": "number",
+          "context": "Modellorganismus",
+          "prompt": "In der Metaphase sind 28 Chromatiden sichtbar. Anzahl replizierter Chromosomen?",
+          "answers": [
+            "14"
+          ],
+          "hint": "Je zwei bilden eines.",
+          "feedback": "28/2=14."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "mitosis-cell-count-confusion",
+        "node": "s21-n2",
+        "category": "model",
+        "title": "Zellzahl und Chromosomenzahl trennen",
+        "status": "author-draft",
+        "triggers": [
+          {
+            "item": "s21-n2-i1",
+            "answers": [
+              "Anzahl aller Zellen"
+            ],
+            "type": "choice"
+          }
+        ],
+        "explanation": "Mitose erhält bei normalem Ablauf den Chromosomensatz pro Tochterkern.",
+        "alternative": "Zähle Zellen und Chromosomen je Kern getrennt.",
+        "example": "Ein Kern mit sechs Chromosomen führt zu zwei Kernen mit je sechs.",
+        "counterexample": "Die Zellzahl bleibt nach Cytokinese nicht gleich.",
+        "prerequisites": [],
+        "diagnostic": {
+          "type": "number",
+          "context": "Zellkern",
+          "prompt": "Eine Zelle mit acht Chromosomen teilt sich normal. Chromosomen je Tochterkern?",
+          "answers": [
+            "8"
+          ],
+          "hint": "Mitose halbiert den Satz nicht.",
+          "feedback": "Je acht.",
+          "signals": [
+            "4"
+          ]
+        },
+        "contrast": {
+          "type": "number",
+          "context": "Gewebe",
+          "prompt": "Eine Zelle beendet eine Mitose mit Cytokinese. Wie viele Tochterzellen?",
+          "answers": [
+            "2"
+          ],
+          "hint": "Nun die Zellen zählen.",
+          "feedback": "Zwei."
+        },
+        "repair": {
+          "type": "number",
+          "context": "Kultur",
+          "prompt": "Drei Zellen teilen sich jeweils einmal mit Cytokinese. Zellzahl danach?",
+          "answers": [
+            "6"
+          ],
+          "hint": "Verdopple die Zellzahl.",
+          "feedback": "3·2=6."
+        },
+        "transfer": {
+          "type": "number",
+          "context": "Wachstum",
+          "prompt": "Vier Zellen haben je zwölf Chromosomen. Nach je einer Mitose: Chromosomenzahl pro Tochterkern?",
+          "answers": [
+            "12"
+          ],
+          "hint": "Der Satz bleibt gleich.",
+          "feedback": "Je zwölf."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "percent-rate-is-not-amount",
+        "node": "s11-n1",
+        "category": "concept",
+        "title": "Prozentsatz und Prozentwert unterscheiden",
+        "status": "author-draft",
+        "triggers": [
+          {
+            "item": "s11-n1-i1",
+            "answers": [
+              "15"
+            ],
+            "type": "number"
+          }
+        ],
+        "explanation": "Der Prozentwert hängt vom Grundwert ab.",
+        "alternative": "Multipliziere Grundwert und Prozentsatz als Dezimalzahl.",
+        "example": "10 % von 300 sind 30.",
+        "counterexample": "10 % von 50 sind 5, nicht 10.",
+        "prerequisites": [],
+        "diagnostic": {
+          "type": "number",
+          "context": "Anteile",
+          "prompt": "Wie viel sind 20 % von 150?",
+          "answers": [
+            "30"
+          ],
+          "hint": "150·0,2.",
+          "feedback": "30.",
+          "signals": [
+            "20"
+          ]
+        },
+        "contrast": {
+          "type": "number",
+          "context": "Vergleich",
+          "prompt": "Wie viel sind 20 % von 50?",
+          "answers": [
+            "10"
+          ],
+          "hint": "Anderer Grundwert.",
+          "feedback": "50·0,2=10."
+        },
+        "repair": {
+          "type": "number",
+          "context": "Gruppen",
+          "prompt": "Von 80 Personen gehören 25 % zu einem Kurs. Wie viele?",
+          "answers": [
+            "20"
+          ],
+          "hint": "Ein Viertel von 80.",
+          "feedback": "20."
+        },
+        "transfer": {
+          "type": "number",
+          "context": "Bibliothek",
+          "prompt": "Von 240 Büchern sind 15 % ausgeliehen. Wie viele?",
+          "answers": [
+            "36"
+          ],
+          "hint": "240·0,15.",
+          "feedback": "36."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "mean-middle-value-confusion",
+        "node": "s16-n1",
+        "category": "concept",
+        "title": "Mittelwert und Median unterscheiden",
+        "status": "author-draft",
+        "triggers": [
+          {
+            "item": "s16-n1-i1",
+            "answers": [
+              "4"
+            ],
+            "type": "number"
+          }
+        ],
+        "explanation": "Arithmetisches Mittel ist Summe geteilt durch Anzahl.",
+        "alternative": "Verteile die Gesamtsumme gleichmäßig.",
+        "example": "2, 4 und 12 ergeben Mittelwert 6.",
+        "counterexample": "4 ist hier der Median.",
+        "prerequisites": [],
+        "diagnostic": {
+          "type": "number",
+          "context": "Messreihe",
+          "prompt": "Mittelwert von 1, 2 und 12?",
+          "answers": [
+            "5"
+          ],
+          "hint": "Summe durch drei.",
+          "feedback": "15/3=5.",
+          "signals": [
+            "2"
+          ]
+        },
+        "contrast": {
+          "type": "number",
+          "context": "Rangfolge",
+          "prompt": "Median von 1, 2 und 12?",
+          "answers": [
+            "2"
+          ],
+          "hint": "Mittlere Position.",
+          "feedback": "2."
+        },
+        "repair": {
+          "type": "number",
+          "context": "Lesezeiten",
+          "prompt": "An drei Tagen liest jemand 10, 20 und 60 Minuten. Mittelwert?",
+          "answers": [
+            "30"
+          ],
+          "hint": "90 durch drei.",
+          "feedback": "30 Minuten."
+        },
+        "transfer": {
+          "type": "number",
+          "context": "Wasserstand",
+          "prompt": "Messwerte 4, 5 und 15 cm: arithmetisches Mittel?",
+          "answers": [
+            "8"
+          ],
+          "hint": "Alle Werte addieren.",
+          "feedback": "24/3=8."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "javascript-assignment-updates",
+        "node": "s32-n1",
+        "category": "sequence",
+        "title": "Zuweisung überschreibt den Variablenwert",
+        "status": "author-draft",
+        "triggers": [
+          {
+            "item": "s32-n1-i1",
+            "answers": [
+              "4"
+            ],
+            "type": "number"
+          }
+        ],
+        "explanation": "Eine Zuweisung berechnet rechts und speichert links.",
+        "alternative": "Verfolge den Zustand nach jeder Anweisung.",
+        "example": "let n=3; n=n+4; danach n=7.",
+        "counterexample": "Eine let-Variable ist nicht unveränderlich.",
+        "prerequisites": [],
+        "diagnostic": {
+          "type": "number",
+          "context": "Code lesen",
+          "prompt": "let n=5; n=n+2; Endwert?",
+          "answers": [
+            "7"
+          ],
+          "hint": "Zweite Zeile speichert neu.",
+          "feedback": "7.",
+          "signals": [
+            "5"
+          ]
+        },
+        "contrast": {
+          "type": "number",
+          "context": "Ausdruck",
+          "prompt": "let n=5; n+2; Endwert?",
+          "answers": [
+            "5"
+          ],
+          "hint": "Keine Zuweisung.",
+          "feedback": "n bleibt 5."
+        },
+        "repair": {
+          "type": "number",
+          "context": "Zustand",
+          "prompt": "let count=2; count=count*3; count=count+1; Endwert?",
+          "answers": [
+            "7"
+          ],
+          "hint": "In Reihenfolge auswerten.",
+          "feedback": "2·3+1=7."
+        },
+        "transfer": {
+          "type": "number",
+          "context": "Punktestand",
+          "prompt": "let points=10; points=points-3; points=points*2; Endwert?",
+          "answers": [
+            "14"
+          ],
+          "hint": "Aktuellen Wert verwenden.",
+          "feedback": "(10−3)·2=14."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "bacteria-no-nucleus",
+        "node": "s28-t1-grundlagen",
+        "category": "concept",
+        "title": "DNA ohne membranumhüllten Zellkern",
+        "explanation": "Bakterien besitzen DNA, aber keinen membranumhüllten Zellkern.",
+        "alternative": "Genetische Information ist nicht gleichbedeutend mit einem Zellkern.",
+        "example": "Bakterielle DNA befindet sich überwiegend im Nukleoid.",
+        "counterexample": "Eine Zelle ohne Zellkern ist nicht automatisch ohne DNA.",
+        "status": "author-draft",
+        "prerequisites": [],
+        "triggers": [
+          {
+            "item": "s28-t1-grundlagen-i2",
+            "answers": [
+              "Ja"
+            ],
+            "type": "choice"
+          }
+        ],
+        "diagnostic": {
+          "type": "choice",
+          "context": "Zellmodell",
+          "prompt": "Wo liegt die Haupt-DNA eines typischen Bakteriums?",
+          "answers": [
+            "Im Nukleoid ohne Kernmembran"
+          ],
+          "options": [
+            "Im Nukleoid ohne Kernmembran",
+            "In einem membranumhüllten Zellkern"
+          ],
+          "hint": "Unterscheide DNA und Kernhülle.",
+          "feedback": "Im Nukleoid ohne Kernmembran. Unterscheide DNA und Kernhülle.",
+          "signals": [
+            "In einem membranumhüllten Zellkern"
+          ]
+        },
+        "contrast": {
+          "type": "choice",
+          "context": "Vergleich",
+          "prompt": "Was kennzeichnet den Kern eukaryotischer Zellen?",
+          "answers": [
+            "Eine Kernhülle"
+          ],
+          "options": [
+            "Das Fehlen jeglicher DNA",
+            "Eine Kernhülle"
+          ],
+          "hint": "Achte auf die Membran.",
+          "feedback": "Eine Kernhülle. Achte auf die Membran."
+        },
+        "repair": {
+          "type": "choice",
+          "context": "Mikroskopie",
+          "prompt": "DNA nachgewiesen, aber keine Kernhülle sichtbar. Welche Aussage ist möglich?",
+          "answers": [
+            "Es kann eine prokaryotische Zelle sein"
+          ],
+          "options": [
+            "DNA beweist einen Zellkern",
+            "Es kann eine prokaryotische Zelle sein"
+          ],
+          "hint": "DNA allein reicht nicht.",
+          "feedback": "Es kann eine prokaryotische Zelle sein. DNA allein reicht nicht."
+        },
+        "transfer": {
+          "type": "free",
+          "context": "Klassifikation",
+          "prompt": "Wie heißt der DNA-haltige Bereich typischer Bakterien ohne umschließende Kernmembran?",
+          "answers": [
+            "Nukleoid"
+          ],
+          "hint": "Gesucht ist ein Fachbegriff.",
+          "feedback": "Nukleoid. Gesucht ist ein Fachbegriff."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "pollination-not-fertilization",
+        "node": "s29-t4-grundlagen",
+        "category": "sequence",
+        "title": "Bestäubung und Befruchtung trennen",
+        "explanation": "Bestäubung ist die Übertragung von Pollen; Befruchtung ist die Verschmelzung der beteiligten Keimzellen.",
+        "alternative": "Ordne die Fortpflanzungsschritte zeitlich.",
+        "example": "Pollen gelangt bei einer Blütenpflanze auf eine Narbe.",
+        "counterexample": "Pollen auf der Narbe beweist noch keine Befruchtung.",
+        "status": "author-draft",
+        "prerequisites": [],
+        "triggers": [
+          {
+            "item": "s29-t4-grundlagen-i2",
+            "answers": [
+              "Ja"
+            ],
+            "type": "choice"
+          }
+        ],
+        "diagnostic": {
+          "type": "choice",
+          "context": "Blüte",
+          "prompt": "Was ist unmittelbar bei Bestäubung passiert?",
+          "answers": [
+            "Pollen wurde auf die Narbe übertragen"
+          ],
+          "options": [
+            "Keimzellen sind bereits zwingend verschmolzen",
+            "Pollen wurde auf die Narbe übertragen"
+          ],
+          "hint": "Betrachte den ersten Schritt.",
+          "feedback": "Pollen wurde auf die Narbe übertragen. Betrachte den ersten Schritt.",
+          "signals": [
+            "Keimzellen sind bereits zwingend verschmolzen"
+          ]
+        },
+        "contrast": {
+          "type": "choice",
+          "context": "Keimzellen",
+          "prompt": "Welcher Vorgang beschreibt Befruchtung?",
+          "answers": [
+            "Verschmelzung von Keimzellen"
+          ],
+          "options": [
+            "Transport von Pollen",
+            "Verschmelzung von Keimzellen"
+          ],
+          "hint": "Unterscheide Übertragung und Verschmelzung.",
+          "feedback": "Verschmelzung von Keimzellen. Unterscheide Übertragung und Verschmelzung."
+        },
+        "repair": {
+          "type": "choice",
+          "context": "Entwicklung",
+          "prompt": "Pollen liegt auf der Narbe, bildet aber keinen Pollenschlauch. Was ist belegt?",
+          "answers": [
+            "Bestäubung, nicht zwingend Befruchtung"
+          ],
+          "options": [
+            "Bestäubung, nicht zwingend Befruchtung",
+            "Beide Prozesse sind abgeschlossen"
+          ],
+          "hint": "Späterer Schritt fehlt.",
+          "feedback": "Bestäubung, nicht zwingend Befruchtung. Späterer Schritt fehlt."
+        },
+        "transfer": {
+          "type": "free",
+          "context": "Pflanzenkunde",
+          "prompt": "Wie heißt die Übertragung von Pollen auf die Narbe einer Blüte?",
+          "answers": [
+            "Bestäubung"
+          ],
+          "hint": "Gesucht ist der frühere Vorgang.",
+          "feedback": "Bestäubung. Gesucht ist der frühere Vorgang."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "pure-function-randomness",
+        "node": "s32-t5-grundlagen",
+        "category": "concept",
+        "title": "Reine Funktion von Zufallszustand unterscheiden",
+        "explanation": "Eine reine Funktion ist bei gleichen Eingaben deterministisch und verursacht keine beobachtbaren Seiteneffekte.",
+        "alternative": "Frage nach versteckten Abhängigkeiten und Zustandsänderungen.",
+        "example": "f(x)=x² kann rein sein.",
+        "counterexample": "Eine Funktion, die ohne übergebenen Seed jedes Mal neuen Zufall nutzt, erfüllt die Determinismusbedingung nicht.",
+        "status": "author-draft",
+        "prerequisites": [],
+        "triggers": [
+          {
+            "item": "s32-t5-grundlagen-i2",
+            "answers": [
+              "Ja"
+            ],
+            "type": "choice"
+          }
+        ],
+        "diagnostic": {
+          "type": "choice",
+          "context": "Funktionen",
+          "prompt": "Welche Funktion ist unter normaler Arithmetik rein?",
+          "answers": [
+            "f(x)=x+1"
+          ],
+          "options": [
+            "f(x)=x+aktuelle Uhrzeit",
+            "f(x)=x+1"
+          ],
+          "hint": "Prüfe versteckte Eingaben.",
+          "feedback": "f(x)=x+1. Prüfe versteckte Eingaben.",
+          "signals": [
+            "f(x)=x+aktuelle Uhrzeit"
+          ]
+        },
+        "contrast": {
+          "type": "choice",
+          "context": "Seiteneffekt",
+          "prompt": "Eine Funktion gibt immer x+1 zurück, verändert aber eine globale Liste. Rein?",
+          "answers": [
+            "Nein, wegen Seiteneffekt"
+          ],
+          "options": [
+            "Ja, weil Rückgabewert gleich bleibt",
+            "Nein, wegen Seiteneffekt"
+          ],
+          "hint": "Determinismus allein reicht nicht.",
+          "feedback": "Nein, wegen Seiteneffekt. Determinismus allein reicht nicht."
+        },
+        "repair": {
+          "type": "choice",
+          "context": "Zufallsmodell",
+          "prompt": "Wie kann eine deterministische Simulation Zufall reproduzierbar machen?",
+          "answers": [
+            "Seed explizit übergeben"
+          ],
+          "options": [
+            "Seed explizit übergeben",
+            "Unkontrolliert die aktuelle Uhrzeit nutzen"
+          ],
+          "hint": "Versteckte Abhängigkeit vermeiden.",
+          "feedback": "Seed explizit übergeben. Versteckte Abhängigkeit vermeiden."
+        },
+        "transfer": {
+          "type": "free",
+          "context": "Testdesign",
+          "prompt": "Wie heißt die Eigenschaft, dass eine Funktion bei identischen Eingaben identische Ausgaben erzeugt?",
+          "answers": [
+            "Determinismus"
+          ],
+          "hint": "Gesucht ist die Eigenschaft.",
+          "feedback": "Determinismus. Gesucht ist die Eigenschaft."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "encoding-is-not-encryption",
+        "node": "s37-t1-grundlagen",
+        "category": "concept",
+        "title": "Kodierung von Vertraulichkeit unterscheiden",
+        "explanation": "Eine Kodierung verändert die Darstellung; Verschlüsselung schützt Daten mit geeigneten kryptografischen Verfahren und Schlüsseln.",
+        "alternative": "Frage, ob zum Rückgewinnen des Inhalts ein geheimer Schlüssel erforderlich ist.",
+        "example": "Base64 dient der Darstellung binärer Daten als Text.",
+        "counterexample": "Base64 allein bietet keine Vertraulichkeit.",
+        "status": "author-draft",
+        "prerequisites": [],
+        "triggers": [
+          {
+            "item": "s37-t1-grundlagen-i2",
+            "answers": [
+              "Ja"
+            ],
+            "type": "choice"
+          }
+        ],
+        "diagnostic": {
+          "type": "choice",
+          "context": "Datendarstellung",
+          "prompt": "Wozu dient Base64 grundsätzlich?",
+          "answers": [
+            "Darstellung von Daten als Text"
+          ],
+          "options": [
+            "Darstellung von Daten als Text",
+            "Geheimer Schutz vor Lesenden"
+          ],
+          "hint": "Kodierung ist öffentlich beschrieben.",
+          "feedback": "Darstellung von Daten als Text. Kodierung ist öffentlich beschrieben.",
+          "signals": [
+            "Geheimer Schutz vor Lesenden"
+          ]
+        },
+        "contrast": {
+          "type": "choice",
+          "context": "Vergleich",
+          "prompt": "Welche Eigenschaft gehört zu geeigneter Verschlüsselung?",
+          "answers": [
+            "Schutz des Inhalts ohne passenden Schlüssel"
+          ],
+          "options": [
+            "Schutz des Inhalts ohne passenden Schlüssel",
+            "Ausschließlich ein anderes Alphabet"
+          ],
+          "hint": "Unterscheide Format und Schutz.",
+          "feedback": "Schutz des Inhalts ohne passenden Schlüssel. Unterscheide Format und Schutz."
+        },
+        "repair": {
+          "type": "choice",
+          "context": "Datenschutz",
+          "prompt": "Eine Anwendung speichert private Daten nur Base64-kodiert. Welche Aussage ist richtig?",
+          "answers": [
+            "Kodierung allein schützt sie nicht"
+          ],
+          "options": [
+            "Die Daten sind damit vertraulich",
+            "Kodierung allein schützt sie nicht"
+          ],
+          "hint": "Das Format ersetzt keinen Zugriffsschutz.",
+          "feedback": "Kodierung allein schützt sie nicht. Das Format ersetzt keinen Zugriffsschutz."
+        },
+        "transfer": {
+          "type": "free",
+          "context": "Begriff",
+          "prompt": "Wie heißt die Umwandlung von Daten in ein anderes Darstellungsformat ohne Ziel der Vertraulichkeit?",
+          "answers": [
+            "Kodierung"
+          ],
+          "hint": "Gesucht ist der allgemeine Begriff.",
+          "feedback": "Kodierung. Gesucht ist der allgemeine Begriff."
+        }
+      }
+    },
+    {
+      "reason": "Lernknoten-Überschneidung",
+      "profile": {
+        "id": "acceptance-criterion-measurability",
+        "node": "s39-t1-grundlagen",
+        "category": "concept",
+        "title": "Vage Qualitätsziele in überprüfbare Kriterien übersetzen",
+        "explanation": "Ein Abnahmekriterium muss beobachtbar und eindeutig überprüfbar sein.",
+        "alternative": "Lege Messgröße, Bedingungen und Grenzwert fest.",
+        "example": "Unter definierten Testbedingungen lädt die Seite in höchstens zwei Sekunden.",
+        "counterexample": "Die Seite ist schnell ist ohne Definition nicht reproduzierbar prüfbar.",
+        "status": "author-draft",
+        "prerequisites": [],
+        "triggers": [
+          {
+            "item": "s39-t1-grundlagen-i2",
+            "answers": [
+              "Ja"
+            ],
+            "type": "choice"
+          }
+        ],
+        "diagnostic": {
+          "type": "choice",
+          "context": "Anforderung",
+          "prompt": "Welche Anforderung ist unmittelbar testbar?",
+          "answers": [
+            "Suche liefert für 100 Testanfragen jeweils ein Ergebnis innerhalb 2 s"
+          ],
+          "options": [
+            "Suche liefert für 100 Testanfragen jeweils ein Ergebnis innerhalb 2 s",
+            "Suche ist sehr gut"
+          ],
+          "hint": "Suche messbare Bedingungen.",
+          "feedback": "Suche liefert für 100 Testanfragen jeweils ein Ergebnis innerhalb 2 s. Suche messbare Bedingungen.",
+          "signals": [
+            "Suche ist sehr gut"
+          ]
+        },
+        "contrast": {
+          "type": "choice",
+          "context": "Vergleich",
+          "prompt": "Was fehlt bei der Anforderung benutzerfreundlich?",
+          "answers": [
+            "Definierte Nutzeraufgabe und Erfolgskriterium"
+          ],
+          "options": [
+            "Definierte Nutzeraufgabe und Erfolgskriterium",
+            "Eine weitere unbestimmte Qualitätsbeschreibung"
+          ],
+          "hint": "Konkretisiere Verhalten.",
+          "feedback": "Definierte Nutzeraufgabe und Erfolgskriterium. Konkretisiere Verhalten."
+        },
+        "repair": {
+          "type": "choice",
+          "context": "Testplan",
+          "prompt": "Welche Prüfung passt zu einem Speicherbutton?",
+          "answers": [
+            "Nach Neuladen ist derselbe gespeicherte Wert vorhanden"
+          ],
+          "options": [
+            "Nach Neuladen ist derselbe gespeicherte Wert vorhanden",
+            "Der Button existiert optisch"
+          ],
+          "hint": "Prüfe die tatsächliche Wirkung.",
+          "feedback": "Nach Neuladen ist derselbe gespeicherte Wert vorhanden. Prüfe die tatsächliche Wirkung."
+        },
+        "transfer": {
+          "type": "free",
+          "context": "Entwicklung",
+          "prompt": "Wie heißt eine überprüfbare Bedingung, die eine Funktion zur Abnahme erfüllen soll?",
+          "answers": [
+            "Abnahmekriterium"
+          ],
+          "hint": "Gesucht ist der Projektbegriff.",
+          "feedback": "Abnahmekriterium. Gesucht ist der Projektbegriff."
+        }
+      }
+    }
+  ]
+}

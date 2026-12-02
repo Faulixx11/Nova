@@ -32,6 +32,8 @@ const base={
 };
 const keys=Object.keys(base).filter(key=>key!=='version');
 const argv=process.argv.slice(2);
+const strict=argv.includes('--require-targets');
+if(strict)argv.splice(argv.indexOf('--require-targets'),1);
 let pkg=base;
 if(argv.length){
  if(argv[0]!=='--preview'||argv.length!==2)throw Error('Usage: node scripts/audit-knowledge-os.cjs [--preview package.json]');
@@ -54,9 +56,10 @@ const duplicates=(entries,label,key='id')=>{
 duplicates(pkg.goals,'GENESIS');
 duplicates(activities,'Aktivität');
 duplicates(pkg.forge,'FORGE', 'prompt');
+duplicates(D.tasks(pkg.errors).map(task=>({prompt:task.prompt.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')})),'DEBUGGER','prompt');
 for(const goal of pkg.goals){
  if(typeof goal.title!=='string'||!goal.title.trim()||!Array.isArray(goal.targets)||!goal.targets.length||
-    !goal.targets.every(id=>nodeIds.has(id)))problems.push('GENESIS: Lernziel unvollständig oder ungültiger Atlas-Verweis '+goal.id);
+    !goal.targets.every(id=>nodeIds.has(id))||!Array.isArray(goal.aliases)||!goal.aliases.every(alias=>typeof alias==='string'&&alias.trim()))problems.push('GENESIS: Lernziel unvollständig oder ungültiger Atlas-Verweis '+goal.id);
 }
 const scenarioIds=new Set(pkg.reality.map(s=>s.id));
 problems.push(
@@ -74,6 +77,8 @@ for(const activity of pkg.transfers){
 }
 for(const journey of pkg.journeys){
  if(!pkg.goals.some(goal=>goal.id===journey.goal))problems.push('Lernreise: fehlende Zielvorlage '+journey.id);
+ if(!Array.isArray(journey.prerequisites)||!journey.prerequisites.every(id=>nodeIds.has(id)))problems.push('Lernreise: ungültige Voraussetzungen '+journey.id);
+ for(const [index,step] of journey.steps.entries())if(step.kind==='echo'&&!journey.steps.slice(0,index).some(prior=>prior.id===step.readinessStep&&prior.node===step.node))problems.push('Lernreise: fehlender vorgelagerter Transfer-Nachweis '+step.id);
 }
 const distinct=(entries,key)=>new Set(entries.map(key)).size;
 const counts={
@@ -83,5 +88,8 @@ const counts={
  errorProfiles:pkg.errors.length,errorSubjects:distinct(pkg.errors,e=>subjects.get(e.node)),
  transferLinks:pkg.links.length,transferActivities:pkg.transfers.length,journeys:pkg.journeys.length
 };
-console.log(JSON.stringify({version:1,mode:argv.length?'preview':'catalog',counts,problems},null,2));
-process.exitCode=problems.length?1:0;
+const targets={goalTemplates:100,routeVariants:5,scenarios:24,worlds:8,forgeActivities:80,workshops:8,errorProfiles:100,errorSubjects:12,transferLinks:100,transferActivities:50,journeys:10};
+const deficits=Object.fromEntries(Object.entries(targets).map(([key,target])=>[key,Math.max(0,target-counts[key])]).filter(([,n])=>n>0));
+const targetsMet=Object.keys(deficits).length===0;
+console.log(JSON.stringify({version:1,mode:argv.length?'preview':'catalog',counts,targets,deficits,targetsMet,problems},null,2));
+process.exitCode=problems.length||(strict&&!targetsMet)?1:0;
