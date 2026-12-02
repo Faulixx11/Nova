@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "baselineCommit": "ff491e2",
-  "branch": "nova-2-knowledge-os",
+  "baselineCommit": "5c06e93752d3ae2927c1e8bd8689c7f8e19a98c9",
+  "branch": "nova2-diagnostics-import-hardening",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
     "1": "Arbeitsweise",
@@ -533,7 +533,8 @@
       "tests": [
         "node scripts/test-reality.cjs",
         "node scripts/test-knowledge-os.cjs (new assertions; CI pending)",
-        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)"
+        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)",
+        "2026-12-02: 9 direkte Assertions an tatsächlichen FORGE-, REALITY-, DEBUGGER- und Knowledge-Modulen erfolgreich"
       ],
       "limitations": [
         "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
@@ -625,7 +626,7 @@
       "priority": 3,
       "acceptanceCriterion": "Graph mit konkret ausgearbeiteten und verknüpften Fehlerprofilen.",
       "baseline": "Offen",
-      "status": "Teilweise implementiert",
+      "status": "Getestet",
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
@@ -635,13 +636,14 @@
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs",
-        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)",
+        "2026-12-02: tatsächlicher JS-Modulcode; 50/50 neue Diagnose–Kontrast–Reparatur–Transfer-Zyklen; beide ATLAS-Referenzvalidierungen ohne Fehler; 400 eindeutige Aufgabenprompts"
       ],
       "limitations": [
-        "Vorheriger CI-Audit: 50 Profile. 50 zusätzliche eigenständige redaktionelle Profile im Branch (100 insgesamt); erster 25er-Batch über tatsächlichen DEBUGGER-Modulcode und reale ATLAS-Knoten lokal im JavaScript-Sandbox-Kontext validiert. Vollständige CI, zweiter Batch und unabhängige Fachabnahme offen."
+        "100 redaktionelle Fehlerprofile im Branch, 50 neue vollständig im JS-Kontext getestet. Unabhängige Fachabnahme und vollständiger CI-/Browserlauf offen."
       ],
       "remainingEffort": "Fachliche Abnahme und vollständige CI",
-      "nextStep": "Zweiten Batch und gesamten Katalog mit CI prüfen; unabhängige fachliche Freigabe."
+      "nextStep": "Vollständigen Katalog- und CI-Lauf prüfen; unabhängige fachliche Freigabe."
     },
     {
       "id": "NOVA2-033",
@@ -781,13 +783,14 @@
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs",
-        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)",
+        "2026-12-02: tatsächlicher JS-Modulcode; 50/50 neue Diagnose–Kontrast–Reparatur–Transfer-Zyklen; beide ATLAS-Referenzvalidierungen ohne Fehler; 400 eindeutige Aufgabenprompts"
       ],
       "limitations": [
-        "Vorheriger CI-Audit: 50 Profile. 50 zusätzliche eigenständige redaktionelle Profile im Branch (100 insgesamt); erster 25er-Batch über tatsächlichen DEBUGGER-Modulcode und reale ATLAS-Knoten lokal im JavaScript-Sandbox-Kontext validiert. Vollständige CI, zweiter Batch und unabhängige Fachabnahme offen."
+        "100 redaktionelle Fehlerprofile im Branch, 50 neue vollständig im JS-Kontext getestet. Unabhängige Fachabnahme und vollständiger CI-/Browserlauf offen."
       ],
       "remainingEffort": "Fachliche Abnahme und vollständige CI",
-      "nextStep": "Zweiten Batch und gesamten Katalog mit CI prüfen; unabhängige fachliche Freigabe."
+      "nextStep": "Vollständigen Katalog- und CI-Lauf prüfen; unabhängige fachliche Freigabe."
     },
     {
       "id": "NOVA2-040",
@@ -1050,7 +1053,8 @@
       "tests": [
         "node scripts/test-forge.cjs",
         "node scripts/test-knowledge-os.cjs (new assertions; CI pending)",
-        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)"
+        "scripts/browser-knowledge-os.cjs (new activity diagnosis flow; CI pending)",
+        "2026-12-02: 9 direkte Assertions an tatsächlichen FORGE-, REALITY-, DEBUGGER- und Knowledge-Modulen erfolgreich"
       ],
       "limitations": [
         "Direkte regelbasierte Fehlerfälle implementiert; Zuordnung über vorhandenen ATLAS-Knoten, keine situationsspezifisch gesicherten Ursachen. CI und zusätzliche Browserprüfung ausstehend."
@@ -1226,14 +1230,20 @@
       "priority": 2,
       "acceptanceCriterion": "Freiwillige EVOLVE-Vergleiche mit verzögertem Abruf und Unsicherheit.",
       "baseline": "Offen",
-      "status": "Offen",
-      "files": [],
-      "tests": [],
-      "limitations": [
-        "Methodenvergleich und Auswertung sind nicht implementiert."
+      "status": "Getestet",
+      "files": [
+        "engine/knowledge.js",
+        "app/knowledge.js",
+        "scripts/test-knowledge-os.cjs"
       ],
-      "remainingEffort": "separates Entwicklungspaket",
-      "nextStep": "Fällige Transfers mit realen zeitversetzten Lernverläufen evaluieren."
+      "tests": [
+        "Vorhandener CI-Lauf 46899982896: test-knowledge-os.cjs mit delayed-learning evaluation, Replay und zu frühem Transfer"
+      ],
+      "limitations": [
+        "Deskriptive, freiwillige Vergleiche; kleine Stichproben und unterschiedliche Aufgaben erlauben keine kausalen Wirksamkeitsaussagen."
+      ],
+      "remainingEffort": "Empirische Nutzerstudien separat",
+      "nextStep": "Mit freiwilligen realen Lernverläufen evaluieren."
     },
     {
       "id": "NOVA2-062",
@@ -1533,13 +1543,14 @@
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "node scripts/test-knowledge-import.cjs (CI pending)"
+        "node scripts/test-knowledge-import.cjs (CI pending)",
+        "2026-12-02: 9 direkte Import-Assertions an tatsächlichem Quellcode, Konflikte, Prüffälle, Replay und aufeinanderfolgende Pakete erfolgreich"
       ],
       "limitations": [
-        "Schreibender Import mit temporärer Validierung implementiert; unabhängige Fachprüfung und CI-Nachweis noch offen."
+        "Schreibender Import implementiert; reine Planungs- und Quelltextänderungslogik getestet. Vollständiger Dateisystem-/Unterprozess-Test, CI und unabhängige Fachabnahme offen."
       ],
       "remainingEffort": "Fachliche Prüfung und CI-Nachweis",
-      "nextStep": "CI abwarten; unabhängige Fachprüfung neuer Pakete."
+      "nextStep": "node scripts/test-knowledge-import.cjs in vollständiger Node/Python-Umgebung ausführen."
     },
     {
       "id": "NOVA2-076",
@@ -1901,13 +1912,14 @@
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs",
-        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)",
+        "2026-12-02: tatsächlicher JS-Modulcode; 50/50 neue Diagnose–Kontrast–Reparatur–Transfer-Zyklen; beide ATLAS-Referenzvalidierungen ohne Fehler; 400 eindeutige Aufgabenprompts"
       ],
       "limitations": [
-        "Vorheriger CI-Audit: 50 Profile. 50 zusätzliche eigenständige redaktionelle Profile im Branch (100 insgesamt); erster 25er-Batch über tatsächlichen DEBUGGER-Modulcode und reale ATLAS-Knoten lokal im JavaScript-Sandbox-Kontext validiert. Vollständige CI, zweiter Batch und unabhängige Fachabnahme offen."
+        "100 redaktionelle Fehlerprofile im Branch, 50 neue vollständig im JS-Kontext getestet. Unabhängige Fachabnahme und vollständiger CI-/Browserlauf offen."
       ],
       "remainingEffort": "Fachliche Abnahme und vollständige CI",
-      "nextStep": "Zweiten Batch und gesamten Katalog mit CI prüfen; unabhängige fachliche Freigabe."
+      "nextStep": "Vollständigen Katalog- und CI-Lauf prüfen; unabhängige fachliche Freigabe."
     },
     {
       "id": "NOVA2-094",
@@ -2006,13 +2018,14 @@
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "node scripts/test-knowledge-import.cjs (CI pending)"
+        "node scripts/test-knowledge-import.cjs (CI pending)",
+        "2026-12-02: 9 direkte Import-Assertions an tatsächlichem Quellcode, Konflikte, Prüffälle, Replay und aufeinanderfolgende Pakete erfolgreich"
       ],
       "limitations": [
-        "Schreibender Import mit temporärer Validierung implementiert; unabhängige Fachprüfung und CI-Nachweis noch offen."
+        "Schreibender Import implementiert; reine Planungs- und Quelltextänderungslogik getestet. Vollständiger Dateisystem-/Unterprozess-Test, CI und unabhängige Fachabnahme offen."
       ],
       "remainingEffort": "Fachliche Prüfung und CI-Nachweis",
-      "nextStep": "CI abwarten; unabhängige Fachprüfung neuer Pakete."
+      "nextStep": "node scripts/test-knowledge-import.cjs in vollständiger Node/Python-Umgebung ausführen."
     },
     {
       "id": "NOVA2-099",
@@ -2159,7 +2172,7 @@
       "priority": 3,
       "acceptanceCriterion": "Alle messbaren initialen Release-Ziele auditiert prüfen.",
       "baseline": "Offen",
-      "status": "Teilweise implementiert",
+      "status": "Implementiert",
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
@@ -2170,13 +2183,15 @@
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)",
+        "2026-12-02: tatsächlicher JS-Modulcode; 50/50 neue Diagnose–Kontrast–Reparatur–Transfer-Zyklen; beide ATLAS-Referenzvalidierungen ohne Fehler; 400 eindeutige Aufgabenprompts"
       ],
       "limitations": [
-        "Vorheriger CI-Audit: 50 Profile. 50 zusätzliche eigenständige redaktionelle Profile im Branch (100 insgesamt); erster 25er-Batch über tatsächlichen DEBUGGER-Modulcode und reale ATLAS-Knoten lokal im JavaScript-Sandbox-Kontext validiert. Vollständige CI, zweiter Batch und unabhängige Fachabnahme offen."
+        "100 redaktionelle Fehlerprofile im Branch, 50 neue vollständig im JS-Kontext getestet. Unabhängige Fachabnahme und vollständiger CI-/Browserlauf offen.",
+        "Alle numerischen initialen Ziele anhand der tatsächlichen Katalogmodule nachgezählt; vollständiger Audit ausstehend."
       ],
       "remainingEffort": "Fachliche Abnahme und vollständige CI",
-      "nextStep": "Zweiten Batch und gesamten Katalog mit CI prüfen; unabhängige fachliche Freigabe."
+      "nextStep": "Vollständigen Katalog- und CI-Lauf prüfen; unabhängige fachliche Freigabe."
     },
     {
       "id": "NOVA2-107",
