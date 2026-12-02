@@ -14,6 +14,29 @@ for(const n of batch.nodes){
   else for(const answer of q.answers)assert.equal(E.grade(q,answer),1);
  }
 }
+const workshop=require('../docs/werkstatt-batch.json');
+for(const n of workshop.nodes) assert.deepEqual(byId.get(n.id), n);
+const estimate=workshop.nodes[0].items.find(q=>q.type==='estimate');
+const band=(lo,hi)=>JSON.stringify([lo,hi]);
+assert.equal(E.grade(estimate,band('90','120')),1);
+assert.equal(E.grade(estimate,band('102,0','102,3')),1);
+assert.equal(E.grade(estimate,band('0','200')),0);
+assert.match(E.estimateFeedback(estimate,band('0','200')),/enger/);
+assert.match(E.estimateFeedback(estimate,band('103','110')),/Untergrenze/);
+assert.match(E.estimateFeedback(estimate,band('95','100')),/Obergrenze/);
+assert.equal(E.grade(estimate,band('120','90')),null);
+assert.equal(E.grade(estimate,band('NaN','90')),null);
+assert.equal(E.displayAnswer(estimate,band('90','120')),'90 bis 120');
+const cloze=workshop.nodes[1].items[2];
+assert.equal(E.grade(cloze,JSON.stringify(["ce qu'",'Ce qui'])),1);
+const today=new Date(2026,1,1,8),tonight=new Date(2026,1,1,23),tomorrow=new Date(2026,1,2);
+assert.equal(E.dailyDiscovery(E.initial(),data.nodes,today),null);
+const discover={...E.initial(),dailyDiscovery:true,goals:[11]};
+const a=E.dailyDiscovery(discover,data.nodes,today);
+assert.equal(E.dailyDiscovery(discover,data.nodes,tonight).id,a.id);
+assert.notEqual(E.dailyDiscovery(discover,data.nodes,tomorrow).id,a.id);
+assert.notEqual(a.subject,11);
+assert.notEqual(E.dailyDiscovery({...discover,paused:[a.id]},data.nodes,today).id,a.id);
 const make=(id,level,prerequisites=[])=>({id,subject:1,version:1,level,prerequisites,status:'draft',
  items:[{id:id+'-1',family:id+'-f1',type:'number',dimension:'Abruf',answers:['1']}]});
 const basic=make('basic',0), middle=make('middle',1,['basic']), advanced=make('advanced',2);

@@ -87,3 +87,5 @@ nav button.active{background:var(--active);color:var(--accent);border-color:var(
 .skip-content{position:fixed;z-index:10;top:.5rem;left:.5rem;padding:.75rem 1rem;border-radius:.5rem;background:var(--surface);color:var(--text);transform:translateY(-160%)}
 .skip-content:focus{transform:none}
 @media(max-width:760px){body>aside #nav{display:grid;min-width:0;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}body>aside #nav button{min-width:0;width:100%;padding:5px 0;font-size:clamp(9px,2.6vw,12px)}}
+
+.estimate-fields label{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,1fr);align-items:center;gap:.5rem}.estimate-fields input{min-width:0}.estimate-fields small{display:block;margin-top:.5rem}

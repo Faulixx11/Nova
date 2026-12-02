@@ -3,14 +3,37 @@ const Engine=(()=>{
 const DIM=['Verständnis','Abruf','Anwendung','Transfer','Langzeitstabilität']; const day=86400000;
 const initial=()=>({schemaVersion:1,goals:[],paused:[],seen:{},attempts:[],reviews:{},flashcardReviews:{},notes:[],minutes:15,retention:.9});
 const normalize=v=>String(v).normalize('NFC').trim().toLocaleLowerCase('de').replace(/[’‘]/g,"'").replace(/\s+/g,' ');
-const isStructured=q=>['multi','order','match','cloze'].includes(q?.type);
+const structuredTypes=['multi','order','match','cloze','estimate'];
+const isStructured=q=>structuredTypes.includes(q?.type);
 const isRetrieval=q=>['free','number'].includes(q?.type);
 const parseStructured=answer=>{try{const a=JSON.parse(answer);return Array.isArray(a)?a:[]}catch{return []}};
 const validIndex=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
 const unique=a=>new Set(a).size===a.length;
 const textList=a=>Array.isArray(a)&&a.length>0&&a.length<=10&&a.every(x=>typeof x==='string'&&x.trim()&&x.length<=1000);
+function decimal(value){
+ if(typeof value!=='string' || !/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(value.trim()))return NaN;
+ return Number(value.trim().replace(',','.'));
+}
+function estimateStatus(q,bounds) {
+ const values=bounds.map(decimal),[lower,upper]=values;
+ if(values.length!==2 || !values.every(Number.isFinite) || lower>=upper)return null;
+ if(q.target<lower)return 'above';
+ if(q.target>upper)return 'below';
+ if(upper-lower>q.maxWidth+1e-8)return 'wide';
+ return 'correct';
+}
+function estimateFeedback(q,answer){
+ const feedback={
+  above:'Deine Untergrenze liegt über dem tatsächlichen Wert.',
+  below:'Deine Obergrenze liegt unter dem tatsächlichen Wert.',
+  wide:'Der tatsächliche Wert liegt in deinem Bereich. Für diese Entscheidung muss der Bereich enger sein.',
+  correct:'Dein Bereich umfasst den tatsächlichen Wert und ist eng genug.'
+ };
+ return feedback[estimateStatus(q,parseStructured(answer))]||null;
+}
 function validStructured(q){
  if(!isStructured(q))return true;
+ if(q.type==='estimate')return Number.isFinite(q.target)&&Number.isFinite(q.maxWidth)&&q.maxWidth>0;
  if(q.type==='cloze')return Array.isArray(q.parts)&&q.parts.length>=2&&q.parts.length<=11&&q.parts.every(x=>typeof x==='string')&&Array.isArray(q.blanks)&&q.blanks.length===q.parts.length-1&&q.blanks.every(textList);
  if(!textList(q.options)||q.options.length<2||!unique(q.options.map(normalize))||!Array.isArray(q.solution)||!q.solution.every(v=>validIndex(v,q.options.length)))return false;
  if(q.type==='multi')return q.solution.length>=2&&q.solution.length<q.options.length&&unique(q.solution);
@@ -21,19 +44,21 @@ function structuredComplete(q,answer){
  if(!isStructured(q))return !!String(answer).trim();
  if(!validStructured(q))return false;
  const a=parseStructured(answer);
+ if(q.type==='estimate')return estimateStatus(q,a)!==null;
  if(q.type==='cloze')return a.length===q.blanks.length&&a.every(x=>typeof x==='string'&&x.trim());
  if(q.type==='multi')return a.length>0&&unique(a)&&a.every(x=>validIndex(x,q.options.length));
  return a.length===q.solution.length&&a.every(x=>validIndex(x,q.options.length))&&(q.type!=='order'||unique(a));
 }
 function structuredGrade(q,answer){
  if(!structuredComplete(q,answer))return null;const a=parseStructured(answer);
+ if(q.type==='estimate')return Number(estimateStatus(q,a)==='correct');
  if(q.type==='cloze')return Number(a.every((x,i)=>q.blanks[i].some(v=>normalize(v)===normalize(x))));
  if(q.type==='multi')return Number(a.length===q.solution.length&&a.every(x=>q.solution.includes(x)));
  return Number(a.every((x,i)=>x===q.solution[i]));
 }
 function displayAnswer(q,answer){
  if(!isStructured(q)||!answer)return String(answer||'');
- const a=parseStructured(answer);if(q.type==='cloze')return a.map(x=>typeof x==='string'?x:'—').join(' / ');
+ const a=parseStructured(answer);if(q.type==='estimate')return a.slice(0,2).join(' bis ');if(q.type==='cloze')return a.map(x=>typeof x==='string'?x:'—').join(' / ');
  return a.map((v,i)=>(q.type==='match'?(q.left[i]||'')+': ':'')+(validIndex(v,q.options.length)?q.options[v]:'—')).join(' · ');
 }
 function grade(q,answer){if(isStructured(q))return structuredGrade(q,answer);const x=normalize(answer); if(!x||q.type==='open')return null;if(q.type==='number'){if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(x))return null;return q.answers.some(a=>Math.abs(Number(a.replace(',','.'))-Number(x.replace(',','.')))<1e-8)?1:0;}if(q.type==='choice'&&!q.options.some(o=>normalize(o)===x))return null;return q.answers.some(a=>normalize(a)===x)?1:q.type==='free'&&!q.strictAnswer?null:0;}
@@ -268,6 +293,17 @@ function recommend(state, nodes, now=Date.now()) {
  }
  return ranked.sort((a,b)=>b.score-a.score||a.node.id.localeCompare(b.node.id)).slice(0,3);
 }
+function dailyDiscovery(state,nodes,date=new Date()) {
+ if(!state.dailyDiscovery)return null;
+ const blocked=new Set(state.paused);
+ const pool=nodes.filter(n=>!blocked.has(n.id)&&['draft','structurally_validated','source_checked','factually_reviewed','released'].includes(n.status)&&
+  (n.minutes||8)<=15&&n.items.length&&!(n.prerequisites||[]).length);
+ if(!pool.length)return null;
+ const outside=pool.filter(n=>!state.goals.includes(n.subject));
+ const sorted=(outside.length?outside:pool).slice().sort((a,b)=>a.id.localeCompare(b.id));
+ const dayNumber=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/day);
+ return sorted[((dayNumber%sorted.length)+sorted.length)%sorted.length]||null;
+}
 function reviewRound(state,nodes,now=Date.now(),limit=5){
  const subjects=new Map(nodes.map(n=>[n.id,n.subject])),buckets=new Map();
  for(const r of due(state,nodes,now)){
@@ -283,7 +319,7 @@ function reviewRound(state,nodes,now=Date.now(),limit=5){
  }
  return round;
 }
-function validate(c,n){let errors=[],ids=new Set(),subjects=new Set(),topics=new Map(),nodes=new Map();const check=(id)=>{if(!id||ids.has(id))errors.push('Doppelte/fehlende ID '+id);ids.add(id)};if(c.schemaVersion!==1||n.schemaVersion!==1)errors.push('Schema-Version');for(const s of c.subjects||[]){check('subject:'+s.id);subjects.add(s.id);const walk=t=>{check(t.id);topics.set(t.id,s.id);(t.children||[]).forEach(walk)};(s.topics||[]).forEach(walk)}for(const x of n.nodes||[]){nodes.set(x.id,x);if(!subjects.has(x.subject)||topics.get(x.topic)!==x.subject||topics.get(x.id)!==x.subject)errors.push('Themenreferenz '+x.id);if(!x.title||!x.goal||!x.explanation||!x.source||!Number.isInteger(x.version)||!x.items?.length||!['draft','structurally_validated','source_checked','factually_reviewed','released','needs_review','rejected','archived'].includes(x.status))errors.push('Knoten '+x.id);for(const q of x.items||[]){check(q.id);if(!q.family||!q.answers?.length||!q.prompt||!['choice','number','free','open','multi','order','match','cloze'].includes(q.type)||!DIM.includes(q.dimension)||!validStructured(q))errors.push('Aufgabe '+q.id);if(q.type==='choice'&&!q.answers.every(a=>q.options.includes(a)))errors.push('Option '+q.id)}if(x.flashcards!==undefined&&!Array.isArray(x.flashcards))errors.push('Karteikartenformat '+x.id);else for(const c of x.flashcards||[]){check(c?.id);if(!c||typeof c.id!=='string'||!c.id.startsWith(x.id+'-')||typeof c.front!=='string'||!c.front.trim()||typeof c.back!=='string'||!c.back.trim()||normalize(c.front)===normalize(c.back))errors.push('Ungültige Karteikarte '+x.id)}}const v=vocabularyMetrics(c,n);if(v.invalid)errors.push('Ungültige Vokabeleinträge: '+v.invalid);let done=new Set(),visiting=new Set();function visit(id){if(visiting.has(id)){errors.push('Voraussetzungszyklus '+id);return}if(done.has(id))return;let x=nodes.get(id);if(!x){errors.push('Unbekannter Knoten '+id);return}visiting.add(id);(x.prerequisites||[]).forEach(visit);visiting.delete(id);done.add(id)}nodes.forEach(x=>{visit(x.id);for(const id of x.related||[])if(!nodes.has(id)||id===x.id)errors.push('Ungültiger Querverweis '+x.id+' → '+id)});if(nodes.size!==(n.nodes||[]).length)errors.push('Doppelte Knoten');return errors;}
+function validate(c,n){let errors=[],ids=new Set(),subjects=new Set(),topics=new Map(),nodes=new Map();const check=(id)=>{if(!id||ids.has(id))errors.push('Doppelte/fehlende ID '+id);ids.add(id)};if(c.schemaVersion!==1||n.schemaVersion!==1)errors.push('Schema-Version');for(const s of c.subjects||[]){check('subject:'+s.id);subjects.add(s.id);const walk=t=>{check(t.id);topics.set(t.id,s.id);(t.children||[]).forEach(walk)};(s.topics||[]).forEach(walk)}for(const x of n.nodes||[]){nodes.set(x.id,x);if(!subjects.has(x.subject)||topics.get(x.topic)!==x.subject||topics.get(x.id)!==x.subject)errors.push('Themenreferenz '+x.id);if(!x.title||!x.goal||!x.explanation||!x.source||!Number.isInteger(x.version)||!x.items?.length||!['draft','structurally_validated','source_checked','factually_reviewed','released','needs_review','rejected','archived'].includes(x.status))errors.push('Knoten '+x.id);for(const q of x.items||[]){check(q.id);if(!q.family||!q.answers?.length||!q.prompt||!['choice','number','free','open',...structuredTypes].includes(q.type)||!DIM.includes(q.dimension)||!validStructured(q))errors.push('Aufgabe '+q.id);if(q.type==='choice'&&!q.answers.every(a=>q.options.includes(a)))errors.push('Option '+q.id)}if(x.flashcards!==undefined&&!Array.isArray(x.flashcards))errors.push('Karteikartenformat '+x.id);else for(const c of x.flashcards||[]){check(c?.id);if(!c||typeof c.id!=='string'||!c.id.startsWith(x.id+'-')||typeof c.front!=='string'||!c.front.trim()||typeof c.back!=='string'||!c.back.trim()||normalize(c.front)===normalize(c.back))errors.push('Ungültige Karteikarte '+x.id)}}const v=vocabularyMetrics(c,n);if(v.invalid)errors.push('Ungültige Vokabeleinträge: '+v.invalid);let done=new Set(),visiting=new Set();function visit(id){if(visiting.has(id)){errors.push('Voraussetzungszyklus '+id);return}if(done.has(id))return;let x=nodes.get(id);if(!x){errors.push('Unbekannter Knoten '+id);return}visiting.add(id);(x.prerequisites||[]).forEach(visit);visiting.delete(id);done.add(id)}nodes.forEach(x=>{visit(x.id);for(const id of x.related||[])if(!nodes.has(id)||id===x.id)errors.push('Ungültiger Querverweis '+x.id+' → '+id)});if(nodes.size!==(n.nodes||[]).length)errors.push('Doppelte Knoten');return errors;}
 function validAdventureRuns(runs){
  if(!runs||typeof runs!=='object'||Array.isArray(runs)||Object.keys(runs).length>100)return false;
  return Object.entries(runs).every(([id,r])=>/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)&&!['constructor','prototype'].includes(id)&&r&&typeof r==='object'&&Number.isInteger(r.version)&&r.version>=1&&r.version<=100&&Array.isArray(r.answers)&&r.answers.length<=100&&r.answers.every(v=>Number.isInteger(v)&&v>=0&&v<10)&&(r.picked===null||Number.isInteger(r.picked)&&r.picked>=0&&r.picked<10));
@@ -334,7 +370,7 @@ function validDiagnosticResume(resume) {
   check.history.length===resume.index && check.history.every((t,i)=>t && t.node===resume.tasks?.[i]?.node &&
    t.item===resume.tasks?.[i]?.item && [0,1,null].includes(t.score) && typeof t.hint==='boolean' && typeof t.skipped==='boolean'));
 }
-function validBackup(s){return !!(s&&s.schemaVersion===1&&(!('priorityMode' in s)||Object.hasOwn(recommendationWeights,s.priorityMode))&&(!('privateDecks' in s)||validPrivateDecks(s.privateDecks))&&Array.isArray(s.goals)&&s.goals.every(Number.isInteger)&&Array.isArray(s.paused)&&s.paused.every(x=>typeof x==='string')&&s.seen&&typeof s.seen==='object'&&Array.isArray(s.attempts)&&s.attempts.length<100000&&s.attempts.every(a=>typeof a.id==='string'&&typeof a.node==='string'&&typeof a.item==='string'&&typeof a.family==='string'&&Number.isInteger(a.version)&&DIM.includes(a.dimension)&&[0,1,null].includes(a.score)&&Number.isFinite(a.weight)&&a.weight>=0&&a.weight<=1&&Number.isFinite(Date.parse(a.at)))&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&s.reviews&&typeof s.reviews==='object'&&Object.values(s.reviews).every(r=>typeof r.node==='string'&&typeof r.item==='string'&&Number.isInteger(r.version)&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isFinite(Date.parse(r.due)))&&Array.isArray(s.notes)&&s.notes.every(n=>typeof n.title==='string'&&typeof n.text==='string')&&Number.isInteger(s.minutes)&&s.minutes>=5&&s.minutes<=60&&(!('playEnabled' in s)||typeof s.playEnabled==='boolean')&&(!('retention' in s)||[.85,.9,.95].includes(s.retention))&&Object.values(s.reviews).every(r=>!r.memory||(['adaptive-v1','fsrs6-v1'].includes(r.memory)&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))))&&(!('favorites' in s)||Array.isArray(s.favorites)&&s.favorites.every(x=>typeof x==='string'))&&(!('theme' in s)||['light','dark'].includes(s.theme))&&(!('reduced' in s)||typeof s.reduced==='boolean')&&(!('flashcardReviews' in s)||validFlashcardReviews(s.flashcardReviews))&&(!('adventureRuns' in s)||validAdventureRuns(s.adventureRuns))&&(!('assessmentResults' in s)||validAssessmentResults(s.assessmentResults))&&(!('savedRevision' in s)||Number.isSafeInteger(s.savedRevision)&&s.savedRevision>=0)&&(!s.resume||validDiagnosticResume(s.resume)&&typeof s.resume.nid==='string'&&Array.isArray(s.resume.tasks)&&s.resume.tasks.length>0&&s.resume.tasks.length<=1000&&s.resume.tasks.every(t=>typeof t.node==='string'&&typeof t.item==='string')&&Number.isInteger(s.resume.index)&&s.resume.index>=0&&s.resume.index<s.resume.tasks.length&&['intro','question','feedback'].includes(s.resume.stage)&&typeof s.resume.answer==='string'&&Array.isArray(s.resume.answers))); }
+function validBackup(s){return !!(s&&s.schemaVersion===1&&(!('dailyDiscovery' in s)||typeof s.dailyDiscovery==='boolean')&&(!('priorityMode' in s)||Object.hasOwn(recommendationWeights,s.priorityMode))&&(!('privateDecks' in s)||validPrivateDecks(s.privateDecks))&&Array.isArray(s.goals)&&s.goals.every(Number.isInteger)&&Array.isArray(s.paused)&&s.paused.every(x=>typeof x==='string')&&s.seen&&typeof s.seen==='object'&&Array.isArray(s.attempts)&&s.attempts.length<100000&&s.attempts.every(a=>typeof a.id==='string'&&typeof a.node==='string'&&typeof a.item==='string'&&typeof a.family==='string'&&Number.isInteger(a.version)&&DIM.includes(a.dimension)&&[0,1,null].includes(a.score)&&Number.isFinite(a.weight)&&a.weight>=0&&a.weight<=1&&Number.isFinite(Date.parse(a.at)))&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&s.reviews&&typeof s.reviews==='object'&&Object.values(s.reviews).every(r=>typeof r.node==='string'&&typeof r.item==='string'&&Number.isInteger(r.version)&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isFinite(Date.parse(r.due)))&&Array.isArray(s.notes)&&s.notes.every(n=>typeof n.title==='string'&&typeof n.text==='string')&&Number.isInteger(s.minutes)&&s.minutes>=5&&s.minutes<=60&&(!('playEnabled' in s)||typeof s.playEnabled==='boolean')&&(!('retention' in s)||[.85,.9,.95].includes(s.retention))&&Object.values(s.reviews).every(r=>!r.memory||(['adaptive-v1','fsrs6-v1'].includes(r.memory)&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))))&&(!('favorites' in s)||Array.isArray(s.favorites)&&s.favorites.every(x=>typeof x==='string'))&&(!('theme' in s)||['light','dark'].includes(s.theme))&&(!('reduced' in s)||typeof s.reduced==='boolean')&&(!('flashcardReviews' in s)||validFlashcardReviews(s.flashcardReviews))&&(!('adventureRuns' in s)||validAdventureRuns(s.adventureRuns))&&(!('assessmentResults' in s)||validAssessmentResults(s.assessmentResults))&&(!('savedRevision' in s)||Number.isSafeInteger(s.savedRevision)&&s.savedRevision>=0)&&(!s.resume||validDiagnosticResume(s.resume)&&typeof s.resume.nid==='string'&&Array.isArray(s.resume.tasks)&&s.resume.tasks.length>0&&s.resume.tasks.length<=1000&&s.resume.tasks.every(t=>typeof t.node==='string'&&typeof t.item==='string')&&Number.isInteger(s.resume.index)&&s.resume.index>=0&&s.resume.index<s.resume.tasks.length&&['intro','question','feedback'].includes(s.resume.stage)&&typeof s.resume.answer==='string'&&Array.isArray(s.resume.answers))); }
 function auditMetrics(catalog,data){
  // Fixed 10X baseline: commit 8af2caa0ad01c92746071344371228b0e88ea745. Subjects are retained; all existing domains must expand.
  const targets={"subjects":205,"nodes":21440,"tasks":72200,"mainTopics":19130,"uniqueWords":2549370,"studySections":57330,"selfChecks":14820,"visualNodes":400,"flashcards":42880};
@@ -395,5 +431,5 @@ function auditMetrics(catalog,data){
  return {stats,targets,gaps,allNumericalTargetsReached:Object.values(gaps).every(n=>n===0),subjects,quality:{countedTasks,countedTopics,exactDuplicateTaskCount:stats.tasks-countedTasks,exactDuplicateTaskGroups:exactDuplicateTaskGroups.length,exactDuplicateTaskExamples:exactDuplicateTaskGroups.slice(0,20),duplicateTopicLabels:topicDuplicates.length,duplicateTopicExamples:topicDuplicates.slice(0,20),depth,difficulty,taskTypes,qualityCounts,repeatedPromptGroups:repeatedPromptGroups.length,repeatedPromptExamples:repeatedPromptGroups.slice(0,20),method:"Unique words count exact normalized teaching blocks once globally, in storage order; semantic duplicates require human review. Source links are not verified citations. Reference per subject is an indicative prioritization, not a curriculum requirement. Missing prerequisite count includes legitimate introductory nodes. Repeated prompts are review candidates, not automatically duplicates. Targets use exact normalized task signatures and distinct nonempty main-topic labels per subject, not raw stored counts. Different phrasing and cross-format duplicates still require editorial review. Depth counts all teaching words per node including repeated blocks; source_checked is a stored status, not independent evidence."}};
 }
 
-return {parsePrivateCards,validPrivateDecks,auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,displayAnswer,record,evidence,mastery,nextDiagnostic,stateLabel,due,reviewRound,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
+return {parsePrivateCards,validPrivateDecks,auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,estimateFeedback,displayAnswer,record,evidence,mastery,nextDiagnostic,stateLabel,due,reviewRound,dailyDiscovery,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
 if(typeof module!=='undefined')module.exports=Engine;
