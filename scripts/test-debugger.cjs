@@ -135,3 +135,33 @@ console.log('DEBUGGER checks passed: ATLAS references, ambiguity, arithmetic vs.
  assert.equal(D.evaluate(D.tasks([sine]).find(t=>t.kind==='repair'),'14').score,1);
  assert.equal(D.evaluate(D.tasks([sine]).find(t=>t.kind==='transfer'),'9').score,1);
  assert.equal(D.evaluate(D.tasks([sine]).find(t=>t.kind==='transfer'),'36').score,0);
+
+ // Run the complete local diagnostic workflow for the additional independently authored batch.
+ const addedIds=new Set(["english-past-perfect-reference","spanish-relative-person-place","italian-relative-after-preposition","euclid-remainder-quotient","circle-center-sign","riemann-endpoint-width","projection-component-direction","iqr-quartile-difference","covariance-scale-factor","proof-cases-zero-boundary","torque-lever-product","bond-energy-balance-sign","recombination-frequency-denominator","magnitude-log-scale","porosity-permeability-connectivity","relative-humidity-ratio","albedo-absorbed-reflected","working-memory-externalization","cambium-xylem-direction","allometry-volume-cubic","topological-prerequisite-order","property-test-sort-invariants","progressive-enhancement-content-first","focus-return-trigger","baseline-imbalanced-accuracy"]);
+ const added=profiles.filter(p=>addedIds.has(p.id));
+ assert.equal(added.length,25);
+ for(const p of added){
+  const trigger=p.triggers[0];
+  const event={id:'cycle-'+p.id,node:p.node,item:trigger.item,family:trigger.item,score:0,answer:trigger.answers[0],at:stamp(0)};
+  let entry=D.open(event,profiles,{minutes:1});
+  assert.equal(entry.hypotheses[0]?.profile,p.id);
+  let task=D.next(entry,profiles);
+  let result=D.respond(entry,task,task.signals[0],profiles,{at:base});
+  assert.equal(result.result.score,0,p.id);
+  assert.equal(result.caseState.profile,p.id);
+  entry=result.caseState;
+  for(const kind of ['contrast','repair']){
+   task=D.next(entry,profiles);
+   assert.equal(task.kind,kind,p.id);
+   result=D.respond(entry,task,task.answers[0],profiles,{at:base+60000});
+   assert.equal(result.result.score,1,p.id);
+   entry=result.caseState;
+  }
+  assert.equal(entry.status,'awaiting-transfer',p.id);
+  const review=D.reviewTask(entry,profiles,base+day+60000);
+  assert.equal(D.evaluate(review,review.answers[0]).score,1,p.id);
+  const final=D.verify(entry,{id:p.id+'-later',node:p.node,item:review.id,family:review.family,context:review.context,kind:'echo',score:1,weight:1,hint:false,at:stamp(day+60000)},profiles);
+  assert.equal(final.status,'resolved',p.id);
+ }
+ assert.ok(profiles.length>=100,'initial DEBUGGER target');
+ console.log('Additional '+added.length+' diagnostic profiles: trigger, contrast, repair and delayed verification passed.');
