@@ -23,7 +23,13 @@ const server=http.createServer(async(req,res)=>{
   await page.locator('#app h1').waitFor({timeout:30000});
   assert.equal(await page.evaluate(()=>Engine.validate(CAT,DATA).length),0);
   assert.match(await page.locator('#app h1').textContent(),/Wissen, das bleibt/);
-  const nav=async id=>{await page.locator('nav button[data-id="'+id+'"]').click();await page.locator('#app h1').waitFor()};
+  assert.equal(await page.locator('#nav button').count(),6);
+  const nav=async id=>{
+   const parent={training:'lernen',play:'lernen',atlas:'entdecken',analyse:'profil',settings:'profil'}[id];
+   await page.locator('nav button[data-id="'+(parent||id)+'"]').click();
+   if(parent)await page.locator('.section-tools [data-id="'+id+'"]').click();
+   await page.locator('#app h1').waitFor();
+  };
   const solveStructured=async q=>{
    const fields=page.locator('[data-structured]');
    if(q.type==='multi'){for(const i of q.solution)await fields.nth(i).check()}
@@ -190,7 +196,7 @@ const server=http.createServer(async(req,res)=>{
   assert.ok(await page.evaluate(()=>session.tasks.length>0&&session.tasks.every(t=>node(t.node).subject===1)));
   assert.ok(await page.evaluate(()=>session.tasks.reduce((sum,t)=>sum+t.estimatedMinutes,0)<=22));
   await nav('settings');await page.locator('[data-action="playToggle"]').click();
-  assert.equal(await page.locator('nav [data-id="play"]').count(),0);
+  await nav('lernen');assert.equal(await page.locator('.section-tools [data-id="play"]').count(),0);await nav('settings');
   await page.reload({waitUntil:'load'});await page.locator('#app h1').waitFor();
   await page.waitForFunction(()=>state.playEnabled===false&&state.minutes===22);
   assert.equal(await page.evaluate(()=>state.attempts.length),1);
@@ -294,6 +300,66 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await page.locator('#guideCheckSolution').count(),0);
   assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,reviews:JSON.stringify(state.reviews)})),before);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Mobile selfcheck overflows');
+  // The six primary sections remain available on a narrow phone.
+  await page.setViewportSize({width:320,height:800});
+  assert.equal(await page.locator('#nav button').count(),6);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'320px navigation overflow');
+  await nav('entdecken');
+  await page.locator('#search').fill('Kartografie');
+  await page.locator('#results [data-action="subject"][data-id="62"]').click();
+  await page.locator('[data-action="diagnostic"]').click();
+  assert.equal(await page.evaluate(()=>session.diagnostic.subject),62);
+  for(let n=0;n<3;n++)await page.locator('[data-action="skip"]').click();
+  assert.match(await page.locator('#app h1').textContent(),/Dein Einstieg in Kartografie/);
+  assert.match(await page.locator('#app').textContent(),/0 Aufgaben bewertet · 3 übersprungen/);
+
+  await nav('play');
+  await page.locator('[data-action="fieldMission"]').click();
+  const fieldChoice='Nous comptons les oiseaux depuis avril.';
+  await page.getByRole('button',{name:fieldChoice,exact:true}).click();
+  await page.locator('[data-action="submit"]').click();
+  await page.locator('[data-action="next"]').click();
+  await page.locator('#answer').fill('60');
+  // A refresh immediately after input must preserve the open mission and answer.
+  await page.reload({waitUntil:'load'});
+  await nav('heute');
+  await page.locator('[data-action="resume"]').click();
+  assert.equal(await page.locator('#answer').inputValue(),'60');
+  await page.locator('[data-action="submit"]').click();
+  await page.locator('[data-action="next"]').click();
+  await page.locator('#answer').fill('430');
+  await page.locator('[data-action="submit"]').click();
+  await page.locator('[data-action="next"]').click();
+  await page.locator('#answer').fill('Reihen beschriften und eine Datentabelle anbieten.');
+  await page.locator('[data-action="submit"]').click();
+  await page.locator('[data-action="next"]').click();
+  assert.match(await page.locator('#app h1').textContent(),/Feldbuch abgeschlossen/);
+  assert.match(await page.locator('#app').textContent(),/3 von 3 automatisch bewertbaren Stationen/);
+  assert.ok(await page.evaluate(()=>state.reviews['s109-feldbuch-quadrat-q2']?.memory==='fsrs6-v1'));
+
+  await nav('wissen');
+  await page.locator('#materialForm summary').click();
+  await page.locator('#materialSource').fill('Meine Testkarten');
+  await page.locator('#materialText').fill('Dein Wort\tDie Antwort\nDein Wort\tDie Antwort\nZweite Frage\tZweite Antwort');
+  await page.locator('[data-action="materialPreview"]').click();
+  assert.match(await page.locator('#materialPreview').textContent(),/2 neue Karten · 1 Dubletten/);
+  await page.locator('[data-action="materialConfirm"]').click();
+  await page.locator('[data-action="materialLearn"]').click();
+  await page.locator('[data-action="cardsReveal"]').click();
+  assert.match(await page.locator('#flashAnswer').textContent(),/Die Antwort/);
+  await page.locator('[data-action="cardsRate"][data-id="good"]').click();
+  const privateData=await page.evaluate(()=>({decks:state.privateDecks,reviews:state.flashcardReviews}));
+  const exportPage=await browser.newPage({acceptDownloads:true});
+  try {
+   await nav('profil');
+   const [backup]=await Promise.all([page.waitForEvent('download'),page.locator('[data-action="export"]').click()]);
+   await exportPage.goto(url+'#profil',{waitUntil:'load'});
+   await exportPage.locator('#backup').setInputFiles(await backup.path());
+   await exportPage.locator('[data-action="confirmImport"]').click();
+   await exportPage.reload({waitUntil:'load'});
+   await exportPage.waitForFunction(()=>state.privateDecks?.length===1 && !!db);
+   assert.deepEqual(await exportPage.evaluate(()=>({decks:state.privateDecks,reviews:state.flashcardReviews})),privateData);
+  } finally {await exportPage.close()}
   assert.deepEqual(errors,[]);
   const offlineContext=await browser.newContext();
   try{
