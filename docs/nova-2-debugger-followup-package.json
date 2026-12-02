@@ -1,0 +1,2737 @@
+{
+  "version": 1,
+  "errors": [
+    {
+      "id": "polynomial-degree-count",
+      "node": "s12-t4-grundlagen",
+      "category": "concept",
+      "title": "Polynomgrad statt Anzahl der Terme",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s12-t4-grundlagen-i2",
+          "answers": [
+            "2"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Der Grad ist die höchste Potenz mit nichtverschwindendem Koeffizienten.",
+      "alternative": "Ordne Terme nach ihren Exponenten.",
+      "example": "7x⁵+2 hat Grad fünf.",
+      "counterexample": "Zwei Terme bedeuten nicht Grad zwei.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Terme",
+        "prompt": "Grad von 3x⁴+x?",
+        "answers": [
+          "4"
+        ],
+        "hint": "Höchster Exponent.",
+        "feedback": "4.",
+        "signals": [
+          "2"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Nullkoeffizient",
+        "prompt": "Grad von 0x⁶+2x²+1?",
+        "answers": [
+          "2"
+        ],
+        "hint": "Nullterm entfällt.",
+        "feedback": "2."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Vereinfachen",
+        "prompt": "Grad von x⁵−x⁵+4x³+8?",
+        "answers": [
+          "3"
+        ],
+        "hint": "Gleichartige Terme zusammenfassen.",
+        "feedback": "3."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Funktionsmodell",
+        "prompt": "Grad von 3t²+0,1t⁷+9?",
+        "answers": [
+          "7"
+        ],
+        "hint": "Auch kleine Koeffizienten zählen.",
+        "feedback": "7."
+      }
+    },
+    {
+      "id": "system-elimination-missing-division",
+      "node": "s12-t5-grundlagen",
+      "category": "sequence",
+      "title": "Nach Elimination durch Koeffizienten teilen",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s12-t5-grundlagen-i2",
+          "answers": [
+            "6"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Nach Addition der Gleichungen muss die neue Gleichung gelöst werden.",
+      "alternative": "Schreibe die Koeffizienten mit.",
+      "example": "x+y=7 und x−y=3 ergibt 2x=10, x=5.",
+      "counterexample": "10 ist nicht direkt x.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Addition",
+        "prompt": "x+y=9, x−y=3: x?",
+        "answers": [
+          "6"
+        ],
+        "hint": "Addieren, durch zwei teilen.",
+        "feedback": "2x=12.",
+        "signals": [
+          "12"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Koeffizient",
+        "prompt": "3x=18: x?",
+        "answers": [
+          "6"
+        ],
+        "hint": "Beide Seiten durch drei.",
+        "feedback": "6."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Gleichungen",
+        "prompt": "2x+y=14, x−y=1: x?",
+        "answers": [
+          "5"
+        ],
+        "hint": "Addiert 3x=15.",
+        "feedback": "5."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Ticketmodell",
+        "prompt": "Zwei Preise x,y erfüllen x+y=18 und x−y=4. x in Euro?",
+        "answers": [
+          "11"
+        ],
+        "hint": "2x=22.",
+        "feedback": "11."
+      }
+    },
+    {
+      "id": "triangle-angle-sum-not-third",
+      "node": "s13-t1-grundlagen",
+      "category": "rule",
+      "title": "Bekannte Winkel von 180 Grad abziehen",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s13-t1-grundlagen-i2",
+          "answers": [
+            "110"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Die Innenwinkel eines ebenen Dreiecks ergeben 180°.",
+      "alternative": "Die Summe bekannter Winkel ist ein Zwischenergebnis.",
+      "example": "Bei 30° und 60° fehlt 90°.",
+      "counterexample": "Bei 20° und 40° fehlt 120°, nicht 60°.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Dreieck",
+        "prompt": "Innenwinkel 35° und 45°: dritter Winkel?",
+        "answers": [
+          "100"
+        ],
+        "hint": "Von 180 abziehen.",
+        "feedback": "180−80=100.",
+        "signals": [
+          "80"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Winkelvergleich",
+        "prompt": "Innenwinkel 20° und 40°: dritter Winkel?",
+        "answers": [
+          "120"
+        ],
+        "hint": "180−60.",
+        "feedback": "120°."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Konstruktion",
+        "prompt": "Innenwinkel 72° und 31°: dritter Winkel?",
+        "answers": [
+          "77"
+        ],
+        "hint": "180−72−31.",
+        "feedback": "77°."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Dachquerschnitt",
+        "prompt": "Beide Basiswinkel eines dreieckigen Querschnitts sind je 48°. Spitzenwinkel?",
+        "answers": [
+          "84"
+        ],
+        "hint": "Beide abziehen.",
+        "feedback": "180−96=84."
+      }
+    },
+    {
+      "id": "cuboid-volume-addition",
+      "node": "s13-t2-grundlagen",
+      "category": "rule",
+      "title": "Volumen als Produkt berechnen",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s13-t2-grundlagen-i2",
+          "answers": [
+            "9"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Quader­volumen ist Grundfläche mal Höhe.",
+      "alternative": "Zähle Würfel pro Schicht und Schichten.",
+      "example": "2×4×3 enthält 24 Einheitswürfel.",
+      "counterexample": "2+4+3 zählt keine Kubikeinheiten.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Würfelmodell",
+        "prompt": "Quader 2×5×3 cm: Volumen in cm³?",
+        "answers": [
+          "30"
+        ],
+        "hint": "Drei Maße multiplizieren.",
+        "feedback": "30.",
+        "signals": [
+          "10"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Fläche",
+        "prompt": "Rechteck 2×5 cm: Fläche in cm²?",
+        "answers": [
+          "10"
+        ],
+        "hint": "Nur zwei Dimensionen.",
+        "feedback": "10."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Packung",
+        "prompt": "Karton 4×7×2 cm: Volumen in cm³?",
+        "answers": [
+          "56"
+        ],
+        "hint": "28 mal 2.",
+        "feedback": "56."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Behälter",
+        "prompt": "Rechteckiger Behälter 10×8×6 cm: Volumen in cm³?",
+        "answers": [
+          "480"
+        ],
+        "hint": "Alle Innenmaße multiplizieren.",
+        "feedback": "480."
+      }
+    },
+    {
+      "id": "arithmetic-sequence-multiplying",
+      "node": "s14-t2-grundlagen",
+      "category": "rule",
+      "title": "Konstante Differenz statt Verdopplung",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s14-t2-grundlagen-i2",
+          "answers": [
+            "22"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Arithmetische Folgen addieren dieselbe Differenz.",
+      "alternative": "Berechne benachbarte Differenzen.",
+      "example": "4,7,10,13: plus drei.",
+      "counterexample": "Verdopplung führt zu einer anderen Folge.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Folge",
+        "prompt": "3,7,11,15,… nächstes Glied?",
+        "answers": [
+          "19"
+        ],
+        "hint": "Differenz vier.",
+        "feedback": "19.",
+        "signals": [
+          "30"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Geometrische Folge",
+        "prompt": "2,4,8,16,… nächstes Glied?",
+        "answers": [
+          "32"
+        ],
+        "hint": "Hier Faktor zwei.",
+        "feedback": "32."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Abstieg",
+        "prompt": "20,17,14,11,… nächstes Glied?",
+        "answers": [
+          "8"
+        ],
+        "hint": "Differenz −3.",
+        "feedback": "8."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Sparmodell",
+        "prompt": "Ohne Zinsen nach gleichen Einzahlungen: 30,45,60,75 Euro. Nächster Stand?",
+        "answers": [
+          "90"
+        ],
+        "hint": "Je Einzahlung 15 Euro.",
+        "feedback": "90."
+      }
+    },
+    {
+      "id": "geometric-series-ratio-not-sum",
+      "node": "s14-t3-grundlagen",
+      "category": "concept",
+      "title": "Quotient einer Reihe nicht als Summe lesen",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s14-t3-grundlagen-i2",
+          "answers": [
+            "0.5"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Für |q| kleiner als eins gilt Summe 1/(1−q).",
+      "alternative": "q bestimmt die Folgeterme, nicht die Gesamtsumme.",
+      "example": "Bei q=1/2 ist die Summe 2.",
+      "counterexample": "Der Startterm ist bereits 1.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Reihe",
+        "prompt": "Summe 1+1/4+1/16+… auf zwei Dezimalstellen gerundet?",
+        "answers": [
+          "1.33"
+        ],
+        "hint": "1/(1−0,25).",
+        "feedback": "4/3≈1,33.",
+        "signals": [
+          "0.25"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Startterm",
+        "prompt": "Für q=0: Summe 1+q+q²+…?",
+        "answers": [
+          "1"
+        ],
+        "hint": "Der Startterm bleibt.",
+        "feedback": "1."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Grenzwert",
+        "prompt": "q=0,75. Berechne 1/(1−q).",
+        "answers": [
+          "4"
+        ],
+        "hint": "Nenner 0,25.",
+        "feedback": "4."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Wegmodell",
+        "prompt": "Ein Weg besteht aus 8 m, danach 4 m, 2 m und immer halb so viel. Gesamtlänge im Grenzwert?",
+        "answers": [
+          "16"
+        ],
+        "hint": "8/(1−0,5).",
+        "feedback": "16."
+      }
+    },
+    {
+      "id": "integral-height-without-width",
+      "node": "s14-t7-grundlagen",
+      "category": "concept",
+      "title": "Konstante Rate über das Intervall akkumulieren",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s14-t7-grundlagen-i2",
+          "answers": [
+            "2"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Integral einer Konstanten c über [a,b] ist c·(b−a).",
+      "alternative": "Zeichne das Rechteck unter der Funktion.",
+      "example": "f=4 auf [1,3] ergibt 8.",
+      "counterexample": "Der Funktionswert 4 allein ist nicht das Integral.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Rechteck",
+        "prompt": "Integral von 3 über [0,5]?",
+        "answers": [
+          "15"
+        ],
+        "hint": "Höhe mal Breite.",
+        "feedback": "15.",
+        "signals": [
+          "3"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Verschiebung",
+        "prompt": "Integral von 3 über [2,3]?",
+        "answers": [
+          "3"
+        ],
+        "hint": "Breite eins.",
+        "feedback": "3."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Orientierung",
+        "prompt": "Integral von −2 über [1,5]?",
+        "answers": [
+          "-8"
+        ],
+        "hint": "Negative Höhe mal Breite.",
+        "feedback": "−8."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Zufluss",
+        "prompt": "Konstanter Zufluss 4 Liter pro Minute über 7 Minuten. Gesamtmenge in Litern?",
+        "answers": [
+          "28"
+        ],
+        "hint": "Rate mal Dauer.",
+        "feedback": "28."
+      }
+    },
+    {
+      "id": "vector-sign-loss",
+      "node": "s15-t1-grundlagen",
+      "category": "arithmetic",
+      "title": "Vorzeichen bei Vektoraddition erhalten",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s15-t1-grundlagen-07-recall",
+          "answers": [
+            "6"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Vektoren komponentenweise mit Vorzeichen addieren.",
+      "alternative": "Negative Komponenten bedeuten entgegengesetzte Richtung.",
+      "example": "(3,2)+(−5,1)=(−2,3).",
+      "counterexample": "3+5 ist nicht 3+(−5).",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Koordinaten",
+        "prompt": "Erste Komponente von (4,2)+(−7,5)?",
+        "answers": [
+          "-3"
+        ],
+        "hint": "4−7.",
+        "feedback": "−3.",
+        "signals": [
+          "11"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Zweite Komponente",
+        "prompt": "Zweite Komponente von (4,2)+(−7,5)?",
+        "answers": [
+          "7"
+        ],
+        "hint": "2+5.",
+        "feedback": "7."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Vektorrechnung",
+        "prompt": "Erste Komponente von (−6,8)+(2,−1)?",
+        "answers": [
+          "-4"
+        ],
+        "hint": "−6+2.",
+        "feedback": "−4."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Karte",
+        "prompt": "Ein Objekt bewegt sich 9 m nach Osten, dann 13 m nach Westen. Netto-Ostkomponente in Metern?",
+        "answers": [
+          "-4"
+        ],
+        "hint": "Westen zählt negativ.",
+        "feedback": "9−13=−4."
+      }
+    },
+    {
+      "id": "determinant-diagonal-sum",
+      "node": "s15-t5-grundlagen",
+      "category": "concept",
+      "title": "Determinante einer Diagonalmatrix ist Produkt",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s15-t5-grundlagen-i2",
+          "answers": [
+            "5"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Bei einer Diagonalmatrix ist die Determinante das Produkt der Diagonalelemente.",
+      "alternative": "Bei 2×2 gilt ad−bc; b und c sind null.",
+      "example": "diag(4,5) hat Determinante 20.",
+      "counterexample": "Die Summe 9 ist die Spur.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Matrix",
+        "prompt": "Determinante von diag(3,4)?",
+        "answers": [
+          "12"
+        ],
+        "hint": "Multiplizieren.",
+        "feedback": "12.",
+        "signals": [
+          "7"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Spur",
+        "prompt": "Spur von diag(3,4)?",
+        "answers": [
+          "7"
+        ],
+        "hint": "Addieren.",
+        "feedback": "7."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Nullfaktor",
+        "prompt": "Determinante von diag(0,8)?",
+        "answers": [
+          "0"
+        ],
+        "hint": "Ein Nullfaktor reicht.",
+        "feedback": "0."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Flächenmodell",
+        "prompt": "Lineare Abbildung skaliert x mit 2 und y mit 5. Flächenfaktor?",
+        "answers": [
+          "10"
+        ],
+        "hint": "Betrag der Determinante.",
+        "feedback": "10."
+      }
+    },
+    {
+      "id": "quadrat-presence-versus-abundance",
+      "node": "s109-feldbuch-quadrat",
+      "category": "concept",
+      "title": "Präsenz pro Probefläche statt Individuenzahl",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s109-feldbuch-quadrat-q1",
+          "answers": [
+            "12"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Eine besetzte Fläche zählt bei Präsenzzählung einmal.",
+      "alternative": "Trenne besetzte Flächen und Triebe.",
+      "example": "30 Triebe in einer Fläche ergeben eine besetzte Fläche.",
+      "counterexample": "Viele Triebe sind nicht viele Flächen.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Wiesenraster",
+        "prompt": "Drei Quadrate enthalten 0,4,9 Triebe. Wie viele sind besetzt?",
+        "answers": [
+          "2"
+        ],
+        "hint": "Zähle Quadrate mit mindestens einem Trieb.",
+        "feedback": "Zwei.",
+        "signals": [
+          "13"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Abundanz",
+        "prompt": "Dieselben drei Quadrate enthalten 0,4,9 Triebe. Gesamtzahl Triebe?",
+        "answers": [
+          "13"
+        ],
+        "hint": "Individuen zählen.",
+        "feedback": "13."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Proben",
+        "prompt": "Fünf Quadrate enthalten 3,0,0,8,1 Triebe. Besetzte Quadrate?",
+        "answers": [
+          "3"
+        ],
+        "hint": "Zähle positive Werte.",
+        "feedback": "Drei."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Monitoring",
+        "prompt": "20 Probeflächen, Art auf 8 vorhanden. Präsenzanteil in Prozent?",
+        "answers": [
+          "40"
+        ],
+        "hint": "8/20·100.",
+        "feedback": "40 %."
+      }
+    },
+    {
+      "id": "survey-denominator-missing-members",
+      "node": "s16-feldbuch-grenzen",
+      "category": "concept",
+      "title": "Bezugsgruppe einschließlich fehlender Antworten",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s16-feldbuch-grenzen-q1",
+          "answers": [
+            "24"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Für einen Anteil unter allen Mitgliedern ist die Gesamtzahl der Nenner.",
+      "alternative": "Unterscheide Antwortende und Zielgruppe.",
+      "example": "Bei 30 Mitgliedern, 20 Antworten bleibt 30 der Nenner für alle.",
+      "counterexample": "20 beantwortet nur Fragen zur antwortenden Teilgruppe.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Abstimmung",
+        "prompt": "40 Mitglieder, 30 Antworten. Nenner für Anteil aller Mitglieder?",
+        "answers": [
+          "40"
+        ],
+        "hint": "Alle sind Zielgruppe.",
+        "feedback": "40.",
+        "signals": [
+          "30"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Teilgruppe",
+        "prompt": "40 Mitglieder, 30 Antworten, 15 Ja. Nenner für Anteil unter Antwortenden?",
+        "answers": [
+          "30"
+        ],
+        "hint": "Nur Antwortende.",
+        "feedback": "30."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Grenzen",
+        "prompt": "50 Mitglieder, 30 Antworten, 20 Ja. Untergrenze der Ja-Quote aller in Prozent?",
+        "answers": [
+          "40"
+        ],
+        "hint": "Keine weiteren Ja annehmen.",
+        "feedback": "20/50·100=40."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Befragung",
+        "prompt": "100 eingeladene Personen, 70 Antworten, 42 Ja. Obergrenze des Ja-Anteils aller in Prozent?",
+        "answers": [
+          "72"
+        ],
+        "hint": "30 fehlende könnten Ja sein.",
+        "feedback": "(42+30)/100·100=72."
+      }
+    },
+    {
+      "id": "raster-cell-center-edge",
+      "node": "s62-feldbuch-rastermitte",
+      "category": "concept",
+      "title": "Zellmitte nicht mit Zellkante gleichsetzen",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s62-feldbuch-rastermitte-q1",
+          "answers": [
+            "1"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Die Mitte liegt eine halbe Zellbreite von der linken Kante entfernt.",
+      "alternative": "Halbiere die Strecke.",
+      "example": "Zelle x=10 bis 14: Mitte 12.",
+      "counterexample": "14 ist die rechte Kante.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Raster",
+        "prompt": "Zelle x=0 bis x=8: Mittelpunktkoordinate?",
+        "answers": [
+          "4"
+        ],
+        "hint": "Breite halbieren.",
+        "feedback": "4.",
+        "signals": [
+          "8"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Kante",
+        "prompt": "Zelle x=2 bis x=8: rechte Kante?",
+        "answers": [
+          "8"
+        ],
+        "hint": "Grenze statt Mitte.",
+        "feedback": "8."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Versatz",
+        "prompt": "Linke Kante 15, Breite 6: Mitte?",
+        "answers": [
+          "18"
+        ],
+        "hint": "15+6/2.",
+        "feedback": "18."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Kartenpixel",
+        "prompt": "Linke Kante 120 m, Breite 20 m: Mittelpunktkoordinate in Metern?",
+        "answers": [
+          "130"
+        ],
+        "hint": "Halbe Breite addieren.",
+        "feedback": "130."
+      }
+    },
+    {
+      "id": "linear-forcing-ignore-coefficient",
+      "node": "s126-10x14-atlas-linear-forcing",
+      "category": "rule",
+      "title": "Stationären Zustand durch Koeffizienten teilen",
+      "status": "author-draft",
+      "triggers": [
+        {
+          "item": "s126-10x14-atlas-linear-forcing-q1",
+          "answers": [
+            "12"
+          ],
+          "type": "number"
+        }
+      ],
+      "explanation": "Im konstanten Zustand ist die Ableitung null; bei y′+ay=b bleibt ay=b.",
+      "alternative": "Setze y′=0, dann löse nach y.",
+      "example": "y′+2y=10: y=5.",
+      "counterexample": "y=10 wäre nur bei a=1 korrekt.",
+      "prerequisites": [],
+      "diagnostic": {
+        "type": "number",
+        "context": "Modellgleichung",
+        "prompt": "Konstante Lösung von y′+4y=20?",
+        "answers": [
+          "5"
+        ],
+        "hint": "4y=20.",
+        "feedback": "5.",
+        "signals": [
+          "20"
+        ]
+      },
+      "contrast": {
+        "type": "number",
+        "context": "Spezialfall",
+        "prompt": "Konstante Lösung von y′+y=7?",
+        "answers": [
+          "7"
+        ],
+        "hint": "Ableitung null, y nicht zwingend.",
+        "feedback": "7."
+      },
+      "repair": {
+        "type": "number",
+        "context": "Gleichgewicht",
+        "prompt": "Konstante Lösung von y′+5y=−15?",
+        "answers": [
+          "-3"
+        ],
+        "hint": "Durch fünf teilen.",
+        "feedback": "−3."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Temperaturmodell",
+        "prompt": "Modell einer Temperaturdifferenz y′+0,5y=6. Stationäre Differenz?",
+        "answers": [
+          "12"
+        ],
+        "hint": "0,5y=6.",
+        "feedback": "12."
+      }
+    },
+    {
+      "id": "climate-weather-single-day",
+      "node": "s25-t4-grundlagen",
+      "category": "model",
+      "title": "Wetter und Klimaprojektion auseinanderhalten",
+      "explanation": "Klimaprojektionen beschreiben statistische Eigenschaften unter Modellannahmen, nicht den exakten Wetterablauf eines bestimmten Tages.",
+      "alternative": "Vergleiche Verteilungen über viele Jahre statt Kalenderdaten.",
+      "example": "Eine Projektion kann eine Zunahme heißer Tage untersuchen.",
+      "counterexample": "Ein kühler Tag widerlegt keinen langfristigen Erwärmungstrend.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s25-t4-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Projektion",
+        "prompt": "Was ist für eine langfristige Klimaprojektion ein sinnvolles Ergebnis?",
+        "answers": [
+          "Verteilung der Sommertemperaturen"
+        ],
+        "options": [
+          "Temperatur am 7. Juli in 2070",
+          "Verteilung der Sommertemperaturen"
+        ],
+        "hint": "Frage nach einer statistischen Größe.",
+        "feedback": "Verteilung der Sommertemperaturen. Frage nach einer statistischen Größe.",
+        "signals": [
+          "Temperatur am 7. Juli in 2070"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Wetterdienst",
+        "prompt": "Welche Frage betrifft Wetter?",
+        "answers": [
+          "Regnet es morgen in der Stadt?"
+        ],
+        "options": [
+          "Wie ändert sich die mittlere Niederschlagsmenge über Jahrzehnte?",
+          "Regnet es morgen in der Stadt?"
+        ],
+        "hint": "Achte auf den Zeitraum.",
+        "feedback": "Regnet es morgen in der Stadt?. Achte auf den Zeitraum."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Auswertung",
+        "prompt": "Eine Region hat 30 Jahre Messwerte. Welche Auswertung beschreibt Klima eher?",
+        "answers": [
+          "Häufigkeit heißer Tage pro Jahr"
+        ],
+        "options": [
+          "Nur der heutige Höchstwert",
+          "Häufigkeit heißer Tage pro Jahr"
+        ],
+        "hint": "Vergleiche viele Jahre.",
+        "feedback": "Häufigkeit heißer Tage pro Jahr. Vergleiche viele Jahre."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Stadtplanung",
+        "prompt": "Eine Modellstudie vergleicht die Häufigkeit heißer Tage in zwei 30-jährigen Zeiträumen. Untersucht sie Wetter oder Klima?",
+        "answers": [
+          "Klima"
+        ],
+        "hint": "Achte auf Häufigkeiten über Jahrzehnte.",
+        "feedback": "Klima: langfristige Verteilungen statt einzelner Wettertage."
+      }
+    },
+    {
+      "id": "climate-proxy-not-thermometer",
+      "node": "s25-t5-grundlagen",
+      "category": "source",
+      "title": "Indirekte Klimaarchive als Evidenz erkennen",
+      "explanation": "Ein Proxy liefert indirekte Hinweise auf vergangene Umweltbedingungen, wenn die Beziehung fachlich kalibriert ist.",
+      "alternative": "Unterscheide Messgröße und rekonstruierte Zielgröße.",
+      "example": "Isotopenverhältnisse in Eis können Hinweise auf frühere Temperaturen geben.",
+      "counterexample": "Ein Isotopenwert ist nicht unmittelbar eine Thermometerablesung.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s25-t5-grundlagen-i2",
+          "answers": [
+            "Nein"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Eisarchiv",
+        "prompt": "Wie lässt sich ein Eisbohrkern zur Klimageschichte nutzen?",
+        "answers": [
+          "Über kalibrierte indirekte Indikatoren"
+        ],
+        "options": [
+          "Nur wenn ein Thermometer mit eingefroren war",
+          "Über kalibrierte indirekte Indikatoren"
+        ],
+        "hint": "Suche indirekte Hinweise.",
+        "feedback": "Über kalibrierte indirekte Indikatoren. Suche indirekte Hinweise.",
+        "signals": [
+          "Nur wenn ein Thermometer mit eingefroren war"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Messverfahren",
+        "prompt": "Was ist eine direkte Temperaturmessung?",
+        "answers": [
+          "Eine Thermometerablesung"
+        ],
+        "options": [
+          "Eine Thermometerablesung",
+          "Die Breite eines alten Baumrings"
+        ],
+        "hint": "Unterscheide Messung und Proxy.",
+        "feedback": "Eine Thermometerablesung. Unterscheide Messung und Proxy."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Rekonstruktion",
+        "prompt": "Wie gehst du mit einem Proxy um, den auch Niederschlag beeinflusst?",
+        "answers": [
+          "Einflussfaktoren und Unsicherheit prüfen"
+        ],
+        "options": [
+          "Jeden Wert ausschließlich als Temperatur behandeln",
+          "Einflussfaktoren und Unsicherheit prüfen"
+        ],
+        "hint": "Ein Proxy kann mehrere Einflüsse haben.",
+        "feedback": "Einflussfaktoren und Unsicherheit prüfen. Ein Proxy kann mehrere Einflüsse haben."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Baumarchiv",
+        "prompt": "Wie nennt man einen indirekten Indikator, der vergangene Umweltbedingungen rekonstruieren hilft?",
+        "answers": [
+          "Proxy"
+        ],
+        "hint": "Gesucht ist ein Fachwort.",
+        "feedback": "Proxy. Gesucht ist ein Fachwort."
+      }
+    },
+    {
+      "id": "ocean-expansion-sea-level",
+      "node": "s25-t6-grundlagen",
+      "category": "model",
+      "title": "Thermische Ausdehnung und Wasserzufluss unterscheiden",
+      "explanation": "Erwärmtes Meerwasser nimmt unter typischen Meeresbedingungen mehr Volumen ein; zusätzliche Wassermasse ist dafür nicht nötig.",
+      "alternative": "Denke an dieselbe Wassermasse bei anderer Dichte.",
+      "example": "Ein Modellbecken mit gleicher Wassermasse kann bei Erwärmung einen höheren Pegel zeigen.",
+      "counterexample": "Steigender Meeresspiegel setzt nicht in jedem Fall Schmelzwasser voraus.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s25-t6-grundlagen-i2",
+          "answers": [
+            "Nein"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Modellbecken",
+        "prompt": "Ein geschlossenes Becken enthält gleich viel Meerwasser und wird erwärmt. Was kann sich erhöhen?",
+        "answers": [
+          "Das Volumen"
+        ],
+        "options": [
+          "Das Volumen",
+          "Die Masse des Wassers durch die Erwärmung"
+        ],
+        "hint": "Unterscheide Masse und Volumen.",
+        "feedback": "Das Volumen. Unterscheide Masse und Volumen.",
+        "signals": [
+          "Die Masse des Wassers durch die Erwärmung"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Welcher Vorgang führt zusätzlich Wasser in den Ozean?",
+        "answers": [
+          "Abfluss von schmelzendem Landeis"
+        ],
+        "options": [
+          "Thermische Ausdehnung des vorhandenen Meerwassers",
+          "Abfluss von schmelzendem Landeis"
+        ],
+        "hint": "Nur einer verändert die Wassermasse.",
+        "feedback": "Abfluss von schmelzendem Landeis. Nur einer verändert die Wassermasse."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Meeresspiegel",
+        "prompt": "Welche zwei Mechanismen können den Pegel erhöhen?",
+        "answers": [
+          "Thermische Ausdehnung und zusätzliches Wasser"
+        ],
+        "options": [
+          "Thermische Ausdehnung und zusätzliches Wasser",
+          "Ausschließlich zusätzliches Wasser"
+        ],
+        "hint": "Berücksichtige beide Ursachen.",
+        "feedback": "Thermische Ausdehnung und zusätzliches Wasser. Berücksichtige beide Ursachen."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Forschungsbericht",
+        "prompt": "Welcher Begriff bezeichnet die Volumenzunahme einer Substanz bei Erwärmung?",
+        "answers": [
+          "thermische Ausdehnung"
+        ],
+        "hint": "Gesucht ist der physikalische Begriff.",
+        "feedback": "thermische Ausdehnung. Gesucht ist der physikalische Begriff."
+      }
+    },
+    {
+      "id": "weather-heat-wave-duration",
+      "node": "s24-t7-grundlagen",
+      "category": "generalization",
+      "title": "Einzelnen Hitzetag nicht automatisch als Hitzewelle bezeichnen",
+      "explanation": "Eine Hitzewelle umfasst eine Folge ungewöhnlich heißer Tage; genaue Kriterien hängen von der Definition ab.",
+      "alternative": "Prüfe Dauer und Schwellenwert gemeinsam.",
+      "example": "Mehrere heiße Tage können eine definierte Schwelle erfüllen.",
+      "counterexample": "Ein einzelner heißer Nachmittag genügt bei mehrtägiger Definition nicht.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s24-t7-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Zeitreihe",
+        "prompt": "Was braucht eine Definition einer mehrtägigen Hitzewelle?",
+        "answers": [
+          "Temperatur und Dauer"
+        ],
+        "options": [
+          "Nur einen einzelnen Tageshöchstwert",
+          "Temperatur und Dauer"
+        ],
+        "hint": "Achte auf mehrere Tage.",
+        "feedback": "Temperatur und Dauer. Achte auf mehrere Tage.",
+        "signals": [
+          "Nur einen einzelnen Tageshöchstwert"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Einzeltag",
+        "prompt": "Drei kühle Tage und danach ein heißer Tag: Was lässt sich sicher sagen?",
+        "answers": [
+          "Es gab einen heißen Tag"
+        ],
+        "options": [
+          "Es gab einen heißen Tag",
+          "Es gab nach jeder Definition eine Hitzewelle"
+        ],
+        "hint": "Die Dauer fehlt.",
+        "feedback": "Es gab einen heißen Tag. Die Dauer fehlt."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Regel",
+        "prompt": "Eine Modellregel verlangt mindestens drei Tage über 30 °C. 31, 32, 29, 33 °C: erfüllt?",
+        "answers": [
+          "Nein"
+        ],
+        "options": [
+          "Ja",
+          "Nein"
+        ],
+        "hint": "Der dritte Tag unterbricht die Serie.",
+        "feedback": "Nein. Der dritte Tag unterbricht die Serie."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Zeitreihe neu",
+        "prompt": "Modellregel: mindestens drei aufeinanderfolgende Tage über 30 °C. Werte 31,32,33,29. Wie viele Tage dauert die erfüllte Serie?",
+        "answers": [
+          "3"
+        ],
+        "hint": "Zähle aufeinanderfolgende Überschreitungen.",
+        "feedback": "3. Zähle aufeinanderfolgende Überschreitungen."
+      }
+    },
+    {
+      "id": "cell-signaling-external-receptor",
+      "node": "s27-t7-grundlagen",
+      "category": "model",
+      "title": "Signalwirkung ohne Eintritt des Signalstoffs",
+      "explanation": "Ein Signal kann durch Bindung an einen Membranrezeptor intrazelluläre Prozesse auslösen.",
+      "alternative": "Trenne äußeren Botenstoff und innere Weiterleitung.",
+      "example": "Ein membranständiger Rezeptor kann nach Bindung seine Aktivität verändern.",
+      "counterexample": "Nicht jeder Signalstoff muss die Membran passieren.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s27-t7-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Rezeptormodell",
+        "prompt": "Ein Botenstoff bindet außen an einen Rezeptor. Kann innen ein Signal entstehen?",
+        "answers": [
+          "Ja, durch Signalweiterleitung"
+        ],
+        "options": [
+          "Ja, durch Signalweiterleitung",
+          "Nein, solange der Stoff außen bleibt"
+        ],
+        "hint": "Die Rezeptorbindung verändert den Zustand.",
+        "feedback": "Ja, durch Signalweiterleitung. Die Rezeptorbindung verändert den Zustand.",
+        "signals": [
+          "Nein, solange der Stoff außen bleibt"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Was unterscheidet einen intrazellulären Rezeptor?",
+        "answers": [
+          "Der Rezeptor befindet sich im Zellinneren"
+        ],
+        "options": [
+          "Der Rezeptor befindet sich im Zellinneren",
+          "Er sitzt zwingend außen an der Membran"
+        ],
+        "hint": "Unterscheide Rezeptorort.",
+        "feedback": "Der Rezeptor befindet sich im Zellinneren. Unterscheide Rezeptorort."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Signalweg",
+        "prompt": "Membranrezeptor aktiviert ein intrazelluläres Protein. Welche Kette ist plausibel?",
+        "answers": [
+          "Bindung → Rezeptoraktivierung → Signalweiterleitung"
+        ],
+        "options": [
+          "Bindung → Rezeptoraktivierung → Signalweiterleitung",
+          "Signalstoff muss selbst das innere Protein ersetzen"
+        ],
+        "hint": "Verfolge die Kette.",
+        "feedback": "Bindung → Rezeptoraktivierung → Signalweiterleitung. Verfolge die Kette."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Zellmodell",
+        "prompt": "Wie heißt das Protein, das einen bestimmten Botenstoff erkennt und die Signalantwort auslöst?",
+        "answers": [
+          "Rezeptor"
+        ],
+        "hint": "Gesucht ist der allgemeine Begriff.",
+        "feedback": "Rezeptor. Gesucht ist der allgemeine Begriff."
+      }
+    },
+    {
+      "id": "virus-host-dependence",
+      "node": "s28-t2-grundlagen",
+      "category": "model",
+      "title": "Viren und selbstständig vermehrungsfähige Zellen unterscheiden",
+      "explanation": "Viren benötigen geeignete Wirtszellen für die Replikation.",
+      "alternative": "Trenne Viruspartikel außerhalb der Zelle und Replikationsprozess.",
+      "example": "Ein Viruspartikel kann genetische Information tragen, ohne sich alleine zu vervielfältigen.",
+      "counterexample": "Eine Nährlösung ohne geeignete Wirtszellen genügt nicht für virale Replikation.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s28-t2-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Biologisches Modell",
+        "prompt": "Was braucht ein Virus für seine Replikation?",
+        "answers": [
+          "Geeignete Wirtszelle"
+        ],
+        "options": [
+          "Geeignete Wirtszelle",
+          "Nur Wasser und Mineralstoffe"
+        ],
+        "hint": "Virale Replikation nutzt zelluläre Prozesse.",
+        "feedback": "Geeignete Wirtszelle. Virale Replikation nutzt zelluläre Prozesse.",
+        "signals": [
+          "Nur Wasser und Mineralstoffe"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Was unterscheidet eine vermehrungsfähige Bakterienzelle grundsätzlich vom Viruspartikel?",
+        "answers": [
+          "Eigene zelluläre Vermehrungsmaschinerie"
+        ],
+        "options": [
+          "Eigene zelluläre Vermehrungsmaschinerie",
+          "Beide benötigen zwingend eine andere lebende Zelle"
+        ],
+        "hint": "Unterscheide Zellaufbau.",
+        "feedback": "Eigene zelluläre Vermehrungsmaschinerie. Unterscheide Zellaufbau."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Klassifikation",
+        "prompt": "Ein Partikel repliziert nur in einem geeigneten Zelltyp. Welche Aussage ist vertretbar?",
+        "answers": [
+          "Wirtsabhängigkeit passt zu Viren"
+        ],
+        "options": [
+          "Wirtsabhängigkeit passt zu Viren",
+          "Es ist damit unabhängig von Zellen"
+        ],
+        "hint": "Beobachte die Voraussetzung.",
+        "feedback": "Wirtsabhängigkeit passt zu Viren. Beobachte die Voraussetzung."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Transfer",
+        "prompt": "Wie nennt man eine Zelle, die für die Vermehrung eines Virus genutzt wird?",
+        "answers": [
+          "Wirtszelle"
+        ],
+        "hint": "Gesucht ist der biologische Begriff.",
+        "feedback": "Wirtszelle. Gesucht ist der biologische Begriff."
+      }
+    },
+    {
+      "id": "homology-function-confusion",
+      "node": "s30-t2-grundlagen",
+      "category": "concept",
+      "title": "Gemeinsamen Grundbau von gleicher Funktion unterscheiden",
+      "explanation": "Homologie bezieht sich auf gemeinsame evolutionäre Herkunft; gleiche Funktion allein belegt sie nicht.",
+      "alternative": "Vergleiche strukturelle Entsprechungen und Abstammung.",
+      "example": "Menschenarm und Fledermausflügel besitzen einen entsprechenden Knochen-Grundbau.",
+      "counterexample": "Vogelflügel und Insektenflügel sind als Flugorgane nicht allein wegen ihrer Funktion homolog.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s30-t2-grundlagen-i2",
+          "answers": [
+            "Nein"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Warum gelten Menschenarm und Walflosse im Grundbau als homolog?",
+        "answers": [
+          "Gemeinsame Abstammung des Grundbaus"
+        ],
+        "options": [
+          "Weil beide dieselbe Bewegung ausführen",
+          "Gemeinsame Abstammung des Grundbaus"
+        ],
+        "hint": "Funktion und Herkunft trennen.",
+        "feedback": "Gemeinsame Abstammung des Grundbaus. Funktion und Herkunft trennen.",
+        "signals": [
+          "Weil beide dieselbe Bewegung ausführen"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Analogie",
+        "prompt": "Welche Aussage ist bei gleicher Funktion zulässig?",
+        "answers": [
+          "Ähnliche Funktion allein belegt keine Homologie"
+        ],
+        "options": [
+          "Ähnliche Funktion allein belegt keine Homologie",
+          "Gleiche Funktion beweist gemeinsame Herkunft"
+        ],
+        "hint": "Suche weitere Evidenz.",
+        "feedback": "Ähnliche Funktion allein belegt keine Homologie. Suche weitere Evidenz."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Knochenmodell",
+        "prompt": "Zwei Gliedmaßen haben entsprechenden Knochenbau, aber andere Funktion. Was ist plausibel?",
+        "answers": [
+          "Homologie trotz Funktionsunterschied"
+        ],
+        "options": [
+          "Homologie trotz Funktionsunterschied",
+          "Homologie ist ausgeschlossen"
+        ],
+        "hint": "Grundbau kann sich umformen.",
+        "feedback": "Homologie trotz Funktionsunterschied. Grundbau kann sich umformen."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Evolution",
+        "prompt": "Walflosse und Maulwurfvorderbein haben trotz unterschiedlicher Nutzung einen gemeinsamen evolutionären Knochen-Grundbau. Homologie oder Analogie bezogen auf diesen Grundbau?",
+        "answers": [
+          "Homologie"
+        ],
+        "hint": "Gemeinsame Herkunft ist entscheidend.",
+        "feedback": "Der Grundbau ist homolog."
+      }
+    },
+    {
+      "id": "loop-iterations-not-elements-sum",
+      "node": "s32-t2-grundlagen",
+      "category": "sequence",
+      "title": "Schleifendurchläufe statt Summe der Werte zählen",
+      "explanation": "Bei einer Schleife über eine Liste entspricht die Durchlaufzahl normalerweise der Zahl der Elemente, nicht ihrer Summe.",
+      "alternative": "Verfolge je einen Durchlauf pro Element.",
+      "example": "[7,8] hat zwei Elemente und zwei Durchläufe.",
+      "counterexample": "7+8=15 zählt die Werte, nicht die Durchläufe.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s32-t2-grundlagen-i2",
+          "answers": [
+            "12"
+          ],
+          "type": "number"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Liste",
+        "prompt": "Eine Schleife besucht jedes Element von [3,5,9] einmal. Durchläufe?",
+        "answers": [
+          "3"
+        ],
+        "options": [
+          "3",
+          "17"
+        ],
+        "hint": "Zähle Positionen.",
+        "feedback": "3. Zähle Positionen.",
+        "signals": [
+          "17"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Summe",
+        "prompt": "Eine Schleife addiert 3,5,9. Was ist die Summe?",
+        "answers": [
+          "17"
+        ],
+        "options": [
+          "3",
+          "17"
+        ],
+        "hint": "Jetzt wird addiert.",
+        "feedback": "17. Jetzt wird addiert."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Filter",
+        "prompt": "Eine Schleife besucht [2,4,6,8], verarbeitet aber nur Werte >4. Besuchte Elemente?",
+        "answers": [
+          "4"
+        ],
+        "options": [
+          "4",
+          "2"
+        ],
+        "hint": "Besuch und Verarbeitung trennen.",
+        "feedback": "4. Besuch und Verarbeitung trennen."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Messdaten",
+        "prompt": "Eine Schleife besucht jeden Eintrag von [9,0,9,3,3] genau einmal. Durchläufe?",
+        "answers": [
+          "5"
+        ],
+        "hint": "Zähle Einträge.",
+        "feedback": "5. Zähle Einträge."
+      }
+    },
+    {
+      "id": "fairness-aggregate-accuracy",
+      "node": "s35-t7-grundlagen",
+      "category": "generalization",
+      "title": "Gesamtgenauigkeit nicht als Beweis fairer Gruppenleistung behandeln",
+      "explanation": "Ein Gesamtwert kann Unterschiede zwischen Teilgruppen verdecken.",
+      "alternative": "Vergleiche relevante Gruppenmetriken und Unsicherheit.",
+      "example": "Ein Modell kann insgesamt 90 % erreichen, während eine kleinere Gruppe deutlich schlechter abschneidet.",
+      "counterexample": "Hohe Gesamtgenauigkeit beweist keine gleichmäßige Fehlerverteilung.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s35-t7-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Modellvergleich",
+        "prompt": "Gruppe A erreicht 95 %, B 60 %. Was bleibt trotz hoher Gesamtquote sichtbar?",
+        "answers": [
+          "Unterschiedliche Gruppenleistung"
+        ],
+        "options": [
+          "Unterschiedliche Gruppenleistung",
+          "Gleiche Leistung in allen Gruppen"
+        ],
+        "hint": "Achte auf Teilgruppen.",
+        "feedback": "Unterschiedliche Gruppenleistung. Achte auf Teilgruppen.",
+        "signals": [
+          "Gleiche Leistung in allen Gruppen"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Daten",
+        "prompt": "Welche Aussage ist bei sehr kleinen Gruppen nötig?",
+        "answers": [
+          "Die Unsicherheit der Gruppenmetrik berücksichtigen"
+        ],
+        "options": [
+          "Jede beobachtete Differenz ist sicher exakt",
+          "Die Unsicherheit der Gruppenmetrik berücksichtigen"
+        ],
+        "hint": "Stichprobengröße beachten.",
+        "feedback": "Die Unsicherheit der Gruppenmetrik berücksichtigen. Stichprobengröße beachten."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Auswertung",
+        "prompt": "Welche Prüfung ergänzt Gesamtgenauigkeit sinnvoll?",
+        "answers": [
+          "Geeignete Fehlerquoten nach Gruppen"
+        ],
+        "options": [
+          "Geeignete Fehlerquoten nach Gruppen",
+          "Nur dieselbe Gesamtquote erneut berechnen"
+        ],
+        "hint": "Vergleiche relevante Fehlertypen.",
+        "feedback": "Geeignete Fehlerquoten nach Gruppen. Vergleiche relevante Fehlertypen."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Statistikmodell",
+        "prompt": "90 von 100 Fällen richtig in Gruppe A, 5 von 10 in Gruppe B. Genauigkeit in B als Prozent?",
+        "answers": [
+          "50"
+        ],
+        "hint": "5/10·100.",
+        "feedback": "50. 5/10·100."
+      }
+    },
+    {
+      "id": "missing-is-not-zero",
+      "node": "s36-t2-grundlagen",
+      "category": "concept",
+      "title": "Fehlende Messung nicht als Nullwert interpretieren",
+      "explanation": "Ein fehlender Wert ist unbekannt; null kann eine tatsächlich beobachtete Menge sein.",
+      "alternative": "Kennzeichne Nichtmessung separat von einer Messung mit Ergebnis null.",
+      "example": "Ein ausgefallener Regensensor hat unbekannten Niederschlag.",
+      "counterexample": "0 mm Niederschlag ist eine gültige Beobachtung.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s36-t2-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Messreihe",
+        "prompt": "Ein Sensor hat keinen Datensatz gespeichert. Wie kennzeichnest du den Wert?",
+        "answers": [
+          "Fehlend"
+        ],
+        "options": [
+          "Sicher 0",
+          "Fehlend"
+        ],
+        "hint": "Nichtmessung ist keine Nullmessung.",
+        "feedback": "Fehlend. Nichtmessung ist keine Nullmessung.",
+        "signals": [
+          "Sicher 0"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Ein funktionsfähiger Zähler erfasst keine Ereignisse. Ist 0 eine mögliche Beobachtung?",
+        "answers": [
+          "Ja"
+        ],
+        "options": [
+          "Ja",
+          "Nein, immer fehlend"
+        ],
+        "hint": "Hier wurde gemessen.",
+        "feedback": "Ja. Hier wurde gemessen."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Auswertung",
+        "prompt": "Werte 4, fehlend, 8. Mittelwert der zwei beobachteten Werte?",
+        "answers": [
+          "6"
+        ],
+        "options": [
+          "6",
+          "4"
+        ],
+        "hint": "Teile durch zwei Beobachtungen.",
+        "feedback": "6. Teile durch zwei Beobachtungen."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Datenbericht",
+        "prompt": "Werte 5, fehlend, 15. Mittelwert ausschließlich der vorhandenen Messungen?",
+        "answers": [
+          "10"
+        ],
+        "hint": "20 durch zwei.",
+        "feedback": "10. 20 durch zwei."
+      }
+    },
+    {
+      "id": "index-write-cost",
+      "node": "s38-t5-grundlagen",
+      "category": "model",
+      "title": "Index verbessert nicht jede Datenbankoperation",
+      "explanation": "Ein Index kann Suchvorgänge beschleunigen, muss bei Änderungen aber gepflegt werden.",
+      "alternative": "Vergleiche Lesevorteil und Pflegeaufwand.",
+      "example": "Ein Index auf einer häufig gefilterten Spalte kann nützlich sein.",
+      "counterexample": "Viele Indizes können Schreibarbeit erhöhen.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s38-t5-grundlagen-i2",
+          "answers": [
+            "Nein"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Datenbank",
+        "prompt": "Was muss beim Einfügen eines Datensatzes zusätzlich geschehen, wenn passende Indizes existieren?",
+        "answers": [
+          "Indexeinträge aktualisieren"
+        ],
+        "options": [
+          "Indexeinträge aktualisieren",
+          "Keine zusätzliche Arbeit"
+        ],
+        "hint": "Indizes müssen konsistent bleiben.",
+        "feedback": "Indexeinträge aktualisieren. Indizes müssen konsistent bleiben.",
+        "signals": [
+          "Keine zusätzliche Arbeit"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Abfrage",
+        "prompt": "Wann kann ein Index besonders nützlich sein?",
+        "answers": [
+          "Häufige gezielte Suche nach einem Schlüssel"
+        ],
+        "options": [
+          "Ausschließlich vollständige Ausgabe aller Zeilen",
+          "Häufige gezielte Suche nach einem Schlüssel"
+        ],
+        "hint": "Achte auf Selektivität.",
+        "feedback": "Häufige gezielte Suche nach einem Schlüssel. Achte auf Selektivität."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Entwurf",
+        "prompt": "Eine Tabelle wird häufig beschrieben und selten durchsucht. Was ist sinnvoll?",
+        "answers": [
+          "Nutzen jedes Index prüfen"
+        ],
+        "options": [
+          "Immer jede Spalte indizieren",
+          "Nutzen jedes Index prüfen"
+        ],
+        "hint": "Vergleiche Lese- und Schreibkosten.",
+        "feedback": "Nutzen jedes Index prüfen. Vergleiche Lese- und Schreibkosten."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Transfer",
+        "prompt": "Welcher Datenbankbegriff bezeichnet eine zusätzliche Suchstruktur, die auch Pflegeaufwand erzeugt?",
+        "answers": [
+          "Index"
+        ],
+        "hint": "Gesucht ist die Struktur.",
+        "feedback": "Index. Gesucht ist die Struktur."
+      }
+    },
+    {
+      "id": "series-resistance-parallel-rule",
+      "node": "s41-t1-grundlagen",
+      "category": "rule",
+      "title": "Reihen- und Parallelschaltung unterscheiden",
+      "explanation": "In einer Reihenschaltung addieren sich Widerstände; der Strom ist durch beide gleich.",
+      "alternative": "Prüfe, ob ein einziger Strompfad vorliegt.",
+      "example": "3 Ω und 4 Ω in Reihe ergeben 7 Ω.",
+      "counterexample": "Die Kehrwertformel gehört zur Parallelschaltung.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s41-t1-grundlagen-i2",
+          "answers": [
+            "1.7142857143"
+          ],
+          "type": "number"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Schaltbild",
+        "prompt": "Zwei Widerstände 5 Ω und 7 Ω in Reihe. Gesamtwiderstand?",
+        "answers": [
+          "12"
+        ],
+        "options": [
+          "12",
+          "2.9166666667"
+        ],
+        "hint": "Addiere die Werte.",
+        "feedback": "12. Addiere die Werte.",
+        "signals": [
+          "2.9166666667"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Parallelmodell",
+        "prompt": "Zwei gleiche Widerstände von 8 Ω parallel. Gesamtwiderstand?",
+        "answers": [
+          "4"
+        ],
+        "options": [
+          "16",
+          "4"
+        ],
+        "hint": "Zwei gleichwertige Strompfade.",
+        "feedback": "4. Zwei gleichwertige Strompfade."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Reihenmodell",
+        "prompt": "Drei Widerstände 2,3,5 Ω in Reihe. Gesamtwiderstand?",
+        "answers": [
+          "10"
+        ],
+        "options": [
+          "5",
+          "10"
+        ],
+        "hint": "Alle addieren.",
+        "feedback": "10. Alle addieren."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Virtueller Schaltkreis",
+        "prompt": "Ein Modell hat drei Widerstände 1,4,6 Ω in Reihe. Gesamtwiderstand in Ω?",
+        "answers": [
+          "11"
+        ],
+        "hint": "Ein gemeinsamer Strompfad.",
+        "feedback": "11. Ein gemeinsamer Strompfad."
+      }
+    },
+    {
+      "id": "and-or-gate-confusion",
+      "node": "s41-t5-grundlagen",
+      "category": "rule",
+      "title": "UND und ODER im Logikmodell unterscheiden",
+      "explanation": "UND ist genau dann wahr, wenn beide Eingänge wahr sind.",
+      "alternative": "Schreibe die beiden Eingangszustände aus.",
+      "example": "UND(1,1)=1.",
+      "counterexample": "UND(1,0)=0, anders als ODER.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s41-t5-grundlagen-i2",
+          "answers": [
+            "1"
+          ],
+          "type": "number"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Logiktafel",
+        "prompt": "UND(0,1) ergibt?",
+        "answers": [
+          "0"
+        ],
+        "options": [
+          "1",
+          "0"
+        ],
+        "hint": "Beide müssen 1 sein.",
+        "feedback": "0. Beide müssen 1 sein.",
+        "signals": [
+          "1"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "ODER",
+        "prompt": "ODER(0,1) ergibt?",
+        "answers": [
+          "1"
+        ],
+        "options": [
+          "1",
+          "0"
+        ],
+        "hint": "Mindestens einer genügt.",
+        "feedback": "1. Mindestens einer genügt."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Bedingung",
+        "prompt": "Zugang im Modell nur wenn Karte und Code gültig sind. Karte gültig, Code ungültig. Zugang?",
+        "answers": [
+          "Nein"
+        ],
+        "options": [
+          "Nein",
+          "Ja"
+        ],
+        "hint": "Es gilt UND.",
+        "feedback": "Nein. Es gilt UND."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Software",
+        "prompt": "Zwei Bedingungen sind 1 und 0. Ausgabewert einer UND-Verknüpfung?",
+        "answers": [
+          "0"
+        ],
+        "hint": "Beide müssen wahr sein.",
+        "feedback": "0. Beide müssen wahr sein."
+      }
+    },
+    {
+      "id": "federal-states-not-agencies",
+      "node": "s44-t5-grundlagen",
+      "category": "model",
+      "title": "Gliedstaaten nicht als bloße Verwaltungsstellen verstehen",
+      "explanation": "Föderalismus verteilt staatliche Zuständigkeiten zwischen Bund und Ländern; Länder haben eigene staatliche Organe.",
+      "alternative": "Vergleiche eigene Zuständigkeiten mit bloß delegierten Aufgaben.",
+      "example": "Länder besitzen eigene Parlamente.",
+      "counterexample": "Ein Land ist nicht lediglich ein nachgeordnetes Bundesamt.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s44-t5-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Institutionenmodell",
+        "prompt": "Was kennzeichnet ein Bundesland im föderalen Modell?",
+        "answers": [
+          "Eigene staatliche Organe und Zuständigkeiten"
+        ],
+        "options": [
+          "Eigene staatliche Organe und Zuständigkeiten",
+          "Nur ein Büro der Bundesverwaltung"
+        ],
+        "hint": "Prüfe eigene Kompetenzen.",
+        "feedback": "Eigene staatliche Organe und Zuständigkeiten. Prüfe eigene Kompetenzen.",
+        "signals": [
+          "Nur ein Büro der Bundesverwaltung"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Was kennzeichnet eine nachgeordnete Behörde eher?",
+        "answers": [
+          "Aufgaben innerhalb einer vorgegebenen Hierarchie"
+        ],
+        "options": [
+          "Aufgaben innerhalb einer vorgegebenen Hierarchie",
+          "Eigene verfassungsrechtliche Stellung als Gliedstaat"
+        ],
+        "hint": "Unterscheide Organ und Gliedstaat.",
+        "feedback": "Aufgaben innerhalb einer vorgegebenen Hierarchie. Unterscheide Organ und Gliedstaat."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Staatsmodell",
+        "prompt": "Mehrere regionale Parlamente entscheiden über eigene Zuständigkeitsbereiche. Welches Prinzip wird sichtbar?",
+        "answers": [
+          "Föderalismus"
+        ],
+        "options": [
+          "Föderalismus",
+          "Ausschließlich zentralisierte Verwaltung"
+        ],
+        "hint": "Suche Kompetenzverteilung.",
+        "feedback": "Föderalismus. Suche Kompetenzverteilung."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Staatskunde",
+        "prompt": "Welcher Begriff bezeichnet die Aufteilung staatlicher Zuständigkeiten auf Bund und Gliedstaaten?",
+        "answers": [
+          "Föderalismus"
+        ],
+        "hint": "Gesucht ist das Organisationsprinzip.",
+        "feedback": "Föderalismus. Gesucht ist das Organisationsprinzip."
+      }
+    },
+    {
+      "id": "mediation-not-adjudication",
+      "node": "s47-t4-grundlagen",
+      "category": "concept",
+      "title": "Mediation und verbindliche Entscheidung unterscheiden",
+      "explanation": "Mediation unterstützt die Parteien bei einer selbst erarbeiteten Lösung; die vermittelnde Person entscheidet typischerweise nicht den Streit.",
+      "alternative": "Frage, wer die Einigung bestimmt.",
+      "example": "Ein Mediator strukturiert Interessen und Gespräch.",
+      "counterexample": "Ein richterlicher Spruch ist keine typische Mediationsentscheidung.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s47-t4-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Konfliktmodell",
+        "prompt": "Was macht eine vermittelnde Person in einer typischen Mediation?",
+        "answers": [
+          "Unterstützt die Parteien bei ihrer eigenen Einigung"
+        ],
+        "options": [
+          "Verordnet zwingend eine verbindliche Lösung",
+          "Unterstützt die Parteien bei ihrer eigenen Einigung"
+        ],
+        "hint": "Die Parteien bestimmen die Einigung.",
+        "feedback": "Unterstützt die Parteien bei ihrer eigenen Einigung. Die Parteien bestimmen die Einigung.",
+        "signals": [
+          "Verordnet zwingend eine verbindliche Lösung"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Welcher Vorgang ist eher gerichtliche Entscheidung?",
+        "answers": [
+          "Ein Gericht erlässt ein Urteil"
+        ],
+        "options": [
+          "Parteien einigen sich nach moderiertem Gespräch",
+          "Ein Gericht erlässt ein Urteil"
+        ],
+        "hint": "Unterscheide Entscheidungsbefugnis.",
+        "feedback": "Ein Gericht erlässt ein Urteil. Unterscheide Entscheidungsbefugnis."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Teamkonflikt",
+        "prompt": "Beide Seiten können einen Vorschlag ablehnen. Welche Rolle passt?",
+        "answers": [
+          "Mediator moderiert den Prozess"
+        ],
+        "options": [
+          "Mediator moderiert den Prozess",
+          "Mediator erlässt ein zwingendes Urteil"
+        ],
+        "hint": "Freiwillige Einigung.",
+        "feedback": "Mediator moderiert den Prozess. Freiwillige Einigung."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Konfliktanalyse",
+        "prompt": "Wie heißt das strukturierte Vermittlungsverfahren, in dem Parteien selbst eine Einigung erarbeiten?",
+        "answers": [
+          "Mediation"
+        ],
+        "hint": "Gesucht ist die Verfahrensform.",
+        "feedback": "Mediation. Gesucht ist die Verfahrensform."
+      }
+    },
+    {
+      "id": "ownership-possession-confusion",
+      "node": "s49-t4-grundlagen",
+      "category": "concept",
+      "title": "Eigentum und tatsächlichen Besitz unterscheiden",
+      "explanation": "Im deutschen Grundmodell bezeichnet Eigentum die rechtliche Zuordnung einer Sache; Besitz meint tatsächliche Sachherrschaft.",
+      "alternative": "Frage getrennt nach rechtlicher Zuordnung und tatsächlicher Kontrolle.",
+      "example": "Ein Bibliotheksbuch bleibt regelmäßig Eigentum der Bibliothek, während es ausgeliehen ist.",
+      "counterexample": "Vorübergehendes Ausleihen überträgt nicht automatisch Eigentum.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s49-t4-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Bibliothek",
+        "prompt": "Wer hat während einer üblichen Ausleihe das Buch in tatsächlicher Sachherrschaft?",
+        "answers": [
+          "Die ausleihende Person"
+        ],
+        "options": [
+          "Die ausleihende Person",
+          "Ausschließlich die Bibliothek, weil sie Eigentümerin ist"
+        ],
+        "hint": "Unterscheide tatsächliche und rechtliche Beziehung.",
+        "feedback": "Die ausleihende Person. Unterscheide tatsächliche und rechtliche Beziehung.",
+        "signals": [
+          "Ausschließlich die Bibliothek, weil sie Eigentümerin ist"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Rechtszuordnung",
+        "prompt": "Was beschreibt Eigentum in diesem Modell?",
+        "answers": [
+          "Rechtliche Zuordnung"
+        ],
+        "options": [
+          "Rechtliche Zuordnung",
+          "Bloße tatsächliche Sachherrschaft"
+        ],
+        "hint": "Gesucht ist die Rechtsposition.",
+        "feedback": "Rechtliche Zuordnung. Gesucht ist die Rechtsposition."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Alltagsfall",
+        "prompt": "Ein Fahrrad wird für einen Tag geliehen. Was ist ohne weitere Vereinbarung naheliegend?",
+        "answers": [
+          "Besitz und Eigentum können auseinanderfallen"
+        ],
+        "options": [
+          "Ausleihe überträgt automatisch Eigentum",
+          "Besitz und Eigentum können auseinanderfallen"
+        ],
+        "hint": "Ausleihen und Übereignung unterscheiden.",
+        "feedback": "Besitz und Eigentum können auseinanderfallen. Ausleihen und Übereignung unterscheiden."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Begriff",
+        "prompt": "Wie heißt die tatsächliche Sachherrschaft im sachenrechtlichen Grundmodell?",
+        "answers": [
+          "Besitz"
+        ],
+        "hint": "Gesucht ist das Gegenstück zum Eigentum.",
+        "feedback": "Besitz. Gesucht ist das Gegenstück zum Eigentum."
+      }
+    },
+    {
+      "id": "social-norm-not-statute",
+      "node": "s53-t5-grundlagen",
+      "category": "concept",
+      "title": "Informelle Normen von staatlichen Gesetzen unterscheiden",
+      "explanation": "Soziale Normen sind Verhaltenserwartungen; sie können informell sein, ohne als Gesetz festgeschrieben zu sein.",
+      "alternative": "Trenne soziale Erwartungen von formaler Rechtssetzung.",
+      "example": "Ausredenlassen kann eine Gruppennorm sein.",
+      "counterexample": "Nicht jede unhöfliche Handlung verletzt ein Gesetz.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s53-t5-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Gruppengespräch",
+        "prompt": "Welche Regel ist eine typische informelle Norm?",
+        "answers": [
+          "Andere ausreden lassen"
+        ],
+        "options": [
+          "Eine gesetzliche Steuerpflicht",
+          "Andere ausreden lassen"
+        ],
+        "hint": "Achte auf informelle Erwartungen.",
+        "feedback": "Andere ausreden lassen. Achte auf informelle Erwartungen.",
+        "signals": [
+          "Eine gesetzliche Steuerpflicht"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Was zeichnet ein staatliches Gesetz aus?",
+        "answers": [
+          "Formale Rechtssetzung"
+        ],
+        "options": [
+          "Formale Rechtssetzung",
+          "Bloßes gemeinsames Gewohnheitsverhalten"
+        ],
+        "hint": "Unterscheide Rechtsnorm und Gruppenerwartung.",
+        "feedback": "Formale Rechtssetzung. Unterscheide Rechtsnorm und Gruppenerwartung."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Arbeitsgruppe",
+        "prompt": "Alle räumen nach einem Treffen gemeinsam auf, ohne schriftliche Regel. Was ist plausibel?",
+        "answers": [
+          "Informelle Norm"
+        ],
+        "options": [
+          "Zwingend staatliches Gesetz",
+          "Informelle Norm"
+        ],
+        "hint": "Gemeinsame Erwartung.",
+        "feedback": "Informelle Norm. Gemeinsame Erwartung."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Soziologie",
+        "prompt": "Wie heißt eine sozial geteilte Verhaltenserwartung, die auch informell bestehen kann?",
+        "answers": [
+          "soziale Norm"
+        ],
+        "hint": "Gesucht ist der Fachbegriff.",
+        "feedback": "soziale Norm. Gesucht ist der Fachbegriff."
+      }
+    },
+    {
+      "id": "depopulation-density-denominator",
+      "node": "s61-t1-grundlagen",
+      "category": "concept",
+      "title": "Bevölkerungsdichte statt Gesamtzahl vergleichen",
+      "explanation": "Bevölkerungsdichte ist die Einwohnerzahl geteilt durch Fläche.",
+      "alternative": "Berechne Einwohner pro Flächeneinheit.",
+      "example": "500 Menschen auf 5 km² ergeben 100 pro km².",
+      "counterexample": "Eine größere Bevölkerung kann eine geringere Dichte haben.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s61-t1-grundlagen-i2",
+          "answers": [
+            "2000"
+          ],
+          "type": "number"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Gemeinde",
+        "prompt": "600 Einwohner auf 3 km². Dichte pro km²?",
+        "answers": [
+          "200"
+        ],
+        "options": [
+          "600",
+          "200"
+        ],
+        "hint": "Einwohner durch Fläche.",
+        "feedback": "200. Einwohner durch Fläche.",
+        "signals": [
+          "600"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "600 Einwohner auf 6 km². Dichte?",
+        "answers": [
+          "100"
+        ],
+        "options": [
+          "600",
+          "100"
+        ],
+        "hint": "Der Nenner hat sich verändert.",
+        "feedback": "100. Der Nenner hat sich verändert."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Karte",
+        "prompt": "A: 1200 auf 12 km², B: 800 auf 4 km². Welche Region ist dichter?",
+        "answers": [
+          "B"
+        ],
+        "options": [
+          "A",
+          "B"
+        ],
+        "hint": "Vergleiche Quotienten, nicht Gesamtzahlen.",
+        "feedback": "B. Vergleiche Quotienten, nicht Gesamtzahlen."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Stadtregion",
+        "prompt": "3600 Einwohner auf 18 km². Dichte pro km²?",
+        "answers": [
+          "200"
+        ],
+        "hint": "3600/18.",
+        "feedback": "200. 3600/18."
+      }
+    },
+    {
+      "id": "migration-internal-international",
+      "node": "s61-t2-grundlagen",
+      "category": "generalization",
+      "title": "Binnenmigration und grenzüberschreitende Migration",
+      "explanation": "Migration umfasst nach geeigneter Definition räumliche Verlagerung des gewöhnlichen Wohnorts auch innerhalb eines Staates.",
+      "alternative": "Prüfe Wohnortwechsel und dann Grenzübertritt separat.",
+      "example": "Ein langfristiger Umzug zwischen zwei Städten eines Landes kann Binnenmigration sein.",
+      "counterexample": "Nicht jede Migration überschreitet eine Staatsgrenze.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s61-t2-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Wohnortwechsel",
+        "prompt": "Eine Person verlegt ihren gewöhnlichen Wohnort in eine andere Region desselben Landes. Welche Kategorie passt?",
+        "answers": [
+          "Binnenmigration"
+        ],
+        "options": [
+          "Binnenmigration",
+          "Nur internationale Migration"
+        ],
+        "hint": "Es gibt keine Staatsgrenze.",
+        "feedback": "Binnenmigration. Es gibt keine Staatsgrenze.",
+        "signals": [
+          "Nur internationale Migration"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Welcher Fall ist grenzüberschreitende Migration?",
+        "answers": [
+          "Dauerhafter Wohnortwechsel in einen anderen Staat"
+        ],
+        "options": [
+          "Täglicher Arbeitsweg ohne Wohnortwechsel",
+          "Dauerhafter Wohnortwechsel in einen anderen Staat"
+        ],
+        "hint": "Achte auf Wohnort und Grenze.",
+        "feedback": "Dauerhafter Wohnortwechsel in einen anderen Staat. Achte auf Wohnort und Grenze."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Statistik",
+        "prompt": "Welche Zählung erfasst ausschließlich Wanderung innerhalb des Landes?",
+        "answers": [
+          "Binnenwanderung"
+        ],
+        "options": [
+          "Binnenwanderung",
+          "Nur internationale Wanderung"
+        ],
+        "hint": "Grenze bleibt unverändert.",
+        "feedback": "Binnenwanderung. Grenze bleibt unverändert."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Geographie",
+        "prompt": "Wie nennt man Migration innerhalb eines Staatsgebiets?",
+        "answers": [
+          "Binnenmigration"
+        ],
+        "hint": "Gesucht ist der Fachbegriff.",
+        "feedback": "Binnenmigration. Gesucht ist der Fachbegriff."
+      }
+    },
+    {
+      "id": "gdp-development-dimensions",
+      "node": "s61-t5-grundlagen",
+      "category": "generalization",
+      "title": "Wirtschaftsleistung nicht mit gesamter Entwicklung gleichsetzen",
+      "explanation": "Das BIP misst wirtschaftliche Produktion nach bestimmten Regeln, nicht sämtliche Dimensionen menschlicher Entwicklung.",
+      "alternative": "Ergänze geeignete Indikatoren für Gesundheit, Bildung und Verteilung.",
+      "example": "Zwei Regionen mit ähnlichem BIP können unterschiedliche Bildungschancen haben.",
+      "counterexample": "Hohes BIP beweist nicht automatisch gleichmäßigen Wohlstand.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s61-t5-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Regionenvergleich",
+        "prompt": "Zwei Regionen haben gleiches BIP pro Kopf. Was folgt daraus?",
+        "answers": [
+          "Andere Entwicklungsindikatoren können verschieden sein"
+        ],
+        "options": [
+          "Andere Entwicklungsindikatoren können verschieden sein",
+          "Alle Lebensbedingungen müssen identisch sein"
+        ],
+        "hint": "Ein Indikator erfasst nur einen Teil.",
+        "feedback": "Andere Entwicklungsindikatoren können verschieden sein. Ein Indikator erfasst nur einen Teil.",
+        "signals": [
+          "Alle Lebensbedingungen müssen identisch sein"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Bildung",
+        "prompt": "Welche Größe ergänzt BIP bei der Untersuchung von Bildung?",
+        "answers": [
+          "Schulbesuch oder Bildungsdauer"
+        ],
+        "options": [
+          "Nur erneute BIP-Messung",
+          "Schulbesuch oder Bildungsdauer"
+        ],
+        "hint": "Wähle passende Dimension.",
+        "feedback": "Schulbesuch oder Bildungsdauer. Wähle passende Dimension."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Bericht",
+        "prompt": "Welche Vorgehensweise erfasst Entwicklung breiter?",
+        "answers": [
+          "Mehrere begründete Indikatoren vergleichen"
+        ],
+        "options": [
+          "BIP allein als vollständiges Urteil nehmen",
+          "Mehrere begründete Indikatoren vergleichen"
+        ],
+        "hint": "Vermeide Verallgemeinerung.",
+        "feedback": "Mehrere begründete Indikatoren vergleichen. Vermeide Verallgemeinerung."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Regionenvergleich",
+        "prompt": "Zwei Regionen haben dasselbe BIP pro Kopf. In A beträgt die durchschnittliche Bildungsdauer 12 Jahre, in B 8 Jahre. Um wie viele Jahre unterscheiden sie sich?",
+        "answers": [
+          "4"
+        ],
+        "hint": "Gleiche Wirtschaftsleistung schließt Unterschiede in anderen Dimensionen nicht aus.",
+        "feedback": "12−8=4 Jahre."
+      }
+    },
+    {
+      "id": "map-projection-tradeoffs",
+      "node": "s62-t3-grundlagen",
+      "category": "model",
+      "title": "Kartenprojektionen haben unvermeidliche Verzerrungen",
+      "explanation": "Eine ebene Darstellung der gekrümmten Erdoberfläche kann nicht überall gleichzeitig sämtliche geometrischen Eigenschaften exakt erhalten.",
+      "alternative": "Unterscheide Flächentreue, Winkeltreue und Distanztreue.",
+      "example": "Eine flächentreue Projektion kann Formen verzerren.",
+      "counterexample": "Eine ebene Weltkarte ist nicht zugleich überall exakt flächen-, winkel- und längentreu.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s62-t3-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Weltkarte",
+        "prompt": "Welche Anforderung kann nicht weltweit gleichzeitig erfüllt werden?",
+        "answers": [
+          "Alle Flächen, Winkel und Distanzen exakt erhalten"
+        ],
+        "options": [
+          "Eine ausgewählte Eigenschaft möglichst erhalten",
+          "Alle Flächen, Winkel und Distanzen exakt erhalten"
+        ],
+        "hint": "Es gibt Projektions-Zielkonflikte.",
+        "feedback": "Alle Flächen, Winkel und Distanzen exakt erhalten. Es gibt Projektions-Zielkonflikte.",
+        "signals": [
+          "Eine ausgewählte Eigenschaft möglichst erhalten"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Kartenauswahl",
+        "prompt": "Welche Eigenschaft ist für einen globalen Flächenvergleich besonders wichtig?",
+        "answers": [
+          "Flächentreue"
+        ],
+        "options": [
+          "Flächentreue",
+          "Ausschließlich dekorative Farbgebung"
+        ],
+        "hint": "Achte auf die Fragestellung.",
+        "feedback": "Flächentreue. Achte auf die Fragestellung."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Interpretation",
+        "prompt": "Zwei Weltkarten zeigen verschieden große Flächen derselben Region. Was sollte geprüft werden?",
+        "answers": [
+          "Projektion und deren Flächenverzerrung"
+        ],
+        "options": [
+          "Projektion und deren Flächenverzerrung",
+          "Nur die politische Bedeutung der Region"
+        ],
+        "hint": "Vergleiche Darstellungsregeln.",
+        "feedback": "Projektion und deren Flächenverzerrung. Vergleiche Darstellungsregeln."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Kartografie",
+        "prompt": "Wie heißt die Eigenschaft einer Projektion, die Flächenverhältnisse erhält?",
+        "answers": [
+          "Flächentreue"
+        ],
+        "hint": "Gesucht ist die Eigenschaft.",
+        "feedback": "Flächentreue. Gesucht ist die Eigenschaft."
+      }
+    },
+    {
+      "id": "heuristic-not-optimum-guarantee",
+      "node": "s64-t2-grundlagen",
+      "category": "generalization",
+      "title": "Heuristik nicht als Optimalitätsbeweis verstehen",
+      "explanation": "Heuristiken sind vereinfachte Such- oder Entscheidungsregeln, die oft nützlich sind, aber nicht generell ein Optimum garantieren.",
+      "alternative": "Trenne eine brauchbare Lösung von einem mathematischen Nachweis.",
+      "example": "Die jeweils nächste Station zu wählen kann eine Route schnell erzeugen.",
+      "counterexample": "Die lokal nächste Station ergibt nicht bei jedem Netzwerk die kürzeste Gesamtroute.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s64-t2-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Planung",
+        "prompt": "Was beweist eine schnelle heuristische Lösung allein?",
+        "answers": [
+          "Dass eine Lösung gefunden wurde, nicht zwingend das Optimum"
+        ],
+        "options": [
+          "Dass eine Lösung gefunden wurde, nicht zwingend das Optimum",
+          "Dass keine bessere Lösung existiert"
+        ],
+        "hint": "Suche einen Nachweis.",
+        "feedback": "Dass eine Lösung gefunden wurde, nicht zwingend das Optimum. Suche einen Nachweis.",
+        "signals": [
+          "Dass keine bessere Lösung existiert"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Wann ist ein garantiertes Optimum belegt?",
+        "answers": [
+          "Wenn die Voraussetzungen eines passenden Beweises erfüllt sind"
+        ],
+        "options": [
+          "Wenn die Voraussetzungen eines passenden Beweises erfüllt sind",
+          "Wenn eine Regel intuitiv gut erscheint"
+        ],
+        "hint": "Intuition ersetzt keinen Beweis.",
+        "feedback": "Wenn die Voraussetzungen eines passenden Beweises erfüllt sind. Intuition ersetzt keinen Beweis."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Routenmodell",
+        "prompt": "Eine Heuristik erzeugt 18 km, eine andere gültige Route 15 km. Was folgt?",
+        "answers": [
+          "Die erste Lösung ist nicht optimal"
+        ],
+        "options": [
+          "Die erste ist garantiert optimal",
+          "Die erste Lösung ist nicht optimal"
+        ],
+        "hint": "Eine kürzere Alternative existiert.",
+        "feedback": "Die erste Lösung ist nicht optimal. Eine kürzere Alternative existiert."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Entscheidung",
+        "prompt": "Eine heuristische Routenwahl liefert 26 km; eine andere gültige Route ist 21 km lang. Um wie viele Kilometer ist die erste Route länger?",
+        "answers": [
+          "5"
+        ],
+        "hint": "Eine kürzere Alternative widerlegt hier die Optimalität der ersten.",
+        "feedback": "26−21=5 km."
+      }
+    },
+    {
+      "id": "outcome-not-decision-quality",
+      "node": "s64-t4-grundlagen",
+      "category": "interpretation",
+      "title": "Entscheidungsqualität und Zufallsergebnis trennen",
+      "explanation": "Bei Unsicherheit kann eine gute Entscheidung schlecht ausgehen und eine schlechte Entscheidung zufällig gut.",
+      "alternative": "Bewerte Informationen und Alternativen zum Entscheidungszeitpunkt.",
+      "example": "Ein gut begründeter Plan kann durch ein unerwartetes Ereignis scheitern.",
+      "counterexample": "Ein einzelner glücklicher Ausgang beweist keinen guten Prozess.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s64-t4-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Entscheidungsfall",
+        "prompt": "Ein sinnvoll begründeter Plan scheitert wegen eines nicht vorhersehbaren Ereignisses. Was ist vertretbar?",
+        "answers": [
+          "Der Prozess kann trotzdem gut gewesen sein"
+        ],
+        "options": [
+          "Der Prozess muss zwingend schlecht gewesen sein",
+          "Der Prozess kann trotzdem gut gewesen sein"
+        ],
+        "hint": "Trenne Prozess und Ausgang.",
+        "feedback": "Der Prozess kann trotzdem gut gewesen sein. Trenne Prozess und Ausgang.",
+        "signals": [
+          "Der Prozess muss zwingend schlecht gewesen sein"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Ein unbegründeter Tipp trifft zufällig zu. Was folgt?",
+        "answers": [
+          "Ein Treffer beweist keine verlässliche Methode"
+        ],
+        "options": [
+          "Die Methode ist dadurch optimal",
+          "Ein Treffer beweist keine verlässliche Methode"
+        ],
+        "hint": "Zufall berücksichtigen.",
+        "feedback": "Ein Treffer beweist keine verlässliche Methode. Zufall berücksichtigen."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Bewertung",
+        "prompt": "Welche Information hilft beim Prozessvergleich?",
+        "answers": [
+          "Damals verfügbare Evidenz und erwartete Folgen"
+        ],
+        "options": [
+          "Damals verfügbare Evidenz und erwartete Folgen",
+          "Nur der spätere Ausgang"
+        ],
+        "hint": "Bewerte ex ante.",
+        "feedback": "Damals verfügbare Evidenz und erwartete Folgen. Bewerte ex ante."
+      },
+      "transfer": {
+        "type": "number",
+        "context": "Wahrscheinlichkeit",
+        "prompt": "Eine faire Münze wird einmal geworfen, Kopf tritt ein. Wie hoch war zuvor die Wahrscheinlichkeit für Kopf in Prozent?",
+        "answers": [
+          "50"
+        ],
+        "hint": "Ein einzelner Ausgang ändert die vorherige Modellwahrscheinlichkeit nicht.",
+        "feedback": "50. Ein einzelner Ausgang ändert die vorherige Modellwahrscheinlichkeit nicht."
+      }
+    },
+    {
+      "id": "encoding-retrieval-distinction",
+      "node": "s68-t1-grundlagen",
+      "category": "concept",
+      "title": "Enkodierung und Abruf als unterschiedliche Prozesse",
+      "explanation": "Enkodierung bezeichnet die anfängliche Verarbeitung neuer Information; Abruf ist späteres Wiederverfügbar­machen.",
+      "alternative": "Unterscheide erste Verarbeitung und Erinnerungsversuch.",
+      "example": "Ein neuer Begriff wird verstanden und verknüpft.",
+      "counterexample": "Den Begriff später ohne Vorlage zu nennen ist nicht bloß erneute Enkodierung.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s68-t1-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Lernsituation",
+        "prompt": "Welche Tätigkeit prüft späteren Abruf?",
+        "answers": [
+          "Begriff ohne Vorlage erklären"
+        ],
+        "options": [
+          "Begriff zum ersten Mal lesen",
+          "Begriff ohne Vorlage erklären"
+        ],
+        "hint": "Achte auf den Zeitpunkt.",
+        "feedback": "Begriff ohne Vorlage erklären. Achte auf den Zeitpunkt.",
+        "signals": [
+          "Begriff zum ersten Mal lesen"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Welche Tätigkeit gehört besonders zur anfänglichen Enkodierung?",
+        "answers": [
+          "Neuen Begriff verstehen und mit Vorwissen verbinden"
+        ],
+        "options": [
+          "Neuen Begriff verstehen und mit Vorwissen verbinden",
+          "Später aus dem Gedächtnis nennen"
+        ],
+        "hint": "Erste Verarbeitung.",
+        "feedback": "Neuen Begriff verstehen und mit Vorwissen verbinden. Erste Verarbeitung."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Lernplan",
+        "prompt": "Wie prüfst du, ob gestern gelernter Stoff verfügbar ist?",
+        "answers": [
+          "Ohne Unterlagen selbst antworten"
+        ],
+        "options": [
+          "Ohne Unterlagen selbst antworten",
+          "Nur die Überschrift wieder lesen"
+        ],
+        "hint": "Eigenständiger Abruf.",
+        "feedback": "Ohne Unterlagen selbst antworten. Eigenständiger Abruf."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Gedächtnis",
+        "prompt": "Wie heißt das Wiederverfügbarmachen gespeicherter Information?",
+        "answers": [
+          "Abruf"
+        ],
+        "hint": "Gesucht ist der Prozess.",
+        "feedback": "Abruf. Gesucht ist der Prozess."
+      }
+    },
+    {
+      "id": "transfer-not-identical-repetition",
+      "node": "s68-t5-grundlagen",
+      "category": "concept",
+      "title": "Transfer von identischer Wiederholung unterscheiden",
+      "explanation": "Transfer zeigt Anwendung eines Prinzips in einem anderen geeigneten Kontext.",
+      "alternative": "Prüfe, ob das zugrunde liegende Wissen in einer neuen Aufgabe nötig ist.",
+      "example": "Prozentrechnung aus dem Unterricht wird auf eine Verkehrszählung angewendet.",
+      "counterexample": "Dieselbe Multiple-Choice-Aufgabe erneut zu lösen belegt nicht allein Transfer.",
+      "status": "author-draft",
+      "prerequisites": [],
+      "triggers": [
+        {
+          "item": "s68-t5-grundlagen-i2",
+          "answers": [
+            "Ja"
+          ],
+          "type": "choice"
+        }
+      ],
+      "diagnostic": {
+        "type": "choice",
+        "context": "Lernprüfung",
+        "prompt": "Welche Aufgabe liefert eher Transfer-Evidenz?",
+        "answers": [
+          "Ein bekanntes Prinzip in einem neuen Fall anwenden"
+        ],
+        "options": [
+          "Ein bekanntes Prinzip in einem neuen Fall anwenden",
+          "Identische Frage mit denselben Antworten wiederholen"
+        ],
+        "hint": "Achte auf Kontextwechsel.",
+        "feedback": "Ein bekanntes Prinzip in einem neuen Fall anwenden. Achte auf Kontextwechsel.",
+        "signals": [
+          "Identische Frage mit denselben Antworten wiederholen"
+        ]
+      },
+      "contrast": {
+        "type": "choice",
+        "context": "Vergleich",
+        "prompt": "Was kann identische Wiederholung dennoch trainieren?",
+        "answers": [
+          "Abruf der bereits geübten Antwort"
+        ],
+        "options": [
+          "Automatisch jede neue Anwendung",
+          "Abruf der bereits geübten Antwort"
+        ],
+        "hint": "Wiederholung ist nicht wertlos.",
+        "feedback": "Abruf der bereits geübten Antwort. Wiederholung ist nicht wertlos."
+      },
+      "repair": {
+        "type": "choice",
+        "context": "Aufgabenplanung",
+        "prompt": "Welche Änderung prüft das Prinzip besser?",
+        "answers": [
+          "Neuen Kontext und eigenständige Lösung verwenden"
+        ],
+        "options": [
+          "Neuen Kontext und eigenständige Lösung verwenden",
+          "Nur die Buttonfarbe ändern"
+        ],
+        "hint": "Fachliche Anforderung muss sich ändern.",
+        "feedback": "Neuen Kontext und eigenständige Lösung verwenden. Fachliche Anforderung muss sich ändern."
+      },
+      "transfer": {
+        "type": "free",
+        "context": "Lernwissenschaft",
+        "prompt": "Eine Person löst eine neue Verkehrsstatistik-Aufgabe mithilfe eines früher an Rabattpreisen gelernten Prozentprinzips. Welche Art der Anwendung wird geprüft?",
+        "answers": [
+          "Transfer"
+        ],
+        "hint": "Das Prinzip wird in einem anderen Kontext angewendet.",
+        "feedback": "Die neue Anwendung prüft Transfer."
+      }
+    }
+  ]
+}
