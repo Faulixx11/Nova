@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "baselineCommit": "ff491e2",
-  "branch": "nova-2-knowledge-os",
+  "baselineCommit": "4f3fde2b9451c5b380f9407f391c2e87a70eeac1",
+  "branch": "nova2-diagnostics-import-hardening",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
     "1": "Arbeitsweise",
@@ -632,7 +632,8 @@
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs",
-        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog"
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
         "149 redaktionelle Fehlerprofile in zusammengeführtem Branch (100 aus main und 49 zusätzliche, ein fachlich überlappendes Profil ausgeschlossen). Vollständiger kombinierter CI-Lauf und fachliche Abnahme offen."
@@ -777,7 +778,8 @@
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs",
-        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog"
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
         "149 redaktionelle Fehlerprofile in zusammengeführtem Branch (100 aus main und 49 zusätzliche, ein fachlich überlappendes Profil ausgeschlossen). Vollständiger kombinierter CI-Lauf und fachliche Abnahme offen."
@@ -1523,7 +1525,8 @@
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge"
+        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge",
+        "2026-12-02: 15 direkte Assertions des konsolidierten Importers einschließlich aller sieben Katalogtypen, Replay und Konflikten bestanden."
       ],
       "limitations": [
         "Vorhandenes main-Importwerkzeug durch isolierte Vorabvalidierung, idempotente Paketwiederholung und unabhängige Prüffälle für Transfer/Lernreise gehärtet; vollständige CI und fachliche Prüfung offen."
@@ -1890,7 +1893,8 @@
       "tests": [
         "node scripts/test-debugger.cjs",
         "node scripts/test-knowledge-os.cjs",
-        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog"
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
         "149 redaktionelle Fehlerprofile in zusammengeführtem Branch (100 aus main und 49 zusätzliche, ein fachlich überlappendes Profil ausgeschlossen). Vollständiger kombinierter CI-Lauf und fachliche Abnahme offen."
@@ -1995,7 +1999,8 @@
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge"
+        "Isolierte Importtests für idempotente Wiederholung, Konflikte, Prüforakel und sieben Inhaltskataloge",
+        "2026-12-02: 15 direkte Assertions des konsolidierten Importers einschließlich aller sieben Katalogtypen, Replay und Konflikten bestanden."
       ],
       "limitations": [
         "Vorhandenes main-Importwerkzeug durch isolierte Vorabvalidierung, idempotente Paketwiederholung und unabhängige Prüffälle für Transfer/Lernreise gehärtet; vollständige CI und fachliche Prüfung offen."
@@ -2156,7 +2161,8 @@
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs",
-        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog"
+        "Branch reconciliation: 149 unique profiles, 596 unique prompts; all 49 new surviving fingerprints recognized in the combined catalog",
+        "2026-12-02: 49/49 übernommene Diagnose–Kontrast–Reparatur–Transfer-Zyklen mit kombiniertem Katalog bestanden; frühe und unterstützte Verifikation abgelehnt."
       ],
       "limitations": [
         "149 redaktionelle Fehlerprofile in zusammengeführtem Branch (100 aus main und 49 zusätzliche, ein fachlich überlappendes Profil ausgeschlossen). Vollständiger kombinierter CI-Lauf und fachliche Abnahme offen."
