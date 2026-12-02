@@ -4,9 +4,9 @@
   "branch": "nova-2-knowledge-os",
   "statusGlossary": "Getestet bezeichnet reproduzierbare Prüfnachweise. Fachliche Freigaben und Veröffentlichungen werden unabhängig erfasst.",
   "weighting": {
-    "3": "Kernfunktion oder Release-Abnahme",
+    "1": "Arbeitsweise",
     "2": "Substantielle Funktion",
-    "1": "Arbeitsweise"
+    "3": "Kernfunktion oder Release-Abnahme"
   },
   "requirements": [
     {
@@ -631,10 +631,10 @@
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus."
+        "100 redaktionelle Fehlerprofile mit 400 Aufgaben vorhanden; unabhängige fachliche Begutachtung und weitere Diagnosesignale bleiben offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade unabhängig prüfen; FORGE/REALITY-Diagnosen weiter ausbauen."
     },
     {
       "id": "NOVA2-033",
@@ -775,10 +775,10 @@
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Aktuellen Profilumfang und Teststand im Audit prüfen."
+        "100 redaktionelle Fehlerprofile mit 400 Aufgaben vorhanden; unabhängige fachliche Begutachtung und weitere Diagnosesignale bleiben offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade unabhängig prüfen; FORGE/REALITY-Diagnosen weiter ausbauen."
     },
     {
       "id": "NOVA2-040",
@@ -1502,17 +1502,19 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "JSON-Paketvorschau ist schreibfrei. Geprüfte Pakete werden im Repository redaktionell übernommen."
+        "Schreibender, validierter Import für sieben Pakettypen ergänzt; vollständige Fachfreigaben und praktischer Freigabeprozess stehen aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Weitere Pakete importieren und fachlich begutachten."
     },
     {
       "id": "NOVA2-076",
@@ -1875,10 +1877,10 @@
         "node scripts/test-knowledge-os.cjs"
       ],
       "limitations": [
-        "Vollständige Fachabnahme steht aus."
+        "100 redaktionelle Fehlerprofile mit 400 Aufgaben vorhanden; unabhängige fachliche Begutachtung und weitere Diagnosesignale bleiben offen."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Fachliche Fehlersignale und Korrekturpfade unabhängig prüfen; FORGE/REALITY-Diagnosen weiter ausbauen."
     },
     {
       "id": "NOVA2-094",
@@ -1970,17 +1972,19 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "scripts/import-knowledge-os.cjs",
+        "scripts/test-knowledge-os.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
         "node scripts/audit.cjs"
       ],
       "limitations": [
-        "Automatisierter schreibender Import und Fachfreigaben fehlen."
+        "Schreibender, validierter Import für sieben Pakettypen ergänzt; vollständige Fachfreigaben und praktischer Freigabeprozess stehen aus."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Weitere Pakete importieren und fachlich begutachten."
     },
     {
       "id": "NOVA2-099",

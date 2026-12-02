@@ -119,3 +119,40 @@ assert.equal(library[0].id,latest.id);
 assert.equal(library[0].label,'Später überprüfen');
 assert(library.some(row=>row.label==='Ursache offen'));
 console.log('DEBUGGER checks passed: ATLAS references, ambiguity, arithmetic vs. changing bases, repair, delayed transfer and library.');
+
+const expanded=profiles.filter(p=>p.id.startsWith('nova2-'));
+assert.equal(expanded.length,50);
+assert(profiles.length>=100);
+for(const p of expanded){
+ const trigger=p.triggers[0];
+ const event={id:'fixture-'+p.id,node:p.node,item:trigger.item,family:'original-'+p.id,score:0,answer:trigger.answers[0],at:stamp(0)};
+ const hypotheses=D.analyze(event,profiles).hypotheses;
+ assert(hypotheses.some(h=>h.profile===p.id),'full catalog recognizes '+p.id);
+ // Isolate this hypothesis so competing profiles cannot mask the lifecycle test.
+ const catalog=[p];
+ let current=D.open(event,catalog,{minutes:2});
+ assert.equal(current.hypotheses[0].confidence,'plausible');
+ let task=D.next(current,catalog);
+ assert.equal(task.kind,'diagnostic');
+ const diag=D.respond(current,task,p.diagnostic.signals[0],catalog,{at:base+1000});
+ assert.equal(diag.result.score,0,p.id);
+ assert.equal(diag.caseState.profile,p.id);
+ current=diag.caseState;
+ for(const kind of ['contrast','repair']){
+  task=D.next(current,catalog);
+  assert.equal(task.kind,kind,p.id);
+  const updated=D.respond(current,task,p[kind].answers[0],catalog,{at:base+2000});
+  assert.equal(updated.result.score,1,p.id);
+  current=updated.caseState;
+ }
+ assert.equal(current.status,'awaiting-transfer',p.id);
+ const due=Date.parse(current.due);
+ assert.equal(D.reviewTask(current,catalog,due-1),null);
+ task=D.reviewTask(current,catalog,due);
+ assert.equal(D.evaluate(task,task.answers[0]).score,1,p.id);
+ assert.notEqual(D.evaluate(task,'__unbekannte_antwort__').score,1,p.id);
+ const verified={id:'verified-'+p.id,item:task.id,node:p.node,family:task.family,context:task.context,score:1,kind:'echo',hint:false,weight:1,at:new Date(due).toISOString()};
+ assert.equal(D.verify(current,{...verified,hint:true},catalog),current);
+ assert.equal(D.verify(current,verified,catalog).status,'resolved',p.id);
+}
+console.log('50 additional DEBUGGER profiles: exact triggers, diagnosis, repair, early/assisted verification rejection and delayed transfer passed.');

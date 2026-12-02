@@ -6,7 +6,7 @@ Ausgangspunkt ist `ff491e2` auf `main`. NOVA 2 baut auf den vorhandenen ATLAS-Kn
 
 - **GENESIS** erstellt Lernpfade anhand von 102 strukturierten Zielen, lokalen Freitextzuordnungen, Vorwissen und Voraussetzungen. Fünf Varianten gewichten Diagnose, Erklärung, Anwendung und Transfer unterschiedlich. Nutzende können Zeitbudget und Interessen wählen.
 - **REALITY** bietet acht Welten mit 24 eigenständigen Szenarien. Entscheidungen verändern Modellzustände. Die Auswertung zeigt Lernfeedback, Modellgrenzen und Alternativen am selben Entscheidungspunkt.
-- **DEBUGGER** verbindet mögliche Fehlerursachen mit konkreten Diagnose-, Kontrast-, Reparatur- und Transferaufgaben. Die lokale Bibliothek zeigt offene und bestätigte Prüfverläufe. Ein späterer, erfolgreicher Transfer kann einen Reparaturfall bestätigen.
+- **DEBUGGER** bietet 100 redaktionelle Fehlerprofile mit je Diagnose, Kontrast, Reparatur und Transfer (400 Aufgaben) und verbindet mögliche Fehlerursachen mit konkreten Diagnose-, Kontrast-, Reparatur- und Transferaufgaben. Die lokale Bibliothek zeigt offene und bestätigte Prüfverläufe. Ein späterer, erfolgreicher Transfer kann einen Reparaturfall bestätigen.
 - **FORGE** enthält 80 eigenständige Konstruktionsaufgaben in acht Werkstätten. Konstruktionen können schrittweise validiert, gespeichert, rückgängig gemacht und mit alternativen Lösungen verglichen werden.
 - **ECHO** verbindet MEMORY und FSRS mit 54 Transferaktivitäten und 103 fachübergreifenden Verbindungen. Fälligkeit, Hinweise, bisheriger Kontext und neue Aufgabenfamilien gehen in die Planung ein.
 
@@ -32,7 +32,7 @@ Der Katalogaudit zählt Zielvorlagen, Varianten, Szenarien, Werkstätten, Fehler
 
 ## Neue Inhalte prüfen und ergänzen
 
-Ein vorgeschlagenes JSON-Paket enthält `"version": 1` und je nach Bedarf die Listen `goals`, `errors`, `forge`, `reality`, `links`, `transfers` und `journeys`. Mit `node scripts/audit-knowledge-os.cjs --preview paket.json` wird es zusammen mit dem vorhandenen Bestand validiert. Der Befehl erzeugt einen Bericht und ändert die Quelldateien nicht. Verwendbare Inhalte werden in die passenden Module unter `atlas/` übernommen und mit denselben Prüfschritten erneut geprüft. Die vorhandene Content Factory bleibt für ATLAS-Lernknoten und Lehrinhalte zuständig.
+Ein vorgeschlagenes JSON-Paket enthält `"version": 1` und je nach Bedarf die Listen `goals`, `errors`, `forge`, `reality`, `links`, `transfers` und `journeys`. Mit `node scripts/audit-knowledge-os.cjs --preview paket.json` wird es zusammen mit dem vorhandenen Bestand validiert. Der Befehl erzeugt einen Bericht und ändert die Quelldateien nicht. Mit `node scripts/import-knowledge-os.cjs --preview paket.json` lassen sich alle sieben Pakettypen prüfen. `--apply` übernimmt ausschließlich validierte, neue Einträge in die vorhandenen Module, prüft den resultierenden Katalog erneut und erzeugt den Build. Bei einem regulären Fehler stellt der Importer die geschriebenen Dateien wieder her. Nicht parallel mit anderen Autoren ausführen; Änderungen vor einem Commit im Diff kontrollieren. Die vorhandene Content Factory bleibt für ATLAS-Lernknoten und Lehrinhalte zuständig.
 
 Für verpflichtende Voraussetzungen und Empfehlungsgewichte siehe [GENESIS](nova-2-genesis.md). Szenarien, Zustandsregeln und Bewertungsgrenzen stehen unter [REALITY](nova-2-reality.md).
 
