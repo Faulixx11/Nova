@@ -629,17 +629,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "scripts/test-debugger.cjs"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
       ],
       "limitations": [
-        "Katalogumfang anhand des Audits prüfen. Unabhängige fachliche Begutachtung steht aus."
+        "Vorheriger CI-Audit: 50 Profile. 25 zusätzliche eigenständige redaktionelle Profile im Branch; erneuter Audit und unabhängige Fachabnahme offen. Ziel 100."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Neue Profile im Audit prüfen und verbleibende 25 Profile ergänzen."
     },
     {
       "id": "NOVA2-033",
@@ -773,17 +775,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "scripts/test-debugger.cjs"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
       ],
       "limitations": [
-        "Aktuellen Profilumfang und Teststand im Audit prüfen."
+        "Vorheriger CI-Audit: 50 Profile. 25 zusätzliche eigenständige redaktionelle Profile im Branch; erneuter Audit und unabhängige Fachabnahme offen. Ziel 100."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Neue Profile im Audit prüfen und verbleibende 25 Profile ergänzen."
     },
     {
       "id": "NOVA2-040",
@@ -1891,17 +1895,19 @@
       "files": [
         "engine/debugger.js",
         "atlas/debugger-content.js",
-        "app/knowledge.js"
+        "app/knowledge.js",
+        "scripts/test-debugger.cjs"
       ],
       "tests": [
         "node scripts/test-debugger.cjs",
-        "node scripts/test-knowledge-os.cjs"
+        "node scripts/test-knowledge-os.cjs",
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
       ],
       "limitations": [
-        "Vollständige Fachabnahme steht aus."
+        "Vorheriger CI-Audit: 50 Profile. 25 zusätzliche eigenständige redaktionelle Profile im Branch; erneuter Audit und unabhängige Fachabnahme offen. Ziel 100."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Fachliche Fehlersignale und Korrekturpfade redaktionell prüfen."
+      "nextStep": "Neue Profile im Audit prüfen und verbleibende 25 Profile ergänzen."
     },
     {
       "id": "NOVA2-094",
@@ -2157,17 +2163,20 @@
       "files": [
         "scripts/audit-knowledge-os.cjs",
         "scripts/build.py",
-        "atlas/journeys.js"
+        "atlas/journeys.js",
+        "atlas/debugger-content.js",
+        "scripts/test-debugger.cjs"
       ],
       "tests": [
         "node scripts/audit-knowledge-os.cjs",
-        "node scripts/audit.cjs"
+        "node scripts/audit.cjs",
+        "node scripts/test-debugger.cjs (expanded profiles, CI pending)"
       ],
       "limitations": [
-        "Zahlen werden durch den Katalogaudit ermittelt. Katalogumfang allein bedeutet keine fachliche Freigabe."
+        "Vorheriger CI-Audit: 50 Profile. 25 zusätzliche eigenständige redaktionelle Profile im Branch; erneuter Audit und unabhängige Fachabnahme offen. Ziel 100."
       ],
       "remainingEffort": "gezielte Folgearbeit",
-      "nextStep": "Kanonischen JSON-Import und Fachprüfung für neue Pakettypen ergänzen."
+      "nextStep": "Neue Profile im Audit prüfen und verbleibende 25 Profile ergänzen."
     },
     {
       "id": "NOVA2-107",

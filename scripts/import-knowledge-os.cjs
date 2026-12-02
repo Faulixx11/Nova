@@ -77,7 +77,10 @@ function catalogChanges(dir,plan){
  for(const k of ['errors','forge','journeys']){
   if(!add[k].length)continue;
   const file=modules[k],source=read(dir,file);
-  changed.set(file,insert(source,' ];\n})();',' ].concat('+literal(add[k])+');\n})();'));
+  const marker='/* NOVA_IMPORT_ARRAY */;';
+  changed.set(file,source.includes(marker)
+   ?insert(source,marker,'.concat('+literal(add[k])+')'+marker)
+   :insert(source,' ];\n})();',' ].concat('+literal(add[k])+')'+marker+'\n})();'));
  }
  if(add.goals.length){
   const file=modules.goals,source=read(dir,file),anchor=' return Object.freeze(rows.map(';

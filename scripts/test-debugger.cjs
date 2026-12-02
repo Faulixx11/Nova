@@ -119,3 +119,19 @@ assert.equal(library[0].id,latest.id);
 assert.equal(library[0].label,'Später überprüfen');
 assert(library.some(row=>row.label==='Ursache offen'));
 console.log('DEBUGGER checks passed: ATLAS references, ambiguity, arithmetic vs. changing bases, repair, delayed transfer and library.');
+
+ // New authored profiles use actual ATLAS trigger options and an independently answered repair and transfer.
+ const newProfiles=profiles.filter(p=>['sine-ratio-inversion','sample-selection-bias','photon-frequency-energy','pure-function-hidden-state','continuous-limit-value','language-mediation-purpose'].includes(p.id));
+ assert.equal(newProfiles.length,6);
+ for(const p of newProfiles){
+  const t=p.triggers[0];
+  const signal={id:'fixture-'+p.id,node:p.node,item:t.item,family:t.item,score:0,answer:t.answers[0],at:stamp(0)};
+  assert.ok(D.analyze(signal,profiles).hypotheses.some(h=>h.profile===p.id));
+  const diagnostic=D.tasks(profiles).find(task=>task.id===p.id+'-diagnostic');
+  assert.equal(D.evaluate(diagnostic,diagnostic.signals[0]).score,0);
+  assert.equal(D.evaluate(diagnostic,diagnostic.answers[0]).score,1);
+ }
+ const sine=profiles.find(p=>p.id==='sine-ratio-inversion');
+ assert.equal(D.evaluate(D.tasks([sine]).find(t=>t.kind==='repair'),'14').score,1);
+ assert.equal(D.evaluate(D.tasks([sine]).find(t=>t.kind==='transfer'),'9').score,1);
+ assert.equal(D.evaluate(D.tasks([sine]).find(t=>t.kind==='transfer'),'36').score,0);

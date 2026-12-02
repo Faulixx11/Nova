@@ -32,6 +32,15 @@ try{
  assert.equal(I.run(dir,pkg,{apply:true}).skipped.goals,1);
  assert.equal(I.run(dir,pkg,{apply:true}).files.length,0);
  assert.ok(fs.existsSync(path.join(dir,'NOVA.html')));
+ // Array catalogs must support subsequent independent batches, not only identical replays.
+ const fixture={...base.errors[0],id:'import-fixture-array'};
+ const first=I.catalogChanges(dir,I.prepare({version:1,errors:[fixture]},I.loadCatalog(dir)));
+ const catalogFile=path.join(dir,'atlas/debugger-content.js');
+ fs.writeFileSync(catalogFile,first.get('atlas/debugger-content.js'));
+ assert.equal(I.loadCatalog(dir).errors.at(-1).id,fixture.id);
+ const second=I.catalogChanges(dir,I.prepare({version:1,errors:[{...fixture,id:'import-fixture-array-two'}]},I.loadCatalog(dir)));
+ fs.writeFileSync(catalogFile,second.get('atlas/debugger-content.js'));
+ assert.equal(I.loadCatalog(dir).errors.at(-1).id,'import-fixture-array-two');
  assert.equal(I.loadCatalog(root).goals.some(x=>x.id===goal.id),false);
  console.log('Knowledge OS import: validated preview, atomic preparation, apply, replay and rejected invalid data passed.');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
