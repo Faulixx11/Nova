@@ -1,6 +1,6 @@
 /* Pure, reusable learning engine. Draft evidence is never a certified competency. */
 const Engine=(()=>{
-const DIM=['Verständnis','Abruf','Anwendung','Transfer','Langzeitstabilität']; const day=86400000;
+const DIM=['Wiedererkennen','Verständnis','Abruf','Anwendung','Problemlösung','Erklärung','Transfer','Langzeitstabilität']; const day=86400000;
 const initial=()=>({schemaVersion:1,goals:[],paused:[],seen:{},attempts:[],reviews:{},flashcardReviews:{},notes:[],minutes:15,retention:.9});
 const normalize=v=>String(v).normalize('NFC').trim().toLocaleLowerCase('de').replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 const structuredTypes=['multi','order','match','cloze','estimate'];
@@ -62,8 +62,44 @@ function displayAnswer(q,answer){
  return a.map((v,i)=>(q.type==='match'?(q.left[i]||'')+': ':'')+(validIndex(v,q.options.length)?q.options[v]:'—')).join(' · ');
 }
 function grade(q,answer){if(isStructured(q))return structuredGrade(q,answer);const x=normalize(answer); if(!x||q.type==='open')return null;if(q.type==='number'){if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(x))return null;return q.answers.some(a=>Math.abs(Number(a.replace(',','.'))-Number(x.replace(',','.')))<1e-8)?1:0;}if(q.type==='choice'&&!q.options.some(o=>normalize(o)===x))return null;return q.answers.some(a=>normalize(a)===x)?1:q.type==='free'&&!q.strictAnswer?null:0;}
+function recordEvent(state,node,event,reviewItem=null){
+ if(!node || !event || typeof event.id!=='string' || !event.id ||
+    state.attempts.some(a=>a.id===event.id) || typeof event.item!=='string' ||
+    typeof event.family!=='string' || !DIM.includes(event.dimension) ||
+    !Number.isFinite(Date.parse(event.at)) ||
+    !(event.score===null || Number.isFinite(event.score)&&event.score>=0&&event.score<=1))return state;
+ const {id,item,family,dimension,score,at}=event,hint=!!event.hint;
+ const now=Date.parse(at),history=state.attempts.filter(a=>a.node===node.id&&a.version===node.version);
+ const successes=history.filter(a=>a.score===1&&!a.hint);
+ const repeat=successes.some(a=>a.family===family);
+ const independent=event.independent===true&&event.quality!=='self-check'&&(event.uncertainty??0)<=.25;
+ const weight=score===null?0:Math.min(independent?1:.35,hint?.25:1,repeat?.2:1);
+ const earlier=successes.filter(a=>{
+  const traditional=reviewItem && a.item===item;
+  const transfer=event.kind==='echo'&&a.context!==event.context&&a.family!==family&&a.weight>=.99;
+  return (traditional||transfer)&&now-Date.parse(a.at)>=day;
+ });
+ const delayed=!hint&&score===1&&independent&&earlier.length>0;
+ const priorAt=delayed?earlier.reduce((old,a)=>a.at<old?a.at:old,at):null;
+ const attempt={id,node:node.id,item,family,dimension,score,at,hint,weight,delayed,priorAt,
+  version:node.version,status:node.status,activity:event.activity||item,mode:event.mode||event.kind,
+  kind:event.kind||'atlas',context:event.context||null,difficulty:event.difficulty??node.level??null,
+  quality:event.quality||'rule-checked',evaluatedBy:event.evaluatedBy||'explicit-rule',
+  profile:event.profile||null,uncertainty:event.uncertainty??0,eventVersion:1};
+ let reviews=state.reviews;
+ if(score!==null&&reviewItem){
+  const reviewId=reviewItem.reviewKey||item;
+  reviews={...reviews,[reviewId]:memorySchedule(reviews[reviewId],node,reviewItem,score,hint,now,state.retention??.9)};
+ }
+ return {...state,attempts:[...state.attempts,attempt],reviews};
+}
 function record(state,node,item,answer,hint,now=Date.now(),id=globalThis.crypto?.randomUUID?.()||String(now)+'-'+Math.random(),mode='learn'){
- if(state.attempts.some(a=>a.id===id))return state;let score=grade(item,answer);const repeat=state.attempts.some(a=>a.node===node.id&&a.version===node.version&&a.family===item.family&&a.score===1&&!a.hint);const weight=score===null?0:Math.min(isRetrieval(item)?1:.35,hint?.25:1,repeat?.2:1);const priorIndependent=state.attempts.filter(a=>a.node===node.id&&a.version===node.version&&a.item===item.id&&a.score===1&&!a.hint).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];const delayed=!!(priorIndependent&&!hint&&score!==null&&isRetrieval(item)&&now-Date.parse(priorIndependent.at)>=day);let a={id,delayed,node:node.id,item:item.id,family:item.family,version:node.version,dimension:item.type==='choice'?'Verständnis':item.dimension,score,weight,hint:!!hint,at:new Date(now).toISOString(),mode,status:node.status};let reviews={...state.reviews};if(score!==null && isRetrieval(item)){const reviewId=item.reviewKey||item.id;const old=reviews[reviewId];reviews[reviewId]=memorySchedule(old,node,item,score,hint,now,state.retention??.9);}return {...state,attempts:[...state.attempts,a],reviews};}
+ const retrieval=isRetrieval(item);
+ return recordEvent(state,node,{
+  id,item:item.id,family:item.family,dimension:item.type==='choice'?'Verständnis':item.dimension,
+  score:grade(item,answer),hint,at:new Date(now).toISOString(),kind:'atlas',mode,independent:retrieval
+ },retrieval?item:null);
+}
 // FSRS-6 published memory equations, default parameters; NOVA-specific interval policy.
 // Reference: https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/171208dfc00744516f2aa6305c5232582006a9f9
 const W=[0.2172,1.1771,3.2602,16.1507,7.0114,0.57,2.0966,0.0069,1.5261,0.112,1.0178,1.849,0.1133,0.3127,2.2934,0.2191,3.0004,0.7536,0.3332,0.1437,0.2];
@@ -160,14 +196,14 @@ function mastery(state, node) {
  const successes = attempts.filter(a => a.score === 1 && !a.hint);
  const independent = successes.filter(a => a.weight >= .99);
  const families = list => new Set(list.map(a => a.family)).size;
- const recallFamilies = families(independent);
- const application = families(independent.filter(a => a.dimension === 'Anwendung'));
+ const recallFamilies = families(independent.filter(a=>!['Wiedererkennen','Erklärung'].includes(a.dimension)));
+ const application = families(independent.filter(a => ['Anwendung','Problemlösung'].includes(a.dimension)));
  const transfer = families(independent.filter(a => a.dimension === 'Transfer'));
  const earliest = new Map();
  for (const a of successes) {
   const at=Date.parse(a.at);earliest.set(a.family,Math.min(earliest.get(a.family)??Infinity,at));
  }
- const delayed = families(successes.filter(a => a.delayed === true && Date.parse(a.at)-earliest.get(a.family)>=7*day));
+ const delayed = families(successes.filter(a => a.delayed === true && Date.parse(a.at)-Math.min(earliest.get(a.family),Date.parse(a.priorAt)||Infinity)>=7*day));
  // Historical evidence survives a lapse. Only evidence for this content version contributes.
  let level = state.seen[node.id] || attempts.length ? 1 : 0;
  if (families(successes) >= 2 || independent.length) level = 2;
@@ -370,7 +406,7 @@ function validDiagnosticResume(resume) {
   check.history.length===resume.index && check.history.every((t,i)=>t && t.node===resume.tasks?.[i]?.node &&
    t.item===resume.tasks?.[i]?.item && [0,1,null].includes(t.score) && typeof t.hint==='boolean' && typeof t.skipped==='boolean'));
 }
-function validBackup(s){return !!(s&&s.schemaVersion===1&&(!('dailyDiscovery' in s)||typeof s.dailyDiscovery==='boolean')&&(!('priorityMode' in s)||Object.hasOwn(recommendationWeights,s.priorityMode))&&(!('privateDecks' in s)||validPrivateDecks(s.privateDecks))&&Array.isArray(s.goals)&&s.goals.every(Number.isInteger)&&Array.isArray(s.paused)&&s.paused.every(x=>typeof x==='string')&&s.seen&&typeof s.seen==='object'&&Array.isArray(s.attempts)&&s.attempts.length<100000&&s.attempts.every(a=>typeof a.id==='string'&&typeof a.node==='string'&&typeof a.item==='string'&&typeof a.family==='string'&&Number.isInteger(a.version)&&DIM.includes(a.dimension)&&[0,1,null].includes(a.score)&&Number.isFinite(a.weight)&&a.weight>=0&&a.weight<=1&&Number.isFinite(Date.parse(a.at)))&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&s.reviews&&typeof s.reviews==='object'&&Object.values(s.reviews).every(r=>typeof r.node==='string'&&typeof r.item==='string'&&Number.isInteger(r.version)&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isFinite(Date.parse(r.due)))&&Array.isArray(s.notes)&&s.notes.every(n=>typeof n.title==='string'&&typeof n.text==='string')&&Number.isInteger(s.minutes)&&s.minutes>=5&&s.minutes<=60&&(!('playEnabled' in s)||typeof s.playEnabled==='boolean')&&(!('retention' in s)||[.85,.9,.95].includes(s.retention))&&Object.values(s.reviews).every(r=>!r.memory||(['adaptive-v1','fsrs6-v1'].includes(r.memory)&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))))&&(!('favorites' in s)||Array.isArray(s.favorites)&&s.favorites.every(x=>typeof x==='string'))&&(!('theme' in s)||['light','dark'].includes(s.theme))&&(!('reduced' in s)||typeof s.reduced==='boolean')&&(!('flashcardReviews' in s)||validFlashcardReviews(s.flashcardReviews))&&(!('adventureRuns' in s)||validAdventureRuns(s.adventureRuns))&&(!('assessmentResults' in s)||validAssessmentResults(s.assessmentResults))&&(!('savedRevision' in s)||Number.isSafeInteger(s.savedRevision)&&s.savedRevision>=0)&&(!s.resume||validDiagnosticResume(s.resume)&&typeof s.resume.nid==='string'&&Array.isArray(s.resume.tasks)&&s.resume.tasks.length>0&&s.resume.tasks.length<=1000&&s.resume.tasks.every(t=>typeof t.node==='string'&&typeof t.item==='string')&&Number.isInteger(s.resume.index)&&s.resume.index>=0&&s.resume.index<s.resume.tasks.length&&['intro','question','feedback'].includes(s.resume.stage)&&typeof s.resume.answer==='string'&&Array.isArray(s.resume.answers))); }
+function validBackup(s){return !!(s&&s.schemaVersion===1&&(!('dailyDiscovery' in s)||typeof s.dailyDiscovery==='boolean')&&(!('priorityMode' in s)||Object.hasOwn(recommendationWeights,s.priorityMode))&&(!('privateDecks' in s)||validPrivateDecks(s.privateDecks))&&Array.isArray(s.goals)&&s.goals.every(Number.isInteger)&&Array.isArray(s.paused)&&s.paused.every(x=>typeof x==='string')&&s.seen&&typeof s.seen==='object'&&Array.isArray(s.attempts)&&s.attempts.length<100000&&s.attempts.every(a=>typeof a.id==='string'&&typeof a.node==='string'&&typeof a.item==='string'&&typeof a.family==='string'&&Number.isInteger(a.version)&&DIM.includes(a.dimension)&&(a.score===null||Number.isFinite(a.score)&&a.score>=0&&a.score<=1)&&Number.isFinite(a.weight)&&a.weight>=0&&a.weight<=1&&Number.isFinite(Date.parse(a.at)))&&new Set(s.attempts.map(a=>a.id)).size===s.attempts.length&&s.reviews&&typeof s.reviews==='object'&&Object.values(s.reviews).every(r=>typeof r.node==='string'&&typeof r.item==='string'&&Number.isInteger(r.version)&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isFinite(Date.parse(r.due)))&&Array.isArray(s.notes)&&s.notes.every(n=>typeof n.title==='string'&&typeof n.text==='string')&&Number.isInteger(s.minutes)&&s.minutes>=5&&s.minutes<=60&&(!('playEnabled' in s)||typeof s.playEnabled==='boolean')&&(!('retention' in s)||[.85,.9,.95].includes(s.retention))&&Object.values(s.reviews).every(r=>!r.memory||(['adaptive-v1','fsrs6-v1'].includes(r.memory)&&Number.isFinite(r.stability)&&r.stability>0&&r.stability<=3650&&Number.isFinite(r.difficulty)&&r.difficulty>=1&&r.difficulty<=10&&Number.isFinite(Date.parse(r.last))))&&(!('favorites' in s)||Array.isArray(s.favorites)&&s.favorites.every(x=>typeof x==='string'))&&(!('theme' in s)||['light','dark'].includes(s.theme))&&(!('reduced' in s)||typeof s.reduced==='boolean')&&(!('flashcardReviews' in s)||validFlashcardReviews(s.flashcardReviews))&&(!('adventureRuns' in s)||validAdventureRuns(s.adventureRuns))&&(!('assessmentResults' in s)||validAssessmentResults(s.assessmentResults))&&(!('savedRevision' in s)||Number.isSafeInteger(s.savedRevision)&&s.savedRevision>=0)&&(!s.resume||validDiagnosticResume(s.resume)&&typeof s.resume.nid==='string'&&Array.isArray(s.resume.tasks)&&s.resume.tasks.length>0&&s.resume.tasks.length<=1000&&s.resume.tasks.every(t=>typeof t.node==='string'&&typeof t.item==='string')&&Number.isInteger(s.resume.index)&&s.resume.index>=0&&s.resume.index<s.resume.tasks.length&&['intro','question','feedback'].includes(s.resume.stage)&&typeof s.resume.answer==='string'&&Array.isArray(s.resume.answers))); }
 function auditMetrics(catalog,data){
  // Fixed 10X baseline: commit 8af2caa0ad01c92746071344371228b0e88ea745. Subjects are retained; all existing domains must expand.
  const targets={"subjects":205,"nodes":21440,"tasks":72200,"mainTopics":19130,"uniqueWords":2549370,"studySections":57330,"selfChecks":14820,"visualNodes":400,"flashcards":42880};
@@ -431,5 +467,5 @@ function auditMetrics(catalog,data){
  return {stats,targets,gaps,allNumericalTargetsReached:Object.values(gaps).every(n=>n===0),subjects,quality:{countedTasks,countedTopics,exactDuplicateTaskCount:stats.tasks-countedTasks,exactDuplicateTaskGroups:exactDuplicateTaskGroups.length,exactDuplicateTaskExamples:exactDuplicateTaskGroups.slice(0,20),duplicateTopicLabels:topicDuplicates.length,duplicateTopicExamples:topicDuplicates.slice(0,20),depth,difficulty,taskTypes,qualityCounts,repeatedPromptGroups:repeatedPromptGroups.length,repeatedPromptExamples:repeatedPromptGroups.slice(0,20),method:"Unique words count exact normalized teaching blocks once globally, in storage order; semantic duplicates require human review. Source links are not verified citations. Reference per subject is an indicative prioritization, not a curriculum requirement. Missing prerequisite count includes legitimate introductory nodes. Repeated prompts are review candidates, not automatically duplicates. Targets use exact normalized task signatures and distinct nonempty main-topic labels per subject, not raw stored counts. Different phrasing and cross-format duplicates still require editorial review. Depth counts all teaching words per node including repeated blocks; source_checked is a stored status, not independent evidence."}};
 }
 
-return {parsePrivateCards,validPrivateDecks,auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,estimateFeedback,displayAnswer,record,evidence,mastery,nextDiagnostic,stateLabel,due,reviewRound,dailyDiscovery,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
+return {parsePrivateCards,validPrivateDecks,auditMetrics,DIM,initial,grade,isStructured,isRetrieval,structuredComplete,estimateFeedback,displayAnswer,record,recordEvent,evidence,mastery,nextDiagnostic,stateLabel,due,reviewRound,dailyDiscovery,recommend,buildLearningPlan,recall,interval,memorySchedule,changeRetention,flashcardQueue,gradeFlashcard,vocabularyMetrics,validate,validBackup};})();
 if(typeof module!=='undefined')module.exports=Engine;
