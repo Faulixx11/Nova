@@ -8,7 +8,7 @@ function originMatches(query){
  if(!originRow||!query.trim())return [];
  const q=NovaOrigin.normalized(query);
  if(!q)return [];
- return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&
+ return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&intelligenceVisible(p)&&
   NovaOrigin.normalized([p.content.title,p.topic,p.content.goal,...(p.attachment?.path||[])].join(' ')).includes(q)).slice(0,8);
 }
 function originSearch(query){

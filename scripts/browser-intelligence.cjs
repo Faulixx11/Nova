@@ -43,13 +43,13 @@ module.exports=async function verifyIntelligence(browser,url){
    assert.ok(body.includes(JSON.stringify(target)));
    assert.ok(body.includes(JSON.stringify(path)));
    assert.ok(body.includes(request));
-   assert.match(body,/wiki-21-0/);
+   assert.match(body,/S1\n/);
    assert.doesNotMatch(body,/PRIVATE_SEED_NOTE/);
    const lesson={
     title:followup?'Zweites Szenario':'Beispiel zu '+title,
     text:followup?'Ein Fallbeispiel erleichtert die Überprüfung. Wir betrachten zunächst die Annahmen und trennen die einzelnen Merkmale. Danach können wir mögliche andere Erklärungen für das beobachtete Ergebnis vergleichen.':active.detail.split(' ').reverse().join(' ').replace(/[.:]/g,'')+'.',
-    citations:['wiki-21-0'],
-    exercise:{prompt:'Welcher Begriff ist in der Quelle erklärt?',options:[active.answer,'Quarz','Niederschlag'],answer:0,feedback:'Der Begriff steht in dem genannten Abschnitt.',citation:'wiki-21-0'},
+    citations:['S1'],
+    exercise:{prompt:'Welcher Begriff ist in der Quelle erklärt?',options:[active.answer,'Quarz','Niederschlag'],answer:0,feedback:'Der Begriff steht in dem genannten Abschnitt.',citation:'S1'},
     sequence:{prompt:'Ordne die Untersuchung des Beispiels.',steps:['Das Konzept beschreiben','Den Fall untersuchen','Die Erklärung vergleichen'],explanation:'Die Erklärung lässt sich schrittweise auf den Fall anwenden.'}
    };
    return route.fulfill({json:{choices:[{message:{content:JSON.stringify({title:followup?'Anwendung vertiefen':title+' im Alltag',goal:'Das ausgewählte Lernkonzept anhand eines Fallbeispiels erklären.',lessons:[lesson]})}}]}});
@@ -105,6 +105,12 @@ module.exports=async function verifyIntelligence(browser,url){
   await submit(page,dialog);
   await dialog.getByRole('heading',{name:'Anwendung vertiefen'}).waitFor();
   assert.equal(calls,6);
+  await dialog.getByRole('button',{name:'‹ Übergeordnete Sektion'}).click();
+  await dialog.getByRole('button',{name:'In Papierkorb',exact:true}).click();
+  await page.waitForFunction(()=>originMatches('Anwendung vertiefen').length===0);
+  await dialog.getByRole('button',{name:'Rückgängig',exact:true}).click();
+  await page.waitForFunction(()=>originMatches('Anwendung vertiefen').length===1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   assert.deepEqual(errors,[]);
   console.log('INTELLIGENCE controlled browser test: five Atlas sections, scoped prompts, local persistence, trash, undo and recursive generation passed');
  }finally{await context.close();}

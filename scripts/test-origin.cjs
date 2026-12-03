@@ -28,7 +28,7 @@ if(require.main===module)(async()=>{
  const provider={name:'TEST-MODELL',async generate(messages){
   calls++;
   assert.equal(messages[0].role,'system');
-  assert.match(messages[1].content,/wiki-10-0/);
+  assert.match(messages[1].content,/S1\nSonnenuhr/);
   return JSON.stringify(fixture);
  }};
  const pack=await O.generate({topic:'Sonnenuhr',provider,http:api});

@@ -19280,7 +19280,7 @@ function originMatches(query){
  if(!originRow||!query.trim())return [];
  const q=NovaOrigin.normalized(query);
  if(!q)return [];
- return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&
+ return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&intelligenceVisible(p)&&
   NovaOrigin.normalized([p.content.title,p.topic,p.content.goal,...(p.attachment?.path||[])].join(' ')).includes(q)).slice(0,8);
 }
 function originSearch(query){
@@ -19511,6 +19511,19 @@ function intelligenceSection(target){
  if(!lesson||!pack.attachment)return null;
  return {path:[...pack.attachment.path,lesson.title].slice(-16),parent:pack.attachment.target,lesson,researchTopic:pack.topic};
 }
+function intelligenceVisible(pack){
+ const visited=new Set([pack.id]);
+ let target=pack.attachment?.target;
+ while(target?.startsWith('lesson:')){
+  const [,id,index]=target.split(':');
+  if(visited.has(id))return false;
+  visited.add(id);
+  const parent=originRow.packages[id], meta=originRow.meta[id];
+  if(!parent?.content.lessons[Number(index)]||meta?.status!=='active'||meta.hidden.includes(index))return false;
+  target=parent.attachment?.target;
+ }
+ return true;
+}
 function intelligencePacks(target){
  return Object.values(originRow?.packages||{}).filter(p=>p.attachment?.target===target);
 }
@@ -19582,7 +19595,7 @@ function intelligenceRender(){
  ${parent?button('‹ Übergeordnete Sektion','intel-open','ghost',parent):''}
  <form id="intelligence-form" class="origin-form">
  <label for="intel-request">Was möchtest du zu diesem Thema zusätzlich lernen?</label>
- <textarea id="intel-request" name="request" required minlength="3" maxlength="2000" rows="4" placeholder="Beschreibe, was du vertiefen oder üben möchtest.">${esc(draft.request||'')}</textarea>
+ <textarea id="intel-request" name="request" autofocus required minlength="3" maxlength="2000" rows="4" placeholder="Beschreibe, was du vertiefen oder üben möchtest.">${esc(draft.request||'')}</textarea>
  <div class="actions">${suggestions.map(value=>button(value,'intel-suggest','ghost',value)).join('')}</div>
  <details${draft.kind&&draft.kind!=='Ausgewogen'?' open':''}><summary>Inhalt, Niveau und Sprachmodell</summary>
  <label for="intel-kind">Schwerpunkt</label><select id="intel-kind" name="kind">${options(NovaOrigin.kinds,draft.kind)}</select>
@@ -19596,6 +19609,7 @@ function intelligenceRender(){
  <p>Wikipedia erhält den Namen der ausgewählten oder übergeordneten Sektion. Dein Lernwunsch und der Abschnittskontext gehen an das gewählte lokale Modell. Pro Kapitel sind eine Auswahlfrage und eine Sortieraufgabe verfügbar.</p>
  <label class="origin-check"><input name="consent" type="checkbox" required${draft.consent?' checked':''}> Internetrecherche und gegebenenfalls Modelldownload erlauben</label>
  ${originBusy?button('Abbrechen','origin-cancel','ghost'):'<button type="submit" class="primary">Generieren</button>'}
+ ${originModel&&!originBusy?button('Browsermodell freigeben','intel-release','ghost'):''}
  </form>
  <p id="intelligence-status" role="status">${esc(intelligenceStatus)}</p>
  ${open?originLesson(open):''}
@@ -19609,6 +19623,10 @@ function intelligenceRender(){
 }
 function intelligenceAction(action,id){
  if(action==='intel-open'){intelligenceOpen(id);return true;}
+ if(action==='intel-release'){
+  if(!originBusy){originModel?.close();originModel=null;intelligenceStatus='Browsermodell freigegeben.';intelligenceRender();}
+  return true;
+ }
  if(action==='intel-suggest'){
   const field=$('intel-request');field.value=id;field.focus();return true;
  }

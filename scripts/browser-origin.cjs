@@ -14,7 +14,7 @@ module.exports=async function verifyOrigin(browser,url){
   await context.route('http://127.0.0.1:8080/v1/**',route=>{
    if(route.request().url().endsWith('/models'))return route.fulfill({json:{data:[{id:'controlled-test'}]}});
    model++;
-   assert.match(route.request().postData(),/wiki-10-0/);
+   assert.match(route.request().postDataJSON().messages[1].content,/S1\nSonnenuhr/);
    return route.fulfill({json:{choices:[{message:{content:JSON.stringify(fixture)}}]}});
   });
   const page=await context.newPage();
