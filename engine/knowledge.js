@@ -3,7 +3,7 @@
 const NovaKnowledge = (() => {
  const VERSION = 1;
  const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
- const fresh = () => ({version:VERSION, route:null, active:null, cases:{}, forge:null, reality:null, drafts:{}, savedRoutes:{}, atlasRuns:{}});
+ const fresh = () => ({version:VERSION, route:null, active:null, cases:{}, forge:null, reality:null, drafts:{}, savedRoutes:{}, atlasRuns:{}, districtActions:{}});
  const byId = (list,id) => list.find(entry=>entry.id===id);
  const routeStart = ({goal,variant,minutes,journey=null}) =>
   ({goal,variant,minutes,journey,completed:[],startedAt:new Date().toISOString()});
@@ -92,7 +92,7 @@ const NovaKnowledge = (() => {
   result.attempts=[...ids.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   if(local.knowledgeOS||latest.knowledgeOS){
    const before=read(base),after=read(local),current=read(latest);
-   const dictionaries=['cases','drafts','savedRoutes','atlasRuns'];
+   const dictionaries=['cases','drafts','savedRoutes','atlasRuns','districtActions'];
    const branches=['forge','reality'];
    const nested=new Set([...dictionaries,...branches]);
    const knowledge=changes(before,after,current,Object.keys(after).filter(key=>!nested.has(key)));

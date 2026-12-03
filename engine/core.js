@@ -407,6 +407,7 @@ function validDiagnosticResume(resume) {
    t.item===resume.tasks?.[i]?.item && [0,1,null].includes(t.score) && typeof t.hint==='boolean' && typeof t.skipped==='boolean'));
 }
 function validKnowledgeProfile(value){
+ if(!value||typeof value!=='object')return false;
  const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const text=(x,max=240)=>typeof x==='string'&&x.length<=max;
  const route=x=>plain(x)&&text(x.goal)&&['EXPRESS','STANDARD','DEEP_DIVE','PRACTICAL','EXAM'].includes(x.variant)&&
@@ -415,6 +416,12 @@ function validKnowledgeProfile(value){
  const active=x=>plain(x)&&text(x.step)&&text(x.activity)&&text(x.goal)&&plain(x.descriptor)&&
   x.descriptor.id===x.step&&text(x.descriptor.node)&&text(x.descriptor.kind);
  const branches=x=>x===null||plain(x)&&plain(x.runs);
+ const district=value.districtActions;
+ if(district!==undefined){
+  const rules=typeof module==='undefined'?NovaDistrict:require('./district.js');
+  if(!plain(district)||Object.keys(district).length>3000||
+   !Object.entries(district).every(([id,a])=>a?.id===id&&rules.validAction(a)))return false;
+ }
  return plain(value)&&value.version===1&&(value.route===null||route(value.route))&&(value.active===null||active(value.active))&&
   plain(value.cases)&&Object.values(value.cases).every(c=>plain(c)&&c.version===1&&text(c.id)&&text(c.node)&&
    Array.isArray(c.hypotheses)&&Array.isArray(c.history)&&c.history.length<=20)&&
