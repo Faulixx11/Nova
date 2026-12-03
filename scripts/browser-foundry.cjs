@@ -31,7 +31,7 @@ module.exports=async function verifyFoundry(browser,url){
   });
   assert.equal(await count(),1,'cancelled generation does not persist');
   await page.getByRole('button',{name:'Weitere Lerninhalte generieren'}).click();
-  await page.waitForFunction(async()=>Object.keys((await NovaVault.readAll())[0].packages).length===2);
+  await page.locator('.foundry-package').nth(1).waitFor();
   assert.equal(await count(),2);
   const pkg=page.locator('.foundry-package').first();
   const attemptButton=pkg.getByRole('button',{name:'Jetzt bearbeiten'}).first();
@@ -61,7 +61,7 @@ module.exports=async function verifyFoundry(browser,url){
    await open(fresh);
    await fresh.getByRole('button',{name:'Verwalten und sichern'}).click();
    await fresh.locator('#foundry-import').setInputFiles(await backup.path());
-   await fresh.waitForFunction(async()=>Object.keys((await NovaVault.readAll())[0].packages).length===2);
+   await fresh.locator('.foundry-package').nth(1).waitFor();
    await fresh.getByRole('button',{name:'Verwalten und sichern'}).click();
    await fresh.locator('#foundry-import').setInputFiles(await backup.path());
    await fresh.getByText('Import abgeschlossen.',{exact:false}).waitFor();
