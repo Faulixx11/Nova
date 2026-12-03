@@ -52,3 +52,9 @@ Siehe [10X-Baseline](docs/10x-baseline.json) und [Fortschritt](docs/10x-progress
 GENESIS, REALITY, DEBUGGER, FORGE und ECHO verwenden gemeinsame Lernknoten und Kompetenznachweise. Lernziele, Lernreisen, Simulationen und Werkstätten findest du unter **Entdecken**. Geplante Transfers stehen unter **Wiederholen**.
 
 Der [Entwicklungsstand](docs/nova-2-development.md) enthält Build, Abnahme und Inhaltsprüfung. Der [Anforderungskatalog](docs/nova-2-progress.json) hält den Umsetzungsstand für NOVA 2.0 fest.
+
+## Das Himmelsarchiv
+
+Unter **Heute** und **Entdecken** startet ein lokales 3D-Aufbauspiel. Gelöste Aufgaben aus dem ATLAS liefern Baumaterial für acht Gebäudetypen und öffnen fünf Kapitel rund um ein verloren gegangenes Luftschiff. Die Karte lässt sich drehen, zoomen und im Vollbild öffnen. Der 4K-Schalter erhöht die tatsächliche WebGL-Auflösung bis zu 3.840 × 2.160 Pixeln, abhängig von Seitenverhältnis und Grafikgerät. Ohne WebGL sind dieselben Bau- und Lernaktionen über den Grundstücksplan erreichbar.
+
+Der Spielstand verwendet das lokale NOVA-Profil. Der Renderer liegt inklusive MIT-Lizenz in `vendor/` und wird beim Öffnen des Spiels ausgeführt. Die modulare App speichert ihn über den Service Worker. Die vom Build erzeugte `NOVA.html` enthält den Renderer für eine vollständig eigenständige Offline-Datei.

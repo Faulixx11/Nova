@@ -99,7 +99,7 @@ function catalogChanges(dir,plan){
  return changed;
 }
 function copyWorkspace(from,to){
- for(const name of ['atlas','engine','app','scripts','sw.js','manifest.webmanifest','index.html']){
+ for(const name of ['atlas','engine','app','scripts','vendor','sw.js','manifest.webmanifest','index.html']){
   fs.cpSync(path.join(from,name),path.join(to,name),{recursive:true});
  }
 }

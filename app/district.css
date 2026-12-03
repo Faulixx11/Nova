@@ -1,0 +1,157 @@
+.district {
+ --map-night:#171e35;
+ --map-panel:#20263a;
+ --map-text:#f7eee3;
+ --map-muted:#cad0df;
+ --map-accent:#f5cd91;
+ color:var(--map-text);
+ font-family:system-ui,sans-serif;
+}
+.district-entry {
+ display:flex;align-items:center;justify-content:space-between;gap:1.35rem;
+ margin-block:1.25rem;padding:1.25rem 1.5rem;
+ background:linear-gradient(112deg,#253b50,#34354d 59%,#554351);
+ color:#fff1df;
+}
+.district-entry p{margin:0;color:#e4dae3}
+.district-entry h2{margin:0 0 .4rem}
+.district-entry button{flex:none}
+.district-heading,.district-panel-heading {
+ display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.district-heading {margin:1rem 0 1.35rem;flex-wrap:wrap}
+.district h1,.district h2 {
+ color:inherit;
+ font-family:Georgia,'Times New Roman',serif;
+ line-height:1.06;
+}
+.district h1 {
+ font-size:clamp(2rem,4.7vw,4.65rem);
+ letter-spacing:-.055em;
+ margin:.18rem 0;
+}
+.district h2 {font-size:clamp(1.45rem,2.4vw,2.15rem);margin:.23rem 0 .8rem}
+.district-eyebrow {
+ margin:0;
+ color:var(--map-accent);
+ font-size:.72rem;
+ font-weight:750;
+ letter-spacing:.14em;
+ text-transform:uppercase;
+}
+.district-wallet {display:flex;flex-wrap:wrap;gap:.45rem}
+.district-wallet span{
+ display:flex;align-items:center;gap:.45rem;
+ padding:.47rem .68rem;background:#343047;
+ color:#f8eadd;border:1px solid #554b60;border-radius:.65rem;font-size:.81rem;
+}
+.district-wallet strong{font-variant-numeric:tabular-nums;font-size:1.1rem}
+.district-resource{display:inline-block;width:.74rem;height:.74rem;transform:rotate(38deg);border-radius:.13rem}
+.district-resource.timber{background:#d49368;border:1px solid #edba92;box-shadow:inset 2px 0 #824e39}
+.district-resource.crystal{background:#87d9f6;box-shadow:0 0 8px #64b7e5}
+.district-stage {
+ --horizon:#ba91b7;
+ position:relative;
+ min-width:0;
+ aspect-ratio:16/9;
+ min-height:17.5rem;
+ max-height:72vh;
+ overflow:hidden;
+ border:1px solid #8277a4;
+ isolation:isolate;
+ background:#684f80;
+ border-radius:1.15rem;
+ box-shadow:0 18px 48px #0b0c1c60;
+}
+.district-terrain{
+ position:absolute;inset:0;touch-action:pan-y;
+ background:radial-gradient(ellipse at 75% 39%,#ffddb1 0%,#e0adbc 19%,transparent 44%),
+ linear-gradient(164deg,#333d69 6%,#6f649d 40%,var(--horizon) 65%,#8d7eaf 85%,#605a8b);
+}
+.district-sun{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;right:19%;top:23%;
+ background:#ffeccc;box-shadow:0 0 35px 20px #ffcfb480;opacity:.86}
+.district-ridge{position:absolute;inset:50% -10% -14%;
+ background:repeating-radial-gradient(ellipse at 40% -2%,#d1b3d33b 0 11%,#f9dbe32b 18%,transparent 40%);
+ clip-path:polygon(0 60%,9% 51%,17% 61%,26% 36%,34% 50%,41% 34%,52% 56%,67% 30%,74% 44%,88% 14%,100% 42%,100% 100%,0 100%)}
+.district-terrain canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
+.district-terrain canvas:active{cursor:grabbing}
+.district-map-label,.district-camera,.district-map-caption{
+ position:absolute;z-index:2;
+ background:#171e35eb;color:#fff4e5;border:1px solid #e8d5f454;border-radius:.7rem;
+}
+.district-map-label{left:.75rem;top:.75rem;padding:.54rem .72rem;font-size:.79rem;display:grid;gap:.2rem}
+.district-map-label span{font-weight:700}
+.district-status{font-size:.72rem;color:#cbd8ef}
+.district-camera{right:.75rem;top:.75rem;display:none;align-items:center;gap:.18rem;padding:.28rem}
+.district-stage.has-webgl .district-camera{display:flex}
+.district-camera button{
+ min-width:2.75rem;min-height:2.75rem;padding:.18rem;
+ background:#2e3751;border:1px solid #626e8f;border-radius:.45rem;color:#fff4e3;font-weight:750;
+}
+.district-camera button:hover,.district-camera button[aria-pressed=true]{background:#4b527a;border-color:#f6cb90}
+.district-map-caption{bottom:.75rem;left:.75rem;padding:.5rem .75rem;font-size:.78rem}
+.district-cursor{display:inline-block;width:.65em;height:.65em;border-radius:50%;background:#a9f6e1;margin-inline-end:.28em}
+.district-stage:not(.has-webgl) .district-map-caption{display:none}
+.district-ground-plan{
+ position:absolute;inset:3.75rem .85rem .85rem;
+ overflow:auto;padding:.45rem .6rem;border-radius:.7rem;
+ background:#252941ed;
+}
+.district-ground-plan>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.3rem;margin-top:.35rem}
+.district-stage.has-webgl .district-ground-plan{display:none}
+.district-stage:fullscreen{width:100%;height:100%;max-height:none;min-height:0;border-radius:0}
+.district-below{display:grid;grid-template-columns:1fr 1.15fr;gap:1rem;margin-top:1rem;align-items:start}
+.district-board.card{
+ margin:0;padding:clamp(.85rem,2vw,1.35rem);min-width:0;color:var(--map-text);
+ border:1px solid #56516a;background:linear-gradient(155deg,#292a41,#20263a 72%);
+}
+.district-panel-heading {border-bottom:1px solid #555469;margin-bottom:1rem;align-items:flex-start}
+.district-panel-heading b{font:2rem Georgia,serif;color:#bfaeac}
+.district-board p{color:var(--map-muted);margin:.45rem 0 .7rem;line-height:1.5}
+.district-board .district-eyebrow{color:var(--map-accent);margin:0}
+.district-narration{display:grid;grid-template-columns:auto 1fr;gap:.65rem}
+.district-avatar{
+ width:2.6rem;height:2.6rem;display:grid;place-items:center;
+ color:#282339;font:bold 1.48rem Georgia,serif;border:2px solid #f8d1a3;border-radius:50%;
+ background:radial-gradient(at 25% 24%,#fff0c8,#d58e87);
+}
+.district-board p.district-objective{color:#fff4df;font-weight:700;margin:1.1rem 0 .5rem}
+.district-goals{list-style:none;padding:0;margin:.25rem 0 1rem}
+.district-goals li{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid #555469;padding:.45rem 0}
+.district-goals span{font-weight:700;color:#e5d7ca}
+.district-build-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.district-build-actions p{margin:0}
+.district-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.8rem,1fr));gap:.38rem;margin-top:.8rem}
+.district-plot {
+ display:flex;gap:.46rem;align-items:center;text-align:left;min-width:0;width:100%;min-height:2.75rem;
+ background:#323b51;border:1px solid #626d89;border-radius:.6rem;
+ color:#fff4e6;padding:.4rem .44rem;
+}
+.district-plot:hover,.district-plot[aria-pressed=true]{background:#383d5b;border-color:var(--plot-color)}
+.district-plot span:not(.district-plot-icon){min-width:0;overflow-wrap:anywhere}
+.district-plot-icon{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;flex:none;color:var(--plot-color);font-size:1.22rem;background:#202842;border-radius:.36rem}
+.district-plot small{display:block;color:#dddcea;font-size:.70rem;margin-top:.12rem}
+.district .primary{background:#f1ce99;color:#241e32;border-color:#f8dcae;font-weight:750}
+.district .primary:not(:disabled):hover{background:#ffe5bd;color:#241e32}
+.district .primary:disabled{opacity:.55}
+.district-board .ghost{color:#efe1d9;border:1px solid #736986}
+.district-board :is(button,input){min-height:2.75rem}
+.district-contracts.card{margin-top:1rem}
+.district-contract-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem}
+.district-contract-grid article{border:1px solid #575970;border-radius:.65rem;padding:.72rem}
+.district-contract-grid h3{margin:0;color:#fff4e7}
+.district-contract-grid article>div{display:flex;gap:.35rem;flex-wrap:wrap}
+.district-return{margin:1rem 0}
+html[data-theme=light] .district-heading h1{color:#251f3d}
+html[data-theme=light] .district-heading .district-eyebrow{color:#655087}
+@media(max-width:880px){
+ .district-below{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .district-entry{flex-direction:column;align-items:flex-start}
+ .district-stage{aspect-ratio:1.14;min-height:17.5rem}
+ .district-map-label{top:.45rem;left:.45rem}
+ .district-camera{top:auto;bottom:.4rem;right:.4rem}
+ .district-map-caption{display:none}
+ .district-camera button{min-width:2.75rem;min-height:2.75rem}
+}

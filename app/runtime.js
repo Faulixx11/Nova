@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), E=Engine, esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const config={name:'NOVA',version:'2.0-dev',preview:true};let state=E.initial(), db=null, durable=false, page='heute', selected=null, session=null, category='all', query='', available=false, pending=null;
-let learnListLimit=80;const categories=CAT.categories, subjects=CAT.subjects, nodes=DATA.nodes.filter(n=>!['rejected','archived','needs_review'].includes(n.status)), subjectIndex=new Map(subjects.map(s=>[s.id,s])), nodeIndex=new Map(nodes.map(n=>[n.id,n])), categoryIndex=new Map(categories.map(c=>[c.id,c])), subjectNodes=new Map(subjects.map(s=>[s.id,[]])), subject=id=>subjectIndex.get(Number(id)), node=id=>nodeIndex.get(id), cat=id=>categoryIndex.get(id), bySubject=id=>(subjectNodes.get(id)||[]).slice(), navs=[['heute','Heute','◉'],['entdecken','Entdecken','◇'],['lernen','Lernen','▤'],['training','Training','▷'],['play','NOVA PLAY','✦'],['lab','Knowledge Lab','◈'],['wiederholen','Wiederholen','↻'],['karten','Karteikarten','▤'],['atlas','Wissensatlas','◇'],['wissen','Wissen','⌘'],['analyse','Analyse','▥'],['profil','Profil','◌'],['settings','Einstellungen','⚙'],['lernreise','Lernpfad','▤'],['forge','Werkstätten','◇'],['reality','Simulationen','◈'],['fehler','Fehlerbibliothek','▥'],['transfer','Transfer','↻']];
+let learnListLimit=80;const categories=CAT.categories, subjects=CAT.subjects, nodes=DATA.nodes.filter(n=>!['rejected','archived','needs_review'].includes(n.status)), subjectIndex=new Map(subjects.map(s=>[s.id,s])), nodeIndex=new Map(nodes.map(n=>[n.id,n])), categoryIndex=new Map(categories.map(c=>[c.id,c])), subjectNodes=new Map(subjects.map(s=>[s.id,[]])), subject=id=>subjectIndex.get(Number(id)), node=id=>nodeIndex.get(id), cat=id=>categoryIndex.get(id), bySubject=id=>(subjectNodes.get(id)||[]).slice(), navs=[['heute','Heute','◉'],['entdecken','Entdecken','◇'],['lernen','Lernen','▤'],['training','Training','▷'],['play','NOVA PLAY','✦'],['lab','Knowledge Lab','◈'],['wiederholen','Wiederholen','↻'],['karten','Karteikarten','▤'],['atlas','Wissensatlas','◇'],['wissen','Wissen','⌘'],['analyse','Analyse','▥'],['profil','Profil','◌'],['settings','Einstellungen','⚙'],['lernreise','Lernpfad','▤'],['forge','Werkstätten','◇'],['reality','Simulationen','◈'],['fehler','Fehlerbibliothek','▥'],['transfer','Transfer','↻'],['himmelsarchiv','Himmelsarchiv','◈']];
 for(const n of nodes)subjectNodes.get(n.subject)?.push(n);
 const button=(text,action,cls='',id='')=>`<button type="button" class="${cls}" data-action="${esc(action)}" data-id="${esc(id)}">${esc(text)}</button>`;const heading=(k,t,desc)=>`<div class="eyebrow">${esc(k)}</div><h1>${esc(t)}</h1><p>${esc(desc)}</p>`;const banner=()=>`<div class="banner">Entwicklungsstand: Lerninhalte sind lokale Entwürfe. Übungsergebnisse sind keine fachlich freigegebenen Kompetenznachweise.</div>`;
 const sourceLink=n=>/^https?:\/\//.test(n.source||'')?`<a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${n.sourceStatus==='general_research_pointer'?'Allgemeiner Rechercheeinstieg (kein Einzelbeleg)':'Quellenhinweis (ungeprüft)'}</a>`:'<span class="muted">Fachquelle noch nicht recherchiert.</span>';
@@ -153,7 +153,7 @@ function cards(){return universeCards()}
 function discover(){return heading('ATLAS · Wissenskatalog','Entdecken',subjects.length+' Wissensgebiete · geordnete Kurse, umfangreiche Lehrtexte und freie Themenwahl.')+`<div class="toolbar"><input aria-label="Wissensgebiete suchen" id="search" type="search" placeholder="Fach oder Thema suchen …" value="${esc(query)}"><select id="category" aria-label="Kategorie"><option value="all">Alle Kategorien</option>${categories.map(c=>`<option value="${c.id}" ${String(c.id)===category?'selected':''}>${esc(c.title)}</option>`).join('')}</select><label class="row"><input id="available" type="checkbox" ${available?'checked':''}> Nur mit Lerninhalten</label></div><div id="results">${cards()}</div>`}
 function tree(t){const n=node(t.id);if(n)return `<div class="line row between"><span>${esc(t.title)} <small>Entwurf</small></span>${button('Lernen','start','',n.id)}</div>${(t.children||[]).map(tree).join('')}`;return `<details ${t.children?.length?'open':''}><summary>${esc(t.title)} <small>${t.children?.length?'· '+t.children.length+' Unterthema':'· geplant'}</small></summary><div class="tree">${(t.children||[]).map(tree).join('')||'<p>Noch kein Lernknoten erstellt.</p>'}</div></details>`}
 function detail(){return universeDetail()}
-function learning(){if(session)return sessionView()+knowledgeAtlasFeedback(session);return heading('SYNAPSE','Lernen','Wähle einen Lernknoten oder starte eine verfügbare Lernstrecke. Die Bewertung basiert auf tatsächlichen Antworten.')+knowledgeHomeEntry()+banner()+`<div class="card">${nodes.slice(0,learnListLimit).map(n=>nodeLine(n)).join('')+(learnListLimit<nodes.length?button('Weitere Lernmodule anzeigen','moreLearn','ghost'):'')}</div>`}
+function learning(){if(session)return sessionView()+knowledgeAtlasFeedback(session)+districtFeedback(session);return heading('SYNAPSE','Lernen','Wähle einen Lernknoten oder starte eine verfügbare Lernstrecke. Die Bewertung basiert auf tatsächlichen Antworten.')+knowledgeHomeEntry()+banner()+`<div class="card">${nodes.slice(0,learnListLimit).map(n=>nodeLine(n)).join('')+(learnListLimit<nodes.length?button('Weitere Lernmodule anzeigen','moreLearn','ghost'):'')}</div>`}
 function start(nid,mode='learn',qid=null,ids=null){depthTab='understand';let n=node(nid);if(!n)return;let tasks=ids||n.items.map(i=>({node:n.id,item:i.id}));if(qid){if(qid.endsWith('-g07-review'))qid=InfinityEngine.make(nid,variantSeed(),2)?.id||qid;if(!getItem(n,qid))return;tasks=[{node:nid,item:qid}];}session={nid,mode,tasks,index:0,stage:mode==='learn'||mode==='reality-intervention'||mode==='adaptive'&&tasks[0]?.intro?'intro':'question',hint:false,answer:'',result:null,answers:[],responses:[],guideStep:0,helpLevel:0};page='lernen';selected=null;location.hash='lernen';if(mode==='learn'||mode==='reality-intervention'||mode==='adaptive'&&tasks[0]?.intro){state={...state,seen:{...state.seen,[n.id]:new Date().toISOString()}};persist()}render();window.scrollTo(0,0)}
 function structuredView(q,s){
  if(q.type==='order'||q.type==='match')return activeStructuredView(q,s);
@@ -174,19 +174,19 @@ function updateStructuredAnswer(){
  const a=q.type==='multi'?fields.filter(el=>el.checked).map(el=>Number(el.value)):fields.map(el=>['cloze','estimate'].includes(q.type)?el.value:el.value===''?null:Number(el.value));
  session.answer=JSON.stringify(a);state.resume=structuredClone(session);persist();
 }
-function sessionView(){let s=session,n=node(s.tasks[s.index]?.node||s.nid),q=getItem(n,s.tasks[s.index]?.item);const top=`<div class="learn"><div class="row between">${s.mode==='reality-intervention'?button('‹ Zurück zur Simulation','nav','ghost','reality'):s.knowledgeStep?button('‹ Zur Lernreise','kos-route','ghost'):button('‹ Lernübersicht','exit','ghost')}<span class="pill">${String(s.mode).startsWith('play-')?esc(playName(s.mode)):s.mode==='field-mission'?'Mission · Das Feldbuch':s.mode==='adaptive'?'Adaptive Lerneinheit':s.mode==='diagnostic'?'Wissenscheck':s.mode==='review'?'Wiederholung':s.mode==='practice'?'Training':s.mode==='exam'?'Prüfung':'Lerneinheit'} · Entwurf</span></div>`;if(s.stage==='done'&&s.mode==='field-mission')return fieldSummary(s,top);if(s.stage==='done'&&s.diagnostic)return diagnosticSummary(s,top);if(s.stage==='done'&&String(s.mode).startsWith('play-'))return playSummary(s,top);if(s.stage==='done'&&s.mode==='exam')return examSummary(s,top);if(s.stage==='done'){let correct=s.answers.filter(x=>x===1).length;return top+heading('Lernabschluss','Einheit abgeschlossen',`${correct} von ${s.answers.length} Antworten automatisch als richtig bewertet.`)+`<div class="card"><p>Unbewertbare Freitextantworten bleiben offen. Für geeignete freie und numerische Abrufe wurden Wiederholungen geplant. Wiedererkennung und offene Antworten erzeugen keinen selbstständigen Abrufnachweis.</p>${s.knowledgeStep?button('Zur Lernreise','kos-route','primary'):''} ${button('Zum Lernmodul','start','',s.nid)} ${button('Zur Übersicht','nav','primary','heute')} ${button('Wiederholungen','nav','','wiederholen')}</div></div>`}if(s.stage==='intro')return s.bookMode?bookView(n,top):infinityView(n,top.replace('</span></div>','</span></div><div class="actions">'+button('Lehrbuchmodus','bookToggle','ghost',n.id)+'</div>')+courseNav(n));if(s.stage==='intro')return top+heading(subject(n.subject).title,n.title,n.goal)+`<div class="card"><div class="eyebrow">01 · Kernprinzip</div><p class="lesson-body">${esc(n.explanation)}</p>${lessonVisual(n)}<div class="callout"><strong>Beispiel</strong><p>${esc(n.example)}</p></div><h3>Typische Verwechslung</h3><p>${esc(n.trap)}</p>${n.prerequisites?.length?`<div class="callout"><strong>Fachliche Voraussetzungen</strong>${n.prerequisites.map(id=>node(id)?nodeLine(node(id)):'').join('')}</div>`:''}${n.deepening?`<h3>Vertiefung</h3><p>${esc(n.deepening)}</p>`:''}${n.transfer?`<details><summary>Transfer & Selbstkontrolle</summary><p>${esc(n.transfer.prompt)}</p><details><summary>Musterlösung ansehen</summary><p>${esc(n.transfer.solution)}</p></details></details>`:''}<details><summary>Quellenhinweis (Prüfung offen)</summary>${sourceLink(n)}</details><div class="actions">${button('Übungen starten','begin','primary')}${button((state.favorites||[]).includes(n.id)?'Aus Sammlung entfernen':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholungen aktivieren':'Wiederholungen pausieren','pause','',n.id)}</div></div></div>`;return top+heading(subject(n.subject).title,n.title,`Aufgabe ${s.index+1} von ${s.diagnostic?'höchstens '+s.diagnostic.limit:s.tasks.length} · ${q.type==='choice'?'Wiedererkennung':q.dimension}${q.level!==undefined?' · '+levelNames[q.level]:''}${s.mode==='exam'?' · '+(q.points||1)+' P.':''}`)+`<div class="bar"><span style="width:${100*s.index/s.tasks.length}%"></span></div><div class="card">${s.mode==='field-mission'?fieldContext(s):''}<h2 style="margin-top:0">${esc(q.prompt)}</h2>${n.reading?readingView(n):''}${E.isStructured(q)?structuredView(q,s):q.type==='open'?`<label class="muted" for="answer">Eigene Begründung oder Lösungsweg (Selbstkontrolle, keine automatische Bewertung)</label><textarea id="answer" rows="6" ${s.stage==='feedback'?'disabled':''}>${esc(s.answer)}</textarea>`:q.type==='choice'?q.options.map(a=>`<button class="option ${s.answer===a?'selected':''}" data-action="choose" data-id="${esc(a)}" ${s.stage==='feedback'?'disabled':''}>${esc(a)}</button>`).join(''):`<label class="muted" for="answer">${q.type==='number'?'Zahl eingeben (ohne Einheit)':'Kurze freie Antwort'}</label><input id="answer" type="text" autocomplete="off" value="${esc(s.answer)}" ${s.stage==='feedback'?'disabled':''}>`}${s.hint?`<div class="callout"><strong>Hinweis</strong><p>${esc(s.helpLevel>=3?'Musterlösung: '+q.answers.join(' / '):s.helpLevel>=2?(q.feedback||q.hint):q.hint)}</p></div>`:''}${s.stage==='feedback'?`<div class="feedback"><h3 class="${s.result===1?'good':s.result===0?'bad':''}">${s.result===1?'Richtig':s.result===0?'Noch nicht richtig':'Nicht automatisch bewertbar'}</h3><p>${q.type==='estimate'?'<strong>'+esc(E.estimateFeedback(q,s.answer))+'</strong> ':''}${esc(q.feedback)}</p><small>${q.type==='open'?'Selbstkontrolle: Vergleiche deine Begründung und die fachlichen Schritte. Keine Kompetenzpunkte vergeben.':'Erwartete Antwort: '+esc(q.answers.join(' / '))}</small></div>${s.result===1&&!s.hint&&E.isRetrieval(q)&&s.reviewAt?`<div class="callout"><small>Wie anspruchsvoll war der selbstständige Abruf?</small><div class="actions">${[['Hard','Schwierig'],['Good','Normal'],['Easy','Leicht']].map(([r,t])=>button(t,'memoryRating',s.rating===r?'primary':'',r)).join('')}</div></div>`:''}${s.result!==1&&q.type!=='open'&&s.mode!=='exam'?button(s.repair?'Erklärung schließen':'Erklärung noch einmal ansehen','repair','ghost'):''}${s.repair?`<div class="callout"><strong>Kernprinzip</strong><p>${esc(n.explanation)}</p><p>${esc(n.example)}</p><p>${esc(n.trap)}</p></div>`:''}${button(s.index+1===s.tasks.length?'Einheit abschließen':'Nächste Aufgabe','next','primary')}${q.generated&&s.mode!=='exam'?button('Weitere neue Variante','generate','',n.id):''}`:`<div class="actions">${button(s.mode==='exam'?'Antwort abgeben':q.type==='open'?'Mit Musterlösung vergleichen':'Antwort prüfen','submit','primary')}${s.mode==='exam'?'':button(s.helpLevel>=2?'Musterlösung ansehen':s.helpLevel===1?'Weitere Hilfe':'Hinweis','hint')}${button('Überspringen','skip','ghost')}</div>`}</div></div>`}
+function sessionView(){let s=session,n=node(s.tasks[s.index]?.node||s.nid),q=getItem(n,s.tasks[s.index]?.item);const top=`<div class="learn"><div class="row between">${s.mode==='reality-intervention'?button('‹ Zurück zur Simulation','nav','ghost','reality'):s.mode==='district'?button('‹ Zur Siedlung','nav','ghost','himmelsarchiv'):s.knowledgeStep?button('‹ Zur Lernreise','kos-route','ghost'):button('‹ Lernübersicht','exit','ghost')}<span class="pill">${String(s.mode).startsWith('play-')?esc(playName(s.mode)):s.mode==='field-mission'?'Mission · Das Feldbuch':s.mode==='district'?'Lernauftrag · Himmelsarchiv':s.mode==='adaptive'?'Adaptive Lerneinheit':s.mode==='diagnostic'?'Wissenscheck':s.mode==='review'?'Wiederholung':s.mode==='practice'?'Training':s.mode==='exam'?'Prüfung':'Lerneinheit'} · Entwurf</span></div>`;if(s.stage==='done'&&s.mode==='field-mission')return fieldSummary(s,top);if(s.stage==='done'&&s.diagnostic)return diagnosticSummary(s,top);if(s.stage==='done'&&String(s.mode).startsWith('play-'))return playSummary(s,top);if(s.stage==='done'&&s.mode==='exam')return examSummary(s,top);if(s.stage==='done'){let correct=s.answers.filter(x=>x===1).length;return top+heading('Lernabschluss','Einheit abgeschlossen',`${correct} von ${s.answers.length} Antworten automatisch als richtig bewertet.`)+`<div class="card"><p>Unbewertbare Freitextantworten bleiben offen. Für geeignete freie und numerische Abrufe wurden Wiederholungen geplant. Wiedererkennung und offene Antworten erzeugen keinen selbstständigen Abrufnachweis.</p>${s.knowledgeStep?button('Zur Lernreise','kos-route','primary'):''} ${button('Zum Lernmodul','start','',s.nid)} ${button('Zur Übersicht','nav','primary','heute')} ${button('Wiederholungen','nav','','wiederholen')}</div></div>`}if(s.stage==='intro')return s.bookMode?bookView(n,top):infinityView(n,top.replace('</span></div>','</span></div><div class="actions">'+button('Lehrbuchmodus','bookToggle','ghost',n.id)+'</div>')+courseNav(n));if(s.stage==='intro')return top+heading(subject(n.subject).title,n.title,n.goal)+`<div class="card"><div class="eyebrow">01 · Kernprinzip</div><p class="lesson-body">${esc(n.explanation)}</p>${lessonVisual(n)}<div class="callout"><strong>Beispiel</strong><p>${esc(n.example)}</p></div><h3>Typische Verwechslung</h3><p>${esc(n.trap)}</p>${n.prerequisites?.length?`<div class="callout"><strong>Fachliche Voraussetzungen</strong>${n.prerequisites.map(id=>node(id)?nodeLine(node(id)):'').join('')}</div>`:''}${n.deepening?`<h3>Vertiefung</h3><p>${esc(n.deepening)}</p>`:''}${n.transfer?`<details><summary>Transfer & Selbstkontrolle</summary><p>${esc(n.transfer.prompt)}</p><details><summary>Musterlösung ansehen</summary><p>${esc(n.transfer.solution)}</p></details></details>`:''}<details><summary>Quellenhinweis (Prüfung offen)</summary>${sourceLink(n)}</details><div class="actions">${button('Übungen starten','begin','primary')}${button((state.favorites||[]).includes(n.id)?'Aus Sammlung entfernen':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholungen aktivieren':'Wiederholungen pausieren','pause','',n.id)}</div></div></div>`;return top+heading(subject(n.subject).title,n.title,`Aufgabe ${s.index+1} von ${s.diagnostic?'höchstens '+s.diagnostic.limit:s.tasks.length} · ${q.type==='choice'?'Wiedererkennung':q.dimension}${q.level!==undefined?' · '+levelNames[q.level]:''}${s.mode==='exam'?' · '+(q.points||1)+' P.':''}`)+`<div class="bar"><span style="width:${100*s.index/s.tasks.length}%"></span></div><div class="card">${s.mode==='field-mission'?fieldContext(s):''}<h2 style="margin-top:0">${esc(q.prompt)}</h2>${n.reading?readingView(n):''}${E.isStructured(q)?structuredView(q,s):q.type==='open'?`<label class="muted" for="answer">Eigene Begründung oder Lösungsweg (Selbstkontrolle, keine automatische Bewertung)</label><textarea id="answer" rows="6" ${s.stage==='feedback'?'disabled':''}>${esc(s.answer)}</textarea>`:q.type==='choice'?q.options.map(a=>`<button class="option ${s.answer===a?'selected':''}" data-action="choose" data-id="${esc(a)}" ${s.stage==='feedback'?'disabled':''}>${esc(a)}</button>`).join(''):`<label class="muted" for="answer">${q.type==='number'?'Zahl eingeben (ohne Einheit)':'Kurze freie Antwort'}</label><input id="answer" type="text" autocomplete="off" value="${esc(s.answer)}" ${s.stage==='feedback'?'disabled':''}>`}${s.hint?`<div class="callout"><strong>Hinweis</strong><p>${esc(s.helpLevel>=3?'Musterlösung: '+q.answers.join(' / '):s.helpLevel>=2?(q.feedback||q.hint):q.hint)}</p></div>`:''}${s.stage==='feedback'?`<div class="feedback"><h3 class="${s.result===1?'good':s.result===0?'bad':''}">${s.result===1?'Richtig':s.result===0?'Noch nicht richtig':'Nicht automatisch bewertbar'}</h3><p>${q.type==='estimate'?'<strong>'+esc(E.estimateFeedback(q,s.answer))+'</strong> ':''}${esc(q.feedback)}</p><small>${q.type==='open'?'Selbstkontrolle: Vergleiche deine Begründung und die fachlichen Schritte. Keine Kompetenzpunkte vergeben.':'Erwartete Antwort: '+esc(q.answers.join(' / '))}</small></div>${s.result===1&&!s.hint&&E.isRetrieval(q)&&s.reviewAt?`<div class="callout"><small>Wie anspruchsvoll war der selbstständige Abruf?</small><div class="actions">${[['Hard','Schwierig'],['Good','Normal'],['Easy','Leicht']].map(([r,t])=>button(t,'memoryRating',s.rating===r?'primary':'',r)).join('')}</div></div>`:''}${s.result!==1&&q.type!=='open'&&s.mode!=='exam'?button(s.repair?'Erklärung schließen':'Erklärung noch einmal ansehen','repair','ghost'):''}${s.repair?`<div class="callout"><strong>Kernprinzip</strong><p>${esc(n.explanation)}</p><p>${esc(n.example)}</p><p>${esc(n.trap)}</p></div>`:''}${button(s.index+1===s.tasks.length?'Einheit abschließen':'Nächste Aufgabe','next','primary')}${q.generated&&s.mode!=='exam'?button('Weitere neue Variante','generate','',n.id):''}`:`<div class="actions">${button(s.mode==='exam'?'Antwort abgeben':q.type==='open'?'Mit Musterlösung vergleichen':'Antwort prüfen','submit','primary')}${s.mode==='exam'?'':button(s.helpLevel>=2?'Musterlösung ansehen':s.helpLevel===1?'Weitere Hilfe':'Hinweis','hint')}${button('Überspringen','skip','ghost')}</div>`}</div></div>`}
 function reviews(){let rs=Object.values(state.reviews).filter(r=>node(r.node)&&!state.paused.includes(r.node)),due=E.due(state,nodes),future=rs.filter(r=>Date.parse(r.due)>Date.now()).sort((a,b)=>a.due.localeCompare(b.due));const list=arr=>arr.map(r=>`<div class="line row between"><div><strong>${esc(node(r.node).title)}</strong><div class="muted">${esc(subject(node(r.node).subject).title)} · ${esc(fmt(r.due))}${E.recall(r)===null?' · Alttermin':` · geschätzter Abruf ${Math.round(E.recall(r)*100)} %`}</div></div>${button('Üben','review','',r.item)}</div>`).join('');return heading('MEMORY 2.0','Wiederholen','Geschätzte Abrufwahrscheinlichkeit · FSRS-6-Gedächtnismodell mit Standardparametern.')+echoPanel()+flashcardEntry()+memoryPanel(rs)+`<div class="grid two">${metric('Fällig',due.length,'Jetzt bearbeitbar')}${metric('Demnächst',future.length,'Künftige Aufgaben')}</div><h2>Jetzt wiederholen</h2>${due.length?button('Kurze Wiederholungsrunde','reviewRound','primary'):''}<div class="card">${list(due)||'<p>Keine fälligen Aufgaben. Lerne neue Inhalte oder beende deine Einheit.</p>'}</div><h2>Geplante Wiederholungen</h2><div class="card">${list(future)||'<p>Noch keine Termine geplant.</p>'}</div><h2>Pausierte Themen</h2><div class="card">${state.paused.map(id=>node(id)?`<div class="line row between">${esc(node(id).title)}${button('Aktivieren','pause','',id)}</div>`:'').join('')||'<p>Keine pausierten Themen.</p>'}</div>`}
 function knowledgeResults(){let q=query.toLowerCase();let hits=nodes.filter(n=>!q||[n.title,n.explanation,subject(n.subject).title].join(' ').toLowerCase().includes(q));return `<div class="muted">${hits.length} Treffer</div>`+ (hits.slice(0,libraryLimit).map(n=>`<details class="card"><summary><strong>${esc(n.title)}</strong> <small>· ${esc(subject(n.subject).title)}</small></summary><p>${esc(n.explanation)}</p><p><strong>Beispiel:</strong> ${esc(n.example)}</p>${sourceLink(n)}<div class="actions">${button('Üben','start','',n.id)}${button((state.favorites||[]).includes(n.id)?'Gemerkt ✓':'Merken','favorite','',n.id)}</div></details>`).join('')||'<p>Keine passenden Lerninhalte.</p>')+(hits.length>libraryLimit?button('Weitere Ergebnisse anzeigen','moreLibrary',''): '')}
 function knowledge(){return heading('ATLAS · Bibliothek','Wissen','Schlage Kernprinzipien nach, unabhängig von deinem Lernpfad.')+`<div class="toolbar"><input id="knowledgeSearch" aria-label="Wissen suchen" type="search" placeholder="Wissensknoten oder Begriff …" value="${esc(query)}"></div><div id="knowledgeResults" class="searchResults">${knowledgeResults()}</div><h2>Gemerktes Wissen</h2><div class="card">${(state.favorites||[]).map(id=>node(id)?nodeLine(node(id)):'').join('')||'<p>Noch keine gespeicherten Lerninhalte.</p>'}</div><h2>Private Notizen</h2><div class="card"><label for="noteTitle">Titel</label><input id="noteTitle" type="text"><label for="noteText">Notiz</label><textarea id="noteText" rows="3"></textarea><div class="actions">${button('Notiz speichern','note','primary')}</div>${state.notes.map((n,i)=>`<div class="line" id="private-note-${i}"><strong>${esc(n.title)}</strong><p>${esc(n.text)}</p>${button('Entfernen','deleteNote','ghost',i)}</div>`).join('')}</div>`}
 function profile(){const attemptedNodes=new Set(state.attempts.map(a=>a.node));let active=nodes.filter(n=>state.seen[n.id]||attemptedNodes.has(n.id));return heading('KNOWLEDGE PASSPORT','Dein Wissensprofil','Private Lernhistorie und vorläufige Evidenz. Unbekanntes Wissen wird nicht als falsch gewertet.')+`<div class="grid">${metric('Entdeckte Lernknoten',active.length,'Gesehen oder bearbeitet')}${metric('Bewertete Versuche',state.attempts.filter(a=>a.score!==null).length,'Lokale Übungsnachweise')}${metric('Anwendung in freigegebenen Modulen',active.filter(n=>n.status==='released'&&E.mastery(state,n).level>=4).length,'Ab Kompetenzstufe 4')}</div><h2>Kompetenzdimensionen</h2>${active.map(n=>{let e=E.evidence(state,n),m=E.mastery(state,n);return `<div class="card" style="margin-bottom:12px"><div class="row between"><h3>${esc(n.title)}</h3><span class="pill">Stufe ${m.level} · ${esc(m.label)}</span></div>${E.DIM.map(d=>`<div class="line"><div class="row between"><span>${esc(d)}</span><small>${e[d].count?`${e[d].count} Versuche · ${e[d].independent} unabhängige Erfolge`:'Unbekannt'}</small></div></div>`).join('')}</div>`}).join('')||'<div class="card empty">Bearbeite eine Aufgabe, um erste Übungsnachweise zu sehen.</div>'}<h2>Lernhistorie</h2><div class="card tablewrap"><table><thead><tr><th>Zeitpunkt</th><th>Thema</th><th>Ergebnis</th><th>Gewicht</th></tr></thead><tbody>${state.attempts.slice(-30).reverse().map(a=>`<tr><td>${esc(fmt(a.at))}</td><td>${esc(node(a.node)?.title||a.node)}</td><td>${a.score===1?'Richtig':a.score===0?'Falsch':a.score===null?'Offen':Math.round(a.score*100)+' %'}</td><td>${a.weight.toFixed(2)}</td></tr>`).join('')}</tbody></table>${state.attempts.length?'':'<p>Noch keine Versuche.</p>'}</div><h2>Daten & Einstellungen</h2><div class="card"><p>Speicher: ${db?'IndexedDB':durable?'LocalStorage':'Nur Sitzung'}. Keine externe Übertragung.</p><div class="actions">${button('JSON-Backup exportieren','export','primary')}${button('Backup importieren','import')}${button('Lokale Daten löschen','reset','danger')}</div><input id="backup" type="file" accept="application/json,.json" hidden><div id="importPreview"></div><p class="muted">Import ersetzt erst nach Bestätigung das Profil. Die Backup-Datei bleibt bei dir.</p></div>`+banner()}
-const secondarySections={training:'lernen',play:'lernen',lab:'lernen',karten:'wiederholen',atlas:'entdecken',analyse:'profil',settings:'profil',lernreise:'lernen',forge:'lernen',reality:'lernen',fehler:'wiederholen',transfer:'wiederholen'};
+const secondarySections={training:'lernen',play:'lernen',lab:'lernen',karten:'wiederholen',atlas:'entdecken',analyse:'profil',settings:'profil',lernreise:'lernen',forge:'lernen',reality:'lernen',fehler:'wiederholen',transfer:'wiederholen',himmelsarchiv:'entdecken'};
 function sectionFor(id){return secondarySections[id]||id}
 function sectionTools(id){
- const links=navs.filter(([key])=>secondarySections[key]===id && !['lab','karten','forge','reality','fehler','transfer'].includes(key) && (key!=='play'||playEnabled()));
+ const links=navs.filter(([key])=>secondarySections[key]===id && !['lab','karten','forge','reality','fehler','transfer','himmelsarchiv'].includes(key) && (key!=='play'||playEnabled()));
  return links.length?'<div class="section-tools" aria-label="Weitere Ansichten">'+links.map(([key,label])=>button(label,'nav','ghost',key)).join('')+'</div>':'';
 }
-function render(){let views={heute:enhancedHome,play:playView,lab:labView,entdecken:()=>selected?detail():discover().replace('<div class="toolbar">',knowledgeDiscovery()+'<div class="toolbar">'),lernen:learning,wiederholen:reviews,karten:flashcardView,wissen:()=>knowledge()+knowledgeConnections()+materialLibrary(),profil:()=>profile()+knowledgeProfile(),training:training,atlas:atlas,analyse:()=>analytics()+knowledgeEvaluation()+universeCoverage(),settings:settings,lernreise:knowledgeRouteView,forge:()=>forgeView(),reality:()=>realityView(),fehler:debuggerView,transfer:echoView};const mainPage=sectionFor(page);$('nav').innerHTML=navs.filter(n=>sectionFor(n[0])===n[0]).map(([id,label,ico])=>`<button class="${mainPage===id?'active':''}" data-action="nav" data-id="${id}" ${mainPage===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${ico}</span>${label}</button>`).join('');$('crumb').textContent='Lernraum / '+(navs.find(n=>n[0]===page)?.[1]||'Heute');$('app').innerHTML=views[page]();const h=$('app').querySelector('h1');if(h && !(session||selected||assessmentRun||flashRun||adventureOpenId)){const after=h.nextElementSibling?.tagName==='P'?h.nextElementSibling:h;after.insertAdjacentHTML('afterend',sectionTools(page))}applyPreferences();if(session){state.resume=session.stage==='done'?null:structuredClone(session);persist();}}
-function change(action,id){if(knowledgeAction(action,id)||forgeAction(action,id)||realityAction(action,id)||materialAction(action,id)||assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'toggleDailyDiscovery':state.dailyDiscovery=!state.dailyDiscovery;persist();render();document.querySelector('[data-action="toggleDailyDiscovery"]')?.focus();break;case 'priorityMode':if(['balanced','review','exploration'].includes(id)){state.priorityMode=id;persist();render()}break;case 'reviewRound':startReviewRound();break;case 'fieldMission':startFieldMission();break;case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();document.querySelector('[data-action="motion"]')?.focus();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);location.hash='entdecken';render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':startDiagnostic(Number(id));break;case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg(q.type==='estimate'?'Gib zwei Zahlen ein. Die Untergrenze muss kleiner als die Obergrenze sein.':'Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';const before=state;state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);if(state!==before)knowledgeAtlasEvent(s,s.tasks[s.index].node,q.id,state.attempts.at(-1));s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();const feedback=$('app').querySelector('.feedback');if(feedback){feedback.tabIndex=-1;feedback.focus()}break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);if(s.diagnostic){advanceDiagnostic(s,action==='skip');break}const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){const revision=state.savedRevision;state={...pending,savedRevision:revision};pending=null;adventureOpenId=null;assessmentRun=null;persist(true);msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state={...E.initial(),savedRevision:state.savedRevision};adventureOpenId=null;assessmentRun=null;persist(true);render()}break;}}
+function render(){let views={heute:enhancedHome,play:playView,lab:labView,entdecken:()=>selected?detail():discover().replace('<div class="toolbar">',districtEntry()+knowledgeDiscovery()+'<div class="toolbar">'),lernen:learning,wiederholen:reviews,karten:flashcardView,wissen:()=>knowledge()+knowledgeConnections()+materialLibrary(),profil:()=>profile()+knowledgeProfile(),training:training,atlas:atlas,analyse:()=>analytics()+knowledgeEvaluation()+universeCoverage(),settings:settings,lernreise:knowledgeRouteView,forge:()=>forgeView(),reality:()=>realityView(),fehler:debuggerView,transfer:echoView,himmelsarchiv:districtView};const mainPage=sectionFor(page);$('nav').innerHTML=navs.filter(n=>sectionFor(n[0])===n[0]).map(([id,label,ico])=>`<button class="${mainPage===id?'active':''}" data-action="nav" data-id="${id}" ${mainPage===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${ico}</span>${label}</button>`).join('');$('crumb').textContent='Lernraum / '+(navs.find(n=>n[0]===page)?.[1]||'Heute');$('app').innerHTML=views[page]();const h=$('app').querySelector('h1');if(h && page!=='himmelsarchiv' && !(session||selected||assessmentRun||flashRun||adventureOpenId)){const after=h.nextElementSibling?.tagName==='P'?h.nextElementSibling:h;after.insertAdjacentHTML('afterend',sectionTools(page))}applyPreferences();mountDistrict();if(session){state.resume=session.stage==='done'?null:structuredClone(session);persist();}}
+function change(action,id){if(districtAction(action,id)||knowledgeAction(action,id)||forgeAction(action,id)||realityAction(action,id)||materialAction(action,id)||assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'toggleDailyDiscovery':state.dailyDiscovery=!state.dailyDiscovery;persist();render();document.querySelector('[data-action="toggleDailyDiscovery"]')?.focus();break;case 'priorityMode':if(['balanced','review','exploration'].includes(id)){state.priorityMode=id;persist();render()}break;case 'reviewRound':startReviewRound();break;case 'fieldMission':startFieldMission();break;case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();document.querySelector('[data-action="motion"]')?.focus();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);location.hash='entdecken';render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':startDiagnostic(Number(id));break;case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg(q.type==='estimate'?'Gib zwei Zahlen ein. Die Untergrenze muss kleiner als die Obergrenze sein.':'Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';const before=state;state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);if(state!==before)knowledgeAtlasEvent(s,s.tasks[s.index].node,q.id,state.attempts.at(-1));s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();const feedback=$('app').querySelector('.feedback');if(feedback){feedback.tabIndex=-1;feedback.focus()}break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);if(s.diagnostic){advanceDiagnostic(s,action==='skip');break}const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){const revision=state.savedRevision;state={...pending,savedRevision:revision};pending=null;adventureOpenId=null;assessmentRun=null;persist(true);msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state={...E.initial(),savedRevision:state.savedRevision};adventureOpenId=null;assessmentRun=null;persist(true);render()}break;}}
 document.addEventListener('click',e=>{if(e.target.closest('.skip-content')){e.preventDefault();$('mainContent').focus();$('mainContent').scrollIntoView();return}let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='assessmentSubject'){assessmentAction('assessmentSubject',e.target.value);return}if(e.target.id==='cardsKind'){flashcardAction('cardsKind',e.target.value);return}if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='assessmentAnswer'){change('assessmentSubmit','');return}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;render()}});
 /* Extended product surfaces; no network or private telemetry. */
 let libraryLimit=60, atlasSubject=1;
@@ -245,7 +245,7 @@ function dailyDiscoveryEntry(){
   (['factually_reviewed','released'].includes(n.status)?'':' · Entwurf')+'</p><p>'+esc(n.goal)+'</p>'+
   button('Thema öffnen','start','primary',n.id)+'</section>';
 }
-function enhancedHome(){let base=home();let r=state.resume;let resume=r&&node(r.nid)?`<div class="card resume row between"><div><div class="eyebrow">Dein Lernpfad</div><h3>${esc(node(r.nid).title)}</h3><small>${Math.min(r.index+1,r.tasks.length)} / ${r.tasks.length} Aufgaben</small></div>${button('Einheit fortsetzen','resume','primary')}</div>`:'';return base.replace('<section class="hero">',resume+'<section class="hero">').replace('</section>','</section>'+knowledgeHomeEntry())+dailyDiscoveryEntry()+flashcardEntry()+(playEnabled()?'<section class="card play-entry"><div class="eyebrow">NOVA PLAY · Freiwilliges Wissensabenteuer</div><h2>Eine neue Mission entdecken</h2><p>Rätsel, fachübergreifende Expeditionen und interaktive Modelle.</p>'+button('Mission auswählen','nav','primary','play')+'</section>':'')+`<h2>Deine Werkzeuge</h2><div class="grid">${[['training','Training','Gezielt an deinen Wissenslücken arbeiten.'],['atlas','Wissensatlas','Beziehungen und Voraussetzungen erkunden.'],['analyse','Lernanalyse','Deine tatsächlichen Antworten auswerten.']].map(([id,t,d])=>`<div class="card tool"><h3>${t}</h3><p>${d}</p>${button('Öffnen','nav','',id)}</div>`).join('')}</div>`}
+function enhancedHome(){let base=home();let r=state.resume;let resume=r&&node(r.nid)?`<div class="card resume row between"><div><div class="eyebrow">Dein Lernpfad</div><h3>${esc(node(r.nid).title)}</h3><small>${Math.min(r.index+1,r.tasks.length)} / ${r.tasks.length} Aufgaben</small></div>${button('Einheit fortsetzen','resume','primary')}</div>`:'';return base.replace('<section class="hero">',resume+'<section class="hero">').replace('</section>','</section>'+knowledgeHomeEntry())+districtEntry()+dailyDiscoveryEntry()+flashcardEntry()+(playEnabled()?'<section class="card play-entry"><div class="eyebrow">NOVA PLAY · Freiwilliges Wissensabenteuer</div><h2>Eine neue Mission entdecken</h2><p>Rätsel, fachübergreifende Expeditionen und interaktive Modelle.</p>'+button('Mission auswählen','nav','primary','play')+'</section>':'')+`<h2>Deine Werkzeuge</h2><div class="grid">${[['training','Training','Gezielt an deinen Wissenslücken arbeiten.'],['atlas','Wissensatlas','Beziehungen und Voraussetzungen erkunden.'],['analyse','Lernanalyse','Deine tatsächlichen Antworten auswerten.']].map(([id,t,d])=>`<div class="card tool"><h3>${t}</h3><p>${d}</p>${button('Öffnen','nav','',id)}</div>`).join('')}</div>`}
 function training(){if(assessmentRun)return assessmentView();let wrong=state.attempts.filter(a=>a.score===0&&getItem(node(a.node),a.item));return heading('PRACTICE','Trainingszentrum','Wähle gezielt die nächste Herausforderung. Nicht bewertbare Antworten bleiben offen.')+assessmentEntry()+`<div class="grid two"><div class="card"><span class="symbol">↻</span><h2>Fehlertraining</h2><p>Arbeite an Aufgaben, bei denen dein letzter bewerteter Versuch falsch war.</p>${button('Fehler trainieren','train','primary','errors')}<small>${new Set(wrong.map(a=>a.item)).size} historisch fehlerhafte Aufgaben</small></div><div class="card"><span class="symbol">◈</span><h2>Gemischtes Training</h2><p>Unterschiedliche Lerngebiete kombinieren. Umfang richtet sich nach deiner Wahl.</p>${button('Training starten','train','primary','mixed')}</div></div><h2>Fachtraining</h2><div class="card"><label for="trainSubject">Wissensgebiet</label><select id="trainSubject">${subjects.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select><label for="trainType">Aufgabenformat</label><select id="trainType"><option value="all">Alle</option><option value="free">Freier Abruf</option><option value="number">Rechnen</option><option value="choice">Wiedererkennung</option><option value="open">Offene Transferaufgaben</option><option value="multi">Mehrfachauswahl</option><option value="order">Reihenfolge</option><option value="match">Zuordnung</option><option value="cloze">Lückentext</option><option value="estimate">Schätzbereich</option></select><label for="trainLevel">Niveau</label><select id="trainLevel"><option value="all">Alle / auch ältere Einheiten</option>${levelNames.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select><label for="trainSize">Umfang</label><select id="trainSize"><option value="5">5 Aufgaben</option><option value="10">10 Aufgaben</option><option value="20">20 Aufgaben</option></select><div class="actions">${button('Fachtraining starten','train','primary','subject')}${button('Diagnose starten','train','','diagnose')}${button('Prüfung starten','train','','exam')}</div><div class="actions">${button('Dynamisches Aufgabenlabor','trainGenerated','ghost')}</div><small>Prüfung: Lösungen erst am Ende. Offene Aufgaben werden selbst anhand der Musterlösung geprüft.</small></div>`+banner()}
 function launchTraining(mode){if(mode==='diagnose'){const type=$('trainType').value,level=$('trainLevel').value;startDiagnostic(Number($('trainSubject').value),{type:type==='all'?null:type,level:level==='all'?null:Number(level),limit:Math.min(5,Number($('trainSize').value))});return}let pool=nodes.flatMap(n=>n.items.map(i=>({node:n.id,item:i.id,family:i.family,type:i.type})));let count=Number($('trainSize')?.value||10);if(mode==='subject'||mode==='diagnose'||mode==='exam'){let id=Number($('trainSubject').value),type=$('trainType').value;let level=$('trainLevel')?.value||'all';pool=pool.filter(x=>node(x.node).subject===id&&(type==='all'||x.type===type)&&(level==='all'||node(x.node).level===Number(level)));}if(mode==='errors'){for(const a of state.attempts){const q=getItem(node(a.node),a.item);if(q?.generated&&!pool.some(x=>x.item===q.id))pool.push({node:a.node,item:q.id,family:q.family,type:q.type});}let last=new Map();for(let a of state.attempts)if(a.score!==null)last.set(a.item,a.score);pool=pool.filter(x=>last.get(x.item)===0)}pool=pool.filter(x=>!state.paused.includes(x.node));const last=new Map();for(let a of state.attempts)if(a.score!==null)last.set(a.item,a.score);pool=pool.map(x=>({...x,rank:last.get(x.item)===0?0:last.has(x.item)?2:1,shuffle:Math.random()})).sort((a,b)=>a.rank-b.rank||a.shuffle-b.shuffle);let families=new Set(),tasks=pool.filter(x=>!families.has(x.family)&&families.add(x.family)).slice(0,count);if(!tasks.length){msg('Keine passenden Aufgaben verfügbar. Wähle einen anderen Filter.');return}msg('');start(tasks[0].node,mode==='diagnose'?'diagnostic':mode==='exam'?'exam':'practice',null,tasks);}
 
@@ -18356,5 +18356,634 @@ document.addEventListener('submit',event => {
   realitySave(scenario,finished);
  }
 });
+
+'use strict';
+
+const DistrictScene = (() => {
+ const layout=[[-5,-4],[0,-4],[5,-4],[-5,0],[0,0],[5,0],[-5,4],[0,4]];
+ const reduced=()=>document.documentElement.dataset.motion==='reduced'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cameraState={angle:.73,zoom:1,view:'auto'};
+ let dispose=null, updateSelection=null;
+ function mount(stage,world,selection,select) {
+  dispose?.();
+  dispose=null;
+  updateSelection=null;
+  if(!stage)return;
+  const surface=stage.querySelector('.district-terrain');
+  const status=stage.querySelector('.district-status');
+  const T=globalThis.THREE;
+  if(!T){status.textContent='Grundstücksplan';return;}
+  let renderer;
+  try {
+   renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  } catch {
+   status.textContent='Grundstücksplan · 3D auf diesem Gerät nicht verfügbar';
+   return;
+  }
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.35;
+  renderer.domElement.setAttribute('aria-hidden','true');
+  renderer.domElement.dataset.render='webgl';
+  surface.append(renderer.domElement);
+  stage.classList.add('has-webgl');
+
+  const scene=new T.Scene();
+  scene.fog=new T.FogExp2(0x99a3cc,.013);
+  const camera=new T.PerspectiveCamera(33,1,.1,220);
+  const ambient=new T.HemisphereLight(0xc9dfff,0x697b66,2.1);
+  scene.add(ambient);
+  const sun=new T.DirectionalLight(0xffd0a6,3.2);
+  sun.position.set(-11,20,7);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(1536,1536);
+  Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:50});
+  sun.shadow.normalBias=.025;
+  scene.add(sun);
+  const rim=new T.DirectionalLight(0x86b9ff,1.9);
+  rim.position.set(13,6,-14);
+  scene.add(rim);
+
+  const palette=new Map();
+  function paint(color,extra={}){
+   const key=JSON.stringify([color,extra]);
+   if(!palette.has(key))palette.set(key,new T.MeshStandardMaterial({color,roughness:.71,...extra}));
+   return palette.get(key);
+  }
+  const stone=paint(0xb9b0a2),cream=paint(0xffddaf);
+  const wood=paint(0x8e503f),metal=paint(0x41607b,{metalness:.45}),glass=paint(0x77dedb,{roughness:.23,metalness:.2});
+  const gold=paint(0xffc074,{metalness:.48,roughness:.33});
+  const glow=paint(0x84f5ed,{emissive:0x48ade9,emissiveIntensity:1.75});
+  const leaf=paint(0x537947),leafLight=paint(0x7baa5f),grass=paint(0x759c63),meadow=paint(0xa2b978),path=paint(0xc5ac78);
+  const flame=paint(0xfdd682,{emissive:0xffa454,emissiveIntensity:1.7});
+  const roofs=[0x4c5d85,0x444c78,0x5c7091].map(x=>paint(x));
+  const shapes={
+   cube:new T.BoxGeometry(1,1,1),
+   stone:new T.DodecahedronGeometry(1,0),
+   gem:new T.OctahedronGeometry(1,0),
+   ball:new T.SphereGeometry(1,20,12),
+   hex:new T.CylinderGeometry(1,1,1,6),
+   cylinder:new T.CylinderGeometry(1,1,1,16),
+   dome:new T.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),
+   roof:new T.ConeGeometry(1,1,4),
+   moss:new T.IcosahedronGeometry(1,1)
+  };
+  function mesh(parent,shape,mat,x,y,z,sx=1,sy=sx,sz=sx,shadows=true){
+   const result=new T.Mesh(shape,mat);
+   result.position.set(x,y,z);
+   result.scale.set(sx,sy,sz);
+   result.castShadow=shadows;
+   result.receiveShadow=true;
+   parent.add(result);
+   return result;
+  }
+  const box=(p,m,x,y,z,w,h,d)=>mesh(p,shapes.cube,m,x,y,z,w,h,d);
+  const post=(p,m,x,y,z,r,h)=>mesh(p,shapes.cylinder,m,x,y,z,r,h,r);
+  const gem=(p,m,x,y,z,r,h=r)=>mesh(p,shapes.gem,m,x,y,z,r,h,r);
+  const roof=(p,m,x,y,z,w,h,d)=>{
+   const top=mesh(p,shapes.roof,m,x,y,z,w,h,d);
+   top.rotation.y=Math.PI/4;
+   return top;
+  };
+  function beam(p,m,x1,y1,z1,x2,y2,z2,width){
+   const a=new T.Vector3(x1,y1,z1),b=new T.Vector3(x2,y2,z2);
+   const midpoint=a.clone().add(b).multiplyScalar(.5);
+   const result=box(p,m,midpoint.x,midpoint.y,midpoint.z,width,a.distanceTo(b),width);
+   result.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());
+   return result;
+  }
+  let seed=41411;
+  const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  function island(parent,x,y,z,w,d,depth){
+   const topShape=new T.Shape();
+   const edge=[];
+   for(let i=0;i<32;i++){
+    const t=i/32*Math.PI*2,roughness=.91+rng()*.16;
+    const px=Math.cos(t)*w*roughness,pz=Math.sin(t)*d*roughness;
+    edge.push(new T.Vector2(px,pz));
+    if(i===0)topShape.moveTo(px,pz);else topShape.lineTo(px,pz);
+   }
+   topShape.closePath();
+   const ground=mesh(parent,new T.ShapeGeometry(topShape),grass,x,y,z);
+   ground.rotation.x=-Math.PI/2;
+   const layers=[[1,0],[.94,-depth*.19],[.62,-depth*.59],[.28,-depth]];
+   const positions=[],indices=[];
+   for(const [scale,height] of layers){
+    for(const point of edge)positions.push(x+point.x*scale,y+height,z-point.y*scale);
+   }
+   for(let row=0;row<layers.length-1;row++){
+    for(let i=0;i<edge.length;i++){
+     const a=row*edge.length+i,b=row*edge.length+(i+1)%edge.length,c=a+edge.length,d2=b+edge.length;
+     indices.push(a,b,c,b,d2,c);
+    }
+   }
+   const cliff=new T.BufferGeometry();
+   cliff.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+   cliff.setIndex(indices);
+   const flat=cliff.toNonIndexed();
+   cliff.dispose();
+   flat.computeVertexNormals();
+   const colors=[];
+   for(let i=0;i<indices.length/3;i++){
+    const color=new T.Color(i<64?0x65686a:0x504760).multiplyScalar(.77+rng()*.43);
+    for(let k=0;k<3;k++)colors.push(color.r,color.g,color.b);
+   }
+   flat.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+   mesh(parent,flat,paint(0xffffff,{vertexColors:true,side:T.DoubleSide}),0,0,0);
+  }
+  island(scene,0,0,0,11.3,8.7,5.1);
+  const floaters=[[-16,-3.3,4,3.5,2.4],[-13,.9,-10,3.8,2.8],[13,-1.7,-9,4.7,3.1],[16,-4,5,4,3.6],[5,-3.9,-17,2.8,2.2]];
+  const trees=[];
+  function tree(parent,x,y,z,size){
+   post(parent,wood,x,y+size*.46,z,size*.09,size*.92);
+   for(let i=0;i<3;i++){
+    const bush=mesh(parent,shapes.moss,i===0?leaf:leafLight,x+(i-1)*size*.24,y+size*(.84+i*.12),z+(i%2)*size*.18,size*.39,size*.46,size*.38);
+    bush.rotation.y=rng()*4;
+   }
+  }
+  for(const [x,y,z,w,d] of floaters){
+   island(scene,x,y,z,w,d,w*.7);
+   for(let i=0;i<5;i++)tree(scene,x+(rng()-.5)*w*1.35,y,z+(rng()-.5)*d*1.6,.65+rng()*.65);
+  }
+  for(let i=0;i<37;i++){
+   const a=rng()*Math.PI*2,r=.79+rng()*.12;
+   trees.push([Math.cos(a)*10.7*r,Math.sin(a)*8.55*r,.47+rng()*.9]);
+  }
+  for(const [x,z,size] of trees)tree(scene,x,0,z,size);
+  for(let i=0;i<130;i++){
+   const x=(rng()-.5)*17,z=(rng()-.5)*13;
+   if(layout.some(([px,pz])=>Math.hypot(x-px,z-pz)<1.9)||Math.abs(z-2)<.8||Math.abs(x+2.5)<.5)continue;
+   const pebble=mesh(scene,shapes.stone,i%4===0?cream:i%3===0?stone:meadow,x,.07,z,.06+rng()*.15,.06,.12);
+   pebble.rotation.y=rng()*5;
+  }
+  for(const z of [-2,2])box(scene,path,0,.012,z,15,.025,.62);
+  for(const x of [-7.4,-2.5,2.5,7.4])box(scene,path,x,.013,0,.55,.026,10);
+  for(let i=0;i<15;i++){
+   const x=i-7;
+   for(const z of [-2,2])box(scene,meadow,x,.03,z+.12,.7,.027,.09);
+  }
+  const lake=mesh(scene,shapes.ball,glass,7.66,.018,4.91,.73,.11,.68,false);
+  lake.castShadow=false;
+  for(let i=0;i<9;i++){
+   const angle=i/9*Math.PI*2;
+   mesh(scene,shapes.stone,stone,7.66+Math.cos(angle)*.76,.11,4.91+Math.sin(angle)*.69,.13,.16,.13);
+  }
+  for(const [x,z] of [[-7.9,1.8],[-2.8,-1.7],[2.65,2.1],[7.6,-2.15]]){
+   post(scene,stone,x,.1,z,.17,.22);
+   post(scene,metal,x,.48,z,.055,.69);
+   box(scene,metal,x,.86,z,.24,.14,.24);
+   gem(scene,flame,x,.96,z,.13,.16);
+  }
+  function person(x,z,coat,rotation){
+   const actor=new T.Group();
+   actor.position.set(x,.04,z);
+   actor.rotation.y=rotation;
+   scene.add(actor);
+   for(const px of [-.08,.08])box(actor,metal,px,.11,0,.10,.26,.12);
+   mesh(actor,shapes.hex,paint(coat),0,.37,0,.18,.36,.15);
+   mesh(actor,shapes.ball,cream,0,.66,0,.13,.14,.13);
+   post(actor,wood,0,.75,0,.16,.06);
+   for(const px of [-.19,.19])mesh(actor,shapes.ball,cream,px,.36,0,.063);
+  }
+  person(-3.2,-2.04,0xbd596d,-.25);
+  person(-2.87,-1.94,0x617cba,1.8);
+
+  function bridge(x,z,length,rotation){
+   const bridge=new T.Group();
+   bridge.position.set(x,-.1,z);
+   bridge.rotation.y=rotation;
+   scene.add(bridge);
+   for(let i=0;i<length*3;i++){
+    const at=i/3-length/2;
+    box(bridge,wood,at,-Math.sin(i/(length*3)*Math.PI)*.38,0,.28,.13,1.2);
+    if(i%3===0)for(const edge of [-.57,.57])post(bridge,stone,at,.29,edge,.045,.58);
+   }
+   for(const edge of [-.58,.58])beam(bridge,metal,-length/2,.48,edge,length/2,.48,edge,.04);
+  }
+  if(world.level.harbor)bridge(9.9,-1.5,4.6,-.38);
+  if(world.chapter>=4)bridge(-9.8,-5.7,4.5,-.65);
+
+  const animated=[];
+  const selectedColor=paint(0x8cfff3,{emissive:0x51b9c9,emissiveIntensity:.75});
+  function facade(parent,y,width,depth,level){
+   for(const z of [-depth/2-.012,depth/2+.012]){
+    for(let i=0;i<Math.min(level+1,4);i++){
+     const x=(i-level/2)*width/(level+1);
+     box(parent,metal,x,y,z,.27,.54,.07);
+     box(parent,glow,x,y,z+(z>0?.048:-.048),.16,.33,.06);
+    }
+   }
+  }
+  function tower(parent,level,m){
+   const h=1.5+level*.46;
+   mesh(parent,shapes.hex,m,0,h/2,0,.87,h,.87);
+   mesh(parent,shapes.hex,stone,0,h,0,.96,.16,.96);
+   box(parent,glow,0,h-.45,.79,.19,.59,.05);
+   return h;
+  }
+  function building(parent,key,l){
+   const scale=1+(l-1)*.12;
+   const hub=new T.Group();
+   hub.scale.setScalar(scale);
+   parent.add(hub);
+   const accent=paint(NovaDistrict.byBuilding.get(key).color);
+   const h=1.04+l*.24;
+   if(key==='archive'){
+    box(hub,stone,0,h/2,0,2.16,h,1.9);
+    facade(hub,h*.67,1.9,1.9,l);
+    roof(hub,roofs[0],0,h+.5,0,1.75,1,1.56);
+    box(hub,wood,0,.41,.979,.48,.8,.08);
+    for(const x of [-.91,.91])post(hub,cream,x,h/2,.91,.095,h);
+    gem(hub,flame,0,h+1.12,0,.1,.18);
+   }else if(key==='mill'){
+    const t=tower(hub,l,cream);
+    roof(hub,roofs[2],0,t+.34,0,1.12,.64,1.08);
+    const rotor=new T.Group();
+    rotor.position.set(0,t-.11,.96);
+    hub.add(rotor);
+    for(let i=0;i<4;i++){
+     const arm=new T.Group();
+     arm.rotation.z=i*Math.PI/2;
+     rotor.add(arm);
+     box(arm,wood,0,.64,0,.09,1.4,.11);
+     box(arm,accent,.19,.85,0,.38,.77,.08);
+    }
+    mesh(rotor,shapes.ball,gold,0,0,.06,.16);
+    animated.push([rotor,'z',.43]);
+   }else if(key==='garden'){
+    box(hub,cream,0,.34,0,2.4,.64,1.85);
+    for(const x of [-.76,0,.76]){
+     mesh(hub,shapes.dome,glass,x,.65,0,.45,.78,.85);
+     post(hub,wood,x,.52,.78,.07,.8);
+     gem(hub,accent,x,.83,.88,.13,.18);
+    }
+    for(const x of [-1.12,1.12])box(hub,accent,x,.2,.08,.28,.4,1.52);
+   }else if(key==='workshop'){
+    box(hub,wood,0,h/2,0,1.94,h,1.58);
+    roof(hub,accent,0,h+.38,0,1.62,.75,1.40);
+    facade(hub,.78,1.8,1.58,l);
+    post(hub,stone,-.75,1.56,-.56,.23,1.96);
+    post(hub,metal,-.75,2.56,-.56,.31,.16);
+    box(hub,metal,.65,.23,1.09,.72,.44,.55);
+    gem(hub,glow,.65,.52,1.09,.24,.21);
+   }else if(key==='observatory'){
+    const t=tower(hub,l,stone);
+    mesh(hub,shapes.dome,accent,0,t,0,.95,.66,.95);
+    const scope=new T.Group();
+    scope.position.set(0,t+.54,0);
+    scope.rotation.y=.62;
+    hub.add(scope);
+    beam(scope,metal,0,0,0,0,.62,.97,.35);
+    mesh(scope,shapes.ball,glass,0,.62,.99,.23,.17,.13);
+    animated.push([scope,'y',.15]);
+   }else if(key==='harbor'){
+    box(hub,stone,0,.34,0,2.5,.65,1.84);
+    box(hub,wood,0,.73,.02,2.7,.17,2.1);
+    for(const x of [-1.08,1.08])post(hub,metal,x,1.07,-.76,.10,.9);
+    beam(hub,gold,-1.07,1.53,-.76,1.07,1.53,-.76,.11);
+    const airship=new T.Group();
+    airship.position.set(0,1.9,.26);
+    hub.add(airship);
+    mesh(airship,shapes.ball,accent,0,0,0,1.27,.41,.47);
+    mesh(airship,shapes.ball,cream,-.17,.085,.02,.94,.33,.39);
+    box(airship,wood,0,-.52,0,.78,.24,.37);
+    for(const x of [-.3,.3])beam(airship,metal,x,-.49,0,x,-.23,0,.035);
+    animated.push([airship,'y',.32]);
+   }else if(key==='houses'){
+    for(let i=0;i<3;i++){
+     const x=(i-1)*.83,z=i===1?-.43:.28,hh=.65+i*.23;
+     box(hub,cream,x,hh/2,z,.79,hh,.75);
+     roof(hub,i===1?accent:roofs[1],x,hh+.3,z,.63,.6,.62);
+     box(hub,flame,x,hh*.62,z+.39,.26,.23,.045);
+    }
+   }else{
+    const t=tower(hub,l,cream);
+    mesh(hub,shapes.hex,accent,0,t+.16,0,.68,.39,.68);
+    gem(hub,flame,0,t+.63,0,.38,.68);
+    const halo=mesh(hub,new T.TorusGeometry(.61,.022,6,56),glow,0,t+.57,0);
+    halo.rotation.x=Math.PI/2;
+    for(const x of [-.9,.9])post(hub,stone,x,.42,0,.18,.84);
+   }
+   if(l>1){
+    for(const x of [-.93,.93])gem(hub,l===3?flame:glow,x,.35,.94,.09,.16);
+    mesh(hub,shapes.hex,gold,0,.035,0,1.49,.07,1.49);
+   }
+  }
+  const hits=[], rings=new Map();
+  for(let i=0;i<layout.length;i++){
+   const id=world.positions[i],b=NovaDistrict.byBuilding.get(id),l=world.level[id],[x,z]=layout[i];
+   const p=new T.Group();
+   p.position.set(x,0,z);
+   scene.add(p);
+   mesh(p,shapes.hex,stone,0,.105,0,1.76,.21,1.65);
+   mesh(p,shapes.hex,meadow,0,.22,0,1.64,.06,1.53);
+   if(l) {
+    const structure=new T.Group();
+    structure.position.y=.26;p.add(structure);building(structure,id,l);
+   }else{
+    const marker=post(p,metal,0,.43,0,.15,.46);
+    marker.rotation.z=.14;
+    gem(p,paint(b.color),0,.76,0,.24,.36);
+    for(const dx of [-1.13,1.13])box(p,cream,dx,.25,0,.21,.08,.21);
+   }
+   const ring=mesh(p,new T.TorusGeometry(1.48,.043,8,66),selectedColor,0,.275,0);
+   ring.rotation.x=Math.PI/2;
+   ring.visible=id===selection;
+   rings.set(id,ring);
+   const target=mesh(p,shapes.cube,new T.MeshBasicMaterial({visible:false}),0,1,0,3.4,2.2,3.2,false);
+   target.userData.id=id;
+   hits.push(target);
+  }
+
+  const clouds=[0xfad3c5,0xd3c6e8,0xb7c2ef].map(color=>new T.MeshBasicMaterial({color,transparent:true,opacity:.30,depthWrite:false}));
+  for(let i=0;i<36;i++){
+   const x=(rng()-.5)*72,z=(rng()-.5)*66,y=-5.4-rng()*3;
+   const puff=mesh(scene,shapes.ball,clouds[i%3],x,y,z,1.9+rng()*5,.31+rng()*1.3,1.1+rng()*3.8,false);
+   puff.rotation.y=rng()*3;
+  }
+  const waterfall=new T.MeshBasicMaterial({color:0x9be2fc,transparent:true,opacity:.53,depthWrite:false});
+  for(let i=0;i<7;i++){
+   const jet=mesh(scene,shapes.cube,waterfall,7.65+i*.06,-1.99,4.91+i*.085,.15+rng()*.08,4.5,.10,false);
+   jet.rotation.z=.083;
+  }
+  const sparkPositions=[];
+  for(let i=0;i<180;i++)sparkPositions.push((rng()-.5)*47,rng()*8-1,(rng()-.5)*32);
+  const spark=new T.BufferGeometry();
+  spark.setAttribute('position',new T.Float32BufferAttribute(sparkPositions,3));
+  scene.add(new T.Points(spark,new T.PointsMaterial({color:0xffd0a6,size:.065,opacity:.8,transparent:true})));
+
+  const controls=stage.querySelector('.district-camera');
+  function placeCamera(){
+   const distance=29/cameraState.zoom,angle=cameraState.angle;
+   camera.position.set(Math.sin(angle)*distance, 18/cameraState.zoom,Math.cos(angle)*distance);
+   camera.lookAt(0,-.45,0);
+  }
+  function draw(){placeCamera();renderer.render(scene,camera);}
+  updateSelection=id=>{
+   for(const [key,ring] of rings)ring.visible=(id===key);
+   draw();
+  };
+  function resize(){
+   const {clientWidth:w,clientHeight:h}=surface;
+   if(!w||!h)return;
+   const max=renderer.capabilities.maxTextureSize;
+   const cap=Math.min(3840/w,2160/h,max/Math.max(w,h));
+   const ratio=cameraState.view==='4k'?cap:Math.min(cap,globalThis.devicePixelRatio||1,1.65);
+   renderer.setPixelRatio(ratio);
+   renderer.setSize(w,h,false);
+   camera.aspect=w/h;
+   camera.fov=w/h<1.1?48:33;
+   camera.updateProjectionMatrix();
+   const pixels=renderer.getDrawingBufferSize(new T.Vector2());
+   status.textContent=`3D · ${pixels.x} × ${pixels.y} Pixel`;
+   const quality=stage.querySelector('[data-camera="4k"]');
+   quality.setAttribute('aria-pressed',String(cameraState.view==='4k'));
+   draw();
+  }
+  const observer=new ResizeObserver(resize);
+  observer.observe(surface);
+  let frame=0,last=0,visible=true;
+  const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;});
+  visibility.observe(surface);
+  function tick(time){
+   frame=requestAnimationFrame(tick);
+   if(time-last<32||document.hidden||!visible||reduced())return;
+   const delta=Math.min((time-last)/1000,.06);
+   last=time;
+   for(const [obj,axis,speed] of animated)obj.rotation[axis]+=delta*speed;
+   draw();
+  }
+  if(animated.length)frame=requestAnimationFrame(tick);
+  const ray=new T.Raycaster(), point=new T.Vector2();
+  let pointer=null;
+  function setZoom(f){cameraState.zoom=Math.max(.65,Math.min(1.5,cameraState.zoom*f));draw();}
+  function press(event){
+   const action=event.target.closest('button[data-camera]')?.dataset.camera;
+   if(action==='left'||action==='right'){cameraState.angle+=action==='left'?-.34:.34;draw();}
+   if(action==='plus'||action==='minus')setZoom(action==='plus'?1.16:.86);
+   if(action==='4k'){cameraState.view=cameraState.view==='4k'?'auto':'4k';resize();}
+   if(action==='fullscreen'&&stage.requestFullscreen){
+    (document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()).catch(()=>{});
+   }
+  }
+  function down(event){
+   if(event.button!==0)return;
+   pointer={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+   surface.setPointerCapture(event.pointerId);
+  }
+  function move(event){
+   if(pointer?.id!==event.pointerId)return;
+   const dx=event.clientX-pointer.x;
+   if(Math.abs(dx)<4&&!pointer.moved)return;
+   pointer.moved=true;
+   cameraState.angle-=dx*.009;
+   pointer.x=event.clientX;
+   draw();
+  }
+  function up(event){
+   if(pointer?.id!==event.pointerId)return;
+   if(!pointer.moved&&Math.abs(event.clientY-pointer.y)<8){
+    const bounds=surface.getBoundingClientRect();
+    point.set((event.clientX-bounds.left)/bounds.width*2-1,-((event.clientY-bounds.top)/bounds.height)*2+1);
+    ray.setFromCamera(point,camera);
+    const hit=ray.intersectObjects(hits)[0];
+    if(hit)select(hit.object.userData.id);
+   }
+   pointer=null;
+  }
+  const abort=new AbortController();
+  const opts={signal:abort.signal};
+  surface.addEventListener('pointerdown',down,opts);
+  surface.addEventListener('pointermove',move,opts);
+  surface.addEventListener('pointerup',up,opts);
+  surface.addEventListener('pointercancel',()=>{pointer=null},opts);
+  controls.addEventListener('click',press,opts);
+  renderer.domElement.addEventListener('webglcontextlost',event=>{
+   event.preventDefault();
+   stage.classList.remove('has-webgl');
+   status.textContent='Grundstücksplan · 3D-Verbindung unterbrochen';
+  },opts);
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{
+   stage.classList.add('has-webgl');
+   resize();
+  },opts);
+  resize();
+  dispose=()=>{
+   cancelAnimationFrame(frame);
+   observer.disconnect();
+   visibility.disconnect();
+   abort.abort();
+   const geometries=new Set(Object.values(shapes)),materials=new Set(palette.values());
+   scene.traverse(obj=>{
+    if(obj.geometry)geometries.add(obj.geometry);
+    if(obj.material)materials.add(obj.material);
+   });
+   for(const geometry of geometries)geometry.dispose();
+   for(const material of materials)material.dispose();
+   sun.shadow.map?.dispose();
+   renderer.dispose();
+   renderer.forceContextLoss();
+  };
+ }
+ return {mount,setSelection:id=>updateSelection?.(id)};
+})();
+
+'use strict';
+
+let selectedDistrict='archive';
+let moveDistrictFrom=null;
+let rendererLoad=null;
+const districtVersions=new Map(nodes.map(n=>[n.id,n.version]));
+const districtState=()=>NovaDistrict.replay(state.attempts,state.knowledgeOS?.districtActions,districtVersions);
+const districtResources=(wood,sparks)=>[wood&&wood+' Bauholz',sparks&&sparks+' Lichtsplitter'].filter(Boolean).join(' · ');
+const districtEntry=()=>`<section class="district-entry card">
+ <div><h2>Das Himmelsarchiv</h2><p>Baue auf schwebenden Inseln eine Siedlung. Löse Lernaufträge und hilf Mira und Ivo, ein verlorenes Luftschiff nach Hause zu lotsen.</p></div>
+ ${button('Himmelsarchiv öffnen','nav','primary','himmelsarchiv')}
+</section>`;
+
+function districtView(){
+ const world=districtState(), b=NovaDistrict.byBuilding.get(selectedDistrict), level=world.level[b.id];
+ const current=NovaDistrict.chapters[world.chapter];
+ const canConfirm=current&&NovaDistrict.complete(world.level,current);
+ const cost=NovaDistrict.cost(b,level);
+ const locked=world.chapter<(NovaDistrict.requirements.get(b.id)||0);
+ const affordable=world.materials.every((balance,i)=>balance>=cost[i]);
+ const contracts=NovaDistrict.missions.filter(m=>m.chapter<=world.chapter&&!world.collected.has(m.item));
+ const section=(bld,position)=>{
+  const built=world.level[bld.id];
+  return `<button type="button" class="district-plot" data-action="district-select" data-id="${esc(bld.id)}" aria-pressed="${selectedDistrict===bld.id}" style="--plot-color:${esc(bld.color)}"><span class="district-plot-icon" aria-hidden="true">${['⌂','✦','❧','▤','◉','⚓','⌂','☼'][NovaDistrict.buildings.indexOf(bld)]}</span><span>${esc(bld.name)}<small>Platz ${position+1} · ${built?'Stufe '+built:'Bauplatz'}</small></span></button>`;
+ };
+ return `<div class="district" aria-label="Himmelsarchiv">
+  <div class="district-heading"><div><p class="district-eyebrow">NOVA · Aufbaugeschichte</p><h1>Das Himmelsarchiv</h1></div>
+  <div class="district-wallet" aria-label="Baumaterial"><span><i class="district-resource timber" aria-hidden="true"></i><strong>${world.materials[0]}</strong> Bauholz</span><span><i class="district-resource crystal" aria-hidden="true"></i><strong>${world.materials[1]}</strong> Lichtsplitter</span></div></div>
+  <section class="district-stage" aria-label="Inselkarte">
+    <div class="district-terrain"><div class="district-sun"></div><div class="district-ridge"></div></div>
+    <div class="district-ground-plan"><strong>Grundstücksplan</strong><div>${world.positions.map((id,i)=>section(NovaDistrict.byBuilding.get(id),i)).join('')}</div></div>
+    <div class="district-map-label"><span>Schwebende Inseln</span><output class="district-status" aria-label="Renderauflösung">Grundstücksplan</output></div>
+    <div class="district-camera" role="group" aria-label="Kamera">
+      <button type="button" data-camera="left" aria-label="Kamera links drehen" title="Kamera links drehen">↶</button>
+      <button type="button" data-camera="right" aria-label="Kamera rechts drehen" title="Kamera rechts drehen">↷</button>
+      <button type="button" data-camera="minus" aria-label="Herauszoomen">−</button>
+      <button type="button" data-camera="plus" aria-label="Hereinzoomen">+</button>
+      <button type="button" data-camera="4k" aria-pressed="false" title="Bis zu 4K Renderauflösung">4K</button>
+      <button type="button" data-camera="fullscreen" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
+    </div>
+    <div class="district-map-caption"><span class="district-cursor" aria-hidden="true"></span> ${esc(b.name)} ausgewählt</div>
+  </section>
+  <div class="district-below">
+   <section class="district-board card">
+    <header class="district-panel-heading"><div><p class="district-eyebrow">${current?'Kapitel '+(world.chapter+1)+' von '+NovaDistrict.chapters.length:'Geschichte abgeschlossen'}</p><h2>${esc(current?.title||'Wieder zu Hause')}</h2></div><b aria-hidden="true">${String(world.chapter+1).padStart(2,'0')}</b></header>
+    <div class="district-narration"><span class="district-avatar" aria-hidden="true">${current?.speaker[0]||'M'}</span><div><strong>${esc(current?.speaker||'Mira · Kartografin')}</strong><p>${esc(current?.story||'Das Nordlicht führt das Luftschiff über den Wolken nach Hause. Jetzt, da die Besatzung einen sicheren Hafen hat, kannst du die Siedlung frei ausbauen.')}</p></div></div>
+    ${current?`<p class="district-objective">${esc(current.objective)}</p><ul class="district-goals">${current.needs.map(([id,n])=>`<li>${esc(NovaDistrict.byBuilding.get(id).name)} <span>${Math.min(n,world.level[id])} / ${n}</span></li>`).join('')}</ul>
+    ${canConfirm?button(world.chapter===NovaDistrict.chapters.length-1?'Die Geschichte abschließen':'Nächstes Kapitel öffnen','district-story','primary',current.id):''}`:''}
+   </section>
+   <section class="district-board card" aria-label="Gebäude">
+    <header class="district-panel-heading"><div><p class="district-eyebrow">Bauplatz ${world.positions.indexOf(b.id)+1} · ${level?'Stufe '+level:'Unbebaut'}</p><h2 style="--plot-color:${esc(b.color)}">${esc(b.name)}</h2></div><b aria-hidden="true">⌂</b></header>
+    <p>${esc(b.description)}</p>
+    <div class="district-build-actions">
+     ${locked?`<p>Ab Kapitel ${NovaDistrict.requirements.get(b.id)+1} verfügbar.</p>`:level===3?'<p>Stufe 3 ist der vollständige Ausbau.</p>':`<p>${esc(districtResources(...cost))}</p><button class="primary" type="button" data-action="district-build" data-id="${esc(b.id)}"${affordable?'':' disabled'}>${level?'Auf Stufe '+(level+1)+' ausbauen':'Gebäude errichten'}</button>`}
+     ${moveDistrictFrom?button('Tausch abbrechen','district-move','ghost'):button('Bauplatz tauschen','district-move','ghost',b.id)}
+    </div>
+    ${moveDistrictFrom?`<p role="status">Wähle einen zweiten Platz, um mit ${esc(NovaDistrict.byBuilding.get(moveDistrictFrom).name)} zu tauschen.</p>`:''}
+    <div class="district-plots" aria-label="Bauplatz wählen">${world.positions.map((id,i)=>section(NovaDistrict.byBuilding.get(id),i)).join('')}</div>
+   </section>
+  </div>
+  <section class="district-board district-contracts card">
+   <header class="district-panel-heading"><div><p class="district-eyebrow">Lernen und bauen</p><h2>Lernaufträge</h2></div><b aria-hidden="true">✦</b></header>
+   <p>Jede selbstständig gelöste Auftragsaufgabe liefert einmal Baumaterial. Du kannst Themen vorher im Atlas nachlesen.</p>
+   <div class="district-contract-grid">${contracts.map(m=>`<article><h3>${esc(m.title)}</h3><p>${esc(node(m.node)?.title)} · ${esc(districtResources(...m.reward))}</p><div>${button('Aufgabe öffnen','district-quest','primary',m.item)}${button('Grundlage lesen','start','ghost',m.node)}</div></article>`).join('')||'<p>Alle derzeit verfügbaren Aufträge sind erledigt.</p>'}</div>
+   <p>Freies Lernen liefert weiteres Material. Drei neue selbstständig gelöste Aufgabenfamilien ergeben ein Bauholz. Fünf ergeben einen Lichtsplitter.</p>
+   ${button('Weitere Themen finden','nav','ghost','entdecken')}
+  </section>
+ </div>`;
+}
+
+function loadDistrictRenderer(){
+ if(globalThis.THREE)return Promise.resolve();
+ rendererLoad??=new Promise((resolve,reject)=>{
+  const inline=$('district-renderer-inline'),asset=$('district-renderer-asset');
+  const script=document.createElement('script');
+  if(inline){script.text=inline.textContent;document.head.append(script);resolve();return;}
+  if(!asset){reject(Error('Renderer fehlt'));return;}
+  script.src=asset.href;
+  script.onload=resolve;
+  script.onerror=()=>reject(Error('Renderer konnte nicht geladen werden'));
+  document.head.append(script);
+ }).catch(()=>{
+  rendererLoad=null;
+ });
+ return rendererLoad;
+}
+function mountDistrict(){
+ const stage=page==='himmelsarchiv'&&document.querySelector('.district-stage');
+ DistrictScene.mount(null);
+ if(!stage)return;
+ const draw=()=>{
+  if(stage.isConnected)DistrictScene.mount(stage,districtState(),selectedDistrict,id=>districtAction('district-select',id,true));
+ };
+ if(globalThis.THREE)draw();
+ else loadDistrictRenderer().then(draw);
+}
+
+function refreshDistrictSelection(){
+ const next=document.createElement('template');
+ next.innerHTML=districtView();
+ for(const selector of ['.district-below','.district-ground-plan','.district-map-caption']){
+  document.querySelector(selector).replaceWith(next.content.querySelector(selector));
+ }
+ DistrictScene.setSelection(selectedDistrict);
+}
+
+function districtAction(action,id,fromMap=false){
+ if(!action.startsWith('district-'))return false;
+ if(action==='district-quest'){
+  const world=districtState(), mission=NovaDistrict.missions.find(m=>m.item===id);
+  if(!mission||world.chapter<mission.chapter||world.collected.has(id))return true;
+  start(mission.node,'district',id);
+  return true;
+ }
+ if(page!=='himmelsarchiv')return true;
+ const world=districtState();
+ const building=NovaDistrict.byBuilding.get(id);
+ const store=knowledgeState(), actions=store.districtActions||{};
+ const lastOrder=Object.values(actions).reduce((max,a)=>Math.max(max,a.order),0);
+ const command={id:knowledgeEventId(),order:Math.max(Date.now(),lastOrder+1),target:id};
+ if(action==='district-select'&&building){
+  selectedDistrict=id;
+  if(moveDistrictFrom&&moveDistrictFrom!==id){
+   command.type='swap';command.target=moveDistrictFrom;command.with=id;
+   moveDistrictFrom=null;
+  }
+ }
+ if(action==='district-move')moveDistrictFrom=building?id:null;
+ if(action==='district-build'&&building){command.type='build';command.level=world.level[id];}
+ if(action==='district-story')command.type='story';
+ if(command.type){
+  const next=NovaDistrict.transact(state.attempts,actions,command,districtVersions);
+  if(!next){msg('Diese Aktion ist mit dem aktuellen Bauplan nicht möglich.');return true;}
+  store.districtActions=next;
+  persist();
+ }
+ msg('');
+ if(command.type)render();else refreshDistrictSelection();
+ const panel=document.querySelector('.district [aria-label="Gebäude"]');
+ const control=action==='district-story'?document.querySelector('.district-objective')||document.querySelector('.district-narration'):
+  action==='district-select'?panel?.querySelector('[aria-pressed="true"]'):panel?.querySelector('h2');
+ if(control&&!fromMap){if(!control.matches('button'))control.tabIndex=-1;control.focus({preventScroll:true});}
+ return true;
+}
+
+function districtFeedback(run){
+ if(run.mode!=='district'||run.stage!=='feedback')return '';
+ const mission=NovaDistrict.missions.find(m=>m.item===run.tasks[run.index]?.item);
+ if(!mission)return '';
+ const world=districtState();
+ return `<section class="district-return card">
+  <p>${world.collected.has(mission.item)?`Auftrag erfüllt. Baumaterial ${esc(districtResources(...mission.reward))}.`:run.hint&&run.result===1?'Mit Hilfe gelöst. Ein selbstständig gelöster Versuch erfüllt den Auftrag.':'Lies die Rückmeldung und versuche es erneut, wenn du bereit bist.'}</p>
+  ${button('Zur Siedlung','nav','primary','himmelsarchiv')}${world.collected.has(mission.item)?'':button('Auftrag erneut versuchen','district-quest','ghost',mission.item)}
+ </section>`;
+}
 
 (async()=>{try{const errors=[...E.validate(CAT,DATA),...AssessmentEngine.validate(NOVA_ASSESSMENTS,CAT)];if(errors.length)throw Error('Inhaltsprüfung: '+errors.slice(0,5).join('; '));let p=location.hash.slice(1);if(navs.some(n=>n[0]===p))page=p;await openDB();render()}catch(err){console.error('NOVA startup',err);$('app').textContent='NOVA konnte nicht vollständig starten: '+err.message;}})();
