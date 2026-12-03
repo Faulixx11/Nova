@@ -33,19 +33,24 @@ const NovaOrigin = (() => {
   if(!ids.length)throw Error('Keine Artikel für dieses Thema gefunden.');
   const articles=await queryApi({pageids:ids.join('|'),prop:'extracts|info|revisions',explaintext:'1',exintro:'1',exlimit:'max',rvprop:'ids|timestamp'},signal,http);
   const target=new Set(words(q).filter(w=>!['und','der','die','das','eine','einer','über','mit','für','wie'].includes(w)));
+  const phrase=normalized(q), domainWords=new Set(words(scope));
   const sections=[];
-  for(const id of ids){
-   const page=articles.pages?.find(p=>p.pageid===id), rev=page?.revisions?.[0];
-   if(!page?.extract||!rev?.revid)continue;
-   const chunks=page.extract.split(/\n+/).flatMap(paragraph=>paragraph.match(/[^.!?]+[.!?]?/g)||[]);
-   let chunk='', section=0;
+  const collect=(page,offset=0)=>{
+   const rev=page?.revisions?.[0];
+   if(!page?.extract||!rev?.revid)return;
+   const chunks=page.extract.slice(0,10000).split(/\n+/).flatMap(paragraph=>paragraph.match(/[^.!?]+[.!?]?/g)||[]);
+   let chunk='', section=offset;
    const add=()=>{
+    const index=section++;
     if(chunk.length<105||unsafe(chunk))return;
     const tokens=new Set(words(page.title+' '+chunk));
     const hits=[...target].filter(w=>[...tokens].some(t=>t===w||w.length>=6&&t.includes(w))).length;
-    const exactTitle=normalized(page.title)===normalized(q)?target.size+1:0;
-    if(hits)sections.push({id:`wiki-${rev.revid}-${section++}`,title:clean(page.title),url:wikipedia+'/w/index.php?oldid='+rev.revid,
-     excerpt:clean(chunk),revision:rev.revid,updated:rev.timestamp,license:'CC BY-SA 4.0',hits:hits+exactTitle});
+    if(!hits)return;
+    const exactTitle=normalized(page.title)===phrase?target.size+1:0;
+    const exactPhrase=normalized(chunk).includes(phrase)?2:0;
+    const domain=[...domainWords].some(w=>[...tokens].some(t=>t.startsWith(w.slice(0,Math.max(4,w.length-2)))))?2:0;
+    sections.push({id:`wiki-${rev.revid}-${index}`,title:clean(page.title),url:wikipedia+'/w/index.php?oldid='+rev.revid,
+     excerpt:clean(chunk),revision:rev.revid,updated:rev.timestamp,license:'CC BY-SA 4.0',hits:hits+exactTitle+exactPhrase+domain});
    };
    for(const sentence of chunks){
     if(unsafe(sentence))continue;
@@ -53,6 +58,18 @@ const NovaOrigin = (() => {
     chunk+=' '+sentence.slice(0,690).trim();
    }
    add();
+  };
+  for(const id of ids)collect(articles.pages?.find(p=>p.pageid===id));
+  // Fetch a bounded article body from the scoped search to reach relevant sections beyond the introduction.
+  const scopedId=scope&&(result[1].search||[]).find(p=>Number.isSafeInteger(p.pageid))?.pageid;
+  if(scopedId){
+   try{
+    const detail=await queryApi({pageids:String(scopedId),prop:'extracts|info|revisions',explaintext:'1',rvprop:'ids|timestamp'},signal,http);
+    collect(detail.pages?.find(p=>p.pageid===scopedId),10000);
+   }catch(error){
+    if(signal?.aborted)throw signal.reason;
+    if(!sections.length)throw error;
+   }
   }
   const previousIds=new Set(previous.map(s=>s.id));
   const focusWords=new Set(words(focus));
@@ -72,7 +89,7 @@ const NovaOrigin = (() => {
   }
   for(const {hits,...candidate} of sections){
    if(sources.length>=3)break;
-   if(!sources.some(s=>s.id===candidate.id))sources.push(candidate);
+   if(!sources.some(s=>s.id===candidate.id||s.revision===candidate.revision&&s.excerpt===candidate.excerpt))sources.push(candidate);
   }
   if(sources.length<2)throw Error('Zu wenig relevante Quellenabschnitte. Präzisiere bitte das Thema.');
   return sources;

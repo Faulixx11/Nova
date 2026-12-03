@@ -79,7 +79,7 @@ module.exports=async function verifyIntelligence(browser,url){
    await page.locator(`#app [data-intel-links="${entry.id}"]`).getByRole('button',{name:entry.path.at(-1)+' im Alltag',exact:true}).waitFor();
   }
   assert.equal(calls,5);
-  assert.equal(wikipediaCalls,15);
+  assert.equal(wikipediaCalls,20);
   assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,nodes:nodes.length})),seed);
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await context.setOffline(true);
