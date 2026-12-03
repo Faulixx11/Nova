@@ -52,3 +52,24 @@ NOVA_ORIGIN_LOCAL=http://127.0.0.1:8080 \
 NOVA_ORIGIN_ATTACHMENT='{"target":"node:s1-n1","path":["Französisch","Zeitformen","Plus-que-parfait"],"request":"Erkläre die Vorvergangenheit anhand zweier zeitlich aufeinanderfolgender Ereignisse.","level":"Grundlagen","kind":"Ausgewogen"}' \
 node scripts/live-origin.cjs 'Plus-que-parfait'
 ```
+
+## Lehrtext und Übungen prüfen
+
+Die ATLAS-Erweiterung ruft das Modell in zwei Schritten auf. Zuerst werden Lehrtext,
+Lernziel und Quellenverweise geprüft. Erst danach erhält das Modell den Lehrtext als
+Kontext für die Übungen. Eine fehlgeschlagene Prüfung löst höchstens einen weiteren
+Aufruf für den betroffenen Schritt aus. Erst ein Kapitel mit beiden gültigen Teilen
+wird gespeichert. Vorhandene Kapitel behalten ihren Status bei einem Abbruch.
+
+Bei einer Folgegenerierung kann der Nutzer die Auszüge einer aktiven Erweiterung
+derselben Sektion wiederverwenden. NOVA ruft dabei keine neuen Wikipedia-Quellen ab.
+Die bis dahin gespeicherten Artikelrevisionen bleiben sichtbar.
+
+Ein vom lokalen Modell erzeugtes Paket lässt sich zusätzlich im Browser prüfen.
+Dieser Test öffnet die zugeordnete ATLAS-Sektion offline und prüft beide Übungen und
+den Papierkorb.
+
+```bash
+NOVA_TEST_ORIGIN_ONLY=1 NOVA_ORIGIN_LIVE_PACKAGE=/pfad/zum/paket.json \
+  node scripts/browser-smoke.cjs
+```

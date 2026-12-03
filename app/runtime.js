@@ -19335,7 +19335,7 @@ function originLesson(pack){
   if(hidden.includes(String(i)))return `<div class="line"><strong>${esc(lesson.title)}</strong> ${button('Lektion wiederherstellen','origin-restore-lesson','ghost',key)}</div>`;
   const question=lesson.exercise, seq=lesson.sequence;
   const order=seq.steps.map((_,j)=>(j+1)%seq.steps.length).map(j=>`<option value="${j}">${esc(seq.steps[j])}</option>`).join('');
-  return `<article><h3>${esc(lesson.title)}</h3><p class="lesson-body">${esc(lesson.text)}</p>
+  return `<article>${lesson.title===pack.content.title?'':`<h3>${esc(lesson.title)}</h3>`}<p class="lesson-body">${esc(lesson.text)}</p>
   <p>Quellenabschnitte ${lesson.citations.map(id=>`${esc(pack.sources.find(s=>s.id===id)?.title||id)}`).join(' · ')}</p>
   <form data-origin-exercise="${i}" data-origin-package="${esc(pack.id)}"><fieldset><legend>${esc(question.prompt)}</legend>
   ${question.options.map((o,j)=>`<label class="origin-check"><input type="radio" name="answer" value="${j}" required>${esc(o)}</label>`).join('')}
@@ -19343,7 +19343,7 @@ function originLesson(pack){
   <form data-origin-sequence="${i}" data-origin-package="${esc(pack.id)}"><fieldset><legend>${esc(seq.prompt)}</legend>${seq.steps.map((_,j)=>`<label>Position ${j+1}<select name="step" required><option value="">Bitte wählen</option>${order}</select></label>`).join('')}
   <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form>${button('Lektion in Papierkorb','origin-hide-lesson','ghost',key)}${pack.attachment?intelligenceEntry('lesson:'+pack.id+':'+i):''}</article>`;
  }).join('')}
- <details><summary>Quellen und Abrufdaten</summary><p>Abruf am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
+ <details><summary>Quellen und Revisionen</summary><p>Paket erstellt am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
  ${pack.sources.map(s=>`<article id="origin-${esc(s.id)}"><h3>${esc(s.title)}</h3><p>${esc(s.excerpt)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Wikipedia · Revision ${s.revision}</a> · ${esc(s.license)}</article>`).join('')}</details></section>`;
 }
 async function originEdit(update){
@@ -19397,7 +19397,10 @@ async function originSave(result,signal){
  if(!NovaOrigin.validPackage(result))throw Error('Das Paket besteht die Schema- und Referenzprüfung nicht.');
  [originRow]=await NovaVault.transaction([originShelf],r=>{
   if(signal.aborted)throw signal.reason;
-  if(Object.values(r.packages).some(p=>p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.tooSimilar(old.text,l.text)))))throw Error('Eine sehr ähnliche Lektion ist bereits gespeichert.');
+  const compared=Object.values(r.packages);
+  if(compared.some(p=>p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.tooSimilar(old.text,l.text)))))throw Error('Eine sehr ähnliche Lektion ist bereits gespeichert.');
+  if(result.attachment&&compared.some(p=>p.attachment?.target===result.attachment.target&&
+   p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.samePractice(old,l)))))throw Error('Eine ähnliche Übung ist in dieser Sektion bereits gespeichert.');
   return NovaVault.add(r,[{...result,entries:[]}]);
  });
 }
@@ -19585,6 +19588,7 @@ function intelligenceRender(){
  if(!dialog||!section)return;
  const draft=intelligenceDraft||{};
  const items=intelligencePacks(intelligenceTarget);
+ const cached=items.filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources;
  const active=items.filter(p=>originRow.meta[p.id]?.status==='active');
  const trash=items.filter(p=>originRow.meta[p.id]?.status==='trash');
  const open=active.find(p=>p.id===intelligencePackage);
@@ -19610,8 +19614,9 @@ function intelligenceRender(){
  <p>WebLLM braucht WebGPU mit Shader-f16 und rund 1,6 GB Grafikspeicher. Beim Modellstart können etwa 1 GB heruntergeladen werden.</p>
  <label for="intel-endpoint">Lokale Serveradresse</label><input id="intel-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
  </details>
- <p>Wikipedia erhält den Namen der ausgewählten oder übergeordneten Sektion. Dein Lernwunsch und der Abschnittskontext gehen an das gewählte lokale Modell. Pro Kapitel sind eine Auswahlfrage und eine Sortieraufgabe verfügbar.</p>
- <label class="origin-check"><input name="consent" type="checkbox" required${draft.consent?' checked':''}> Internetrecherche und gegebenenfalls Modelldownload erlauben</label>
+ ${cached?`<label class="origin-check"><input name="useSavedSources" type="checkbox"${draft.useSavedSources?' checked':''}> Gespeicherte Quellen dieser Sektion verwenden</label>`:''}
+ <p>Bei einer neuen Recherche erhält Wikipedia den Namen der ausgewählten oder übergeordneten Sektion. Dein Lernwunsch und der Abschnittskontext gehen an das gewählte lokale Modell. Pro Kapitel sind eine Auswahlfrage und eine Sortieraufgabe verfügbar.</p>
+ <label class="origin-check"><input name="consent" type="checkbox" required${draft.consent?' checked':''}> Gewählte Recherche und gegebenenfalls Modelldownload erlauben</label>
  ${originBusy?button('Abbrechen','origin-cancel','ghost'):'<button type="submit" class="primary">Generieren</button>'}
  ${originModel&&!originBusy?button('Browsermodell freigeben','intel-release','ghost'):''}
  </form>
@@ -19654,7 +19659,7 @@ document.addEventListener('submit',async event=>{
  const data=new FormData(event.target);
  const target=intelligenceTarget, section=intelligenceSection(target);
  if(!section)return;
- const draft={request:String(data.get('request')).trim(),level:data.get('level'),kind:data.get('kind'),count:data.get('count'),consent:data.has('consent')};
+ const draft={request:String(data.get('request')).trim(),level:data.get('level'),kind:data.get('kind'),count:data.get('count'),consent:data.has('consent'),useSavedSources:data.has('useSavedSources')};
  intelligenceDraft=draft;
  const {request,level,kind}=draft;
  const attachment={target,path:section.path,request,level,kind};
@@ -19678,9 +19683,13 @@ document.addEventListener('submit',async event=>{
  try{
   const provider=await originProvider(originProviderChoice,originEndpoint,signal,progress);
   const catalog=intelligenceCatalog(section,intelligenceActivity);
+  const storedSources=draft.useSavedSources?
+   intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources:null;
+  if(draft.useSavedSources&&!storedSources)throw Error('Für diese Sektion sind keine Quellen gespeichert.');
   for(let i=0;i<count;i++){
    const earlier=intelligencePacks(target);
-   const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog});
+   const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog,storedSources});
+   progress('Das validierte Kapitel wird gespeichert.');
    await originSave(result,signal);
    intelligencePackage=result.id;
    saved++;

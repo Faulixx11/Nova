@@ -106,6 +106,7 @@ function intelligenceRender(){
  if(!dialog||!section)return;
  const draft=intelligenceDraft||{};
  const items=intelligencePacks(intelligenceTarget);
+ const cached=items.filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources;
  const active=items.filter(p=>originRow.meta[p.id]?.status==='active');
  const trash=items.filter(p=>originRow.meta[p.id]?.status==='trash');
  const open=active.find(p=>p.id===intelligencePackage);
@@ -131,8 +132,9 @@ function intelligenceRender(){
  <p>WebLLM braucht WebGPU mit Shader-f16 und rund 1,6 GB Grafikspeicher. Beim Modellstart können etwa 1 GB heruntergeladen werden.</p>
  <label for="intel-endpoint">Lokale Serveradresse</label><input id="intel-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
  </details>
- <p>Wikipedia erhält den Namen der ausgewählten oder übergeordneten Sektion. Dein Lernwunsch und der Abschnittskontext gehen an das gewählte lokale Modell. Pro Kapitel sind eine Auswahlfrage und eine Sortieraufgabe verfügbar.</p>
- <label class="origin-check"><input name="consent" type="checkbox" required${draft.consent?' checked':''}> Internetrecherche und gegebenenfalls Modelldownload erlauben</label>
+ ${cached?`<label class="origin-check"><input name="useSavedSources" type="checkbox"${draft.useSavedSources?' checked':''}> Gespeicherte Quellen dieser Sektion verwenden</label>`:''}
+ <p>Bei einer neuen Recherche erhält Wikipedia den Namen der ausgewählten oder übergeordneten Sektion. Dein Lernwunsch und der Abschnittskontext gehen an das gewählte lokale Modell. Pro Kapitel sind eine Auswahlfrage und eine Sortieraufgabe verfügbar.</p>
+ <label class="origin-check"><input name="consent" type="checkbox" required${draft.consent?' checked':''}> Gewählte Recherche und gegebenenfalls Modelldownload erlauben</label>
  ${originBusy?button('Abbrechen','origin-cancel','ghost'):'<button type="submit" class="primary">Generieren</button>'}
  ${originModel&&!originBusy?button('Browsermodell freigeben','intel-release','ghost'):''}
  </form>
@@ -175,7 +177,7 @@ document.addEventListener('submit',async event=>{
  const data=new FormData(event.target);
  const target=intelligenceTarget, section=intelligenceSection(target);
  if(!section)return;
- const draft={request:String(data.get('request')).trim(),level:data.get('level'),kind:data.get('kind'),count:data.get('count'),consent:data.has('consent')};
+ const draft={request:String(data.get('request')).trim(),level:data.get('level'),kind:data.get('kind'),count:data.get('count'),consent:data.has('consent'),useSavedSources:data.has('useSavedSources')};
  intelligenceDraft=draft;
  const {request,level,kind}=draft;
  const attachment={target,path:section.path,request,level,kind};
@@ -199,9 +201,13 @@ document.addEventListener('submit',async event=>{
  try{
   const provider=await originProvider(originProviderChoice,originEndpoint,signal,progress);
   const catalog=intelligenceCatalog(section,intelligenceActivity);
+  const storedSources=draft.useSavedSources?
+   intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources:null;
+  if(draft.useSavedSources&&!storedSources)throw Error('Für diese Sektion sind keine Quellen gespeichert.');
   for(let i=0;i<count;i++){
    const earlier=intelligencePacks(target);
-   const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog});
+   const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog,storedSources});
+   progress('Das validierte Kapitel wird gespeichert.');
    await originSave(result,signal);
    intelligencePackage=result.id;
    saved++;

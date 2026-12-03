@@ -34,6 +34,27 @@ if(require.main===module)(async()=>{
  const pack=await O.generate({topic:'Sonnenuhr',provider,http:api});
  assert.equal(calls,1);
  assert.equal(O.validPackage(pack),true);
+ const topic='Sonnenuhr',attachment={target:'topic:1:clock',path:['Zeitmessung',topic],
+  request:'Erkläre die Anzeige anhand eines Beispiels.',level:'Grundlagen',kind:'Ausgewogen'};
+ const {exercise,sequence,...lesson}=fixture.lessons[0];
+ const stages=[];
+ const stagedProvider={name:'TEST-MODELL',async generate(messages,signal,stage){
+  stages.push(stage);
+  assert.match(messages[1].content,/topic:1:clock/);
+  if(stage==='lesson')return JSON.stringify({...lesson,citations:['S1'],goal:fixture.goal});
+  if(stages.length===2)return JSON.stringify({exercise:{...exercise,citation:'invented'},sequence});
+  return JSON.stringify({exercise:{...exercise,citation:'S1'},sequence});
+ }};
+ const noNetwork=async()=>{throw Error('Keine Netzabfrage erwartet.');};
+ const staged=await O.generate({topic,attachment,provider:stagedProvider,storedSources:pack.sources,http:noNetwork});
+ assert.deepEqual(stages,['lesson','practice','practice']);
+ assert.equal(O.validPackage(staged),true);
+ assert.equal(staged.content.lessons[0].exercise.citation,pack.sources[0].id);
+ await assert.rejects(O.generate({topic,attachment,provider:stagedProvider,storedSources:[{...pack.sources[0]}],http:noNetwork}),/keine gültigen Quellen/);
+ const neverValid={name:'TEST-MODELL',generate:async(messages,signal,stage)=>stage==='lesson'?
+  JSON.stringify({...lesson,goal:fixture.goal}):JSON.stringify({exercise:{...exercise,citation:'invalid'},sequence})};
+ await assert.rejects(O.generate({topic,attachment,provider:neverValid,storedSources:pack.sources,http:noNetwork}),/wörtlich/);
+
  let attempts=0;
  const repaired=await O.generate({topic:'Sonnenuhr',http:api,provider:{name:'TEST-MODELL',async generate(){
   return ++attempts===1?'{':JSON.stringify(fixture);

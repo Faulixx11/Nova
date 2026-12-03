@@ -12,7 +12,7 @@ const cases=[
 
 module.exports=async function verifyIntelligence(browser,url){
  const context=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true});
- let active=cases[0], calls=0, wikipediaCalls=0, followup=false;
+ let active=cases[0], calls=0, wikipediaCalls=0, followup=false, repaired=false;
  const request='Erkläre dieses Konzept an einem konkreten Alltagsbeispiel.';
  const submit=async(page,dialog)=>{
   await dialog.locator('#intel-request').fill(request);
@@ -36,14 +36,15 @@ module.exports=async function verifyIntelligence(browser,url){
   await context.route('http://127.0.0.1:8080/v1/**',route=>{
    if(route.request().url().endsWith('/models'))return route.fulfill({json:{data:[{id:'controlled-test'}]}});
    calls++;
-   const body=route.request().postDataJSON().messages[1].content;
+   const payload=route.request().postDataJSON();
+   const body=payload.messages[1].content;
    const title=active.path.at(-1);
    const target=followup?active.child:active.id;
-   const path=followup?[...active.path,'Beispiel zu '+title]:active.path;
+   const path=followup?[...active.path,title+' im Alltag']:active.path;
    assert.ok(body.includes(JSON.stringify(target)));
    assert.ok(body.includes(JSON.stringify(path)));
    assert.ok(body.includes(request));
-   assert.match(body,/S1\n/);
+   assert.equal(JSON.parse(body).evidence[0][0],'S1');
    assert.doesNotMatch(body,/PRIVATE_SEED_NOTE/);
    const lesson={
     title:followup?'Zweites Szenario':'Beispiel zu '+title,
@@ -52,7 +53,17 @@ module.exports=async function verifyIntelligence(browser,url){
     exercise:{prompt:'Welcher Begriff ist in der Quelle erklärt?',options:[active.answer,'Quarz','Niederschlag'],answer:0,feedback:'Der Begriff steht in dem genannten Abschnitt.',citation:'S1'},
     sequence:{prompt:'Ordne die Untersuchung des Beispiels.',steps:['Das Konzept beschreiben','Den Fall untersuchen','Die Erklärung vergleichen'],explanation:'Die Erklärung lässt sich schrittweise auf den Fall anwenden.'}
    };
-   return route.fulfill({json:{choices:[{message:{content:JSON.stringify({title:followup?'Anwendung vertiefen':title+' im Alltag',goal:'Das ausgewählte Lernkonzept anhand eines Fallbeispiels erklären.',lessons:[lesson]})}}]}});
+   const schema=payload.response_format.schema.properties;
+   const {exercise,sequence,...text}=lesson;
+   const draft=schema.text?{...text,title:followup?'Anwendung vertiefen':title+' im Alltag',goal:'Das ausgewählte Lernkonzept anhand eines Fallbeispiels erklären.'}:{exercise,sequence};
+   if(!schema.text){
+    assert.ok(payload.messages[2].content.includes(text.text));
+    if(active.sid===1&&!repaired){
+     repaired=true;
+     draft.exercise={...exercise,citation:'invented-source'};
+    }
+   }
+   return route.fulfill({json:{choices:[{message:{content:JSON.stringify(draft)}}]}});
   });
   const page=await context.newPage(), errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -85,7 +96,7 @@ module.exports=async function verifyIntelligence(browser,url){
     await dialog.getByRole('button',{name:'Schließen',exact:true}).click();
    }
   }
-  assert.equal(calls,5);
+  assert.equal(calls,11);
   assert.equal(wikipediaCalls,20);
   assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,nodes:nodes.length})),seed);
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
@@ -111,7 +122,7 @@ module.exports=async function verifyIntelligence(browser,url){
   await nested.click();
   await submit(page,dialog);
   await dialog.getByRole('heading',{name:'Anwendung vertiefen'}).waitFor();
-  assert.equal(calls,6);
+  assert.equal(calls,13);
   await dialog.getByRole('button',{name:'‹ Übergeordnete Sektion'}).click();
   await dialog.getByRole('button',{name:'In Papierkorb',exact:true}).click();
   await page.waitForFunction(()=>originMatches('Anwendung vertiefen').length===0);
