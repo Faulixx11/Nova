@@ -1,13 +1,127 @@
 {
   "schemaVersion": 1,
   "requirements": [
-    {"id":"INT-01","status":"tested-with-controlled-providers","criterion":"Exact section ID, Atlas path and free request reach the authoring model","evidence":["app/intelligence.js","scripts/browser-intelligence.cjs"],"next":"Validate live generation for all five pilot topics."},
-    {"id":"INT-02","status":"integrated","criterion":"MediaWiki retrieval and two local model providers are wired into the Atlas flow","evidence":["engine/origin.js","engine/origin-models.js","scripts/live-origin.cjs"],"next":"Verify live WebGPU and broaden source coverage."},
-    {"id":"INT-03","status":"tested-with-controlled-providers","criterion":"New lesson, selection and ordering activity render and can be reopened offline in the selected section","evidence":["app/origin.js","app/intelligence.js","scripts/browser-intelligence.cjs"],"next":"Add other declarative activities and better ground teaching claims."},
-    {"id":"INT-04","status":"tested-with-controlled-providers","criterion":"Persist packages, expand a generated lesson recursively, trash and undo","evidence":["engine/vault.js","scripts/browser-intelligence.cjs"],"next":"Add export by individual section and explicit restoration of version snapshots."},
-    {"id":"INT-05","status":"partial","criterion":"Handle large jobs with a persistent curriculum, target counts and checkpoints","evidence":["app/intelligence.js"],"next":"Plan chapter dependencies and track requested versus delivered counts across jobs."},
-    {"id":"INT-06","status":"partial","criterion":"Add dynamic content to search, prerequisites, learning paths, and retention","evidence":["app/extras.js","app/intelligence.js"],"next":"Define reviewed evidence types for generated practice before adding learning progress."},
-    {"id":"INT-07","status":"open","criterion":"Support an optional protected premium backend with informed cost consent","next":"Introduce a deployment-specific authenticated adapter and usage limits."},
-    {"id":"INT-08","status":"partial","criterion":"Complete model acceptance on five different topics and a new subtopic","evidence":["scripts/live-origin.cjs","scripts/browser-intelligence.cjs"],"next":"Run the end-to-end live flow for the remaining topics and verify model answers independently."}
-  ]
+    {
+      "id": "INT-01",
+      "status": "tested-with-controlled-providers",
+      "criterion": "Exact section ID, Atlas path and free request reach the authoring model",
+      "evidence": [
+        "app/intelligence.js",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Validate live generation for all five pilot topics."
+    },
+    {
+      "id": "INT-02",
+      "status": "integrated",
+      "criterion": "MediaWiki retrieval and two local model providers are wired into the Atlas flow",
+      "evidence": [
+        "engine/origin.js",
+        "engine/origin-models.js",
+        "scripts/live-origin.cjs"
+      ],
+      "next": "Verify live WebGPU and broaden source coverage."
+    },
+    {
+      "id": "INT-03",
+      "status": "tested-with-controlled-providers",
+      "criterion": "New lesson, selection and ordering activity render and can be reopened offline in the selected section",
+      "evidence": [
+        "app/origin.js",
+        "app/intelligence.js",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Add other declarative activities and better ground teaching claims."
+    },
+    {
+      "id": "INT-04",
+      "status": "tested-with-controlled-providers",
+      "criterion": "Persist packages, expand a generated lesson recursively, trash and undo",
+      "evidence": [
+        "engine/vault.js",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Add export by individual section and explicit restoration of version snapshots."
+    },
+    {
+      "id": "INT-05",
+      "status": "partial",
+      "criterion": "Handle large jobs with a persistent curriculum, target counts and checkpoints",
+      "evidence": [
+        "app/intelligence.js"
+      ],
+      "next": "Plan chapter dependencies and track requested versus delivered counts across jobs."
+    },
+    {
+      "id": "INT-06",
+      "status": "partial",
+      "criterion": "Add dynamic content to search, prerequisites, learning paths, and retention",
+      "evidence": [
+        "app/extras.js",
+        "app/intelligence.js"
+      ],
+      "next": "Define reviewed evidence types for generated practice before adding learning progress."
+    },
+    {
+      "id": "INT-07",
+      "status": "open",
+      "criterion": "Support an optional protected premium backend with informed cost consent",
+      "next": "Introduce a deployment-specific authenticated adapter and usage limits."
+    },
+    {
+      "id": "INT-08",
+      "status": "partial",
+      "criterion": "Complete model acceptance on five different topics and a new subtopic",
+      "evidence": [
+        "scripts/live-origin.cjs",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Run the end-to-end live flow for the remaining topics and verify model answers independently."
+    }
+  ],
+  "verification": {
+    "controlledBrowser": {
+      "sections": [
+        "node:s1-n1",
+        "topic:13:s13-t4",
+        "topic:63:s63-t3",
+        "topic:71:s71-t5",
+        "topic:21:s21-t2"
+      ],
+      "checks": [
+        "stable path in model request",
+        "exercise feedback",
+        "offline reopen",
+        "trash",
+        "undo",
+        "redo",
+        "nested expansion",
+        "task context",
+        "preserved Atlas nodes and attempt count"
+      ],
+      "command": "NOVA_TEST_INTELLIGENCE_ONLY=1 node scripts/browser-smoke.cjs"
+    },
+    "liveAttempts": [
+      {
+        "topic": "Plus-que-parfait",
+        "provider": "Qwen 2.5 Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Responses rejected for invalid evidence references or exercise structure."
+      },
+      {
+        "topic": "Inflation",
+        "provider": "Qwen 2.5 3B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Initial response required repair. The two-call run exceeded its test timeout."
+      },
+      {
+        "topic": "Genetik",
+        "provider": "Qwen 2.5 3B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Initial response required repair. The two-call run exceeded its test timeout."
+      }
+    ],
+    "webgpu": "Live inference pending.",
+    "release": "Draft pull request #84; GitHub Pages deployment pending."
+  }
 }
