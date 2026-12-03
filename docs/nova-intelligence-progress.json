@@ -76,7 +76,7 @@
         "scripts/live-origin.cjs",
         "scripts/browser-intelligence.cjs"
       ],
-      "next": "Use a stronger model or split authoring into independently validated lesson and exercise calls, then rerun the six live acceptance cases."
+      "next": "Run the direct Chromium live target against a capable local model for all five pilot topics and a generated subtopic. Review facts, examples and both exercises before acceptance."
     }
   ],
   "verification": {
@@ -97,12 +97,17 @@
         "redo",
         "nested expansion",
         "task context",
-        "preserved Atlas nodes and attempt count"
+        "preserved Atlas nodes and attempt count",
+        "exercise-only retry after an invented citation",
+        "reuse stored evidence without new Wikipedia calls"
       ],
       "command": "NOVA_TEST_INTELLIGENCE_ONLY=1 node scripts/browser-smoke.cjs",
       "result": "passed"
     },
-    "liveAttempts": [
+    "webgpu": "Two model choices match the pinned WebLLM catalog. Live WebGPU inference pending.",
+    "release": "Draft pull request #84; GitHub Pages deployment pending.",
+    "build": "Reproduced index.html and app/runtime.js without a diff.",
+    "previousLiveAttempts": [
       {
         "topic": "Plus-que-parfait",
         "provider": "Qwen 2.5 Instruct through llama.cpp",
@@ -122,8 +127,19 @@
         "result": "Initial response required repair. The two-call run exceeded its test timeout."
       }
     ],
-    "webgpu": "Live inference pending.",
-    "release": "Draft pull request #84; GitHub Pages deployment pending.",
-    "build": "Reproduced index.html and app/runtime.js without a diff."
+    "currentLiveAttempts": [
+      {
+        "topic": "Plus-que-parfait",
+        "provider": "Qwen 2.5 3B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "The staged CLI generated a package and Chromium verified import, reopening offline in the Atlas section, both interactions, trash and undo. Manual review found a contradictory answer explanation and an inaccurate tense explanation. The response is not an accepted teaching result. A new validator rejects explicitly stated alternative answers in the feedback."
+      },
+      {
+        "topic": "Inflation",
+        "provider": "Qwen 2.5 1.5B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Text stage passed. Exercise validation failed after one repair."
+      }
+    ]
   }
 }

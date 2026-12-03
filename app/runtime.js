@@ -19685,7 +19685,8 @@ document.addEventListener('submit',async event=>{
  originEndpoint=data.get('endpoint');
  const controller=new AbortController();
  originBusy=controller;
- const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(600000)]);
+ const stepSignal=()=>AbortSignal.any([controller.signal,AbortSignal.timeout(600000)]);
+ let signal=stepSignal();
  const count=['1','2','4'].includes(draft.count)?Number(draft.count):1;
  let saved=0;
  const progress=message=>{
@@ -19700,6 +19701,7 @@ document.addEventListener('submit',async event=>{
    intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources:null;
   if(draft.useSavedSources&&!storedSources)throw Error('Für diese Sektion sind keine Quellen gespeichert.');
   for(let i=0;i<count;i++){
+   signal=stepSignal();
    const earlier=intelligencePacks(target);
    const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog,storedSources});
    progress('Das validierte Kapitel wird gespeichert.');
@@ -19711,7 +19713,8 @@ document.addEventListener('submit',async event=>{
   intelligenceStatus=`${saved} Kapitel gespeichert. Größere Aufträge kannst du hier in weiteren Durchläufen fortsetzen.`;
  }catch(error){
   if(signal.aborted){originModel?.close();originModel=null;}
-  const message=error.name==='QuotaExceededError'?'Der Browserspeicher ist voll.':error.message;
+  const message=error.name==='TimeoutError'?'Das Modell oder die Recherche hat das Zeitlimit für dieses Kapitel erreicht.':
+   error.name==='QuotaExceededError'?'Der Browserspeicher ist voll.':error.message;
   intelligenceStatus=(saved?`${saved} Kapitel gespeichert. `:'')+message;
  }finally{originBusy=null;intelligenceRender();}
 });
