@@ -5,8 +5,7 @@ const {local}=require('../engine/origin-models.js');
 (async()=>{
  const topics=process.argv.slice(2);
  if(!topics.length||!process.env.NOVA_ORIGIN_LOCAL)throw Error('Setze NOVA_ORIGIN_LOCAL auf einen lokalen Modellserver und übergib Themen.');
- const signal=AbortSignal.timeout(240000);
- const provider=await local(process.env.NOVA_ORIGIN_LOCAL,signal);
+ const provider=await local(process.env.NOVA_ORIGIN_LOCAL,AbortSignal.timeout(12000));
  if(process.env.NOVA_ORIGIN_TRACE==='1'){
   const call=provider.generate;
   provider.generate=async(...args)=>{
@@ -18,7 +17,7 @@ const {local}=require('../engine/origin-models.js');
  let failed=false;
  for(const topic of topics){
   try{
-   const output=await generate({topic,provider,signal,progress:step=>console.log(topic,step)});
+   const output=await generate({topic,provider,signal:AbortSignal.timeout(180000),progress:step=>console.log(topic,step)});
    if(!validPackage(output))throw Error('Paket wurde bei der Speicherprüfung abgelehnt.');
    const dir=process.env.NOVA_ORIGIN_OUTPUT||'/tmp/nova-origin-runtime';
    await fs.mkdir(dir,{recursive:true});

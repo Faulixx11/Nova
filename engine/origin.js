@@ -123,13 +123,25 @@ const NovaOrigin = (() => {
   const sources=await research(topic,signal,http);
   if(signal?.aborted)throw signal.reason;
   progress('Das Sprachmodell erstellt Lektion und Aufgaben.');
-  const raw=await provider.generate(messages(topic,sources,earlier.flatMap(item=>item.content.lessons.map(l=>l.title)).slice(-20)),signal);
-  if(signal?.aborted)throw signal.reason;
-  progress('Quellenverweise, Aufgaben und Ähnlichkeit werden geprüft.');
-  const content=validate(parse(raw),sources);
-  for(const lesson of content.lessons){
-   if(sources.some(s=>tooSimilar(lesson.text,s.excerpt)))throw Error('Der Lehrtext wiederholt zu viel Quelltext.');
-   if(earlier.some(item=>item.content.lessons.some(old=>normalized(lesson.title)===normalized(old.title)||tooSimilar(lesson.text,old.text))))throw Error('Das Modell lieferte eine zu ähnliche Erweiterung.');
+  const context=messages(topic,sources,earlier.flatMap(item=>item.content.lessons.map(l=>l.title)).slice(-20));
+  let content;
+  for(let attempt=0;attempt<2;attempt++){
+   const raw=await provider.generate(context,signal);
+   if(signal?.aborted)throw signal.reason;
+   progress('Quellenverweise, Aufgaben und Ähnlichkeit werden geprüft.');
+   try{
+    const proposal=validate(parse(raw),sources);
+    for(const lesson of proposal.lessons){
+     if(sources.some(s=>tooSimilar(lesson.text,s.excerpt)))throw Error('Der Lehrtext wiederholt zu viel Quelltext.');
+     if(earlier.some(item=>item.content.lessons.some(old=>normalized(lesson.title)===normalized(old.title)||tooSimilar(lesson.text,old.text))))throw Error('Das Modell lieferte eine zu ähnliche Erweiterung.');
+    }
+    content=proposal;
+    break;
+   }catch(error){
+    if(attempt===1)throw error;
+    progress('Das Modell überarbeitet die Lektion nach der Prüfung.');
+    context.push({role:'user',content:'Erstelle das JSON erneut. Prüfergebnis: '+error.message+' Verwende konkrete Aufgaben und eine in der angegebenen Quelle wörtlich vorkommende richtige Kurzantwort.'});
+   }
   }
   return {version:1,id:globalThis.crypto.randomUUID(),createdAt:new Date().toISOString(),topic,model:provider.name,sources,content};
  }

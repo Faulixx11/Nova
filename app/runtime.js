@@ -19342,7 +19342,7 @@ function originAction(action,id){
  if(action==='origin-open'){originSelection=id;if(page==='origin')originRender();else nav('origin');return true;}
  if(action==='origin-export'){
   const packages=Object.values(originRow?.packages||{}).map(({entries,...pack})=>pack);
-  foundryExport({version:1,format:'nova-origin',packages},'nova-origin.json');return true;
+  foundryExport({version:1,format:'nova-origin',packages,meta:originRow?.meta||{}},'nova-origin.json');return true;
  }
  if(action==='origin-trash'||action==='origin-restore')void originEdit(r=>NovaVault.change(r,id,action==='origin-trash'?'trash':'active'));
  if(action==='origin-undo'||action==='origin-redo')void originEdit(r=>NovaVault.history(r,action==='origin-redo'));
@@ -19422,8 +19422,17 @@ document.addEventListener('change',async event=>{
   const backup=JSON.parse(await file.text());
   if(backup?.format!=='nova-origin'||backup.version!==1||!Array.isArray(backup.packages)||
     !backup.packages.every(NovaOrigin.validPackage))throw Error('Ungültige ORIGIN-Sicherung.');
+  const metadata={};
+  if(backup.meta!==undefined&&(backup.meta===null||typeof backup.meta!=='object'||Array.isArray(backup.meta)))throw Error('Ungültiger Paketstatus.');
+  for(const p of backup.packages){
+   if(Object.hasOwn(backup.meta||{},p.id)){
+    const state=backup.meta[p.id]?.status;
+    if(!['active','trash'].includes(state))throw Error('Ungültiger Paketstatus.');
+    metadata[p.id]={status:state,name:'',hidden:[]};
+   }
+  }
   if(!confirm(backup.packages.length+' geprüfte Pakete importieren?'))return;
-  [originRow]=await NovaVault.transaction([originShelf],r=>NovaVault.add(r,backup.packages.map(p=>({...p,entries:[]}))));
+  [originRow]=await NovaVault.transaction([originShelf],r=>NovaVault.add(r,backup.packages.map(p=>({...p,entries:[]})),metadata));
   originStatus='Import abgeschlossen. Identische Pakete wurden übersprungen.';
  }catch(error){originStatus=error.message;}
  originRender();
