@@ -57,14 +57,14 @@ cat = catalog()
 raw = raw_data()
 data = json.loads(raw)
 json.loads(cat)
-runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js","app/district-scene.js","app/district.js"]))
+runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js","app/district-scene.js","app/district.js","app/foundry.js"]))
 write("app/runtime.js", runtime)
 content_paths = ["atlas/genesis-content.js", "atlas/debugger-content.js", "atlas/forge-content.js",
                  "atlas/reality-content.js", "atlas/echo-content.js", "atlas/journeys.js"]
 renderer_path = "vendor/three-r160.min.js"
-engine_paths = ["engine/district.js", "engine/core.js", "engine/infinity.js", "engine/knowledge.js", "engine/genesis.js",
+engine_paths = ["engine/district.js", "engine/core.js", "engine/infinity.js", "engine/foundry.js", "engine/vault.js", "engine/knowledge.js", "engine/genesis.js",
                 "engine/debugger.js", "engine/forge.js", "engine/reality.js", "engine/echo.js"]
-style_paths = ["app/style.css", "app/forge.css", "app/district.css"]
+style_paths = ["app/style.css", "app/forge.css", "app/district.css", "app/foundry.css"]
 template = read("app/index.html")
 offline = template.replace("/*STYLE*/","\n".join(read(p) for p in style_paths)).replace("/*DATA*/","const CAT="+cat+";const DATA="+raw+";\n"+"\n".join(read(p) for p in content_paths)).replace("/*ENGINE*/","\n".join(read(p) for p in engine_paths)).replace("<script>/*DISTRICTRENDERER*/</script>",'<script id="district-renderer-inline" type="text/plain">'+read(renderer_path)+'</script>').replace("/*APP*/",runtime)
 write("NOVA.html",offline)

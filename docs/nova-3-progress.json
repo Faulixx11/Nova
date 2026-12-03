@@ -1,0 +1,753 @@
+{
+  "version": 1,
+  "baseline": "bbf1842",
+  "branch": "nova-3-foundry",
+  "requirements": [
+    {
+      "id": "NOVA3-01",
+      "description": "Mission",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Mission im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-02",
+      "description": "Dynamische Lernumgebung",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Dynamische Lernumgebung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-03",
+      "description": "Technische Grundanforderungen",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Technische Grundanforderungen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "IndexedDB ist für Inhaltspakete erforderlich. Nicht alle Inhaltsaktionen haben eine eigene Version.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-04",
+      "description": "Bestandsanalyse",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Bestandsanalyse im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-05",
+      "description": "Architektur",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Architektur im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-06",
+      "description": "Erstgenerierung",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Erstgenerierung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-07",
+      "description": "Generierungsoptionen",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Generierungsoptionen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Umfang und Schwierigkeit sind konfigurierbar. Stil und Kompositionsziel sind noch nicht frei kombinierbar.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-08",
+      "description": "Priorisierung",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Priorisierung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Priorisierung nutzt Lernstand, verfügbaren Inhalt und normalisierte Prompts. Ein vollständig gewichtetes Modell fehlt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-09",
+      "description": "Wissensbausteine",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Wissensbausteine im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-10",
+      "description": "Wissensgraph",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Wissensgraph im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "ATLAS-Referenzen werden verwendet. Das Beziehungsmodell bleibt auf vorhandene Typen begrenzt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-11",
+      "description": "Lektionskomposition",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Lektionskomposition im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-12",
+      "description": "Adaptive Erklärungen",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Adaptive Erklärungen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Beispiele und Fehlerhinweise kommen aus ATLAS und DEBUGGER. Dynamische alternative Erklärstufen fehlen.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-13",
+      "description": "Aufgabengeneratoren",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Aufgabengeneratoren im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-14",
+      "description": "50 Mechaniken",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Offen",
+      "files": [],
+      "verification": [],
+      "acceptance": "50 Mechaniken im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Ein vollständiger Mechanikenkatalog mit 50 nachgewiesenen Formaten fehlt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-15",
+      "description": "Simulationswelten",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Simulationswelten im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Bestehende REALITY-Fälle sind verlinkt. Neue Szenariogeneratoren fehlen.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-16",
+      "description": "Visual Lab",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Visual Lab im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-17",
+      "description": "Interaktive Geschichten",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Offen",
+      "files": [],
+      "verification": [],
+      "acceptance": "Interaktive Geschichten im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Automatisch kombinierte, verzweigende Geschichten fehlen.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-18",
+      "description": "Lernpartner und Dialog",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Lernpartner und Dialog im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Der Lernpartner bietet eine redaktionelle Frage und Selbstkontrolle. Mehrstufige freie Dialoge fehlen.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-19",
+      "description": "Fortlaufende Varianten",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Fortlaufende Varianten im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Übungsvarianten werden bei Bedarf erzeugt. Fachlich neue Inhalte hängen von vorhandenen Referenzen ab.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-20",
+      "description": "Fachübergreifende Generierung",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Fachübergreifende Generierung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Fachliche Querverweise kommen aus dem ATLAS. Neue kombinierte Aufgaben sind begrenzt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-21",
+      "description": "Persistenz",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "engine/vault.js",
+        "app/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Persistenz im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-22",
+      "description": "Transaktionen",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "engine/vault.js",
+        "app/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Transaktionen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-23",
+      "description": "Undo und Redo",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "engine/vault.js",
+        "app/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Undo und Redo im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Undo/Redo umfasst Generierung, Import, Löschung und Paketmetadaten. Eine gezielte Wiederherstellung jeder Version steht aus.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-24",
+      "description": "Verwaltung",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/vault.js",
+        "app/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Verwaltung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Einträge und Pakete können abgelegt und wiederhergestellt werden. Endgültiges Löschen und Austausch einzelner Varianten fehlen.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-25",
+      "description": "Export und Import",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/vault.js",
+        "app/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Export und Import im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Die Inhaltssicherung und die bestehende Profilsicherung nutzen getrennte Dateien.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-26",
+      "description": "Lernsequenzen",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Lernsequenzen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-27",
+      "description": "Mikrointeraktionen",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Mikrointeraktionen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-28",
+      "description": "Session Composer",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Session Composer im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Zeitbudget und bisherige Erfolge wirken auf Paketübungen. Engine-übergreifende Sessions stehen aus.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-29",
+      "description": "Spielerische Gestaltung",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Spielerische Gestaltung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-30",
+      "description": "Validierung",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Validierung im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Tests validieren technische und regelbasierte Eigenschaften. Unabhängige Begutachtung steht aus.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-31",
+      "description": "Dubletten",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Dubletten im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Normalisierte Prompts und stabile Referenzen. Semantische Dublettensuche fehlt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-32",
+      "description": "Didaktik",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Didaktik im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-33",
+      "description": "Lernnachweise",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Lernnachweise im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-34",
+      "description": "Benutzeroberfläche",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Benutzeroberfläche im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Weitere fachliche und technische Abdeckung erforderlich.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-35",
+      "description": "Themenansicht",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Themenansicht im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-36",
+      "description": "Performance",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Performance im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Themenbezogene Transaktionen und begrenzte Pakete. Worker und große Katalog-Benchmarks stehen aus.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-37",
+      "description": "Speichergrenzen",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "engine/vault.js",
+        "app/foundry.js"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Speichergrenzen im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Browser-Schätzung und Export stehen bereit. Eine dauerhafte Bereinigungsstrategie fehlt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-38",
+      "description": "Langfristige Ziele",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Offen",
+      "files": [],
+      "verification": [],
+      "acceptance": "Langfristige Ziele im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Langfristiger Ausbau bleibt offen. Vorhandene und generierte Inhalte werden getrennt gezählt.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-39",
+      "description": "Automatisierte Tests",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Automatisierte Tests im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Der Kernablauf ist geprüft. Ausfallinjektion, Quota und vollständige Migrationsmatrix stehen aus.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-40",
+      "description": "Fortschrittsdatei",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Fortschrittsdatei im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-41",
+      "description": "Umsetzungszyklus",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Umsetzungszyklus im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-42",
+      "description": "GitHub",
+      "priority": "normal",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Getestet",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "GitHub im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Releaseprüfung mit breiterem Inhaltsbestand.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    },
+    {
+      "id": "NOVA3-43",
+      "description": "Kernabnahme",
+      "priority": "hoch",
+      "baseline": "ATLAS und NOVA-2-Engines vorhanden. Generierte Themenpakete fehlten.",
+      "status": "Teilweise implementiert",
+      "files": [
+        "app/foundry.js",
+        "docs/nova-3-foundry.md"
+      ],
+      "verification": [
+        "node scripts/test-foundry.cjs",
+        "node scripts/browser-smoke.cjs"
+      ],
+      "acceptance": "Kernabnahme im normalen Themenablauf reproduzierbar nachweisen.",
+      "remaining": "Der Kernablauf läuft. Vollständige Inhaltsabnahme und Bedienprüfung aller Erweiterungen stehen aus.",
+      "next": "Offene Abdeckungs- oder Prüflücke mit einem konkreten Themenablauf schließen."
+    }
+  ]
+}
