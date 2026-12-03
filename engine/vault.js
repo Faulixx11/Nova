@@ -20,7 +20,7 @@ const NovaVault = (() => {
   for(const p of packs){
    const old=row.packages[p.id]||additions[p.id];
    if(old){
-    if(JSON.stringify(old.entries)!==JSON.stringify(p.entries))throw Error('Paket-ID enthält unterschiedliche Inhalte.');
+    if(JSON.stringify(old.entries)!==JSON.stringify(p.entries)||(row.topic.startsWith('origin:')&&JSON.stringify(old)!==JSON.stringify(p)))throw Error('Paket-ID enthält unterschiedliche Inhalte.');
     continue;
    }
    for(const e of p.entries){
@@ -81,11 +81,11 @@ const NovaVault = (() => {
    }
   });
  }
- async function readAll(){
+ async function readAll(namespace='foundry'){
   const db=await open();
   return new Promise((resolve,reject)=>{
    const tx=db.transaction('topics','readonly'), req=tx.objectStore('topics').getAll();
-   req.onsuccess=()=>resolve(req.result);
+   req.onsuccess=()=>resolve(req.result.filter(row=>row.topic.startsWith('origin:')===(namespace==='origin')));
    req.onerror=()=>reject(req.error);
   });
  }

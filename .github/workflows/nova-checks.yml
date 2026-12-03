@@ -30,6 +30,7 @@ jobs:
           node scripts/test-learning-evidence.cjs
           node scripts/test-genesis.cjs
           node scripts/test-foundry.cjs
+          node scripts/test-origin.cjs
           node scripts/test-district.cjs
           node scripts/test-debugger.cjs
           node scripts/test-echo.cjs

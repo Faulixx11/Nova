@@ -57,20 +57,20 @@ cat = catalog()
 raw = raw_data()
 data = json.loads(raw)
 json.loads(cat)
-runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js","app/district-scene.js","app/district.js","app/foundry.js"]))
+runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js","app/district-scene.js","app/district.js","app/foundry.js","app/origin.js"]))
 write("app/runtime.js", runtime)
 content_paths = ["atlas/genesis-content.js", "atlas/debugger-content.js", "atlas/forge-content.js",
                  "atlas/reality-content.js", "atlas/echo-content.js", "atlas/journeys.js"]
 renderer_path = "vendor/three-r160.min.js"
-engine_paths = ["engine/district.js", "engine/core.js", "engine/infinity.js", "engine/foundry.js", "engine/vault.js", "engine/knowledge.js", "engine/genesis.js",
+engine_paths = ["engine/district.js", "engine/core.js", "engine/infinity.js", "engine/foundry.js", "engine/vault.js", "engine/origin.js", "engine/origin-models.js", "engine/knowledge.js", "engine/genesis.js",
                 "engine/debugger.js", "engine/forge.js", "engine/reality.js", "engine/echo.js"]
-style_paths = ["app/style.css", "app/forge.css", "app/district.css", "app/foundry.css"]
+style_paths = ["app/style.css", "app/forge.css", "app/district.css", "app/foundry.css", "app/origin.css"]
 template = read("app/index.html")
 offline = template.replace("/*STYLE*/","\n".join(read(p) for p in style_paths)).replace("/*DATA*/","const CAT="+cat+";const DATA="+raw+";\n"+"\n".join(read(p) for p in content_paths)).replace("/*ENGINE*/","\n".join(read(p) for p in engine_paths)).replace("<script>/*DISTRICTRENDERER*/</script>",'<script id="district-renderer-inline" type="text/plain">'+read(renderer_path)+'</script>').replace("/*APP*/",runtime)
 write("NOVA.html",offline)
 paths = ["atlas/catalog.js","atlas/init.js"]+["atlas/"+p.name for p in sorted(atlas.glob("data-*.js"), key=lambda p: int(p.stem.split("-")[-1]))]+["atlas/load.js"]
 # All generated entry-point assets use the same content-derived cache key.
-asset_paths = paths + content_paths + engine_paths + style_paths + [renderer_path, "app/runtime.js", "app/index.html", "sw.js", "manifest.webmanifest", "app/nova-icon.svg"]
+asset_paths = paths + content_paths + engine_paths + style_paths + [renderer_path, "app/runtime.js", "app/index.html", "app/origin-worker.js", "sw.js", "manifest.webmanifest", "app/nova-icon.svg"]
 asset_hash = hashlib.sha256()
 for p in asset_paths:
     asset_hash.update(p.encode("utf-8"))
@@ -85,7 +85,7 @@ styles = "\n".join(f'<link rel="stylesheet" href="{p}?v={cache_key}">' for p in 
 index = template.replace("<style>/*STYLE*/</style>",styles).replace("<script>/*DATA*/</script>",scripts(paths+content_paths)).replace("<script>/*ENGINE*/</script>",scripts(engine_paths)).replace("<script>/*DISTRICTRENDERER*/</script>", f'<link id="district-renderer-asset" rel="prefetch" href="{renderer_path}?v={cache_key}">').replace("<script>/*APP*/</script>",scripts(["app/runtime.js"]))
 # Only the served modular entry registers offline caching; the single offline HTML remains standalone.
 registration = "<script>if(location.protocol!=='file:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=" + cache_key + "').catch(e=>console.warn('NOVA offline registration:',e)));}</script>"
-index = index.replace("</head>", '<link rel="manifest" href="manifest.webmanifest"></head>').replace("</body>", registration+"</body>")
+index = index.replace("</head>", '<link rel="manifest" href="manifest.webmanifest"><link data-origin-worker rel="prefetch" href="app/origin-worker.js?v='+cache_key+'"></head>').replace("</body>", registration+"</body>")
 write("index.html",index)
 print("Nodes:",len(data["nodes"]))
 print("Offline HTML SHA256:",hashlib.sha256((root/"NOVA.html").read_bytes()).hexdigest())

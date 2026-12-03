@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "base": "12e703f",
+  "requirements": [
+    {
+      "id": "ORIGIN-01",
+      "criterion": "ORIGIN Gesamtauftrag",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-02",
+      "criterion": "Keine simulierten Ausgaben",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-03",
+      "criterion": "Nutzereinstieg",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-04",
+      "criterion": "Architektur",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-05",
+      "criterion": "Modellprovider",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-06",
+      "criterion": "Recherche",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-07",
+      "criterion": "Recherchepipeline",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-08",
+      "criterion": "RAG",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-09",
+      "criterion": "Sicherheit",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-10",
+      "criterion": "Dynamische Themen",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-11",
+      "criterion": "Curriculum",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-12",
+      "criterion": "Lehrtexte",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-13",
+      "criterion": "Aufgaben",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-14",
+      "criterion": "Interaktionen",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-15",
+      "criterion": "Themenintegration",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-16",
+      "criterion": "Weitergenerierung",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-17",
+      "criterion": "Lektionenaktionen",
+      "status": "offen",
+      "evidence": [],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-18",
+      "criterion": "Tutor",
+      "status": "offen",
+      "evidence": [],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-19",
+      "criterion": "Persistenz",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-20",
+      "criterion": "Verwaltung",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-21",
+      "criterion": "Validierung",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-22",
+      "criterion": "Neuartigkeitsnachweis",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-23",
+      "criterion": "Ressourcen",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-24",
+      "criterion": "Oberfläche",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-25",
+      "criterion": "Entwicklungsphasen",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-26",
+      "criterion": "Live-Abnahme",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Weitergenerierung für alle drei Themen vollständig prüfen und WebLLM auf WebGPU-Hardware testen."
+    },
+    {
+      "id": "ORIGIN-27",
+      "criterion": "Fortschritt",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-28",
+      "criterion": "GitHub",
+      "status": "implementiert",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-29",
+      "criterion": "Kernabnahme",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    },
+    {
+      "id": "ORIGIN-30",
+      "criterion": "Gesamtmission",
+      "status": "teilweise",
+      "evidence": [
+        "docs/nova-origin.md"
+      ],
+      "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
+    }
+  ],
+  "liveEvidence": {
+    "provider": "llama.cpp / Qwen2.5-1.5B-Instruct",
+    "topics": {
+      "Sonnenuhr": {
+        "research": "bestanden",
+        "sourceRevisions": [
+          269808110,
+          266375400,
+          261471082
+        ],
+        "model": "Qwen2.5 1,5B",
+        "validation": "bestanden",
+        "lessonWords": 32,
+        "extension": "Erster fokussierter Lauf erreichte das Zeitlimit bei der Überarbeitung",
+        "browser": "Import, Reload, beide Aktivitäten, Papierkorb und Undo bestanden"
+      },
+      "Astrolabium": {
+        "research": "bestanden",
+        "sourceRevisions": [
+          269293374,
+          272552046,
+          263432962
+        ],
+        "model": "Qwen2.5 3B",
+        "validation": "bestanden",
+        "lessonWords": 53,
+        "extension": "nicht vollständig abgenommen",
+        "browser": "Import, Reload, beide Aktivitäten, Papierkorb und Undo bestanden"
+      },
+      "Heliogravüre": {
+        "research": "bestanden",
+        "sourceRevisions": [
+          271778594,
+          259686442,
+          271608037
+        ],
+        "model": "Qwen2.5 3B",
+        "validation": "bestanden",
+        "lessonWords": 74,
+        "extension": "nicht vollständig abgenommen",
+        "browser": "Import, Reload, beide Aktivitäten, Papierkorb und Undo bestanden"
+      }
+    },
+    "webllm": "implementiert, live nicht ausgeführt",
+    "independentReview": "offen"
+  }
+}
