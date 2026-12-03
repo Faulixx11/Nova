@@ -10,7 +10,7 @@ self.onmessage=async({data})=>{
    self.postMessage({type:'ready'});
   }else if(data.type==='generate'&&engine){
    const reply=await engine.chat.completions.create({messages:data.messages,...data.settings});
-   self.postMessage({type:'result',value:reply.choices[0].message.content});
+   self.postMessage({type:'result',value:{finish_reason:reply.choices[0].finish_reason,message:{content:reply.choices[0].message.content}}});
   }
  }catch(error){self.postMessage({type:'error',value:String(error.message||error)});}
 };

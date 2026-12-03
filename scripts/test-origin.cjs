@@ -50,6 +50,17 @@ if(require.main===module)(async()=>{
  assert.deepEqual(stages,['lesson','practice','practice']);
  assert.equal(O.validPackage(staged),true);
  assert.equal(staged.content.lessons[0].exercise.citation,pack.sources[0].id);
+ let tries=0;
+ const providerWithLimit=await M.local('http://localhost:8000',undefined,async (url,options)=>{
+  if(url.pathname.endsWith('/models'))return {ok:true,json:async()=>({data:[{id:'controlled-test'}]})};
+  const schema=JSON.parse(options.body).response_format.schema.properties;
+  const choice=++tries===1?{finish_reason:'length'}:{finish_reason:'stop',message:{content:JSON.stringify(
+   schema.text?{...lesson,goal:fixture.goal}:{exercise,sequence})}};
+  return {ok:true,json:async()=>({choices:[choice]})};
+ });
+ assert.equal(O.validPackage(await O.generate({topic,attachment,provider:providerWithLimit,storedSources:pack.sources,http:noNetwork})),true);
+ assert.equal(tries,3);
+
  await assert.rejects(O.generate({topic,attachment,provider:stagedProvider,storedSources:[{...pack.sources[0]}],http:noNetwork}),/keine gültigen Quellen/);
  const contradictory={name:'TEST-MODELL',generate:async(messages,signal,stage)=>stage==='lesson'?
   JSON.stringify({...lesson,goal:fixture.goal}):JSON.stringify({exercise:{...exercise,feedback:'Die richtige Antwort ist Wasserstrahl. Er ist in der Quelle erklärt.'},sequence})};

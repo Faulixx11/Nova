@@ -93,6 +93,10 @@ async function originEdit(update){
  originRender();
  if($('intelligence-dialog')?.open)intelligenceRender();
 }
+function originExport(packages,filename){
+ const meta=Object.fromEntries(packages.map(p=>[p.id,originRow.meta[p.id]]));
+ foundryExport({version:1,format:'nova-origin',packages:packages.map(({entries,...pack})=>pack),meta},filename);
+}
 function originAction(action,id){
  if(!action.startsWith('origin-'))return false;
  if(action==='origin-cancel'){originBusy?.abort(new DOMException('Generierung abgebrochen.','AbortError'));return true;}
@@ -100,8 +104,7 @@ function originAction(action,id){
  if(action==='origin-open'&&originRow?.packages[id]?.attachment){intelligenceOpen(originRow.packages[id].attachment.target,id);return true;}
  if(action==='origin-open'){originSelection=id;if(page==='origin')originRender();else nav('origin');return true;}
  if(action==='origin-export'){
-  const packages=Object.values(originRow?.packages||{}).map(({entries,...pack})=>pack);
-  foundryExport({version:1,format:'nova-origin',packages,meta:originRow?.meta||{}},'nova-origin.json');return true;
+  originExport(Object.values(originRow?.packages||{}),'nova-origin.json');return true;
  }
  if(action==='origin-trash'||action==='origin-restore')void originEdit(r=>NovaVault.change(r,id,action==='origin-trash'?'trash':'active'));
  if(action==='origin-hide-lesson'||action==='origin-restore-lesson'){

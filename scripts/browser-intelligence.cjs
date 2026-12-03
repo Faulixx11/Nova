@@ -131,6 +131,12 @@ module.exports=async function verifyIntelligence(browser,url){
   await submit(page,dialog);
   await dialog.getByRole('heading',{name:'Anwendung vertiefen'}).waitFor();
   assert.equal(calls,15);
+  const downloaded=page.waitForEvent('download');
+  await dialog.getByRole('button',{name:'KI-Sektion exportieren',exact:true}).click();
+  const file=await downloaded;
+  const exported=JSON.parse(require('node:fs').readFileSync(await file.path(),'utf8'));
+  assert.equal(exported.format,'nova-origin');
+  assert.deepEqual(exported.packages.map(p=>p.attachment.target).sort(),[active.child,active.id].sort());
   await dialog.getByRole('button',{name:'‹ Übergeordnete Sektion'}).click();
   await dialog.locator('.line').filter({has:page.getByRole('button',{name:'Genetik im Alltag',exact:true})}).getByRole('button',{name:'In Papierkorb',exact:true}).click();
   await page.waitForFunction(()=>originMatches('Anwendung vertiefen').length===0);
@@ -171,6 +177,15 @@ module.exports.live=async function verifyLiveIntelligence(browser,url,endpoint,s
   await dialog.locator('#intel-provider').selectOption('local');
   await dialog.locator('#intel-endpoint').fill(endpoint);
   await dialog.locator('[name=consent]').check();
+  await page.exposeFunction('reportIntelligenceProgress',status=>console.log(test.path.at(-1),status));
+  await page.evaluate(()=>{
+   let last='';
+   const dialog=document.getElementById('intelligence-dialog');
+   new MutationObserver(()=>{
+    const status=document.getElementById('intelligence-status')?.textContent;
+    if(status&&status!==last){last=status;void window.reportIntelligenceProgress(status);}
+   }).observe(dialog,{subtree:true,childList:true});
+  });
   await dialog.getByRole('button',{name:'Generieren',exact:true}).click();
   await page.waitForFunction(()=>!originBusy,{},{timeout:610000});
   const result=await dialog.locator('#intelligence-status').textContent();

@@ -19365,6 +19365,10 @@ async function originEdit(update){
  originRender();
  if($('intelligence-dialog')?.open)intelligenceRender();
 }
+function originExport(packages,filename){
+ const meta=Object.fromEntries(packages.map(p=>[p.id,originRow.meta[p.id]]));
+ foundryExport({version:1,format:'nova-origin',packages:packages.map(({entries,...pack})=>pack),meta},filename);
+}
 function originAction(action,id){
  if(!action.startsWith('origin-'))return false;
  if(action==='origin-cancel'){originBusy?.abort(new DOMException('Generierung abgebrochen.','AbortError'));return true;}
@@ -19372,8 +19376,7 @@ function originAction(action,id){
  if(action==='origin-open'&&originRow?.packages[id]?.attachment){intelligenceOpen(originRow.packages[id].attachment.target,id);return true;}
  if(action==='origin-open'){originSelection=id;if(page==='origin')originRender();else nav('origin');return true;}
  if(action==='origin-export'){
-  const packages=Object.values(originRow?.packages||{}).map(({entries,...pack})=>pack);
-  foundryExport({version:1,format:'nova-origin',packages,meta:originRow?.meta||{}},'nova-origin.json');return true;
+  originExport(Object.values(originRow?.packages||{}),'nova-origin.json');return true;
  }
  if(action==='origin-trash'||action==='origin-restore')void originEdit(r=>NovaVault.change(r,id,action==='origin-trash'?'trash':'active'));
  if(action==='origin-hide-lesson'||action==='origin-restore-lesson'){
@@ -19525,7 +19528,15 @@ function intelligenceSection(target){
  const [,packageId,index]=target.split(':');
  const pack=originRow?.packages[packageId], lesson=pack?.content.lessons[Number(index)];
  if(!lesson||!pack.attachment)return null;
- return {path:[...pack.attachment.path,lesson.title].slice(-16),parent:pack.attachment.target,lesson,researchTopic:pack.topic};
+ let root=pack;
+ const seen=new Set([pack.id]);
+ while(root.attachment?.target.startsWith('lesson:')){
+  const [,id]=root.attachment.target.split(':');
+  if(seen.has(id)||!originRow.packages[id])break;
+  seen.add(id);
+  root=originRow.packages[id];
+ }
+ return {path:[...pack.attachment.path,lesson.title].slice(-16),parent:pack.attachment.target,lesson,researchTopic:root.topic};
 }
 function intelligenceVisible(pack){
  const visited=new Set([pack.id]);
@@ -19542,6 +19553,22 @@ function intelligenceVisible(pack){
 }
 function intelligencePacks(target){
  return Object.values(originRow?.packages||{}).filter(p=>p.attachment?.target===target);
+}
+function intelligenceExport(target){
+ const children=[...intelligencePacks(target)], selected=new Map();
+ for(const pack of children){
+  if(selected.has(pack.id))continue;
+  selected.set(pack.id,pack);
+  for(const [index] of pack.content.lessons.entries())children.push(...intelligencePacks('lesson:'+pack.id+':'+index));
+ }
+ for(let parent=target;parent.startsWith('lesson:');){
+  const [,id]=parent.split(':');
+  const pack=originRow?.packages[id];
+  if(!pack?.attachment||selected.has(id))break;
+  selected.set(id,pack);
+  parent=pack.attachment.target;
+ }
+ originExport([...selected.values()],'nova-ki-sektion.json');
 }
 function intelligenceLinks(target){
  return intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active')
@@ -19639,7 +19666,7 @@ function intelligenceRender(){
  ${active.map(p=>`<div class="line">${button(p.content.title,'origin-open','',p.id)} ${button('In Papierkorb','origin-trash','ghost',p.id)}</div>`).join('')||'<p>Für diese Sektion sind noch keine Erweiterungen gespeichert.</p>'}
  ${intelligenceHistoryApplies(originRow,false,intelligenceTarget)?button('Rückgängig','intel-undo','ghost',intelligenceTarget):''}
  ${intelligenceHistoryApplies(originRow,true,intelligenceTarget)?button('Wiederholen','intel-redo','ghost',intelligenceTarget):''}
- ${items.length?button('KI-Bibliothek exportieren','origin-export','ghost'):''}
+ ${items.length?button('KI-Sektion exportieren','intel-export','ghost',intelligenceTarget):''}
  ${trash.length?`<details><summary>Papierkorb</summary>${trash.map(p=>`<div class="line">${esc(p.content.title)} ${button('Wiederherstellen','origin-restore','ghost',p.id)}</div>`).join('')}</details>`:''}
  </section>`;
 }
@@ -19650,6 +19677,7 @@ function intelligenceAction(action,id){
   if(q&&session.mode!=='exam')intelligenceOpen('node:'+n.id,'',q);
   return true;
  }
+ if(action==='intel-export'){intelligenceExport(id);return true;}
  if(action==='intel-release'){
   if(!originBusy){originModel?.close();originModel=null;intelligenceStatus='Browsermodell freigegeben.';intelligenceRender();}
   return true;

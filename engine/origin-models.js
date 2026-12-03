@@ -20,6 +20,10 @@ const NovaOriginModels = (() => {
   if(!schema)throw Error('Unbekannter Generierungsschritt.');
   return {temperature:.25,max_tokens:stage==='package'?850:620,response_format:{type:'json_object',schema:web?JSON.stringify(schema):schema}};
  };
+ function completionText(choice){
+  if(choice?.finish_reason==='length')throw new DOMException('Die Modellantwort hat das Ausgabelimit erreicht.','ModelOutputLimitError');
+  return choice?.message?.content;
+ }
  async function local(endpoint,signal,http=fetch){
   const base=new URL(endpoint);
   if(!['127.0.0.1','localhost','[::1]'].includes(base.hostname)||!['http:','https:'].includes(base.protocol)||
@@ -35,7 +39,7 @@ const NovaOriginModels = (() => {
   return {name:'Lokal · '+name,close(){},async generate(messages,abort,stage){
    const output=await send('chat/completions',{signal:abort,method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({model:name,messages,...settings(stage)})});
-   return output.choices?.[0]?.message?.content;
+   return completionText(output.choices?.[0]);
   }};
  }
  async function webGpu(){
@@ -67,7 +71,7 @@ const NovaOriginModels = (() => {
   }
   try{await request('init',{model},signal);}
   catch(error){close();throw error;}
-  return {name:'WebLLM · '+model,id:model,generate:(messages,abort,stage)=>request('generate',{messages,settings:settings(stage,true)},abort),close};
+  return {name:'WebLLM · '+model,id:model,generate:async(messages,abort,stage)=>completionText(await request('generate',{messages,settings:settings(stage,true)},abort)),close};
  }
  return {browserModels,local,webLLM,webGpu};
 })();

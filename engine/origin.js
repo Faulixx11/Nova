@@ -205,7 +205,14 @@ const NovaOrigin = (() => {
    const turns=prompt.slice();
    for(let attempt=0;attempt<2;attempt++){
     if(signal?.aborted)throw signal.reason;
-    const raw=await provider.generate(turns,signal,stage);
+    let raw;
+    try{raw=await provider.generate(turns,signal,stage);}
+    catch(error){
+     if(error.name!=='ModelOutputLimitError'||attempt===1||signal?.aborted)throw error;
+     progress('Das Modell kürzt den aktuellen Entwurf.');
+     turns.push({role:'user',content:'Die Ausgabe wurde abgeschnitten. Schreibe knapp und beende das vollständige JSON vor dem Ausgabelimit.'});
+     continue;
+    }
     if(signal?.aborted)throw signal.reason;
     try{return check(parse(raw));}
     catch(error){
@@ -223,7 +230,7 @@ const NovaOrigin = (() => {
     kind:attachment.kind,catalog,previous,evidence
    })}];
    progress('Das Sprachmodell schreibt den Lehrtext.');
-   const chapter=await ask('lesson',[...common,{role:'user',content:'Schreibe 5 bis 8 Sätze zu einem konkreten Teilaspekt. Verwende eigene Formulierungen und ein eigenes korrektes Beispiel. Gib title, goal, text und citations zurück. Verwende in citations ausschließlich S1, S2 usw. Ein Titel benennt den Teilaspekt in mindestens drei Zeichen.'}],draft=>{
+   const chapter=await ask('lesson',[...common,{role:'user',content:'Schreibe vier bis sechs kurze Sätze zu einem konkreten Teilaspekt. Verwende eigene Formulierungen und ein eigenes korrektes Beispiel. Gib title, goal, text und citations zurück. Verwende in citations ausschließlich S1, S2 usw. Ein Titel benennt den Teilaspekt in mindestens drei Zeichen.'}],draft=>{
     if(!keys(draft,'title goal text citations')||!plain(draft.goal,8,300)||restricted(JSON.stringify(draft)))throw Error('Der Lehrentwurf benötigt Titel, Lernziel, Text und Quellenverweise.');
     citeLesson(draft);
     validateText(draft,sources);
