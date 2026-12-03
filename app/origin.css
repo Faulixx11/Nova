@@ -1,0 +1,9 @@
+.origin-entry,.origin-form,.origin-lesson {margin-block:1rem}
+.origin-form label,.origin-lesson label {display:block;margin-block:.6rem}
+.origin-form input:not([type=checkbox]),.origin-form select {display:block;width:min(100%,36rem)}
+.origin-form .origin-check,.origin-lesson .origin-check {display:flex;align-items:center;gap:.45rem}
+.origin-form .origin-check input,.origin-lesson .origin-check input {width:auto}
+.origin-lesson fieldset {margin:.75rem 0;border:1px solid var(--border);min-width:0}
+.origin-lesson article {margin-block:1.2rem}
+.origin-lesson output {display:block;margin-block:.5rem}
+.origin-lesson p {overflow-wrap:anywhere}
