@@ -87,14 +87,18 @@ const NovaOrigin = (() => {
    return terms.length>0&&terms.filter(term=>known.has(term)).length>=Math.min(3,terms.length);
   };
   if(!keys(content,'title goal lessons')||!plain(content.title,3,100)||!plain(content.goal,8,300)||!safeTopic(content.title)||!safeTopic(content.goal.slice(0,160)))throw Error('Ungültiger Themenbaum.');
-  if(!list(content.lessons,1,4,lesson=>keys(lesson,'title text citations exercise sequence')&&plain(lesson.title,3,100)&&
-   plain(lesson.text,90,1600)&&cites(lesson.citations)&&lesson.citations.some(id=>supported(lesson.text,registry.get(id)))&&
-   keys(lesson.exercise,'prompt options answer feedback citation')&&plain(lesson.exercise.prompt,8,250)&&
-   list(lesson.exercise.options,3,3,x=>plain(x,1,100))&&new Set(lesson.exercise.options.map(normalized)).size===3&&
-   Number.isInteger(lesson.exercise.answer)&&lesson.exercise.answer>=0&&lesson.exercise.answer<3&&plain(lesson.exercise.feedback,8,250)&&
-   registry.has(lesson.exercise.citation)&&normalized(registry.get(lesson.exercise.citation).excerpt).includes(normalized(lesson.exercise.options[lesson.exercise.answer]))&&
-   keys(lesson.sequence,'prompt steps explanation')&&plain(lesson.sequence.prompt,8,250)&&
-   list(lesson.sequence.steps,3,5,x=>plain(x,3,160))&&new Set(lesson.sequence.steps.map(normalized)).size===lesson.sequence.steps.length&&plain(lesson.sequence.explanation,8,300)))throw Error('Mindestens eine Lektion hat ein ungültiges Format oder unbelegte Referenzen.');
+  if(!list(content.lessons,1,4,x=>keys(x,'title text citations exercise sequence')))throw Error('Das JSON muss vollständige Lektionen mit den vorgegebenen Feldern enthalten.');
+  for(const lesson of content.lessons){
+   const {exercise:q,sequence:seq}=lesson;
+   if(!plain(lesson.title,3,100)||!plain(lesson.text,90,1600))throw Error('Der Titel oder der Lehrtext hat eine ungültige Länge.');
+   if(!cites(lesson.citations)||!lesson.citations.some(id=>supported(lesson.text,registry.get(id))))throw Error('Der Lehrtext benötigt passende Auszugs-IDs aus der Recherche.');
+   if(!keys(q,'prompt options answer feedback citation')||!plain(q.prompt,8,250)||!list(q.options,3,3,x=>plain(x,1,100))||
+    new Set(q.options.map(normalized)).size!==3||!Number.isInteger(q.answer)||q.answer<0||q.answer>=3||!plain(q.feedback,8,250))throw Error('Die Auswahlfrage benötigt drei unterschiedliche Antworten und eine Begründung.');
+   const answer=normalized(q.options[q.answer]),source=registry.get(q.citation);
+   if(!answer||!source||!(' '+normalized(source.excerpt)+' ').includes(' '+answer+' '))throw Error('Die richtige Antwort der Auswahlfrage muss wörtlich im angegebenen Auszug vorkommen.');
+   if(!keys(seq,'prompt steps explanation')||!plain(seq.prompt,8,250)||!list(seq.steps,3,5,x=>plain(x,3,160))||
+    new Set(seq.steps.map(normalized)).size!==seq.steps.length||!plain(seq.explanation,8,300))throw Error('Die Sortieraufgabe benötigt unterschiedliche Schritte und eine Begründung.');
+  }
   return content;
  }
  function parse(raw){
