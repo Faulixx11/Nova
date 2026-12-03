@@ -29,3 +29,17 @@ Der Browser-Integrationstest setzt ausdrücklich kontrollierte Antworten von Que
 ## Weitere Abnahme
 
 Der Kernumfang ist eine Lektion je Abruf mit zwei deklarativen Interaktionen. Es fehlen insbesondere eine voll ausgebaute Themenhierarchie mit GENESIS-Synchronisierung, getrennte Versionen pro Lernobjekt, Tutor-Dialoge, zusätzliche Rechercheanbieter, ein wesentlich breiteres Aktivitätenschema, belastbare Qualitätsprüfungen und Hardwaretests für WebLLM.
+
+## Beobachtete Live-Prüfung
+
+Drei Themen ohne gleichnamigen ATLAS-Lernknoten lieferten validierte Pakete. Die Recherche und Generierung liefen über die Live-Pipeline des Repositories. Anschließend wurden die echten JSON-Pakete in Chromium importiert und geprüft.
+
+| Thema | Lokales Modell | Wikipedia-Revisionen | Lehrwörter |
+| --- | --- | --- | --- |
+| Astrolabium | Qwen2.5 3B | 269293374, 272552046, 263432962 | 53 |
+| Sonnenuhr | Qwen2.5 1,5B | 269808110, 266375400, 261471082 | 32 |
+| Heliogravüre | Qwen2.5 3B | 271778594, 259686442, 271608037 | 74 |
+
+Der Umfang lag unter dem gewünschten Ziel. Der ursprüngliche 1,5B-Lauf verwarf für Astrolabium eine ungültige Ausgabe und erreichte für Heliogravüre das Zeitlimit. WebLLM bleibt ohne echte WebGPU-Hardware separat zu prüfen.
+
+Der Live-Browsertest lässt sich mit `NOVA_ORIGIN_LIVE_PACKAGE=/pfad/zur/live-ausgabe.json node scripts/browser-smoke.cjs` wiederholen. Neu erzeugte Inhalte können bei weiteren Anfragen mit `NOVA_ORIGIN_PREVIOUS` als bereits behandelte Perspektive übergeben werden. Ein erfolgreicher Abruf oder Modellaufruf allein zählt nicht als vollständiger End-to-End-Test.

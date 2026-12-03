@@ -230,7 +230,7 @@
       "evidence": [
         "docs/nova-origin.md"
       ],
-      "next": "Live-Ergebnisse für drei Themen und sichtbare Browserpersistenz prüfen. WebGPU separat testen."
+      "next": "Weitergenerierung für alle drei Themen vollständig prüfen und WebLLM auf WebGPU-Hardware testen."
     },
     {
       "id": "ORIGIN-27",
@@ -268,5 +268,48 @@
       ],
       "next": "Fachliche Abnahme und offenen Funktionsumfang ergänzen."
     }
-  ]
+  ],
+  "liveEvidence": {
+    "provider": "llama.cpp / Qwen2.5-1.5B-Instruct",
+    "topics": {
+      "Sonnenuhr": {
+        "research": "bestanden",
+        "sourceRevisions": [
+          269808110,
+          266375400,
+          261471082
+        ],
+        "model": "Qwen2.5 1,5B",
+        "validation": "bestanden",
+        "lessonWords": 32,
+        "extension": "nicht vollständig abgenommen"
+      },
+      "Astrolabium": {
+        "research": "bestanden",
+        "sourceRevisions": [
+          269293374,
+          272552046,
+          263432962
+        ],
+        "model": "Qwen2.5 3B",
+        "validation": "bestanden",
+        "lessonWords": 53,
+        "extension": "nicht vollständig abgenommen"
+      },
+      "Heliogravüre": {
+        "research": "bestanden",
+        "sourceRevisions": [
+          271778594,
+          259686442,
+          271608037
+        ],
+        "model": "Qwen2.5 3B",
+        "validation": "bestanden",
+        "lessonWords": 74,
+        "extension": "nicht vollständig abgenommen"
+      }
+    },
+    "webllm": "implementiert, live nicht ausgeführt",
+    "independentReview": "offen"
+  }
 }

@@ -19267,7 +19267,7 @@ document.addEventListener('change',async event=>{
 
 const originShelf='origin:library';
 let originRow=null, originBusy=null, originStatus='', originLoaded=false, originSelection=null;
-let originTopic='', originProviderChoice='webllm', originEndpoint='http://127.0.0.1:8080', originConsent=false;
+let originFocus='', originTopic='', originProviderChoice='webllm', originEndpoint='http://127.0.0.1:8080', originConsent=false;
 let originModel=null;
 function originSearch(query){
  if(!originRow||!query.trim())return '';
@@ -19292,6 +19292,7 @@ function originView(){
  const selected=items.find(p=>p.id===originSelection&&row.meta[p.id]?.status==='active');
  const form=`<form id="origin-form" class="card origin-form">
  <label for="origin-topic">Bildungsthema</label><input id="origin-topic" name="topic" required minlength="4" maxlength="160" value="${esc(originTopic)}" placeholder="z. B. Wie wurde ein Astrolabium verwendet?">
+ <label for="origin-focus">Schwerpunkt (optional)</label><input id="origin-focus" name="focus" maxlength="160" value="${esc(originFocus)}" placeholder="z. B. Zeitablesung oder praktische Anwendung">
  <label for="origin-provider">Sprachmodell</label><select name="provider" id="origin-provider">
  <option value="webllm"${originProviderChoice==='webllm'?' selected':''}>WebLLM · Qwen 2.5 1,5B lokal</option><option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option></select>
  <details${originProviderChoice==='local'?' open':''}><summary>Anbieter und Download</summary>
@@ -19312,10 +19313,13 @@ function originView(){
  <details><summary>Papierkorb</summary>${items.filter(p=>row.meta[p.id].status==='trash').map(p=>`<div class="line">${esc(p.content.title)} ${button('Wiederherstellen','origin-restore','ghost',p.id)}</div>`).join('')||'<p>Der Papierkorb ist leer.</p>'}</details></section>`;
 }
 function originLesson(pack){
+ const hidden=originRow.meta[pack.id].hidden;
  return `<section class="card origin-lesson"><h2>${esc(pack.content.title)}</h2><p>${esc(pack.content.goal)}</p>
  <p>${pack.sources.length} Quellenabschnitte aus ${new Set(pack.sources.map(s=>s.revision)).size} Artikelrevisionen · ${pack.content.lessons.length} neue Lektion(en) · ${pack.content.lessons.length*2} Aktivitäten</p><p>KI-generiert · Quellenverweise und Aufgabenformat technisch geprüft · ${esc(pack.model)}. Fachliche Aussagen und Reihenfolgen können Fehler enthalten.</p>
  ${button('Mehr neues Wissen generieren','origin-more','primary',pack.id)}
  ${pack.content.lessons.map((lesson,i)=>{
+  const key=JSON.stringify([pack.id,i]);
+  if(hidden.includes(String(i)))return `<div class="line"><strong>${esc(lesson.title)}</strong> ${button('Lektion wiederherstellen','origin-restore-lesson','ghost',key)}</div>`;
   const question=lesson.exercise, seq=lesson.sequence;
   const order=seq.steps.map((_,j)=>(j+1)%seq.steps.length).map(j=>`<option value="${j}">${esc(seq.steps[j])}</option>`).join('');
   return `<article><h3>${esc(lesson.title)}</h3><p class="lesson-body">${esc(lesson.text)}</p>
@@ -19324,7 +19328,7 @@ function originLesson(pack){
   ${question.options.map((o,j)=>`<label class="origin-check"><input type="radio" name="answer" value="${j}" required>${esc(o)}</label>`).join('')}
   <button type="submit">Antwort prüfen</button><output aria-live="polite"></output></fieldset></form>
   <form data-origin-sequence="${i}"><fieldset><legend>${esc(seq.prompt)}</legend>${seq.steps.map((_,j)=>`<label>Position ${j+1}<select name="step" required><option value="">Bitte wählen</option>${order}</select></label>`).join('')}
-  <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form></article>`;
+  <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form>${button('Lektion in Papierkorb','origin-hide-lesson','ghost',key)}</article>`;
  }).join('')}
  <details><summary>Quellen und Abrufdaten</summary><p>Abruf am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
  ${pack.sources.map(s=>`<article id="origin-${esc(s.id)}"><h3>${esc(s.title)}</h3><p>${esc(s.excerpt)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Wikipedia · Revision ${s.revision}</a> · ${esc(s.license)}</article>`).join('')}</details></section>`;
@@ -19345,10 +19349,21 @@ function originAction(action,id){
   foundryExport({version:1,format:'nova-origin',packages,meta:originRow?.meta||{}},'nova-origin.json');return true;
  }
  if(action==='origin-trash'||action==='origin-restore')void originEdit(r=>NovaVault.change(r,id,action==='origin-trash'?'trash':'active'));
+ if(action==='origin-hide-lesson'||action==='origin-restore-lesson'){
+  const [packId,index]=JSON.parse(id);
+  void originEdit(r=>{
+   const meta=r.meta[packId];
+   if(!meta||!r.packages[packId]?.content.lessons[index])return r;
+   const key=String(index);
+   const hidden=action==='origin-hide-lesson'?[...new Set([...meta.hidden,key])]:meta.hidden.filter(value=>value!==key);
+   return NovaVault.edit(r,{[packId]:{...meta,hidden}});
+  });
+  return true;
+ }
  if(action==='origin-undo'||action==='origin-redo')void originEdit(r=>NovaVault.history(r,action==='origin-redo'));
  if(action==='origin-more'){
   const topic=originRow?.packages[id]?.topic;
-  if(topic){originTopic=topic;originRender();$('origin-topic')?.focus();}
+  if(topic){originTopic=topic;originFocus='';originRender();$('origin-focus')?.focus();}
  }
  return true;
 }
@@ -19356,6 +19371,7 @@ async function originRun(form){
  if(originBusy)return;
  const data=new FormData(form);
  originTopic=String(data.get('topic')).trim();
+ originFocus=String(data.get('focus')||'').trim();
  originProviderChoice=String(data.get('provider'));
  originEndpoint=String(data.get('endpoint'));
  originConsent=data.has('consent');
@@ -19379,7 +19395,7 @@ async function originRun(form){
    provider=originModel;
   }
   const earlier=Object.values(originRow?.packages||{}).filter(p=>NovaOrigin.normalized(p.topic)===NovaOrigin.normalized(originTopic));
-  const result=await NovaOrigin.generate({topic:originTopic,provider,signal,progress,earlier});
+  const result=await NovaOrigin.generate({topic:originTopic,provider,signal,progress,earlier,focus:originFocus});
   if(!NovaOrigin.validPackage(result))throw Error('Das Paket besteht die Schema- und Referenzprüfung nicht.');
   progress('Die geprüfte Lektion wird gespeichert.');
   [originRow]=await NovaVault.transaction([originShelf],r=>{
@@ -19428,7 +19444,9 @@ document.addEventListener('change',async event=>{
    if(Object.hasOwn(backup.meta||{},p.id)){
     const state=backup.meta[p.id]?.status;
     if(!['active','trash'].includes(state))throw Error('Ungültiger Paketstatus.');
-    metadata[p.id]={status:state,name:'',hidden:[]};
+    const hidden=backup.meta[p.id].hidden;
+    if(hidden!==undefined&&(!Array.isArray(hidden)||!hidden.every(i=>typeof i==='string'&&/^[0-3]$/.test(i)&&p.content.lessons[Number(i)])))throw Error('Ungültiger Lektionsstatus.');
+    metadata[p.id]={status:state,name:'',hidden:[...new Set(hidden||[])]};
    }
   }
   if(!confirm(backup.packages.length+' geprüfte Pakete importieren?'))return;

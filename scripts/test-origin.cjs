@@ -34,6 +34,12 @@ if(require.main===module)(async()=>{
  const pack=await O.generate({topic:'Sonnenuhr',provider,http:api});
  assert.equal(calls,1);
  assert.equal(O.validPackage(pack),true);
+ let attempts=0;
+ const repaired=await O.generate({topic:'Sonnenuhr',http:api,provider:{name:'TEST-MODELL',async generate(){
+  return ++attempts===1?'{':JSON.stringify(fixture);
+ }}});
+ assert.equal(attempts,2);
+ assert.equal(O.validPackage(repaired),true);
  assert.equal(O.validPackage({...pack,sources:pack.sources.map(s=>({...s,url:'javascript:alert(1)'}))}),false);
  assert.equal(O.validPackage({...pack,content:{...pack.content,lessons:pack.content.lessons.map(l=>({...l,citations:['invented']}))}}),false);
  assert.throws(()=>O.parse('{invalid}'),/kein gültiges JSON/);

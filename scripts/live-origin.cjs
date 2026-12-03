@@ -17,7 +17,8 @@ const {local}=require('../engine/origin-models.js');
  let failed=false;
  for(const topic of topics){
   try{
-   const output=await generate({topic,provider,signal:AbortSignal.timeout(180000),progress:step=>console.log(topic,step)});
+   const earlier=process.env.NOVA_ORIGIN_PREVIOUS?[JSON.parse(await fs.readFile(process.env.NOVA_ORIGIN_PREVIOUS,'utf8'))]:[];
+   const output=await generate({topic,provider,earlier,focus:process.env.NOVA_ORIGIN_FOCUS||'',signal:AbortSignal.timeout(180000),progress:step=>console.log(topic,step)});
    if(!validPackage(output))throw Error('Paket wurde bei der Speicherprüfung abgelehnt.');
    const dir=process.env.NOVA_ORIGIN_OUTPUT||'/tmp/nova-origin-runtime';
    await fs.mkdir(dir,{recursive:true});

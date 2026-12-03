@@ -36,7 +36,11 @@ module.exports=async function verifyOrigin(browser,url){
   for(let i=0;i<selects.length;i++)await selects[i].selectOption(String(i));
   await page.getByRole('button',{name:'Reihenfolge vergleichen'}).click();
   assert.match(await page.locator('.origin-lesson output').nth(1).textContent(),/entspricht/);
-  await page.getByRole('button',{name:'In Papierkorb'}).click();
+  await page.getByRole('button',{name:'Lektion in Papierkorb',exact:true}).click();
+  await page.getByRole('button',{name:'Antwort prüfen'}).waitFor({state:'detached'});
+  await page.getByRole('button',{name:'Lektion wiederherstellen'}).click();
+  await page.getByRole('button',{name:'Antwort prüfen'}).waitFor();
+  await page.getByRole('button',{name:'In Papierkorb',exact:true}).click();
   await page.locator('.origin-lesson').waitFor({state:'detached'});
   await page.getByRole('button',{name:'Rückgängig',exact:true}).click();
   await page.locator('.origin-lesson').waitFor();
@@ -49,4 +53,35 @@ module.exports=async function verifyOrigin(browser,url){
   assert.deepEqual(errors,[]);
   console.log('ORIGIN controlled browser test: research and model calls, activities, undo and offline persistence passed');
  }finally{await context.close();}
+ if(process.env.NOVA_ORIGIN_LIVE_PACKAGE){
+  const payload=JSON.parse(require('node:fs').readFileSync(process.env.NOVA_ORIGIN_LIVE_PACKAGE,'utf8'));
+  const live=await browser.newContext();
+  try{
+   const proof=await live.newPage();
+   proof.on('dialog',dialog=>dialog.accept());
+   await proof.goto(url+'#origin');
+   await proof.waitForFunction(()=>originRow!==null);
+   await proof.locator('#origin-import').setInputFiles({
+    name:'live.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:1,format:'nova-origin',packages:[payload]}))
+   });
+   await proof.waitForFunction(()=>document.querySelector('#origin-status')?.textContent.length>0);
+   assert.match(await proof.locator('#origin-status').textContent(),/Import abgeschlossen/);
+   await proof.reload();
+   await proof.getByRole('button',{name:'Öffnen',exact:true}).click();
+   await proof.locator('.origin-lesson').getByRole('heading',{name:payload.content.title,exact:true,level:2}).waitFor();
+   const lesson=payload.content.lessons[0];
+   await proof.locator('[data-origin-exercise="0"] input').nth(lesson.exercise.answer).check();
+   await proof.getByRole('button',{name:'Antwort prüfen'}).first().click();
+   assert.match(await proof.locator('[data-origin-exercise="0"] output').textContent(),/Richtig/);
+   const fields=await proof.locator('[data-origin-sequence="0"] select').all();
+   for(let i=0;i<fields.length;i++)await fields[i].selectOption(String(i));
+   await proof.getByRole('button',{name:'Reihenfolge vergleichen'}).first().click();
+   assert.match(await proof.locator('[data-origin-sequence="0"] output').textContent(),/entspricht/);
+   await proof.getByRole('button',{name:'In Papierkorb',exact:true}).click();
+   await proof.locator('.origin-lesson').waitFor({state:'detached'});
+   await proof.getByRole('button',{name:'Rückgängig',exact:true}).click();
+   await proof.locator('.origin-lesson').waitFor();
+   console.log('Live-generated package: browser import, reload, activities, trash and undo passed');
+  }finally{await live.close();}
+ }
 };
