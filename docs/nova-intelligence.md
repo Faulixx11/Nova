@@ -1,7 +1,7 @@
 # NOVA INTELLIGENCE
 
 **Entdecken → Fach öffnen → Alle Themen und Unterthemen → Mit KI erweitern.**
-Die Aktion steht auch im geführten Lernmodus und im Lehrbuch zur Verfügung.
+Die Aktion steht auch im geführten Lernmodus und im Lehrbuch zur Verfügung. Beim Üben startet „KI zur Aufgabe fragen“ mit der Aufgabenstellung als Kontext.
 Gespeicherte Erweiterungen erscheinen an der gewählten Sektion und sind über die Suche auffindbar.
 
 Die Eingabe akzeptiert einen freien Bildungsauftrag. Optional lassen sich der Schwerpunkt,

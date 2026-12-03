@@ -1,7 +1,7 @@
 'use strict';
 
 let intelligenceIndex;
-let intelligenceTarget='', intelligencePackage='', intelligenceStatus='', intelligenceDraft=null;
+let intelligenceTarget='', intelligencePackage='', intelligenceStatus='', intelligenceDraft=null, intelligenceActivity=null;
 function intelligenceSections(){
  if(intelligenceIndex)return intelligenceIndex;
  const index=new Map(), topicIds=new Map();
@@ -63,17 +63,18 @@ function intelligenceRefresh(){
   if(slot.innerHTML!==links.get(target))slot.innerHTML=links.get(target);
  }
 }
-function intelligenceCatalog(section){
+function intelligenceCatalog(section,activity){
  const n=section.node;
  return {
   children:section.children?.slice(0,12)||[],
   learningGoal:n?.goal,
+  currentActivity:activity?{prompt:activity.prompt.slice(0,250),type:activity.type}:undefined,
   prerequisites:(n?.prerequisites||[]).slice(0,6).map(id=>node(id)?.title).filter(Boolean),
   existingText:String(section.lesson?.text||n?.explanation||'').slice(0,1000),
   existingTasks:(n?.items||[]).slice(0,5).map(q=>q.prompt.slice(0,140))
  };
 }
-function intelligenceOpen(target,packageId=''){
+function intelligenceOpen(target,packageId='',activity=null){
  if(!intelligenceSection(target))return;
  let dialog=$('intelligence-dialog');
  if(!dialog){
@@ -88,8 +89,10 @@ function intelligenceOpen(target,packageId=''){
  }
  intelligenceTarget=target;
  intelligencePackage=packageId;
+ intelligenceActivity=activity;
  const previous=intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.attachment;
- intelligenceDraft=previous?{request:previous.request,level:previous.level,kind:previous.kind}:null;
+ intelligenceDraft=activity?{request:'Erkläre die Methode für diese Aufgabe an einem neuen Beispiel.'}:
+  previous?{request:previous.request,level:previous.level,kind:previous.kind}:null;
  intelligenceStatus='';
  intelligenceRender();
  if(!dialog.open)dialog.showModal();
@@ -113,6 +116,7 @@ function intelligenceRender(){
  const parent=intelligenceTarget.startsWith('lesson:')&&section.parent;
  dialog.innerHTML=`<header class="row between"><h2 id="intelligence-title">Mit KI erweitern</h2>${button('Schließen','intel-close','ghost')}</header>
  <p>${esc(section.path.join(' › '))}</p>
+ ${intelligenceActivity?`<p>${esc(intelligenceActivity.prompt)}</p>`:''}
  ${parent?button('‹ Übergeordnete Sektion','intel-open','ghost',parent):''}
  <form id="intelligence-form" class="origin-form">
  <label for="intel-request">Was möchtest du zu diesem Thema zusätzlich lernen?</label>
@@ -144,6 +148,11 @@ function intelligenceRender(){
 }
 function intelligenceAction(action,id){
  if(action==='intel-open'){intelligenceOpen(id);return true;}
+ if(action==='intel-task'){
+  const n=node(session?.tasks[session.index]?.node), q=n&&getItem(n,session.tasks[session.index]?.item);
+  if(q&&session.mode!=='exam')intelligenceOpen('node:'+n.id,'',q);
+  return true;
+ }
  if(action==='intel-release'){
   if(!originBusy){originModel?.close();originModel=null;intelligenceStatus='Browsermodell freigegeben.';intelligenceRender();}
   return true;
@@ -189,7 +198,7 @@ document.addEventListener('submit',async event=>{
  intelligenceRender();
  try{
   const provider=await originProvider(originProviderChoice,originEndpoint,signal,progress);
-  const catalog=intelligenceCatalog(section);
+  const catalog=intelligenceCatalog(section,intelligenceActivity);
   for(let i=0;i<count;i++){
    const earlier=intelligencePacks(target);
    const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog});

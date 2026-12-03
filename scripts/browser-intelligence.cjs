@@ -77,6 +77,13 @@ module.exports=async function verifyIntelligence(browser,url){
    assert.equal(await dialog.locator('[data-origin-sequence] select').count(),3);
    await dialog.getByRole('button',{name:'Schließen',exact:true}).click();
    await page.locator(`#app [data-intel-links="${entry.id}"]`).getByRole('button',{name:entry.path.at(-1)+' im Alltag',exact:true}).waitFor();
+   if(entry.sid===1){
+    const prompt=await page.evaluate(()=>{change('begin','');return getItem(node(session.tasks[0].node),session.tasks[0].item).prompt;});
+    await page.getByRole('button',{name:'KI zur Aufgabe fragen'}).click();
+    assert.ok((await dialog.textContent()).includes(prompt));
+    assert.match(await dialog.locator('#intel-request').inputValue(),/neuen Beispiel/);
+    await dialog.getByRole('button',{name:'Schließen',exact:true}).click();
+   }
   }
   assert.equal(calls,5);
   assert.equal(wikipediaCalls,20);
