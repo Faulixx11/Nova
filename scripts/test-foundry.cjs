@@ -59,3 +59,11 @@ console.log('FOUNDRY six Atlas pilots, reproducible variants, solution, validati
 const fromTrash=V.add(V.blank(n.id),[pack],{[pack.id]:{status:'trash',name:'',hidden:[]}});
 assert.equal(fromTrash.meta[pack.id].status,'trash');
 assert.equal(V.change(fromTrash,pack.id,'active').meta[pack.id].status,'active');
+
+const ecology=index.get('s21-k13-ecosystem-energy-lesson');
+for(const seed of [0,1,2]){
+ const item=F.task(ecology,seed,2);
+ const numbers=item.prompt.match(/\d+/g).map(Number);
+ const expected=[(base,p,q)=>base*p*q/10000,(end,q)=>end*100/q,(end,base)=>end*100/base][seed](...numbers);
+ assert.equal(E.grade(item,String(expected)),1);
+}

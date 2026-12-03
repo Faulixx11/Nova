@@ -46,6 +46,23 @@ const NovaFoundry = (() => {
     answer=median;hint='Die Änderung betrifft den letzten Rang.';
     feedback=`Die mittlere Rangposition ändert sich nicht. Ihr Wert bleibt ${median}.`;
    }
+  }else if(node.id==='s21-k13-ecosystem-energy-lesson'){
+   const baseline=10000*rand(1,6*level);
+   const p=rand(1,5)*5, q=rand(1,6)*5;
+   const first=baseline*p/100, second=first*q/100;
+   if(mode===0){
+    prompt=`Im Modell speichern Produzenten ${baseline} Energieeinheiten in Biomasse. Pflanzenfresser übernehmen ${p} %, ihre Fressfeinde anschließend ${q} % davon. Wie viele Einheiten werden auf der dritten Ebene gebunden?`;
+    answer=second;hint='Berechne zuerst die Biomasseenergie der Pflanzenfresser.';
+    feedback=`${baseline} × ${p}/100 = ${first}. Davon ergeben ${q} % genau ${second} Einheiten.`;
+   }else if(mode===1){
+    prompt=`Im Modell erreichen ${second} Energieeinheiten die dritte Ebene. Die Übertragung von der zweiten auf die dritte Ebene beträgt ${q} %. Wie viele Einheiten lagen auf der zweiten Ebene in Biomasse vor?`;
+    answer=first;hint='Rechne den letzten Übergang rückwärts. Teile durch den Prozentsatz als Dezimalzahl.';
+    feedback=`${second} ÷ (${q}/100) = ${first} Energieeinheiten.`;
+   }else{
+    prompt=`Im Modell liegen nach zwei Übergängen ${second} von ursprünglich ${baseline} Energieeinheiten als Biomasse auf der dritten Ebene vor. Wie viel Prozent der Ausgangsmenge sind das?`;
+    answer=p*q/100;hint='Vergleiche die dritte Ebene mit der Ausgangsmenge.';
+    feedback=`${second} ÷ ${baseline} × 100 = ${answer} %. Die Prozentsätze im Modell sind Annahmen.`;
+   }
   }else return null;
   return {id:`${node.id}-foundry1-${seed}-${level}`, type:'number', level, points:2, generated:true,
    family:`${node.id}-g07-family`,reviewKey:`${node.id}-foundry1-review`,dimension:'Anwendung',prompt,answers:[String(answer)],feedback,hint};
