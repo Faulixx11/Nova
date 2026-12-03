@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
 const verifyOrigin=require('./browser-origin.cjs');
+const verifyIntelligence=require('./browser-intelligence.cjs');
 const verifyFoundry=require('./browser-foundry.cjs');
 const verifyDistrict=require('./browser-district.cjs');
 const verifyAccessibility=require('./browser-accessibility.cjs');
@@ -21,6 +22,7 @@ const server=http.createServer(async(req,res)=>{
  let browser;const url='http://127.0.0.1:'+server.address().port+'/';
  try{
   browser=await chromium.launch({headless:true,executablePath:process.env.NOVA_TEST_CHROMIUM,args:['--enable-unsafe-swiftshader']});
+  if(process.env.NOVA_TEST_INTELLIGENCE_ONLY==='1'){await verifyIntelligence(browser,url);return}
   if(process.env.NOVA_TEST_ORIGIN_ONLY==='1'){await verifyOrigin(browser,url);return}
   if(process.env.NOVA_TEST_FOUNDRY_ONLY==='1'){await verifyFoundry(browser,url);return}
   if(process.env.NOVA_TEST_DISTRICT_ONLY==='1'){await verifyDistrict(browser,url);return}
@@ -413,5 +415,6 @@ const server=http.createServer(async(req,res)=>{
   await verifyDistrict(browser,url);
   await verifyFoundry(browser,url);
   await verifyOrigin(browser,url);
+  await verifyIntelligence(browser,url);
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(err=>{console.error(err);process.exitCode=1});
