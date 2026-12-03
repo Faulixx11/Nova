@@ -76,7 +76,7 @@
         "scripts/live-origin.cjs",
         "scripts/browser-intelligence.cjs"
       ],
-      "next": "Run the end-to-end live flow for the remaining topics and verify model answers independently."
+      "next": "Use a stronger model or split authoring into independently validated lesson and exercise calls, then rerun the six live acceptance cases."
     }
   ],
   "verification": {
@@ -99,20 +99,21 @@
         "task context",
         "preserved Atlas nodes and attempt count"
       ],
-      "command": "NOVA_TEST_INTELLIGENCE_ONLY=1 node scripts/browser-smoke.cjs"
+      "command": "NOVA_TEST_INTELLIGENCE_ONLY=1 node scripts/browser-smoke.cjs",
+      "result": "passed"
     },
     "liveAttempts": [
       {
         "topic": "Plus-que-parfait",
         "provider": "Qwen 2.5 Instruct through llama.cpp",
         "research": "MediaWiki live",
-        "result": "Responses rejected for invalid evidence references or exercise structure."
+        "result": "Qwen 2.5 1.5B and 3B CPU calls completed. Validator rejected invalid citations, title length or exercise structure. Scoped retrieval found a directly relevant French grammar section after the retrieval change."
       },
       {
         "topic": "Inflation",
         "provider": "Qwen 2.5 3B Instruct through llama.cpp",
         "research": "MediaWiki live",
-        "result": "Initial response required repair. The two-call run exceeded its test timeout."
+        "result": "The Qwen 2.5 3B run timed out during repair. A follow-up run with Qwen 2.5 1.5B completed and was rejected for invalid exercise structure."
       },
       {
         "topic": "Genetik",
@@ -122,6 +123,7 @@
       }
     ],
     "webgpu": "Live inference pending.",
-    "release": "Draft pull request #84; GitHub Pages deployment pending."
+    "release": "Draft pull request #84; GitHub Pages deployment pending.",
+    "build": "Reproduced index.html and app/runtime.js without a diff."
   }
 }
