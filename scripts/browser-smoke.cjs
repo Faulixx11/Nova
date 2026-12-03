@@ -22,6 +22,10 @@ const server=http.createServer(async(req,res)=>{
  let browser;const url='http://127.0.0.1:'+server.address().port+'/';
  try{
   browser=await chromium.launch({headless:true,executablePath:process.env.NOVA_TEST_CHROMIUM,args:['--enable-unsafe-swiftshader']});
+  if(process.env.NOVA_INTELLIGENCE_LIVE_ENDPOINT){
+   await verifyIntelligence.live(browser,url,process.env.NOVA_INTELLIGENCE_LIVE_ENDPOINT,process.env.NOVA_INTELLIGENCE_LIVE_SUBJECT||'1');
+   return;
+  }
   if(process.env.NOVA_TEST_INTELLIGENCE_ONLY==='1'){await verifyIntelligence(browser,url);return}
   if(process.env.NOVA_TEST_ORIGIN_ONLY==='1'){await verifyOrigin(browser,url);return}
   if(process.env.NOVA_TEST_FOUNDRY_ONLY==='1'){await verifyFoundry(browser,url);return}

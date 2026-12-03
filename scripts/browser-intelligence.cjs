@@ -12,12 +12,13 @@ const cases=[
 
 module.exports=async function verifyIntelligence(browser,url){
  const context=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true});
- let active=cases[0], calls=0, wikipediaCalls=0, followup=false, repaired=false;
+ let active=cases[0], calls=0, wikipediaCalls=0, followup=false, repaired=false, reuse=false;
  const request='Erkläre dieses Konzept an einem konkreten Alltagsbeispiel.';
- const submit=async(page,dialog)=>{
+ const submit=async(page,dialog,useSaved=false)=>{
   await dialog.locator('#intel-request').fill(request);
   if(!(await dialog.locator('#intel-provider').isVisible()))await dialog.locator('summary').first().click();
   await dialog.locator('#intel-provider').selectOption('local');
+  if(useSaved)await dialog.locator('[name=useSavedSources]').check();
   await dialog.locator('[name=consent]').check();
   await dialog.getByRole('button',{name:'Generieren',exact:true}).click();
   await page.waitForFunction(()=>!originBusy);
@@ -48,14 +49,14 @@ module.exports=async function verifyIntelligence(browser,url){
    assert.doesNotMatch(body,/PRIVATE_SEED_NOTE/);
    const lesson={
     title:followup?'Zweites Szenario':'Beispiel zu '+title,
-    text:followup?'Ein Fallbeispiel erleichtert die Überprüfung. Wir betrachten zunächst die Annahmen und trennen die einzelnen Merkmale. Danach können wir mögliche andere Erklärungen für das beobachtete Ergebnis vergleichen.':active.detail.split(' ').reverse().join(' ').replace(/[.:]/g,'')+'.',
+    text:reuse?'Beim Wachstum einer Pflanze kommen mehrere Einflüsse zusammen. Die genetische Ausstattung beschreibt, welche Voraussetzungen vorliegen. Nährstoffe aus dem Boden gehören zur Umwelt und beeinflussen, wie sich ein Merkmal beobachten lässt.':followup?'Ein Fallbeispiel erleichtert die Überprüfung. Wir betrachten zunächst die Annahmen und trennen die einzelnen Merkmale. Danach können wir mögliche andere Erklärungen für das beobachtete Ergebnis vergleichen.':active.detail.split(' ').reverse().join(' ').replace(/[.:]/g,'')+'.',
     citations:['S1'],
-    exercise:{prompt:'Welcher Begriff ist in der Quelle erklärt?',options:[active.answer,'Quarz','Niederschlag'],answer:0,feedback:'Der Begriff steht in dem genannten Abschnitt.',citation:'S1'},
-    sequence:{prompt:'Ordne die Untersuchung des Beispiels.',steps:['Das Konzept beschreiben','Den Fall untersuchen','Die Erklärung vergleichen'],explanation:'Die Erklärung lässt sich schrittweise auf den Fall anwenden.'}
+    exercise:{prompt:reuse?'Wie heißt die genetische Ausstattung eines Individuums?':'Welcher Begriff ist in der Quelle erklärt?',options:[active.answer,'Quarz','Niederschlag'],answer:0,feedback:'Der Begriff steht in dem genannten Abschnitt.',citation:'S1'},
+    sequence:{prompt:'Ordne die Untersuchung des Beispiels.',steps:reuse?['Genetische Ausstattung bestimmen','Umweltbedingungen vergleichen','Merkmale beobachten']:['Das Konzept beschreiben','Den Fall untersuchen','Die Erklärung vergleichen'],explanation:'Die Erklärung lässt sich schrittweise auf den Fall anwenden.'}
    };
    const schema=payload.response_format.schema.properties;
    const {exercise,sequence,...text}=lesson;
-   const draft=schema.text?{...text,title:followup?'Anwendung vertiefen':title+' im Alltag',goal:'Das ausgewählte Lernkonzept anhand eines Fallbeispiels erklären.'}:{exercise,sequence};
+   const draft=schema.text?{...text,title:reuse?'Einflüsse auf die Pflanze':followup?'Anwendung vertiefen':title+' im Alltag',goal:'Das ausgewählte Lernkonzept anhand eines Fallbeispiels erklären.'}:{exercise,sequence};
    if(!schema.text){
     assert.ok(payload.messages[2].content.includes(text.text));
     if(active.sid===1&&!repaired){
@@ -98,6 +99,13 @@ module.exports=async function verifyIntelligence(browser,url){
   }
   assert.equal(calls,11);
   assert.equal(wikipediaCalls,20);
+  reuse=true;
+  await page.locator('#app [data-action="intel-open"][data-id="topic:21:s21-t2"]').click();
+  await submit(page,dialog,true);
+  await dialog.getByRole('heading',{name:'Einflüsse auf die Pflanze'}).waitFor();
+  assert.equal(wikipediaCalls,20);
+  await dialog.getByRole('button',{name:'Schließen',exact:true}).click();
+  reuse=false;
   assert.deepEqual(await page.evaluate(()=>({attempts:state.attempts.length,nodes:nodes.length})),seed);
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await context.setOffline(true);
@@ -107,7 +115,7 @@ module.exports=async function verifyIntelligence(browser,url){
   await page.getByText('Alle Themen und Unterthemen',{exact:true}).click();
   await page.locator('[data-intel-links="topic:21:s21-t2"]').getByRole('button',{name:'Genetik im Alltag'}).click();
   await dialog.getByRole('heading',{name:'Genetik im Alltag'}).waitFor();
-  await dialog.getByRole('button',{name:'In Papierkorb',exact:true}).click();
+  await dialog.locator('.line').filter({has:page.getByRole('button',{name:'Genetik im Alltag',exact:true})}).getByRole('button',{name:'In Papierkorb',exact:true}).click();
   await dialog.getByRole('heading',{name:'Genetik im Alltag'}).waitFor({state:'detached'});
   await dialog.getByRole('button',{name:'Rückgängig',exact:true}).click();
   await dialog.getByRole('heading',{name:'Genetik im Alltag'}).waitFor();
@@ -122,14 +130,75 @@ module.exports=async function verifyIntelligence(browser,url){
   await nested.click();
   await submit(page,dialog);
   await dialog.getByRole('heading',{name:'Anwendung vertiefen'}).waitFor();
-  assert.equal(calls,13);
+  assert.equal(calls,15);
   await dialog.getByRole('button',{name:'‹ Übergeordnete Sektion'}).click();
-  await dialog.getByRole('button',{name:'In Papierkorb',exact:true}).click();
+  await dialog.locator('.line').filter({has:page.getByRole('button',{name:'Genetik im Alltag',exact:true})}).getByRole('button',{name:'In Papierkorb',exact:true}).click();
   await page.waitForFunction(()=>originMatches('Anwendung vertiefen').length===0);
   await dialog.getByRole('button',{name:'Rückgängig',exact:true}).click();
   await page.waitForFunction(()=>originMatches('Anwendung vertiefen').length===1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   assert.deepEqual(errors,[]);
   console.log('INTELLIGENCE controlled browser test: five Atlas sections, scoped prompts, local persistence, trash, undo and recursive generation passed');
+ }finally{await context.close();}
+};
+
+module.exports.live=async function verifyLiveIntelligence(browser,url,endpoint,subjectId){
+ const test=cases.find(entry=>String(entry.sid)===subjectId);
+ assert.ok(test,'Choose a pilot subject ID');
+ const context=await browser.newContext({viewport:{width:375,height:812}});
+ try{
+  // Use the executor's network configuration for MediaWiki. The upstream response is live.
+  await context.route('https://de.wikipedia.org/w/api.php**',async route=>{
+   const response=await fetch(route.request().url(),{signal:AbortSignal.timeout(30000)});
+   await route.fulfill({status:response.status,headers:{'content-type':'application/json','access-control-allow-origin':'*'},body:await response.text()});
+  });
+  const page=await context.newPage();
+  const modelCalls=[];
+  page.on('response',resp=>{
+   if(resp.url()===new URL('/v1/chat/completions',endpoint).href)modelCalls.push(resp.status());
+  });
+  await page.goto(url,{waitUntil:'load'});
+  await page.waitForFunction(()=>originRow!==null);
+  const openSection=async()=>{
+   await page.evaluate(({sid,id})=>id.startsWith('node:')?start(id.slice(5)):change('subject',String(sid)),test);
+   if(test.id.startsWith('topic:'))await page.getByText('Alle Themen und Unterthemen',{exact:true}).click();
+  };
+  await openSection();
+  await page.locator(`#app [data-action="intel-open"][data-id="${test.id}"]`).click();
+  const dialog=page.locator('#intelligence-dialog');
+  await dialog.locator('#intel-request').fill('Erkläre die Grundidee an einem konkreten Beispiel aus dem Alltag. Verwende einfache Sprache.');
+  await dialog.locator('summary').first().click();
+  await dialog.locator('#intel-provider').selectOption('local');
+  await dialog.locator('#intel-endpoint').fill(endpoint);
+  await dialog.locator('[name=consent]').check();
+  await dialog.getByRole('button',{name:'Generieren',exact:true}).click();
+  await page.waitForFunction(()=>!originBusy,{},{timeout:610000});
+  const result=await dialog.locator('#intelligence-status').textContent();
+  console.log(test.path.join(' › '),result,'HTTP-Modellantworten',modelCalls);
+  assert.match(result,/1 Kapitel gespeichert/);
+  assert.ok(modelCalls.length>=2&&modelCalls.every(code=>code===200));
+  const pack=await page.evaluate(()=>originRow.packages[intelligencePackage]);
+  assert.equal(pack.attachment.target,test.id);
+  assert.deepEqual(pack.attachment.path,test.path);
+  assert.ok(pack.sources.every(s=>s.url.endsWith('oldid='+s.revision)));
+  console.log(JSON.stringify({title:pack.content.title,model:pack.model,citations:pack.content.lessons[0].citations}));
+  if(process.env.NOVA_INTELLIGENCE_LIVE_OUTPUT)require('node:fs').writeFileSync(process.env.NOVA_INTELLIGENCE_LIVE_OUTPUT,JSON.stringify(pack,null,2));
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await page.waitForFunction(()=>originRow!==null);
+  await openSection();
+  await page.locator(`#app [data-intel-links="${test.id}"] [data-id="${pack.id}"]`).click();
+  await dialog.locator('[data-origin-exercise] input').nth(pack.content.lessons[0].exercise.answer).check();
+  await dialog.getByRole('button',{name:'Antwort prüfen'}).click();
+  assert.match(await dialog.locator('[data-origin-exercise] output').textContent(),/Richtig/);
+  const selectors=await dialog.locator('[data-origin-sequence] select').all();
+  for(const [i,select] of selectors.entries())await select.selectOption(String(i));
+  await dialog.getByRole('button',{name:'Reihenfolge vergleichen'}).click();
+  assert.match(await dialog.locator('[data-origin-sequence] output').textContent(),/entspricht/);
+  await dialog.getByRole('button',{name:'In Papierkorb',exact:true}).click();
+  await dialog.locator('.origin-lesson').waitFor({state:'detached'});
+  await dialog.getByRole('button',{name:'Rückgängig',exact:true}).click();
+  await dialog.locator('.origin-lesson').waitFor();
  }finally{await context.close();}
 };

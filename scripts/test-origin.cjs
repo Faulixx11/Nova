@@ -51,6 +51,9 @@ if(require.main===module)(async()=>{
  assert.equal(O.validPackage(staged),true);
  assert.equal(staged.content.lessons[0].exercise.citation,pack.sources[0].id);
  await assert.rejects(O.generate({topic,attachment,provider:stagedProvider,storedSources:[{...pack.sources[0]}],http:noNetwork}),/keine gültigen Quellen/);
+ const contradictory={name:'TEST-MODELL',generate:async(messages,signal,stage)=>stage==='lesson'?
+  JSON.stringify({...lesson,goal:fixture.goal}):JSON.stringify({exercise:{...exercise,feedback:'Die richtige Antwort ist Wasserstrahl. Er ist in der Quelle erklärt.'},sequence})};
+ await assert.rejects(O.generate({topic,attachment,provider:contradictory,storedSources:pack.sources,http:noNetwork}),/falsche Option/);
  const neverValid={name:'TEST-MODELL',generate:async(messages,signal,stage)=>stage==='lesson'?
   JSON.stringify({...lesson,goal:fixture.goal}):JSON.stringify({exercise:{...exercise,citation:'invalid'},sequence})};
  await assert.rejects(O.generate({topic,attachment,provider:neverValid,storedSources:pack.sources,http:noNetwork}),/wörtlich/);

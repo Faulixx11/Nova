@@ -73,3 +73,13 @@ den Papierkorb.
 NOVA_TEST_ORIGIN_ONLY=1 NOVA_ORIGIN_LIVE_PACKAGE=/pfad/zum/paket.json \
   node scripts/browser-smoke.cjs
 ```
+
+Für einen Live-Test aus der NOVA-Oberfläche lässt sich der lokale
+Modellserver direkt mit Chromium ansprechen. Die IDs 1, 13, 63, 71 und 21
+wählen die fünf Fachbereiche der Abnahmeliste.
+
+```bash
+NOVA_INTELLIGENCE_LIVE_ENDPOINT=http://127.0.0.1:8080 \
+NOVA_INTELLIGENCE_LIVE_SUBJECT=1 \
+node scripts/browser-smoke.cjs
+```
