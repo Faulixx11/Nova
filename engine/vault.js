@@ -81,6 +81,14 @@ const NovaVault = (() => {
    }
   });
  }
+ async function read(topic){
+  const db=await open();
+  return new Promise((resolve,reject)=>{
+   const request=db.transaction('topics','readonly').objectStore('topics').get(topic);
+   request.onsuccess=()=>resolve(request.result||blank(topic));
+   request.onerror=()=>reject(request.error);
+  });
+ }
  async function readAll(namespace='foundry'){
   const db=await open();
   return new Promise((resolve,reject)=>{
@@ -89,6 +97,6 @@ const NovaVault = (() => {
    req.onerror=()=>reject(req.error);
   });
  }
- return {blank,edit,add,change,history,transaction,readAll};
+ return {blank,edit,add,change,history,transaction,read,readAll};
 })();
 if(typeof module!=='undefined')module.exports=NovaVault;

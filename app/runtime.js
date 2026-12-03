@@ -151,7 +151,13 @@ const icons=['Aa','∑','◎','⌘','§','◷','◈','↗','✚','♫','◇'];
 function filtered(){let q=query.toLowerCase();return subjects.filter(s=>(category==='all'||s.category===Number(category))&&(!available||s.nodeCount>0)&&(!q||[s.title,s.description,...bySubject(s.id).map(n=>n.title)].join(' ').toLowerCase().includes(q)));}
 function cards(){return universeCards()}
 function discover(){return heading('ATLAS · Wissenskatalog','Entdecken',subjects.length+' Wissensgebiete · geordnete Kurse, umfangreiche Lehrtexte und freie Themenwahl.')+`<div class="toolbar"><input aria-label="Wissensgebiete suchen" id="search" type="search" placeholder="Fach oder Thema suchen …" value="${esc(query)}"><select id="category" aria-label="Kategorie"><option value="all">Alle Kategorien</option>${categories.map(c=>`<option value="${c.id}" ${String(c.id)===category?'selected':''}>${esc(c.title)}</option>`).join('')}</select><label class="row"><input id="available" type="checkbox" ${available?'checked':''}> Nur mit Lerninhalten</label></div><div id="results">${cards()}</div>`}
-function tree(t){const n=node(t.id);if(n)return `<div class="line row between"><span>${esc(t.title)} <small>Entwurf</small></span>${button('Lernen','start','',n.id)}</div>${(t.children||[]).map(tree).join('')}`;return `<details ${t.children?.length?'open':''}><summary>${esc(t.title)} <small>${t.children?.length?'· '+t.children.length+' Unterthema':'· geplant'}</small></summary><div class="tree">${(t.children||[]).map(tree).join('')||'<p>Noch kein Lernknoten erstellt.</p>'}</div></details>`}
+function tree(t,sid){
+ const n=node(t.id);
+ const entry=intelligenceEntry(n?'node:'+n.id:'topic:'+sid+':'+t.id);
+ const children=(t.children||[]).map(child=>tree(child,sid)).join('');
+ if(n)return `<div class="line"><div class="row between"><span>${esc(t.title)} <small>Entwurf</small></span>${button('Lernen','start','',n.id)}</div>${entry}</div>${children}`;
+ return `<details ${children?'open':''}><summary>${esc(t.title)} <small>${children?'· '+t.children.length+' Unterthema':'· geplant'}</small></summary>${entry}<div class="tree">${children||'<p>Noch kein Lernknoten erstellt.</p>'}</div></details>`;
+}
 function detail(){return universeDetail()}
 function learning(){if(session)return sessionView()+knowledgeAtlasFeedback(session)+districtFeedback(session);return heading('SYNAPSE','Lernen','Wähle einen Lernknoten oder starte eine verfügbare Lernstrecke. Die Bewertung basiert auf tatsächlichen Antworten.')+originEntry()+knowledgeHomeEntry()+banner()+`<div class="card">${nodes.slice(0,learnListLimit).map(n=>nodeLine(n)).join('')+(learnListLimit<nodes.length?button('Weitere Lernmodule anzeigen','moreLearn','ghost'):'')}</div>`}
 function start(nid,mode='learn',qid=null,ids=null){depthTab='understand';let n=node(nid);if(!n)return;let tasks=ids||n.items.map(i=>({node:n.id,item:i.id}));if(qid){if(qid.endsWith('-foundry1-review'))qid=NovaFoundry.resolve(n,qid,variantSeed())?.id||qid;if(qid.endsWith('-g07-review'))qid=InfinityEngine.make(nid,variantSeed(),2)?.id||qid;if(!getItem(n,qid))return;tasks=[{node:nid,item:qid}];}session={nid,mode,tasks,index:0,stage:mode==='learn'||mode==='reality-intervention'||mode==='adaptive'&&tasks[0]?.intro?'intro':'question',hint:false,answer:'',result:null,answers:[],responses:[],guideStep:0,helpLevel:0};page='lernen';selected=null;location.hash='lernen';if(mode==='learn'||mode==='reality-intervention'||mode==='adaptive'&&tasks[0]?.intro){state={...state,seen:{...state.seen,[n.id]:new Date().toISOString()}};persist()}render();window.scrollTo(0,0);if(mode==='learn')foundryPrime(n)}
@@ -174,9 +180,9 @@ function updateStructuredAnswer(){
  const a=q.type==='multi'?fields.filter(el=>el.checked).map(el=>Number(el.value)):fields.map(el=>['cloze','estimate'].includes(q.type)?el.value:el.value===''?null:Number(el.value));
  session.answer=JSON.stringify(a);state.resume=structuredClone(session);persist();
 }
-function sessionView(){let s=session,n=node(s.tasks[s.index]?.node||s.nid),q=getItem(n,s.tasks[s.index]?.item);const top=`<div class="learn"><div class="row between">${s.mode==='reality-intervention'?button('‹ Zurück zur Simulation','nav','ghost','reality'):s.mode==='foundry'?button('‹ Zum Themenlabor','nav','ghost','themenlabor'):s.mode==='district'?button('‹ Zur Siedlung','nav','ghost','himmelsarchiv'):s.knowledgeStep?button('‹ Zur Lernreise','kos-route','ghost'):button('‹ Lernübersicht','exit','ghost')}<span class="pill">${String(s.mode).startsWith('play-')?esc(playName(s.mode)):s.mode==='field-mission'?'Mission · Das Feldbuch':s.mode==='district'?'Lernauftrag · Himmelsarchiv':s.mode==='adaptive'?'Adaptive Lerneinheit':s.mode==='diagnostic'?'Wissenscheck':s.mode==='review'?'Wiederholung':s.mode==='practice'?'Training':s.mode==='exam'?'Prüfung':'Lerneinheit'} · Entwurf</span></div>`;if(s.stage==='done'&&s.mode==='field-mission')return fieldSummary(s,top);if(s.stage==='done'&&s.diagnostic)return diagnosticSummary(s,top);if(s.stage==='done'&&String(s.mode).startsWith('play-'))return playSummary(s,top);if(s.stage==='done'&&s.mode==='exam')return examSummary(s,top);if(s.stage==='done'){let correct=s.answers.filter(x=>x===1).length;return top+heading('Lernabschluss','Einheit abgeschlossen',`${correct} von ${s.answers.length} Antworten automatisch als richtig bewertet.`)+`<div class="card"><p>Unbewertbare Freitextantworten bleiben offen. Für geeignete freie und numerische Abrufe wurden Wiederholungen geplant. Wiedererkennung und offene Antworten erzeugen keinen selbstständigen Abrufnachweis.</p>${s.knowledgeStep?button('Zur Lernreise','kos-route','primary'):''} ${button('Zum Lernmodul','start','',s.nid)} ${button('Zur Übersicht','nav','primary','heute')} ${button('Wiederholungen','nav','','wiederholen')}</div></div>`}if(s.stage==='intro')return s.bookMode?bookView(n,top):infinityView(n,top.replace('</span></div>','</span></div><div class="actions">'+button('Lehrbuchmodus','bookToggle','ghost',n.id)+'</div>')+courseNav(n));if(s.stage==='intro')return top+heading(subject(n.subject).title,n.title,n.goal)+`<div class="card"><div class="eyebrow">01 · Kernprinzip</div><p class="lesson-body">${esc(n.explanation)}</p>${lessonVisual(n)}<div class="callout"><strong>Beispiel</strong><p>${esc(n.example)}</p></div><h3>Typische Verwechslung</h3><p>${esc(n.trap)}</p>${n.prerequisites?.length?`<div class="callout"><strong>Fachliche Voraussetzungen</strong>${n.prerequisites.map(id=>node(id)?nodeLine(node(id)):'').join('')}</div>`:''}${n.deepening?`<h3>Vertiefung</h3><p>${esc(n.deepening)}</p>`:''}${n.transfer?`<details><summary>Transfer & Selbstkontrolle</summary><p>${esc(n.transfer.prompt)}</p><details><summary>Musterlösung ansehen</summary><p>${esc(n.transfer.solution)}</p></details></details>`:''}<details><summary>Quellenhinweis (Prüfung offen)</summary>${sourceLink(n)}</details><div class="actions">${button('Übungen starten','begin','primary')}${button((state.favorites||[]).includes(n.id)?'Aus Sammlung entfernen':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholungen aktivieren':'Wiederholungen pausieren','pause','',n.id)}</div></div></div>`;return top+heading(subject(n.subject).title,n.title,`Aufgabe ${s.index+1} von ${s.diagnostic?'höchstens '+s.diagnostic.limit:s.tasks.length} · ${q.type==='choice'?'Wiedererkennung':q.dimension}${q.level!==undefined?' · '+levelNames[q.level]:''}${s.mode==='exam'?' · '+(q.points||1)+' P.':''}`)+`<div class="bar"><span style="width:${100*s.index/s.tasks.length}%"></span></div><div class="card">${s.mode==='field-mission'?fieldContext(s):''}<h2 style="margin-top:0">${esc(q.prompt)}</h2>${n.reading?readingView(n):''}${E.isStructured(q)?structuredView(q,s):q.type==='open'?`<label class="muted" for="answer">Eigene Begründung oder Lösungsweg (Selbstkontrolle, keine automatische Bewertung)</label><textarea id="answer" rows="6" ${s.stage==='feedback'?'disabled':''}>${esc(s.answer)}</textarea>`:q.type==='choice'?q.options.map(a=>`<button class="option ${s.answer===a?'selected':''}" data-action="choose" data-id="${esc(a)}" ${s.stage==='feedback'?'disabled':''}>${esc(a)}</button>`).join(''):`<label class="muted" for="answer">${q.type==='number'?'Zahl eingeben (ohne Einheit)':'Kurze freie Antwort'}</label><input id="answer" type="text" autocomplete="off" value="${esc(s.answer)}" ${s.stage==='feedback'?'disabled':''}>`}${s.hint?`<div class="callout"><strong>Hinweis</strong><p>${esc(s.helpLevel>=3?'Musterlösung: '+q.answers.join(' / '):s.helpLevel>=2?(q.feedback||q.hint):q.hint)}</p></div>`:''}${s.stage==='feedback'?`<div class="feedback"><h3 class="${s.result===1?'good':s.result===0?'bad':''}">${s.result===1?'Richtig':s.result===0?'Noch nicht richtig':'Nicht automatisch bewertbar'}</h3><p>${q.type==='estimate'?'<strong>'+esc(E.estimateFeedback(q,s.answer))+'</strong> ':''}${esc(q.feedback)}</p><small>${q.type==='open'?'Selbstkontrolle: Vergleiche deine Begründung und die fachlichen Schritte. Keine Kompetenzpunkte vergeben.':'Erwartete Antwort: '+esc(q.answers.join(' / '))}</small></div>${s.result===1&&!s.hint&&E.isRetrieval(q)&&s.reviewAt?`<div class="callout"><small>Wie anspruchsvoll war der selbstständige Abruf?</small><div class="actions">${[['Hard','Schwierig'],['Good','Normal'],['Easy','Leicht']].map(([r,t])=>button(t,'memoryRating',s.rating===r?'primary':'',r)).join('')}</div></div>`:''}${s.result!==1&&q.type!=='open'&&s.mode!=='exam'?button(s.repair?'Erklärung schließen':'Erklärung noch einmal ansehen','repair','ghost'):''}${s.repair?`<div class="callout"><strong>Kernprinzip</strong><p>${esc(n.explanation)}</p><p>${esc(n.example)}</p><p>${esc(n.trap)}</p></div>`:''}${button(s.index+1===s.tasks.length?'Einheit abschließen':'Nächste Aufgabe','next','primary')}${q.generated&&s.mode!=='exam'?button('Weitere neue Variante','generate','',n.id):''}`:`<div class="actions">${button(s.mode==='exam'?'Antwort abgeben':q.type==='open'?'Mit Musterlösung vergleichen':'Antwort prüfen','submit','primary')}${s.mode==='exam'?'':button(s.helpLevel>=2?'Musterlösung ansehen':s.helpLevel===1?'Weitere Hilfe':'Hinweis','hint')}${button('Überspringen','skip','ghost')}</div>`}</div></div>`}
+function sessionView(){let s=session,n=node(s.tasks[s.index]?.node||s.nid),q=getItem(n,s.tasks[s.index]?.item);const top=`<div class="learn"><div class="row between">${s.mode==='reality-intervention'?button('‹ Zurück zur Simulation','nav','ghost','reality'):s.mode==='foundry'?button('‹ Zum Themenlabor','nav','ghost','themenlabor'):s.mode==='district'?button('‹ Zur Siedlung','nav','ghost','himmelsarchiv'):s.knowledgeStep?button('‹ Zur Lernreise','kos-route','ghost'):button('‹ Lernübersicht','exit','ghost')}<span class="pill">${String(s.mode).startsWith('play-')?esc(playName(s.mode)):s.mode==='field-mission'?'Mission · Das Feldbuch':s.mode==='district'?'Lernauftrag · Himmelsarchiv':s.mode==='adaptive'?'Adaptive Lerneinheit':s.mode==='diagnostic'?'Wissenscheck':s.mode==='review'?'Wiederholung':s.mode==='practice'?'Training':s.mode==='exam'?'Prüfung':'Lerneinheit'} · Entwurf</span></div>`;if(s.stage==='done'&&s.mode==='field-mission')return fieldSummary(s,top);if(s.stage==='done'&&s.diagnostic)return diagnosticSummary(s,top);if(s.stage==='done'&&String(s.mode).startsWith('play-'))return playSummary(s,top);if(s.stage==='done'&&s.mode==='exam')return examSummary(s,top);if(s.stage==='done'){let correct=s.answers.filter(x=>x===1).length;return top+heading('Lernabschluss','Einheit abgeschlossen',`${correct} von ${s.answers.length} Antworten automatisch als richtig bewertet.`)+`<div class="card"><p>Unbewertbare Freitextantworten bleiben offen. Für geeignete freie und numerische Abrufe wurden Wiederholungen geplant. Wiedererkennung und offene Antworten erzeugen keinen selbstständigen Abrufnachweis.</p>${s.knowledgeStep?button('Zur Lernreise','kos-route','primary'):''} ${button('Zum Lernmodul','start','',s.nid)} ${button('Zur Übersicht','nav','primary','heute')} ${button('Wiederholungen','nav','','wiederholen')}</div></div>`}if(s.stage==='intro')return s.bookMode?bookView(n,top):infinityView(n,top.replace('</span></div>','</span></div><div class="actions">'+button('Lehrbuchmodus','bookToggle','ghost',n.id)+'</div>')+courseNav(n));if(s.stage==='intro')return top+heading(subject(n.subject).title,n.title,n.goal)+`<div class="card"><div class="eyebrow">01 · Kernprinzip</div><p class="lesson-body">${esc(n.explanation)}</p>${lessonVisual(n)}<div class="callout"><strong>Beispiel</strong><p>${esc(n.example)}</p></div><h3>Typische Verwechslung</h3><p>${esc(n.trap)}</p>${n.prerequisites?.length?`<div class="callout"><strong>Fachliche Voraussetzungen</strong>${n.prerequisites.map(id=>node(id)?nodeLine(node(id)):'').join('')}</div>`:''}${n.deepening?`<h3>Vertiefung</h3><p>${esc(n.deepening)}</p>`:''}${n.transfer?`<details><summary>Transfer & Selbstkontrolle</summary><p>${esc(n.transfer.prompt)}</p><details><summary>Musterlösung ansehen</summary><p>${esc(n.transfer.solution)}</p></details></details>`:''}<details><summary>Quellenhinweis (Prüfung offen)</summary>${sourceLink(n)}</details><div class="actions">${button('Übungen starten','begin','primary')}${button((state.favorites||[]).includes(n.id)?'Aus Sammlung entfernen':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholungen aktivieren':'Wiederholungen pausieren','pause','',n.id)}</div></div></div>`;return top+heading(subject(n.subject).title,n.title,`Aufgabe ${s.index+1} von ${s.diagnostic?'höchstens '+s.diagnostic.limit:s.tasks.length} · ${q.type==='choice'?'Wiedererkennung':q.dimension}${q.level!==undefined?' · '+levelNames[q.level]:''}${s.mode==='exam'?' · '+(q.points||1)+' P.':''}`)+`<div class="bar"><span style="width:${100*s.index/s.tasks.length}%"></span></div><div class="card">${s.mode==='field-mission'?fieldContext(s):''}<h2 style="margin-top:0">${esc(q.prompt)}</h2>${n.reading?readingView(n):''}${E.isStructured(q)?structuredView(q,s):q.type==='open'?`<label class="muted" for="answer">Eigene Begründung oder Lösungsweg (Selbstkontrolle, keine automatische Bewertung)</label><textarea id="answer" rows="6" ${s.stage==='feedback'?'disabled':''}>${esc(s.answer)}</textarea>`:q.type==='choice'?q.options.map(a=>`<button class="option ${s.answer===a?'selected':''}" data-action="choose" data-id="${esc(a)}" ${s.stage==='feedback'?'disabled':''}>${esc(a)}</button>`).join(''):`<label class="muted" for="answer">${q.type==='number'?'Zahl eingeben (ohne Einheit)':'Kurze freie Antwort'}</label><input id="answer" type="text" autocomplete="off" value="${esc(s.answer)}" ${s.stage==='feedback'?'disabled':''}>`}${s.hint?`<div class="callout"><strong>Hinweis</strong><p>${esc(s.helpLevel>=3?'Musterlösung: '+q.answers.join(' / '):s.helpLevel>=2?(q.feedback||q.hint):q.hint)}</p></div>`:''}${s.stage==='feedback'?`<div class="feedback"><h3 class="${s.result===1?'good':s.result===0?'bad':''}">${s.result===1?'Richtig':s.result===0?'Noch nicht richtig':'Nicht automatisch bewertbar'}</h3><p>${q.type==='estimate'?'<strong>'+esc(E.estimateFeedback(q,s.answer))+'</strong> ':''}${esc(q.feedback)}</p><small>${q.type==='open'?'Selbstkontrolle: Vergleiche deine Begründung und die fachlichen Schritte. Keine Kompetenzpunkte vergeben.':'Erwartete Antwort: '+esc(q.answers.join(' / '))}</small></div>${s.result===1&&!s.hint&&E.isRetrieval(q)&&s.reviewAt?`<div class="callout"><small>Wie anspruchsvoll war der selbstständige Abruf?</small><div class="actions">${[['Hard','Schwierig'],['Good','Normal'],['Easy','Leicht']].map(([r,t])=>button(t,'memoryRating',s.rating===r?'primary':'',r)).join('')}</div></div>`:''}${s.result!==1&&q.type!=='open'&&s.mode!=='exam'?button(s.repair?'Erklärung schließen':'Erklärung noch einmal ansehen','repair','ghost'):''}${s.repair?`<div class="callout"><strong>Kernprinzip</strong><p>${esc(n.explanation)}</p><p>${esc(n.example)}</p><p>${esc(n.trap)}</p></div>`:''}${button(s.index+1===s.tasks.length?'Einheit abschließen':'Nächste Aufgabe','next','primary')}${q.generated&&s.mode!=='exam'?button('Weitere neue Variante','generate','',n.id):''}`:`<div class="actions">${button(s.mode==='exam'?'Antwort abgeben':q.type==='open'?'Mit Musterlösung vergleichen':'Antwort prüfen','submit','primary')}${s.mode==='exam'?'':button(s.helpLevel>=2?'Musterlösung ansehen':s.helpLevel===1?'Weitere Hilfe':'Hinweis','hint')}${button('Überspringen','skip','ghost')}</div>`}${s.mode==='exam'?'':button('KI zur Aufgabe fragen','intel-task','ghost')}</div></div>`}
 function reviews(){let rs=Object.values(state.reviews).filter(r=>node(r.node)&&!state.paused.includes(r.node)),due=E.due(state,nodes),future=rs.filter(r=>Date.parse(r.due)>Date.now()).sort((a,b)=>a.due.localeCompare(b.due));const list=arr=>arr.map(r=>`<div class="line row between"><div><strong>${esc(node(r.node).title)}</strong><div class="muted">${esc(subject(node(r.node).subject).title)} · ${esc(fmt(r.due))}${E.recall(r)===null?' · Alttermin':` · geschätzter Abruf ${Math.round(E.recall(r)*100)} %`}</div></div>${button('Üben','review','',r.item)}</div>`).join('');return heading('MEMORY 2.0','Wiederholen','Geschätzte Abrufwahrscheinlichkeit · FSRS-6-Gedächtnismodell mit Standardparametern.')+echoPanel()+flashcardEntry()+memoryPanel(rs)+`<div class="grid two">${metric('Fällig',due.length,'Jetzt bearbeitbar')}${metric('Demnächst',future.length,'Künftige Aufgaben')}</div><h2>Jetzt wiederholen</h2>${due.length?button('Kurze Wiederholungsrunde','reviewRound','primary'):''}<div class="card">${list(due)||'<p>Keine fälligen Aufgaben. Lerne neue Inhalte oder beende deine Einheit.</p>'}</div><h2>Geplante Wiederholungen</h2><div class="card">${list(future)||'<p>Noch keine Termine geplant.</p>'}</div><h2>Pausierte Themen</h2><div class="card">${state.paused.map(id=>node(id)?`<div class="line row between">${esc(node(id).title)}${button('Aktivieren','pause','',id)}</div>`:'').join('')||'<p>Keine pausierten Themen.</p>'}</div>`}
-function knowledgeResults(){let q=query.toLowerCase();let hits=nodes.filter(n=>!q||[n.title,n.explanation,subject(n.subject).title].join(' ').toLowerCase().includes(q));return originSearch(query)+`<div class="muted">${hits.length} Treffer</div>`+ (hits.slice(0,libraryLimit).map(n=>`<details class="card"><summary><strong>${esc(n.title)}</strong> <small>· ${esc(subject(n.subject).title)}</small></summary><p>${esc(n.explanation)}</p><p><strong>Beispiel:</strong> ${esc(n.example)}</p>${sourceLink(n)}<div class="actions">${button('Üben','start','',n.id)}${foundryEntry(n)}${button((state.favorites||[]).includes(n.id)?'Gemerkt ✓':'Merken','favorite','',n.id)}</div></details>`).join('')||'<p>Keine passenden Lerninhalte.</p>')+(hits.length>libraryLimit?button('Weitere Ergebnisse anzeigen','moreLibrary',''): '')}
+function knowledgeResults(){let q=query.toLowerCase();let hits=nodes.filter(n=>!q||[n.title,n.explanation,subject(n.subject).title].join(' ').toLowerCase().includes(q));return `<div id="origin-search-results">${originSearch(query)}</div>`+`<div class="muted">${hits.length} Treffer</div>`+ (hits.slice(0,libraryLimit).map(n=>`<details class="card"><summary><strong>${esc(n.title)}</strong> <small>· ${esc(subject(n.subject).title)}</small></summary><p>${esc(n.explanation)}</p><p><strong>Beispiel:</strong> ${esc(n.example)}</p>${sourceLink(n)}<div class="actions">${button('Üben','start','',n.id)}${foundryEntry(n)}${intelligenceEntry('node:'+n.id)}${button((state.favorites||[]).includes(n.id)?'Gemerkt ✓':'Merken','favorite','',n.id)}</div></details>`).join('')||'<p>Keine passenden Lerninhalte.</p>')+(hits.length>libraryLimit?button('Weitere Ergebnisse anzeigen','moreLibrary',''): '')}
 function knowledge(){return heading('ATLAS · Bibliothek','Wissen','Schlage Kernprinzipien nach, unabhängig von deinem Lernpfad.')+`<div class="toolbar"><input id="knowledgeSearch" aria-label="Wissen suchen" type="search" placeholder="Wissensknoten oder Begriff …" value="${esc(query)}"></div><div id="knowledgeResults" class="searchResults">${knowledgeResults()}</div><h2>Gemerktes Wissen</h2><div class="card">${(state.favorites||[]).map(id=>node(id)?nodeLine(node(id)):'').join('')||'<p>Noch keine gespeicherten Lerninhalte.</p>'}</div><h2>Private Notizen</h2><div class="card"><label for="noteTitle">Titel</label><input id="noteTitle" type="text"><label for="noteText">Notiz</label><textarea id="noteText" rows="3"></textarea><div class="actions">${button('Notiz speichern','note','primary')}</div>${state.notes.map((n,i)=>`<div class="line" id="private-note-${i}"><strong>${esc(n.title)}</strong><p>${esc(n.text)}</p>${button('Entfernen','deleteNote','ghost',i)}</div>`).join('')}</div>`}
 function profile(){const attemptedNodes=new Set(state.attempts.map(a=>a.node));let active=nodes.filter(n=>state.seen[n.id]||attemptedNodes.has(n.id));return heading('KNOWLEDGE PASSPORT','Dein Wissensprofil','Private Lernhistorie und vorläufige Evidenz. Unbekanntes Wissen wird nicht als falsch gewertet.')+`<div class="grid">${metric('Entdeckte Lernknoten',active.length,'Gesehen oder bearbeitet')}${metric('Bewertete Versuche',state.attempts.filter(a=>a.score!==null).length,'Lokale Übungsnachweise')}${metric('Anwendung in freigegebenen Modulen',active.filter(n=>n.status==='released'&&E.mastery(state,n).level>=4).length,'Ab Kompetenzstufe 4')}</div><h2>Kompetenzdimensionen</h2>${active.map(n=>{let e=E.evidence(state,n),m=E.mastery(state,n);return `<div class="card" style="margin-bottom:12px"><div class="row between"><h3>${esc(n.title)}</h3><span class="pill">Stufe ${m.level} · ${esc(m.label)}</span></div>${E.DIM.map(d=>`<div class="line"><div class="row between"><span>${esc(d)}</span><small>${e[d].count?`${e[d].count} Versuche · ${e[d].independent} unabhängige Erfolge`:'Unbekannt'}</small></div></div>`).join('')}</div>`}).join('')||'<div class="card empty">Bearbeite eine Aufgabe, um erste Übungsnachweise zu sehen.</div>'}<h2>Lernhistorie</h2><div class="card tablewrap"><table><thead><tr><th>Zeitpunkt</th><th>Thema</th><th>Ergebnis</th><th>Gewicht</th></tr></thead><tbody>${state.attempts.slice(-30).reverse().map(a=>`<tr><td>${esc(fmt(a.at))}</td><td>${esc(node(a.node)?.title||a.node)}</td><td>${a.score===1?'Richtig':a.score===0?'Falsch':a.score===null?'Offen':Math.round(a.score*100)+' %'}</td><td>${a.weight.toFixed(2)}</td></tr>`).join('')}</tbody></table>${state.attempts.length?'':'<p>Noch keine Versuche.</p>'}</div><h2>Daten & Einstellungen</h2><div class="card"><p>Speicher: ${db?'IndexedDB':durable?'LocalStorage':'Nur Sitzung'}. Keine externe Übertragung.</p><div class="actions">${button('JSON-Backup exportieren','export','primary')}${button('Backup importieren','import')}${button('Lokale Daten löschen','reset','danger')}</div><input id="backup" type="file" accept="application/json,.json" hidden><div id="importPreview"></div><p class="muted">Import ersetzt erst nach Bestätigung das Profil. Die Backup-Datei bleibt bei dir.</p></div>`+banner()}
 const secondarySections={training:'lernen',play:'lernen',lab:'lernen',karten:'wiederholen',atlas:'entdecken',analyse:'profil',settings:'profil',lernreise:'lernen',forge:'lernen',reality:'lernen',fehler:'wiederholen',transfer:'wiederholen',himmelsarchiv:'entdecken',themenlabor:'wissen',origin:'lernen'};
@@ -186,7 +192,7 @@ function sectionTools(id){
  return links.length?'<div class="section-tools" aria-label="Weitere Ansichten">'+links.map(([key,label])=>button(label,'nav','ghost',key)).join('')+'</div>':'';
 }
 function render(){let views={heute:enhancedHome,play:playView,lab:labView,entdecken:()=>selected?detail():discover().replace('<div class="toolbar">',districtEntry()+knowledgeDiscovery()+'<div class="toolbar">'),lernen:learning,wiederholen:reviews,karten:flashcardView,wissen:()=>originEntry()+knowledge()+knowledgeConnections()+materialLibrary(),profil:()=>profile()+knowledgeProfile(),training:training,atlas:atlas,analyse:()=>analytics()+knowledgeEvaluation()+universeCoverage(),settings:settings,lernreise:knowledgeRouteView,forge:()=>forgeView(),reality:()=>realityView(),fehler:debuggerView,transfer:echoView,himmelsarchiv:districtView,themenlabor:foundryView,origin:originView};const mainPage=sectionFor(page);$('nav').innerHTML=navs.filter(n=>sectionFor(n[0])===n[0]).map(([id,label,ico])=>`<button class="${mainPage===id?'active':''}" data-action="nav" data-id="${id}" ${mainPage===id?'aria-current="page"':''}><span class="ico" aria-hidden="true">${ico}</span>${label}</button>`).join('');$('crumb').textContent='Lernraum / '+(navs.find(n=>n[0]===page)?.[1]||'Heute');$('app').innerHTML=views[page]();const h=$('app').querySelector('h1');if(h && page!=='himmelsarchiv' && !(session||selected||assessmentRun||flashRun||adventureOpenId)){const after=h.nextElementSibling?.tagName==='P'?h.nextElementSibling:h;after.insertAdjacentHTML('afterend',sectionTools(page))}applyPreferences();mountDistrict();foundryMount();originMount();if(session){state.resume=session.stage==='done'?null:structuredClone(session);persist();}}
-function change(action,id){if(originAction(action,id)||foundryAction(action,id)||districtAction(action,id)||knowledgeAction(action,id)||forgeAction(action,id)||realityAction(action,id)||materialAction(action,id)||assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'toggleDailyDiscovery':state.dailyDiscovery=!state.dailyDiscovery;persist();render();document.querySelector('[data-action="toggleDailyDiscovery"]')?.focus();break;case 'priorityMode':if(['balanced','review','exploration'].includes(id)){state.priorityMode=id;persist();render()}break;case 'reviewRound':startReviewRound();break;case 'fieldMission':startFieldMission();break;case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();document.querySelector('[data-action="motion"]')?.focus();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);location.hash='entdecken';render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':startDiagnostic(Number(id));break;case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg(q.type==='estimate'?'Gib zwei Zahlen ein. Die Untergrenze muss kleiner als die Obergrenze sein.':'Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';const before=state;state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);if(state!==before)knowledgeAtlasEvent(s,s.tasks[s.index].node,q.id,state.attempts.at(-1));s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();const feedback=$('app').querySelector('.feedback');if(feedback){feedback.tabIndex=-1;feedback.focus()}break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);if(s.diagnostic){advanceDiagnostic(s,action==='skip');break}const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){const revision=state.savedRevision;state={...pending,savedRevision:revision};pending=null;adventureOpenId=null;assessmentRun=null;persist(true);msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state={...E.initial(),savedRevision:state.savedRevision};adventureOpenId=null;assessmentRun=null;persist(true);render()}break;}}
+function change(action,id){if(intelligenceAction(action,id)||originAction(action,id)||foundryAction(action,id)||districtAction(action,id)||knowledgeAction(action,id)||forgeAction(action,id)||realityAction(action,id)||materialAction(action,id)||assessmentAction(action,id)||activeAction(action,id)||flashcardAction(action,id)||playAction(action,id)||universeAction(action,id))return;let s=session;switch(action){case 'toggleDailyDiscovery':state.dailyDiscovery=!state.dailyDiscovery;persist();render();document.querySelector('[data-action="toggleDailyDiscovery"]')?.focus();break;case 'priorityMode':if(['balanced','review','exploration'].includes(id)){state.priorityMode=id;persist();render()}break;case 'reviewRound':startReviewRound();break;case 'fieldMission':startFieldMission();break;case 'adaptiveStart':startAdaptive(adaptiveOptions());break;case 'customMinutes':{const v=Number($('customMinutes')?.value);if(!Number.isInteger(v)||v<5||v>60){msg('Bitte 5 bis 60 ganze Minuten wählen.');break}state={...state,minutes:v};persist();msg('');render();break}case 'moreLearn':learnListLimit+=80;render();break;case 'miniSubmit':case 'miniReveal':case 'miniRetry':miniAction(action);break;case 'generate':{const q=InfinityEngine.make(id,variantSeed(),Number($('genLevel')?.value||2));if(q)start(id,'practice',q.id);break}case 'trainGenerated':{const id=Number($('trainSubject')?.value),n=bySubject(id).find(n=>InfinityEngine.configs[n.id]);if(!n){msg('Für dieses Fach ist noch kein regelbasierter Laufzeitgenerator vorhanden.');break}const q=InfinityEngine.make(n.id,variantSeed(),2);start(n.id,'practice',q.id);break}case 'coverageDetail':$('app').innerHTML=universeCoverageDetail();break;case 'focusNote':{const t=$('focusNote')?.value.trim();if(t&&node(id)){state={...state,notes:[...state.notes,{title:node(id).title,text:t}]};persist();msg('Notiz gespeichert.');render()}break}case 'memoryRating':if(s?.stage==='feedback'&&s.result===1&&!s.hint){const task=s.tasks[s.index],n=node(task.node),q=getItem(n,task.item);if(E.isRetrieval(q)&&['Hard','Good','Easy'].includes(id)&&s.reviewAt){state={...state,reviews:{...state.reviews,[q.reviewKey||q.id]:E.memorySchedule(s.previousReview,n,q,1,false,s.reviewAt,state.retention??.9,id)}};s.rating=id;persist();render()}}break;case 'retention':state=E.changeRetention(state,Number(id));persist();render();break;case 'guideReveal':case 'guideReset':guideCheckAction(action);break;case 'guideNext':if(s&&s.stage==='intro'){s.guideStep=Math.min((s.guideStep||0)+1,guideSections(node(s.nid)).length-1);render()}break;case 'guidePrev':if(s&&s.stage==='intro'){s.guideStep=Math.max(0,(s.guideStep||0)-1);render()}break;case 'guideJump':if(s&&s.stage==='intro'){s.guideStep=Number(id);render()}break;case 'repair':if(s?.stage==='feedback'){s.repair=!s.repair;render()}break;case 'speakReading':speakReading(id);break;case 'depthTab':depthTab=id;render();break;case 'path':startPath(Number(id));break;case 'resume':resumeSession();break;case 'train':launchTraining(id);break;case 'favorite':toggleFavorite(id);break;case 'theme':state.theme=id;persist();render();break;case 'motion':state.reduced=!state.reduced;persist();render();document.querySelector('[data-action="motion"]')?.focus();break;case 'atlasSubject':atlasSubject=Number(id);atlasTopicFilter='';render();$('atlasSelect')?.focus();break;case 'atlasTopic':atlasTopicFilter=id;render();[...document.querySelectorAll('[data-action="atlasTopic"]')].find(b=>b.dataset.id===id)?.focus();break;case 'searchTask':{const n=nodes.find(x=>x.items.some(q=>q.id===id));if(n)start(n.id,'practice',id);break}case 'searchNote':nav('wissen');$('private-note-'+Number(id))?.scrollIntoView({block:'center'});break;case 'moreLibrary':libraryLimit+=60;$('knowledgeResults').innerHTML=knowledgeResults();break;case 'nav':nav(id);break;case 'subject':courseSelection=null;subjectLevel='all';page='entdecken';selected=Number(id);location.hash='entdecken';render();window.scrollTo(0,0);break;case 'goal':{let v=Number(id);state={...state,goals:state.goals.includes(v)?state.goals.filter(x=>x!==v):[...state.goals,v]};persist();render();break}case 'minutes':{const v=Number(id);if(Number.isInteger(v)&&v>=5&&v<=60){state={...state,minutes:v};persist();render()}break}case 'start':start(id);break;case 'review':{let r=state.reviews[id];if(r){const n=node(r.node),q=id.endsWith('-g07-review')?InfinityEngine.make(r.node,variantSeed(),2):getItem(n,id);if(q)start(r.node,'review',q.id);}break}case 'diagnostic':startDiagnostic(Number(id));break;case 'exit':session=null;render();break;case 'begin':s.stage='question';render();break;case 'choose':if(s.stage==='question'){s.answer=id;render()}break;case 'hint':if(s.mode==='exam')break;s.hint=true;s.helpLevel=Math.min(3,(s.helpLevel||0)+1);render();break;case 'submit':{if(!s||s.stage!=='question')break;let q=getItem(node(s.tasks[s.index].node),s.tasks[s.index].item);if(!E.structuredComplete(q,s.answer)){msg(q.type==='estimate'?'Gib zwei Zahlen ein. Die Untergrenze muss kleiner als die Obergrenze sein.':'Bitte fülle die Antwort vollständig aus oder überspringe die Aufgabe.');break}msg('');s.result=E.grade(q,s.answer);s.previousReview=state.reviews[q.reviewKey||q.id]||null;s.reviewAt=Date.now();s.rating='Good';const before=state;state=E.record(state,node(s.tasks[s.index].node),q,s.answer,s.hint,s.reviewAt,undefined,s.mode);if(state!==before)knowledgeAtlasEvent(s,s.tasks[s.index].node,q.id,state.attempts.at(-1));s.answers.push(s.result);if(s.mode==='exam'){(s.responses??=[]).push({index:s.index,answer:s.answer,score:s.result});advanceExam(s);break}s.stage='feedback';persist();render();const feedback=$('app').querySelector('.feedback');if(feedback){feedback.tabIndex=-1;feedback.focus()}break}case 'skip':case 'next':if(action==='skip'&&s.mode==='exam'){s.answers.push(null);(s.responses??=[]).push({index:s.index,answer:'',score:null});advanceExam(s);break}if(action==='skip')s.answers.push(null);if(s.diagnostic){advanceDiagnostic(s,action==='skip');break}const previous=s.tasks[s.index].node;s.index++;s.stage=s.index>=s.tasks.length?'done':'question';if(s.stage!=='done'&&(s.mode==='learn'&&s.tasks[s.index].node!==previous||s.mode==='adaptive'&&s.tasks[s.index].intro)){s.nid=s.tasks[s.index].node;s.stage='intro';s.guideStep=0;state={...state,seen:{...state.seen,[s.nid]:new Date().toISOString()}};}if(s.stage==='done'){state.resume=null;}s.activePick=null;s.hint=false;s.helpLevel=0;s.repair=false;s.answer='';s.result=null;render();break;case 'pause':state={...state,paused:state.paused.includes(id)?state.paused.filter(x=>x!==id):[...state.paused,id]};persist();render();break;case 'note':{let title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text){msg('Bitte Titel und Notiz eingeben.');break}state={...state,notes:[...state.notes,{title,text}]};persist();msg('Notiz gespeichert.');render();break}case 'deleteNote':state={...state,notes:state.notes.filter((_,i)=>i!==Number(id))};persist();render();break;case 'export':{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='nova-profil.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}case 'import':$('backup').click();break;case 'confirmImport':if(pending){const revision=state.savedRevision;state={...pending,savedRevision:revision};pending=null;adventureOpenId=null;assessmentRun=null;persist(true);msg('Backup übernommen.');render()}break;case 'cancelImport':pending=null;$('importPreview').innerHTML='';break;case 'reset':if(confirm('Alle persönlichen Daten in dieser NOVA-Version löschen?')){state={...E.initial(),savedRevision:state.savedRevision};adventureOpenId=null;assessmentRun=null;persist(true);render()}break;}}
 document.addEventListener('click',e=>{if(e.target.closest('.skip-content')){e.preventDefault();$('mainContent').focus();$('mainContent').scrollIntoView();return}let b=e.target.closest('button[data-action]');if(b&&!b.disabled)change(b.dataset.action,b.dataset.id)});document.addEventListener('input',e=>{if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='guideCheckAnswer'&&session?.stage==='intro'){const key=session.nid+':'+(session.guideStep||0);session.guideChecks={...session.guideChecks,[key]:{...session.guideChecks?.[key],answer:e.target.value.slice(0,1000)}};state.resume=structuredClone(session);persist()}if(e.target.id==='playPrediction')labPrediction=e.target.value;if(e.target.id==='playLabSlider'){labValue=Number(e.target.value);labRevealed=false;$('playLabOutput').textContent=labValue.toLocaleString('de-DE');}if(e.target.id==='search'){query=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='knowledgeSearch'){query=e.target.value;libraryLimit=60;$('knowledgeResults').innerHTML=knowledgeResults()}if(e.target.id==='answer'&&session){session.answer=e.target.value;state.resume=structuredClone(session);persist()} if(e.target.id==='globalSearch')commandResults(e.target.value)});document.addEventListener('change',async e=>{if(e.target.id==='assessmentSubject'){assessmentAction('assessmentSubject',e.target.value);return}if(e.target.id==='cardsKind'){flashcardAction('cardsKind',e.target.value);return}if(e.target.id==='cardsSubject'){flashcardAction('cardsScope',e.target.value);return}if(e.target.id==='cardsCount'){flashCount=Number(e.target.value);return}if(e.target.id==='adaptiveScope'){adaptiveScope=e.target.value;render();$('adaptiveScope')?.focus();return;}if(e.target.hasAttribute('data-structured'))updateStructuredAnswer();if(e.target.id==='playLabSlider'){render();$('playLabSlider')?.focus();return;}if(e.target.id==='subjectLevel'){subjectLevel=e.target.value;render()}if(e.target.id==='category'){category=e.target.value;$('results').innerHTML=cards()}if(e.target.id==='available'){available=e.target.checked;$('results').innerHTML=cards()}if(e.target.id==='backup'){try{let f=e.target.files[0];if(!f||f.size>20e6)throw Error('Datei fehlt oder zu groß');let d=JSON.parse(await f.text());if(!E.validBackup(d))throw Error('Ungültiges Profilformat');pending=d;$('importPreview').innerHTML=`<div class="feedback">Backup enthält ${d.attempts.length} Versuche und ${d.goals.length} Lernziele. Bestehende Daten werden ersetzt.<div class="actions">${button('Ersetzen bestätigen','confirmImport','primary')}${button('Abbrechen','cancelImport')}</div></div>`}catch(err){msg('Import abgelehnt: '+err.message)}}});document.addEventListener('keydown',e=>{if(page==='karten'&&flashRun&&!flashRun.revealed&&flashRun.index<flashRun.entries.length&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a,[contenteditable]')&&!$('command').open){e.preventDefault();change('cardsReveal','');return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Enter'&&e.target.id==='assessmentAnswer'){change('assessmentSubmit','');return}if(e.key==='Enter'&&e.target.id==='answer'&&e.target.tagName!=='TEXTAREA')change('submit','')});$('profileBtn').onclick=()=>nav('profil');$('searchBtn').onclick=openSearch;$('closeSearch').onclick=()=>$('command').close();$('command').addEventListener('click',e=>{if(e.target.closest('button[data-action]'))$('command').close()});window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(navs.some(n=>n[0]===p)&&p!==page){page=p;selected=null;session=null;if(p!=='karten')flashRun=null;if(p!=='play')adventureOpenId=null;if(p!=='training')assessmentRun=null;render()}});
 /* Extended product surfaces; no network or private telemetry. */
 let libraryLimit=60, atlasSubject=1;
@@ -298,13 +304,14 @@ function commandResults(text){
  const matches=q?NovaSearch.top(searchIndex(),q):{node:[],task:[],matched:0,fallback:false};
  const noteHits=q?state.notes.map((n,i)=>({...n,i})).filter(n=>terms.every(t=>searchNorm(n.title+" "+n.text).includes(t))).slice(0,5):[];
  const resultRow=(x,action)=>'<button type="button" class="commandrow search-hit" data-action="'+action+'" data-id="'+esc(x.id)+'"><strong>'+esc(x.title)+'</strong>'+(x.context?'<small>'+esc(x.context)+'</small>':'')+'</button>';
- const lessons=matches.node,tasks=matches.task;
+ const lessons=matches.node,tasks=matches.task, generated=q?originMatches(text):[];
  $("commandResults").innerHTML='<div class="eyebrow">Navigation</div>'+pageHits.map(x=>button(x[1],"nav","commandrow",x[0])).join("")+
  (matches.fallback&&matches.matched?'<p class="muted" role="status">Ähnliche Suchbegriffe – mögliche Schreibvarianten oder Synonyme.</p>':"")+
  (lessons.length?'<div class="eyebrow search-group">Lerninhalte</div>'+lessons.map(x=>resultRow(x,"start")).join(""):"")+
+ (generated.length?'<div class="eyebrow search-group">KI-Erweiterungen</div>'+generated.map(p=>resultRow({id:p.id,title:p.content.title,context:p.attachment?.path.join(' › ')||p.topic},"origin-open")).join(""):"")+
  (tasks.length?'<div class="eyebrow search-group">Aufgaben</div>'+tasks.map(x=>resultRow(x,"searchTask")).join(""):"")+
  (noteHits.length?'<div class="eyebrow search-group">Private Notizen</div>'+noteHits.map(n=>button(n.title||"Notiz","searchNote","commandrow",n.i)).join(""):"")+
- (!pageHits.length&&!matches.matched&&!noteHits.length?'<p>Keine Treffer. Versuche einen kürzeren Fachbegriff.</p>':"");
+ (!pageHits.length&&!matches.matched&&!noteHits.length&&!generated.length?'<p>Keine Treffer. Versuche einen kürzeren Fachbegriff.</p>':"");
 }
 function lessonVisual(n){if(!['s14-n1','s14-v04-6','s19-n1','s19-v04-1','s71-n1'].includes(n.id))return '';let mode=n.id==='s19-n1'?'wave':n.id==='s19-v04-1'?'force':n.id==='s71-n1'?'market':'parabola';let label={wave:'Amplitude A',force:'Resultierende Kraft F',market:'Nachfrageverschiebung',parabola:'Koeffizient a'}[mode];return `<section class="card visual"><h3>Interaktives Modell</h3><p>${esc({wave:'Verändere die Amplitude bei konstanter Periodendauer.',force:'Verändere die resultierende Kraft bei einer festen Modellmasse von 2 kg.',market:'Verschiebe die lineare Nachfragekurve; das Angebot bleibt gleich.',parabola:'Verändere a in y = a·x².'}[mode])}</p><label for="visualSlider">${label}</label><input id="visualSlider" type="range" min="${mode==='parabola'?-2:mode==='market'?-4:0}" max="${mode==='force'?12:mode==='market'?4:2}" step="${mode==='force'||mode==='market'?1:.1}" value="1" data-mode="${mode}"><div id="visualOutput">${visualPlot(mode,1)}</div></section>`}
 function visualPlot(mode,v){v=Number(v);const W=440,H=184;const axes=`<path d="M30 90 H420 M225 10 V168" stroke="currentColor" opacity=".35" fill="none"/>`;let pts=[],other='',caption='';if(mode==='parabola'||mode==='wave'){for(let i=0;i<=100;i++){let x=-3+i*.06,y=mode==='parabola'?v*x*x:v*Math.sin(x*2);pts.push(`${(225+x*60).toFixed(1)},${(90-y*(mode==='parabola'?8:36)).toFixed(1)}`)}caption=mode==='parabola'?`a = ${v.toFixed(1)} · ${v===0?'y = 0':v>0?'nach oben geöffnet':'nach unten geöffnet'}`:`Amplitude = ${v.toFixed(1)} · Periode unverändert`;}if(mode==='force'){other=`<rect x="165" y="60" width="70" height="50" rx="8" fill="var(--active)" stroke="var(--accent)"/><path d="M235 85 H${235+v*12}" stroke="var(--accent)" stroke-width="4"/><text x="175" y="90" fill="currentColor">2 kg</text>`;caption=`F = ${v} N · a = ${(v/2).toFixed(1)} m/s²`;}if(mode==='market'){let x0=50,y0=154;other=`<path d="M${x0} 20 V${y0} H400" stroke="currentColor" opacity=".35" fill="none"/><path d="M70 140 L390 30" stroke="#73a9dc" stroke-width="3"/><path d="M70 ${30-v*5} L390 ${140-v*5}" stroke="var(--accent)" stroke-width="3"/><text x="68" y="17" fill="currentColor" font-size="11">Preis</text><text x="350" y="170" fill="currentColor" font-size="11">Menge</text>`;caption='Blau: Angebot · Violett: Nachfrage · Schematisches Modell';}return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(caption)}">${['wave','parabola'].includes(mode)?axes:''}${pts.length?`<polyline points="${pts.join(' ')}" stroke="var(--accent)" stroke-width="2.5" fill="none"/>`:''}${other}</svg><small>${esc(caption)}</small>`}
@@ -379,7 +386,7 @@ function modelMarkup(mode,v){v=Number(v);const ink='currentColor',accent='var(--
 function infinityModel(mode){const c=modelConfigs[mode];if(!c)return '';const saved=session?.activePredictions?.[session.nid+':'+mode],initial=saved?ACTIVE_PREDICTIONS[mode]?.target??c[5]:c[5];return `<section class="lab"><div class="eyebrow">Interaktives Lernlabor</div><h3>${esc(c[0])}</h3>${activePredictionView(mode)}<div id="infinityPlot">${modelMarkup(mode,initial)}</div><label for="infinityRange">${esc(c[1])}</label><input id="infinityRange" aria-label="${esc(c[1])}" type="range" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${initial}" data-model="${mode}"><p class="muted">Verändere einen Parameter, beobachte die Wirkung und erkläre den Zusammenhang.</p></section>`}
 function generatorControls(n){if(!InfinityEngine.configs[n.id])return '';return `<div class="infinity-gen"><div class="eyebrow">Aufgabenlabor</div><h3>Neue Übungsvariante</h3><label for="genLevel">Parameterumfang</label><select id="genLevel"><option value="1">Einfach</option><option value="2" selected>Mittel</option><option value="3">Erweitert</option></select>${button('Neue Aufgabe erzeugen','generate','primary',n.id)}<small>Regelbasierte Varianten derselben Aufgabenfamilie, kein KI-Text und kein zusätzlicher unabhängiger Kompetenznachweis.</small></div>`}
 function infinityView(n,top){const ss=guideSections(n);let i=Math.max(0,Math.min(session.guideStep||0,ss.length-1)),v=ss[i];const fresh=!!n.infinityVersion;const checkpoint=v.item?getItem(n,v.item):null;const checkKey=n.id+':'+i;let check=session.mini?.[checkKey];let stage=checkpoint?`<section class="microcheck"><div class="eyebrow">${checkpoint.type==='open'?'Transfer · Selbstkontrolle':'Aktiver Wissensabruf · Übung'}</div><h3>${esc(checkpoint.prompt)}</h3><label for="miniAnswer">Dein eigener Lösungsversuch</label><textarea rows="3" id="miniAnswer" ${check?.submitted?'disabled':''}>${esc(check?.answer||'')}</textarea>${check?.submitted?`<div class="feedback"><strong>${check.score===1?'Richtig':check.score===0?'Noch nicht richtig':'Selbstkontrolle / nicht automatisch bewertbar'}</strong><p>${esc(checkpoint.feedback)}</p><small>${esc(checkpoint.answers.join(' / '))}</small></div>${button('Neuen Versuch starten','miniRetry')}`:`<div class="actions">${button('Antwort prüfen','miniSubmit','primary')}${button('Musterlösung ansehen','miniReveal','ghost')}</div>`}<small>Dieser geführte Selbstcheck zählt nicht als unabhängiger Kompetenznachweis. Das anschließende Training speichert reguläre Versuche.</small></section>`:guideCheck(n,i);
- return top+`<div class="focus-heading"><div class="eyebrow">${esc(subject(n.subject).title)} / ${fresh?'INFINITY LERNMODUL':'Bestehender Lernentwurf'}</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p>${foundryEntry(n)}</div><div class="focus-space"><aside class="focus-nav"><div class="eyebrow">Lernpfad</div><div class="focus-track">${ss.map((s,j)=>`<button class="guide-link ${i===j?'current':''}" ${i===j?'aria-current="step"':''} data-action="guideJump" data-id="${j}"><span>${String(j+1).padStart(2,'0')}</span>${esc(s.title.replace(/^\d+ · /,''))}</button>`).join('')}</div>${button('Selbstständig trainieren','begin','primary')}<small>${fresh?'Neu strukturierter Lernentwurf':'Inhaltlicher Tiefenausbau offen'}</small></aside><div class="focus-main"><div class="row between"><span class="eyebrow">${i+1} / ${ss.length} · Lernabschnitt</span><span class="pill">${esc(levelNames[n.level??1])}</span></div><div class="bar"><span style="width:${100*(i+1)/(ss.length+1)}%"></span></div><article class="card focus-lesson"><h2>${esc(v.title.replace(/^\d+ · /,''))}</h2>${v.text.split('\n').filter(Boolean).map(t=>`<p class="lesson-body">${esc(t)}</p>`).join('')}${n.infinityVisual&&i===0?infinityModel(n.infinityVisual):i===0?lessonVisual(n):''}${i===0?staticDiagramView(n):''}${n.reading&&i===0?readingView(n):''}${stage}</article><div class="actions focus-actions">${i?button('‹ Zurück','guidePrev','ghost'):''}${i<ss.length-1?button('Weiter zum nächsten Abschnitt','guideNext','primary'):button('Jetzt selbstständig üben','begin','primary')}${i<ss.length-1?button('Direkt üben','begin','ghost'):''}</div><details class="card"><summary>Fachliche Kurzreferenz & Quellen</summary><p>${esc(n.explanation)}</p>${n.method?`<p>${esc(n.method)}</p>`:''}${n.example?`<p>${esc(n.example)}</p>`:''}${n.trap?`<p>${esc(n.trap)}</p>`:''}${n.deepening?`<p>${esc(n.deepening)}</p>`:''}${sourceLink(n)}<p>Fachlicher Prüfstatus: Lernentwurf; keine unabhängige Freigabe.</p></details></div><aside class="focus-tutor"><div class="eyebrow">Lernassistent · lokal</div><h3>Wobei brauchst du Hilfe?</h3><div class="tutor-actions">${ss.map((s,j)=>[s,j]).filter(([s])=>['understand','method','example','contrast','recall','transfer'].includes(s.kind)||/Schritt|Beispiel|Fehler|Kernprinzip/.test(s.title)).map(([s,j])=>button(({understand:'Grundidee erklären',method:'Schritt für Schritt',example:'Beispiel ansehen',contrast:'Typische Fehler prüfen',recall:'Wissen selbst abrufen',transfer:'Transferaufgabe lösen'})[s.kind]||s.title,'guideJump','',j)).join('')||button('Zur Erklärung','guideJump','','0')}</div>${generatorControls(n)}${(n.prerequisites||[]).length?`<h3>Vorwissen</h3>${n.prerequisites.map(id=>node(id)?button(node(id).title,'start','',id):'').join('')}`:''}<h3>Verknüpfungen</h3>${(n.related||[]).slice(0,4).map(id=>node(id)?button(node(id).title,'start','',id):'').join('')||'<small>Keine geprüften Querverbindungen für diesen Knoten hinterlegt.</small>'}<div class="actions">${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholung aktivieren':'Wiederholung pausieren','pause','',n.id)}</div><details><summary>Eigene Notiz</summary><label for="focusNote">Notiz zu ${esc(n.title)}</label><textarea id="focusNote" rows="3"></textarea>${button('Notiz speichern','focusNote','',n.id)}</details><small>Der Lernassistent navigiert zu vorhandenen Erklärungen und Aufgaben. Er ist keine generative KI.</small></aside></div></div>`;
+ return top+`<div class="focus-heading"><div class="eyebrow">${esc(subject(n.subject).title)} / ${fresh?'INFINITY LERNMODUL':'Bestehender Lernentwurf'}</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p>${foundryEntry(n)}${intelligenceEntry('node:'+n.id)}</div><div class="focus-space"><aside class="focus-nav"><div class="eyebrow">Lernpfad</div><div class="focus-track">${ss.map((s,j)=>`<button class="guide-link ${i===j?'current':''}" ${i===j?'aria-current="step"':''} data-action="guideJump" data-id="${j}"><span>${String(j+1).padStart(2,'0')}</span>${esc(s.title.replace(/^\d+ · /,''))}</button>`).join('')}</div>${button('Selbstständig trainieren','begin','primary')}<small>${fresh?'Neu strukturierter Lernentwurf':'Inhaltlicher Tiefenausbau offen'}</small></aside><div class="focus-main"><div class="row between"><span class="eyebrow">${i+1} / ${ss.length} · Lernabschnitt</span><span class="pill">${esc(levelNames[n.level??1])}</span></div><div class="bar"><span style="width:${100*(i+1)/(ss.length+1)}%"></span></div><article class="card focus-lesson"><h2>${esc(v.title.replace(/^\d+ · /,''))}</h2>${v.text.split('\n').filter(Boolean).map(t=>`<p class="lesson-body">${esc(t)}</p>`).join('')}${n.infinityVisual&&i===0?infinityModel(n.infinityVisual):i===0?lessonVisual(n):''}${i===0?staticDiagramView(n):''}${n.reading&&i===0?readingView(n):''}${stage}</article><div class="actions focus-actions">${i?button('‹ Zurück','guidePrev','ghost'):''}${i<ss.length-1?button('Weiter zum nächsten Abschnitt','guideNext','primary'):button('Jetzt selbstständig üben','begin','primary')}${i<ss.length-1?button('Direkt üben','begin','ghost'):''}</div><details class="card"><summary>Fachliche Kurzreferenz & Quellen</summary><p>${esc(n.explanation)}</p>${n.method?`<p>${esc(n.method)}</p>`:''}${n.example?`<p>${esc(n.example)}</p>`:''}${n.trap?`<p>${esc(n.trap)}</p>`:''}${n.deepening?`<p>${esc(n.deepening)}</p>`:''}${sourceLink(n)}<p>Fachlicher Prüfstatus: Lernentwurf; keine unabhängige Freigabe.</p></details></div><aside class="focus-tutor"><div class="eyebrow">Lernassistent · lokal</div><h3>Wobei brauchst du Hilfe?</h3><div class="tutor-actions">${ss.map((s,j)=>[s,j]).filter(([s])=>['understand','method','example','contrast','recall','transfer'].includes(s.kind)||/Schritt|Beispiel|Fehler|Kernprinzip/.test(s.title)).map(([s,j])=>button(({understand:'Grundidee erklären',method:'Schritt für Schritt',example:'Beispiel ansehen',contrast:'Typische Fehler prüfen',recall:'Wissen selbst abrufen',transfer:'Transferaufgabe lösen'})[s.kind]||s.title,'guideJump','',j)).join('')||button('Zur Erklärung','guideJump','','0')}</div>${generatorControls(n)}${(n.prerequisites||[]).length?`<h3>Vorwissen</h3>${n.prerequisites.map(id=>node(id)?button(node(id).title,'start','',id):'').join('')}`:''}<h3>Verknüpfungen</h3>${(n.related||[]).slice(0,4).map(id=>node(id)?button(node(id).title,'start','',id):'').join('')||'<small>Keine geprüften Querverbindungen für diesen Knoten hinterlegt.</small>'}<div class="actions">${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${button(state.paused.includes(n.id)?'Wiederholung aktivieren':'Wiederholung pausieren','pause','',n.id)}</div><details><summary>Eigene Notiz</summary><label for="focusNote">Notiz zu ${esc(n.title)}</label><textarea id="focusNote" rows="3"></textarea>${button('Notiz speichern','focusNote','',n.id)}</details><small>Der Lernassistent navigiert zu vorhandenen Erklärungen und Aufgaben. Er ist keine generative KI.</small></aside></div></div>`;
 }
 function infinityCoverage(){const s=DATA.infinitySummary;return `<section class="card"><div class="eyebrow">Project Infinity · Inhaltsproduktion</div><h2>Fachliche Abdeckung</h2><p>${s.expandedNodes} von ${s.nodes} ursprünglichen Lernknoten wurden in dieser Version inhaltlich erweitert. ${s.expandedSubjects} von ${s.subjects} Fächern wurden dabei erreicht. Der gesamte Lehrtextbestand ist rechnerisch um ${Math.round((s.wordFactor-1)*100)} % gewachsen.</p><div class="bar"><span style="width:${100*s.expandedNodes/s.nodes}%"></span></div><p>25X-Ziel: ${s.numeric25xNodes} Knoten erreichen den rechnerischen Faktor; ${s.verified25xNodes} fachlich verifiziert. Curriculumvollständigkeit und unabhängige Fachprüfung bleiben offen.</p>${button('Produktion je Fach ansehen','coverageDetail','ghost')}</section>`}
 function coverageDetail(){let html=heading('PROJECT INFINITY','Produktionsstand','Messwerte beschreiben tatsächliche Inhalte, keine fachliche Freigabe.');for(let s of subjects){let ns=bySubject(s.id),count=ns.filter(n=>n.infinityVersion).length;html+=`<div class="card row between"><div><strong>${esc(s.title)}</strong><small>${count} von ${ns.length} Knoten neu bearbeitet</small><div class="bar"><span style="width:${100*count/ns.length}%"></span></div></div>${button('Fach öffnen','subject','',s.id)}</div>`}return html}
@@ -453,12 +460,12 @@ const readMap=()=>state.bookRead&&typeof state.bookRead==='object'?state.bookRea
 function courseFor(n){return subject(n.subject).courses.find(c=>c.nodeIds.includes(n.id));}
 function courseNav(n){const c=courseFor(n);if(!c)return '';let i=c.nodeIds.indexOf(n.id),prev=c.nodeIds[i-1],next=c.nodeIds[i+1];return `<div class="course-next"><div class="muted">${esc(levelNames[c.level])} · Lektion ${i+1} von ${c.nodeIds.length}</div><div class="actions">${button('Kursübersicht','openCourse','ghost',n.subject+':'+c.level)}${prev?button('‹ Vorherige Lektion','bookOpen','',prev):''}${next?button('Nächste Lektion ›','bookOpen','primary',next):'<span class="pill">Letzte vorhandene Lektion</span>'}</div></div>`;}
 function universeDetail(){const s=subject(selected);if(!s)return discover();const ns=bySubject(s.id),read=readMap(),chosen=courseSelection!==null?s.courses.find(c=>c.level===courseSelection):null;const tried=new Set(state.attempts.map(a=>a.node));let cards=s.courses.map(c=>{let done=c.nodeIds.filter(id=>read[id]).length;return `<article class="card universe-card">${coverImg(s,c.level)}<div class="universe-card-body"><div class="eyebrow">Kursstufe ${c.level+1} · Entwurf</div><h3>${esc(levelNames[c.level])}</h3><p>${c.nodeIds.length} vorhandene Lektionen · ${done} als gelesen markiert</p><div class="bar"><span style="width:${100*done/c.nodeIds.length}%"></span></div>${button('Kurs öffnen','openCourse','primary',s.id+':'+c.level)}</div></article>`}).join('');
- const hero=button('‹ Alle Wissensgebiete','nav','ghost','entdecken')+`<div class="universe-hero card">${coverImg(s)}<div><div class="eyebrow">${esc(cat(s.category).title)} / WISSENSGEBIET</div><h1>${esc(s.title)}</h1><p>${esc(s.description)}</p><p class="muted">${ns.length} Lektionen · ${s.topics.length} Themen · ${s.courses.length} vorhandene Kursstufen</p><div class="actions">${button('Beim Einstieg beginnen','bookOpen','primary',s.courses[0].nodeIds[0])}${button(state.goals.includes(s.id)?'Lernziel entfernen':'Als Lernziel hinzufügen','goal','',s.id)}${button('Freiwilliger Wissenscheck','diagnostic','',s.id)}</div></div></div>`;
- if(!chosen)return hero+`<h2>Dein Lernweg</h2><p>Beginne bei der ersten vorhandenen Stufe oder wähle eine passende Vertiefung. Die Reihenfolge ist ein redaktioneller Entwurf; sie ist noch kein vollständiges Curriculum und keine GER-Einstufung.</p><div class="universe-grid">${cards}</div><details class="card"><summary>Alle Themen und Unterthemen</summary><div class="tree">${s.topics.map(tree).join('')}</div></details>`+banner();
+ const hero=button('‹ Alle Wissensgebiete','nav','ghost','entdecken')+`<div class="universe-hero card">${coverImg(s)}<div><div class="eyebrow">${esc(cat(s.category).title)} / WISSENSGEBIET</div><h1>${esc(s.title)}</h1><p>${esc(s.description)}</p><p class="muted">${ns.length} Lektionen · ${s.topics.length} Themen · ${s.courses.length} vorhandene Kursstufen</p><div class="actions">${button('Beim Einstieg beginnen','bookOpen','primary',s.courses[0].nodeIds[0])}${button(state.goals.includes(s.id)?'Lernziel entfernen':'Als Lernziel hinzufügen','goal','',s.id)}${button('Freiwilliger Wissenscheck','diagnostic','',s.id)}</div>${intelligenceEntry('subject:'+s.id)}</div></div>`;
+ if(!chosen)return hero+`<h2>Dein Lernweg</h2><p>Beginne bei der ersten vorhandenen Stufe oder wähle eine passende Vertiefung. Die Reihenfolge ist ein redaktioneller Entwurf; sie ist noch kein vollständiges Curriculum und keine GER-Einstufung.</p><div class="universe-grid">${cards}</div><details class="card"><summary>Alle Themen und Unterthemen</summary><div class="tree">${s.topics.map(t=>tree(t,s.id)).join('')}</div></details>`+banner();
  const first=chosen.nodeIds.find(id=>!read[id])||chosen.nodeIds[0];return hero+`<section class="card course-head"><div class="row between"><div><div class="eyebrow">GEORDNETER LERNWEG</div><h2>${esc(levelNames[chosen.level])}</h2><p>${chosen.nodeIds.length} Lektionen · ${chosen.nodeIds.filter(id=>read[id]).length} gelesen · ${chosen.nodeIds.filter(id=>tried.has(id)).length} mit Übungsversuchen</p></div>${button('Alle Kursstufen','openCourse','ghost',s.id+':all')}</div><div class="actions">${button('Kurs von vorn starten','bookOpen','',chosen.nodeIds[0])}${button('Lesen fortsetzen','bookOpen','primary',first)}</div><p class="muted">Abschlussziel: die ausgewiesenen Lernziele der Lektionen erklären und anhand eigener Aufgaben überprüfen. Lesen allein zählt nicht als Kompetenznachweis.</p></section><div class="course-timeline">${chosen.nodeIds.map((id,i)=>{let n=node(id);return `<article class="course-entry"><span class="course-number ${read[id]?'read':''}">${read[id]?'✓':String(i+1).padStart(2,'0')}</span><div><div class="eyebrow">${esc(s.topics.find(t=>t.id===n.topic)?.title||'Kapitel')}</div><h3>${esc(n.title)}</h3><p>${esc(n.goal)}</p><small>${n.items.length} Aufgaben · ${read[id]?'Gelesen':'Noch nicht als gelesen markiert'}${tried.has(id)?' · Übung bearbeitet':''}</small></div><div class="actions">${button('Lesen','bookOpen','primary',id)}${button('Geführt lernen','start','',id)}</div></article>`}).join('')}</div>`+banner();
 }
 function bookSections(n){const existing=guideSections(n);const candidates=[...existing,...[['Kernprinzip',n.explanation],['Methode',n.method],['Beispiele',n.example],['Typische Fehler',n.trap],['Vertiefung',n.deepening]].filter(x=>x[1]).map(([title,text])=>({title,text}))];let seen=new Set();return candidates.filter(s=>!s.item&&s.text&& !['Wende die Regel auf die folgenden Aufgaben an.','Verwechsle Wiedererkennung nicht mit selbstständiger Anwendung.'].includes(s.text)&&!seen.has(s.text)&&seen.add(s.text));}
-function bookView(n,top){const secs=bookSections(n),mark=state.bookmarks?.[n.id];return top+`<div class="book-head"><div class="eyebrow">${esc(subject(n.subject).title)} · LEHRBUCH</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p>${foundryEntry(n)}${courseNav(n)}<div class="actions">${button('Geführter Lernmodus','bookToggle','',n.id)}${button('Übungen starten','begin','primary')}${button(readMap()[n.id]?'Als ungelesen markieren':'Als gelesen markieren','bookRead','',n.id)}${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${Number.isInteger(mark)&&secs[mark]?button('Zum Lesezeichen','bookJump','',mark):''}</div></div><div class="book-layout"><nav class="book-toc" aria-label="Inhaltsverzeichnis"><div class="eyebrow">INHALTSVERZEICHNIS</div>${secs.map((s,i)=>button((i+1)+'. '+s.title.replace(/^\d+ · /,''),'bookJump',i===mark?'bookmarked':'',i)).join('')}<small>Die Reihenfolge ist eine Lesehilfe; Übungen bleiben separat.</small></nav><article class="card book-paper">${secs.map((s,i)=>`<section class="book-section" id="book-section-${i}"><div class="row between"><div class="eyebrow">ABSCHNITT ${String(i+1).padStart(2,'0')}</div>${button(mark===i?'Lesezeichen entfernen':'Lesezeichen setzen','bookMark','ghost',i)}</div><h2>${esc(s.title.replace(/^\d+ · /,''))}</h2>${s.text.split('\n').filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${i===0?(n.infinityVisual?infinityModel(n.infinityVisual):lessonVisual(n)):''}${i===0?staticDiagramView(n):''}${i===0&&n.reading?readingView(n):''}</section>`).join('')}<section class="book-section"><h2>Weiterlernen</h2>${sourceLink(n)}<p class="muted">Lernentwurf. Unabhängige Fachprüfung und vollständige Curriculumabdeckung stehen aus.</p>${courseNav(n)}${button('Eigenständig üben','begin','primary')}</section></article></div>`;}
+function bookView(n,top){const secs=bookSections(n),mark=state.bookmarks?.[n.id];return top+`<div class="book-head"><div class="eyebrow">${esc(subject(n.subject).title)} · LEHRBUCH</div><h1>${esc(n.title)}</h1><p>${esc(n.goal)}</p>${foundryEntry(n)}${intelligenceEntry('node:'+n.id)}${courseNav(n)}<div class="actions">${button('Geführter Lernmodus','bookToggle','',n.id)}${button('Übungen starten','begin','primary')}${button(readMap()[n.id]?'Als ungelesen markieren':'Als gelesen markieren','bookRead','',n.id)}${button((state.favorites||[]).includes(n.id)?'Nicht mehr merken':'Merken','favorite','',n.id)}${Number.isInteger(mark)&&secs[mark]?button('Zum Lesezeichen','bookJump','',mark):''}</div></div><div class="book-layout"><nav class="book-toc" aria-label="Inhaltsverzeichnis"><div class="eyebrow">INHALTSVERZEICHNIS</div>${secs.map((s,i)=>button((i+1)+'. '+s.title.replace(/^\d+ · /,''),'bookJump',i===mark?'bookmarked':'',i)).join('')}<small>Die Reihenfolge ist eine Lesehilfe; Übungen bleiben separat.</small></nav><article class="card book-paper">${secs.map((s,i)=>`<section class="book-section" id="book-section-${i}"><div class="row between"><div class="eyebrow">ABSCHNITT ${String(i+1).padStart(2,'0')}</div>${button(mark===i?'Lesezeichen entfernen':'Lesezeichen setzen','bookMark','ghost',i)}</div><h2>${esc(s.title.replace(/^\d+ · /,''))}</h2>${s.text.split('\n').filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${i===0?(n.infinityVisual?infinityModel(n.infinityVisual):lessonVisual(n)):''}${i===0?staticDiagramView(n):''}${i===0&&n.reading?readingView(n):''}</section>`).join('')}<section class="book-section"><h2>Weiterlernen</h2>${sourceLink(n)}<p class="muted">Lernentwurf. Unabhängige Fachprüfung und vollständige Curriculumabdeckung stehen aus.</p>${courseNav(n)}${button('Eigenständig üben','begin','primary')}</section></article></div>`;}
 function universeAction(action,id){switch(action){case 'openCourse':{let [sid,lev]=id.split(':');page='entdecken';session=null;selected=Number(sid);courseSelection=lev==='all'?null:Number(lev);render();window.scrollTo(0,0);return true;}case 'bookOpen':start(id);if(session){session.bookMode=true;render();window.scrollTo(0,0)}return true;case 'bookToggle':if(session){session.bookMode=!session.bookMode;render();window.scrollTo(0,0)}return true;case 'bookRead':{let r={...readMap()};if(r[id])delete r[id];else r[id]=new Date().toISOString();state.bookRead=r;persist();render();return true;}case 'bookJump':$('book-section-'+Number(id))?.scrollIntoView({block:'start'});return true;case 'bookMark':{let k=session?.nid;if(!k)return true;let m={...(state.bookmarks||{})};let i=Number(id);if(m[k]===i)delete m[k];else m[k]=i;state.bookmarks=m;persist();render();$('book-section-'+i)?.scrollIntoView({block:'start'});return true;}default:return false;}}
 let novaCoverageCache=null;
 function novaMetrics(c,d){return Engine.auditMetrics(c,d)}
@@ -19269,23 +19276,38 @@ const originShelf='origin:library';
 let originRow=null, originBusy=null, originStatus='', originLoaded=false, originSelection=null;
 let originFocus='', originTopic='', originProviderChoice='webllm', originEndpoint='http://127.0.0.1:8080', originConsent=false;
 let originModel=null;
-function originSearch(query){
- if(!originRow||!query.trim())return '';
+function originMatches(query){
+ if(!originRow||!query.trim())return [];
  const q=NovaOrigin.normalized(query);
- if(!q)return '';
- return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&
-  NovaOrigin.normalized(p.content.title+' '+p.topic+' '+p.content.goal).includes(q)).slice(0,8)
-  .map(p=>`<div class="line"><strong>${esc(p.content.title)}</strong> ${button('KI-Lektion öffnen','origin-open','ghost',p.id)}</div>`).join('');
+ if(!q)return [];
+ return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&intelligenceVisible(p)&&
+  NovaOrigin.normalized([p.content.title,p.topic,p.content.goal,...(p.attachment?.path||[])].join(' ')).includes(q)).slice(0,8);
+}
+function originSearch(query){
+ return originMatches(query).map(p=>`<div class="line"><strong>${esc(p.content.title)}</strong> ${button('KI-Lektion öffnen','origin-open','ghost',p.id)}</div>`).join('');
 }
 const originEntry=()=>`<section class="card origin-entry"><h2>Was möchtest du lernen?</h2><p>Recherchiere ein neues Thema und erstelle eine quellenbasierte Lektion mit einem Sprachmodell.</p>${button('Neues Thema recherchieren','nav','primary','origin')}</section>`;
 function originRender(){
  if(page==='origin')render();
+ else{
+  intelligenceRefresh();
+  if($('origin-search-results'))$('origin-search-results').innerHTML=originSearch(query);
+ }
 }
 function originMount(){
- if(!['origin','wissen'].includes(page)||originLoaded)return;
+ if(originLoaded)return;
  originLoaded=true;
- NovaVault.readAll('origin').then(rows=>{originRow=rows.find(row=>row.topic===originShelf)||NovaVault.blank(originShelf);originRender();})
+ NovaVault.read(originShelf).then(row=>{originRow=row;originRender();})
   .catch(error=>{originStatus=error.message;originRender();});
+}
+function originProviderOptions(){
+ const options=Object.entries(NovaOriginModels.browserModels).map(([id,{label}])=>
+  `<option value="${id}"${originProviderChoice===id?' selected':''}>${esc(label)}</option>`);
+ return options.join('')+`<option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option>`;
+}
+function originModelRequirements(){
+ return 'WebLLM benötigt WebGPU mit Shader-f16. '+Object.values(NovaOriginModels.browserModels)
+  .map(({label,memory,download})=>`${label}: ${memory} Grafikspeicher, ${download} Download`).join(' · ')+'. Modellgewichte unter Apache 2.0.';
 }
 function originView(){
  const row=originRow, items=Object.values(row?.packages||{}).reverse();
@@ -19294,9 +19316,9 @@ function originView(){
  <label for="origin-topic">Bildungsthema</label><input id="origin-topic" name="topic" required minlength="4" maxlength="160" value="${esc(originTopic)}" placeholder="z. B. Wie wurde ein Astrolabium verwendet?">
  <label for="origin-focus">Schwerpunkt (optional)</label><input id="origin-focus" name="focus" maxlength="160" value="${esc(originFocus)}" placeholder="z. B. Zeitablesung oder praktische Anwendung">
  <label for="origin-provider">Sprachmodell</label><select name="provider" id="origin-provider">
- <option value="webllm"${originProviderChoice==='webllm'?' selected':''}>WebLLM · Qwen 2.5 1,5B lokal</option><option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option></select>
+ ${originProviderOptions()}</select>
  <details${originProviderChoice==='local'?' open':''}><summary>Anbieter und Download</summary>
- <p>WebLLM benötigt WebGPU mit Shader-f16 und laut Modellkatalog rund 1,6 GB Grafikspeicher. Beim ersten Start werden ungefähr 1 GB Modell- und Laufzeitdaten geladen. Die Modellgewichte stehen unter Apache 2.0.</p>
+ <p>${esc(originModelRequirements())}</p>
  <label for="origin-endpoint">Lokale Serveradresse</label><input id="origin-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
  <p>Die Themensuche sendet den Suchbegriff an die deutschsprachige Wikipedia. Die Textgenerierung läuft lokal im gewählten Modell.</p></details>
  <label class="origin-check"><input name="consent" type="checkbox"${originConsent?' checked':''}> Internetrecherche und gegebenenfalls Modelldownload erlauben</label>
@@ -19316,37 +19338,45 @@ function originLesson(pack){
  const hidden=originRow.meta[pack.id].hidden;
  return `<section class="card origin-lesson"><h2>${esc(pack.content.title)}</h2><p>${esc(pack.content.goal)}</p>
  <p>${pack.sources.length} Quellenabschnitte aus ${new Set(pack.sources.map(s=>s.revision)).size} Artikelrevisionen · ${pack.content.lessons.length} neue Lektion(en) · ${pack.content.lessons.length*2} Aktivitäten</p><p>KI-generiert · Quellenverweise und Aufgabenformat technisch geprüft · ${esc(pack.model)}. Fachliche Aussagen und Reihenfolgen können Fehler enthalten.</p>
- ${button('Mehr neues Wissen generieren','origin-more','primary',pack.id)}
+ ${pack.attachment?'':button('Mehr neues Wissen generieren','origin-more','primary',pack.id)}
  ${pack.content.lessons.map((lesson,i)=>{
   const key=JSON.stringify([pack.id,i]);
   if(hidden.includes(String(i)))return `<div class="line"><strong>${esc(lesson.title)}</strong> ${button('Lektion wiederherstellen','origin-restore-lesson','ghost',key)}</div>`;
   const question=lesson.exercise, seq=lesson.sequence;
   const order=seq.steps.map((_,j)=>(j+1)%seq.steps.length).map(j=>`<option value="${j}">${esc(seq.steps[j])}</option>`).join('');
-  return `<article><h3>${esc(lesson.title)}</h3><p class="lesson-body">${esc(lesson.text)}</p>
+  return `<article>${lesson.title===pack.content.title?'':`<h3>${esc(lesson.title)}</h3>`}<p class="lesson-body">${esc(lesson.text)}</p>
   <p>Quellenabschnitte ${lesson.citations.map(id=>`${esc(pack.sources.find(s=>s.id===id)?.title||id)}`).join(' · ')}</p>
-  <form data-origin-exercise="${i}"><fieldset><legend>${esc(question.prompt)}</legend>
+  <form data-origin-exercise="${i}" data-origin-package="${esc(pack.id)}"><fieldset><legend>${esc(question.prompt)}</legend>
   ${question.options.map((o,j)=>`<label class="origin-check"><input type="radio" name="answer" value="${j}" required>${esc(o)}</label>`).join('')}
   <button type="submit">Antwort prüfen</button><output aria-live="polite"></output></fieldset></form>
-  <form data-origin-sequence="${i}"><fieldset><legend>${esc(seq.prompt)}</legend>${seq.steps.map((_,j)=>`<label>Position ${j+1}<select name="step" required><option value="">Bitte wählen</option>${order}</select></label>`).join('')}
-  <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form>${button('Lektion in Papierkorb','origin-hide-lesson','ghost',key)}</article>`;
+  <form data-origin-sequence="${i}" data-origin-package="${esc(pack.id)}"><fieldset><legend>${esc(seq.prompt)}</legend>${seq.steps.map((_,j)=>`<label>Position ${j+1}<select name="step" required><option value="">Bitte wählen</option>${order}</select></label>`).join('')}
+  <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form>${button('Lektion in Papierkorb','origin-hide-lesson','ghost',key)}${pack.attachment?intelligenceEntry('lesson:'+pack.id+':'+i):''}</article>`;
  }).join('')}
- <details><summary>Quellen und Abrufdaten</summary><p>Abruf am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
+ <details><summary>Quellen und Revisionen</summary><p>Paket erstellt am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
  ${pack.sources.map(s=>`<article id="origin-${esc(s.id)}"><h3>${esc(s.title)}</h3><p>${esc(s.excerpt)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Wikipedia · Revision ${s.revision}</a> · ${esc(s.license)}</article>`).join('')}</details></section>`;
 }
 async function originEdit(update){
  try{
   [originRow]=await NovaVault.transaction([originShelf],update);
- }catch(error){originStatus=error.message;}
+ }catch(error){
+  if($('intelligence-dialog')?.open)intelligenceStatus=error.message;
+  else originStatus=error.message;
+ }
  originRender();
+ if($('intelligence-dialog')?.open)intelligenceRender();
+}
+function originExport(packages,filename){
+ const meta=Object.fromEntries(packages.map(p=>[p.id,originRow.meta[p.id]]));
+ foundryExport({version:1,format:'nova-origin',packages:packages.map(({entries,...pack})=>pack),meta},filename);
 }
 function originAction(action,id){
  if(!action.startsWith('origin-'))return false;
  if(action==='origin-cancel'){originBusy?.abort(new DOMException('Generierung abgebrochen.','AbortError'));return true;}
  if(action==='origin-release'){if(originBusy)return true;originModel?.close();originModel=null;originStatus='Modell freigegeben.';originRender();return true;}
+ if(action==='origin-open'&&originRow?.packages[id]?.attachment){intelligenceOpen(originRow.packages[id].attachment.target,id);return true;}
  if(action==='origin-open'){originSelection=id;if(page==='origin')originRender();else nav('origin');return true;}
  if(action==='origin-export'){
-  const packages=Object.values(originRow?.packages||{}).map(({entries,...pack})=>pack);
-  foundryExport({version:1,format:'nova-origin',packages,meta:originRow?.meta||{}},'nova-origin.json');return true;
+  originExport(Object.values(originRow?.packages||{}),'nova-origin.json');return true;
  }
  if(action==='origin-trash'||action==='origin-restore')void originEdit(r=>NovaVault.change(r,id,action==='origin-trash'?'trash':'active'));
  if(action==='origin-hide-lesson'||action==='origin-restore-lesson'){
@@ -19367,6 +19397,29 @@ function originAction(action,id){
  }
  return true;
 }
+async function originProvider(choice,endpoint,signal,progress){
+ if(choice==='local')return NovaOriginModels.local(endpoint,signal);
+ if(location.protocol==='file:')throw Error('Starte NOVA über HTTPS oder einen lokalen Webserver, um den Modell-Worker zu laden.');
+ progress('WebGPU wird geprüft und das Modell wird vorbereitet.');
+ const asset=document.querySelector('[data-origin-worker]');
+ if(originModel?.id!==NovaOriginModels.browserModels[choice]?.id){
+  originModel?.close();
+  originModel=null;
+ }
+ originModel??=await NovaOriginModels.webLLM(asset?.href||new URL('app/origin-worker.js',location.href),signal,progress,choice);
+ return originModel;
+}
+async function originSave(result,signal){
+ if(!NovaOrigin.validPackage(result))throw Error('Das Paket besteht die Schema- und Referenzprüfung nicht.');
+ [originRow]=await NovaVault.transaction([originShelf],r=>{
+  if(signal.aborted)throw signal.reason;
+  const compared=Object.values(r.packages);
+  if(compared.some(p=>p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.tooSimilar(old.text,l.text)))))throw Error('Eine sehr ähnliche Lektion ist bereits gespeichert.');
+  if(result.attachment&&compared.some(p=>p.attachment?.target===result.attachment.target&&
+   p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.samePractice(old,l)))))throw Error('Eine ähnliche Übung ist in dieser Sektion bereits gespeichert.');
+  return NovaVault.add(r,[{...result,entries:[]}]);
+ });
+}
 async function originRun(form){
  if(originBusy)return;
  const data=new FormData(form);
@@ -19385,24 +19438,11 @@ async function originRun(form){
  const progress=message=>{originStatus=message;if($('origin-status'))$('origin-status').textContent=message;};
  originRender();
  try{
-  let provider;
-  if(originProviderChoice==='local')provider=await NovaOriginModels.local(originEndpoint,signal);
-  else{
-   if(location.protocol==='file:')throw Error('Starte NOVA über HTTPS oder einen lokalen Webserver, um den Modell-Worker zu laden.');
-   progress('WebGPU wird geprüft und das Modell wird vorbereitet.');
-   const asset=document.querySelector('[data-origin-worker]');
-   originModel??=await NovaOriginModels.webLLM(asset?.href||new URL('app/origin-worker.js',location.href),signal,progress);
-   provider=originModel;
-  }
+  const provider=await originProvider(originProviderChoice,originEndpoint,signal,progress);
   const earlier=Object.values(originRow?.packages||{}).filter(p=>NovaOrigin.normalized(p.topic)===NovaOrigin.normalized(originTopic));
   const result=await NovaOrigin.generate({topic:originTopic,provider,signal,progress,earlier,focus:originFocus});
-  if(!NovaOrigin.validPackage(result))throw Error('Das Paket besteht die Schema- und Referenzprüfung nicht.');
   progress('Die geprüfte Lektion wird gespeichert.');
-  [originRow]=await NovaVault.transaction([originShelf],r=>{
-   if(signal.aborted)throw signal.reason;
-   if(Object.values(r.packages).some(p=>p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.tooSimilar(old.text,l.text)))))throw Error('Eine sehr ähnliche Lektion ist bereits gespeichert.');
-   return NovaVault.add(r,[{...result,entries:[]}]);
-  });
+  await originSave(result,signal);
   originSelection=result.id;
   originStatus='Die neue Lektion ist verfügbar.';
  }catch(error){
@@ -19416,7 +19456,7 @@ document.addEventListener('submit',event=>{
  const index=form.dataset.originExercise??form.dataset.originSequence;
  if(index===undefined)return;
  event.preventDefault();
- const lesson=originRow?.packages[originSelection]?.content.lessons[Number(index)];
+ const lesson=originRow?.packages[form.dataset.originPackage]?.content.lessons[Number(index)];
  if(!lesson)return;
  const data=new FormData(form), out=form.querySelector('output');
  if(form.dataset.originExercise!==undefined){
@@ -19454,6 +19494,271 @@ document.addEventListener('change',async event=>{
   originStatus='Import abgeschlossen. Identische Pakete wurden übersprungen.';
  }catch(error){originStatus=error.message;}
  originRender();
+});
+
+'use strict';
+
+let intelligenceIndex;
+let intelligenceTarget='', intelligencePackage='', intelligenceStatus='', intelligenceDraft=null, intelligenceActivity=null;
+function intelligenceSections(){
+ if(intelligenceIndex)return intelligenceIndex;
+ const index=new Map(), topicIds=new Map();
+ for(const s of subjects){
+  const root='subject:'+s.id;
+  index.set(root,{path:[s.title],children:s.topics.map(t=>t.title),parent:null});
+  const visit=(t,parent,path)=>{
+   const key='topic:'+s.id+':'+t.id;
+   const next=[...path,t.title];
+   index.set(key,{path:next,children:(t.children||[]).map(x=>x.title),parent});
+   topicIds.set(s.id+':'+t.id,key);
+   for(const child of t.children||[])visit(child,key,next);
+  };
+  for(const t of s.topics)visit(t,root,[s.title]);
+ }
+ for(const n of nodes){
+  const parent=topicIds.get(n.subject+':'+n.id)||topicIds.get(n.subject+':'+n.topic)||'subject:'+n.subject;
+  const path=index.get(parent).path;
+  index.set('node:'+n.id,{path:path.at(-1)===n.title?path:[...path,n.title],parent,node:n});
+ }
+ intelligenceIndex=index;
+ return index;
+}
+function intelligenceSection(target){
+ if(!target.startsWith('lesson:'))return intelligenceSections().get(target);
+ const [,packageId,index]=target.split(':');
+ const pack=originRow?.packages[packageId], lesson=pack?.content.lessons[Number(index)];
+ if(!lesson||!pack.attachment)return null;
+ let root=pack;
+ const seen=new Set([pack.id]);
+ while(root.attachment?.target.startsWith('lesson:')){
+  const [,id]=root.attachment.target.split(':');
+  if(seen.has(id)||!originRow.packages[id])break;
+  seen.add(id);
+  root=originRow.packages[id];
+ }
+ return {path:[...pack.attachment.path,lesson.title].slice(-16),parent:pack.attachment.target,lesson,researchTopic:root.topic};
+}
+function intelligenceVisible(pack){
+ const visited=new Set([pack.id]);
+ let target=pack.attachment?.target;
+ while(target?.startsWith('lesson:')){
+  const [,id,index]=target.split(':');
+  if(visited.has(id))return false;
+  visited.add(id);
+  const parent=originRow.packages[id], meta=originRow.meta[id];
+  if(!parent?.content.lessons[Number(index)]||meta?.status!=='active'||meta.hidden.includes(index))return false;
+  target=parent.attachment?.target;
+ }
+ return true;
+}
+function intelligencePacks(target){
+ return Object.values(originRow?.packages||{}).filter(p=>p.attachment?.target===target);
+}
+function intelligenceExport(target){
+ const children=[...intelligencePacks(target)], selected=new Map();
+ for(const pack of children){
+  if(selected.has(pack.id))continue;
+  selected.set(pack.id,pack);
+  for(const [index] of pack.content.lessons.entries())children.push(...intelligencePacks('lesson:'+pack.id+':'+index));
+ }
+ for(let parent=target;parent.startsWith('lesson:');){
+  const [,id]=parent.split(':');
+  const pack=originRow?.packages[id];
+  if(!pack?.attachment||selected.has(id))break;
+  selected.set(id,pack);
+  parent=pack.attachment.target;
+ }
+ originExport([...selected.values()],'nova-ki-sektion.json');
+}
+function intelligenceLinks(target){
+ return intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active')
+  .map(p=>button(p.content.title,'origin-open','',p.id)).join('');
+}
+function intelligenceEntry(target){
+ return `<div class="intelligence-entry">${button('Mit KI erweitern','intel-open','ghost',target)}<div class="actions" data-intel-links="${esc(target)}">${intelligenceLinks(target)}</div></div>`;
+}
+function intelligenceRefresh(){
+ const links=new Map();
+ for(const slot of document.querySelectorAll('[data-intel-links]')){
+  const target=slot.dataset.intelLinks;
+  if(!links.has(target))links.set(target,intelligenceLinks(target));
+  if(slot.innerHTML!==links.get(target))slot.innerHTML=links.get(target);
+ }
+}
+function intelligenceCatalog(section,activity){
+ const n=section.node;
+ return {
+  children:section.children?.slice(0,12)||[],
+  learningGoal:n?.goal,
+  currentActivity:activity?{prompt:activity.prompt.slice(0,250),type:activity.type}:undefined,
+  prerequisites:(n?.prerequisites||[]).slice(0,6).map(id=>node(id)?.title).filter(Boolean),
+  existingText:String(section.lesson?.text||n?.explanation||'').slice(0,1000),
+  existingTasks:(n?.items||[]).slice(0,5).map(q=>q.prompt.slice(0,140))
+ };
+}
+function intelligenceSuggestions(section,active){
+ const prerequisite=section.node?.prerequisites?.map(id=>node(id)?.title).find(Boolean);
+ if(prerequisite)return [
+  'Erkläre zuerst die Voraussetzung „'+prerequisite+'“. Zeige dann den Zusammenhang zu diesem Thema.',
+  'Zeige ein neues Anwendungsbeispiel.'
+ ];
+ if(active.length)return [
+  'Vertiefe einen Aspekt, den die gespeicherten Erweiterungen noch nicht erklären.',
+  'Entwickle eine andere Übung zum gleichen Lernziel.'
+ ];
+ if(section.children?.length)return [
+  'Vergleiche „'+section.children[0]+'“ mit einem verwandten Konzept.',
+  'Entwickle ein zusätzliches Unterthema.'
+ ];
+ return ['Erkläre das Kernprinzip einfacher.','Zeige ein neues Anwendungsbeispiel.'];
+}
+function intelligenceOpen(target,packageId='',activity=null){
+ if(!intelligenceSection(target))return;
+ let dialog=$('intelligence-dialog');
+ if(!dialog){
+  dialog=document.createElement('dialog');
+  dialog.id='intelligence-dialog';
+  dialog.setAttribute('aria-labelledby','intelligence-title');
+  document.body.append(dialog);
+ }
+ if(originBusy){
+  if(!dialog.open&&intelligenceTarget===target)dialog.showModal();
+  return;
+ }
+ intelligenceTarget=target;
+ intelligencePackage=packageId;
+ intelligenceActivity=activity;
+ const previous=intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.attachment;
+ intelligenceDraft=activity?{request:'Erkläre die Methode für diese Aufgabe an einem neuen Beispiel.'}:
+  previous?{request:previous.request,level:previous.level,kind:previous.kind}:null;
+ intelligenceStatus='';
+ intelligenceRender();
+ if(!dialog.open)dialog.showModal();
+}
+function intelligenceHistoryApplies(row,redo,target){
+ const operation=(redo?row?.future:row?.past)?.at(-1);
+ return !!operation&&Object.keys(operation.after).every(id=>row.packages[id]?.attachment?.target===target);
+}
+function intelligenceRender(){
+ const dialog=$('intelligence-dialog'), section=intelligenceSection(intelligenceTarget);
+ if(!dialog||!section)return;
+ const draft=intelligenceDraft||{};
+ const items=intelligencePacks(intelligenceTarget);
+ const cached=items.filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources;
+ const active=items.filter(p=>originRow.meta[p.id]?.status==='active');
+ const trash=items.filter(p=>originRow.meta[p.id]?.status==='trash');
+ const open=active.find(p=>p.id===intelligencePackage);
+ const options=(values,current)=>values.map(v=>`<option${v===current?' selected':''}>${esc(v)}</option>`).join('');
+ const suggestions=intelligenceSuggestions(section,active);
+ const parent=intelligenceTarget.startsWith('lesson:')&&section.parent;
+ dialog.innerHTML=`<header class="row between"><h2 id="intelligence-title">Mit KI erweitern</h2>${button('Schließen','intel-close','ghost')}</header>
+ <p>${esc(section.path.join(' › '))}</p>
+ ${intelligenceActivity?`<p>${esc(intelligenceActivity.prompt)}</p>`:''}
+ ${parent?button('‹ Übergeordnete Sektion','intel-open','ghost',parent):''}
+ <form id="intelligence-form" class="origin-form">
+ <label for="intel-request">Was möchtest du zu diesem Thema zusätzlich lernen?</label>
+ <textarea id="intel-request" name="request" autofocus required minlength="3" maxlength="2000" rows="4" placeholder="Beschreibe, was du vertiefen oder üben möchtest.">${esc(draft.request||'')}</textarea>
+ <div class="actions">${suggestions.map(value=>button(value,'intel-suggest','ghost',value)).join('')}</div>
+ <details${draft.kind&&draft.kind!=='Ausgewogen'?' open':''}><summary>Inhalt, Niveau und Sprachmodell</summary>
+ <label for="intel-kind">Schwerpunkt</label><select id="intel-kind" name="kind">${options(NovaOrigin.kinds,draft.kind)}</select>
+ <label for="intel-level">Niveau</label><select id="intel-level" name="level">${options(NovaOrigin.levels,draft.level)}</select>
+ <label for="intel-count">Kapitel für diesen Durchlauf</label><select id="intel-count" name="count">${options(['1','2','4'],draft.count)}</select>
+ <label for="intel-provider">Anbieter</label><select id="intel-provider" name="provider">
+ ${originProviderOptions()}</select>
+ <p>${esc(originModelRequirements())}</p>
+ <label for="intel-endpoint">Lokale Serveradresse</label><input id="intel-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
+ </details>
+ ${cached?`<label class="origin-check"><input name="useSavedSources" type="checkbox"${draft.useSavedSources?' checked':''}> Gespeicherte Quellen dieser Sektion verwenden</label>`:''}
+ <p>Bei einer neuen Recherche erhält Wikipedia den Namen der ausgewählten oder übergeordneten Sektion. Dein Lernwunsch und der Abschnittskontext gehen an das gewählte lokale Modell. Pro Kapitel sind eine Auswahlfrage und eine Sortieraufgabe verfügbar.</p>
+ <label class="origin-check"><input name="consent" type="checkbox" required${draft.consent?' checked':''}> Gewählte Recherche und gegebenenfalls Modelldownload erlauben</label>
+ ${originBusy?button('Abbrechen','origin-cancel','ghost'):'<button type="submit" class="primary">Generieren</button>'}
+ ${originModel&&!originBusy?button('Browsermodell freigeben','intel-release','ghost'):''}
+ </form>
+ <p id="intelligence-status" role="status">${esc(intelligenceStatus)}</p>
+ ${open?originLesson(open):''}
+ <section><h3>Generierte Inhalte</h3>
+ ${active.map(p=>`<div class="line">${button(p.content.title,'origin-open','',p.id)} ${button('In Papierkorb','origin-trash','ghost',p.id)}</div>`).join('')||'<p>Für diese Sektion sind noch keine Erweiterungen gespeichert.</p>'}
+ ${intelligenceHistoryApplies(originRow,false,intelligenceTarget)?button('Rückgängig','intel-undo','ghost',intelligenceTarget):''}
+ ${intelligenceHistoryApplies(originRow,true,intelligenceTarget)?button('Wiederholen','intel-redo','ghost',intelligenceTarget):''}
+ ${items.length?button('KI-Sektion exportieren','intel-export','ghost',intelligenceTarget):''}
+ ${trash.length?`<details><summary>Papierkorb</summary>${trash.map(p=>`<div class="line">${esc(p.content.title)} ${button('Wiederherstellen','origin-restore','ghost',p.id)}</div>`).join('')}</details>`:''}
+ </section>`;
+}
+function intelligenceAction(action,id){
+ if(action==='intel-open'){intelligenceOpen(id);return true;}
+ if(action==='intel-task'){
+  const n=node(session?.tasks[session.index]?.node), q=n&&getItem(n,session.tasks[session.index]?.item);
+  if(q&&session.mode!=='exam')intelligenceOpen('node:'+n.id,'',q);
+  return true;
+ }
+ if(action==='intel-export'){intelligenceExport(id);return true;}
+ if(action==='intel-release'){
+  if(!originBusy){originModel?.close();originModel=null;intelligenceStatus='Browsermodell freigegeben.';intelligenceRender();}
+  return true;
+ }
+ if(action==='intel-suggest'){
+  const field=$('intel-request');field.value=id;field.focus();return true;
+ }
+ if(action==='intel-undo'||action==='intel-redo'){
+  const redo=action==='intel-redo';
+  void originEdit(row=>intelligenceHistoryApplies(row,redo,id)?NovaVault.history(row,redo):row);
+  return true;
+ }
+ if(action==='intel-close'){$('intelligence-dialog')?.close();return true;}
+ return false;
+}
+document.addEventListener('submit',async event=>{
+ if(event.target.id!=='intelligence-form')return;
+ event.preventDefault();
+ if(originBusy)return;
+ const data=new FormData(event.target);
+ const target=intelligenceTarget, section=intelligenceSection(target);
+ if(!section)return;
+ const draft={request:String(data.get('request')).trim(),level:data.get('level'),kind:data.get('kind'),count:data.get('count'),consent:data.has('consent'),useSavedSources:data.has('useSavedSources')};
+ intelligenceDraft=draft;
+ const {request,level,kind}=draft;
+ const attachment={target,path:section.path,request,level,kind};
+ const topic=section.path.at(-1);
+ if(!draft.consent||!NovaOrigin.validAttachment(attachment)||!NovaOrigin.safeTopic(topic)){
+  intelligenceStatus='Bitte gib einen geeigneten Bildungsauftrag ein und erlaube die Recherche.';
+  intelligenceRender();return;
+ }
+ originProviderChoice=data.get('provider');
+ originEndpoint=data.get('endpoint');
+ const controller=new AbortController();
+ originBusy=controller;
+ const stepSignal=()=>AbortSignal.any([controller.signal,AbortSignal.timeout(600000)]);
+ let signal=stepSignal();
+ const count=['1','2','4'].includes(draft.count)?Number(draft.count):1;
+ let saved=0;
+ const progress=message=>{
+  intelligenceStatus=`Kapitel ${Math.min(saved+1,count)} von ${count} · ${message}`;
+  if($('intelligence-status'))$('intelligence-status').textContent=intelligenceStatus;
+ };
+ intelligenceRender();
+ try{
+  const provider=await originProvider(originProviderChoice,originEndpoint,signal,progress);
+  const catalog=intelligenceCatalog(section,intelligenceActivity);
+  const storedSources=draft.useSavedSources?
+   intelligencePacks(target).filter(p=>originRow.meta[p.id]?.status==='active').at(-1)?.sources:null;
+  if(draft.useSavedSources&&!storedSources)throw Error('Für diese Sektion sind keine Quellen gespeichert.');
+  for(let i=0;i<count;i++){
+   signal=stepSignal();
+   const earlier=intelligencePacks(target);
+   const result=await NovaOrigin.generate({topic,researchTopic:section.researchTopic||topic,provider,signal,progress,earlier,attachment,catalog,storedSources});
+   progress('Das validierte Kapitel wird gespeichert.');
+   await originSave(result,signal);
+   intelligencePackage=result.id;
+   saved++;
+   intelligenceRefresh();
+  }
+  intelligenceStatus=`${saved} Kapitel gespeichert. Größere Aufträge kannst du hier in weiteren Durchläufen fortsetzen.`;
+ }catch(error){
+  if(signal.aborted){originModel?.close();originModel=null;}
+  const message=error.name==='TimeoutError'?'Das Modell oder die Recherche hat das Zeitlimit für dieses Kapitel erreicht.':
+   error.name==='QuotaExceededError'?'Der Browserspeicher ist voll.':error.message;
+  intelligenceStatus=(saved?`${saved} Kapitel gespeichert. `:'')+message;
+ }finally{originBusy=null;intelligenceRender();}
 });
 
 (async()=>{try{const errors=[...E.validate(CAT,DATA),...AssessmentEngine.validate(NOVA_ASSESSMENTS,CAT)];if(errors.length)throw Error('Inhaltsprüfung: '+errors.slice(0,5).join('; '));let p=location.hash.slice(1);if(navs.some(n=>n[0]===p))page=p;await openDB();render()}catch(err){console.error('NOVA startup',err);$('app').textContent='NOVA konnte nicht vollständig starten: '+err.message;}})();

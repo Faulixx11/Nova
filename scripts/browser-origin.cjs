@@ -14,7 +14,7 @@ module.exports=async function verifyOrigin(browser,url){
   await context.route('http://127.0.0.1:8080/v1/**',route=>{
    if(route.request().url().endsWith('/models'))return route.fulfill({json:{data:[{id:'controlled-test'}]}});
    model++;
-   assert.match(route.request().postData(),/wiki-10-0/);
+   assert.match(route.request().postDataJSON().messages[1].content,/S1\nSonnenuhr/);
    return route.fulfill({json:{choices:[{message:{content:JSON.stringify(fixture)}}]}});
   });
   const page=await context.newPage();
@@ -66,8 +66,17 @@ module.exports=async function verifyOrigin(browser,url){
    });
    await proof.waitForFunction(()=>document.querySelector('#origin-status')?.textContent.length>0);
    assert.match(await proof.locator('#origin-status').textContent(),/Import abgeschlossen/);
+   await proof.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+   await live.setOffline(true);
    await proof.reload();
-   await proof.getByRole('button',{name:'Öffnen',exact:true}).click();
+   if(payload.attachment){
+    const target=payload.attachment.target;
+    const [kind,id]=target.split(':');
+    await proof.waitForFunction(()=>originRow!==null);
+    await proof.evaluate(({kind,id})=>kind==='node'?start(id):change('subject',id),{kind,id});
+    if(kind==='topic')await proof.getByText('Alle Themen und Unterthemen',{exact:true}).click();
+    await proof.locator(`[data-intel-links="${target}"]`).getByRole('button',{name:payload.content.title,exact:true}).click();
+   }else await proof.getByRole('button',{name:'Öffnen',exact:true}).click();
    await proof.locator('.origin-lesson').getByRole('heading',{name:payload.content.title,exact:true,level:2}).waitFor();
    const lesson=payload.content.lessons[0];
    await proof.locator('[data-origin-exercise="0"] input').nth(lesson.exercise.answer).check();
@@ -77,9 +86,10 @@ module.exports=async function verifyOrigin(browser,url){
    for(let i=0;i<fields.length;i++)await fields[i].selectOption(String(i));
    await proof.getByRole('button',{name:'Reihenfolge vergleichen'}).first().click();
    assert.match(await proof.locator('[data-origin-sequence="0"] output').textContent(),/entspricht/);
-   await proof.getByRole('button',{name:'In Papierkorb',exact:true}).click();
+   const panel=payload.attachment?proof.locator('#intelligence-dialog'):proof.locator('#app');
+   await panel.getByRole('button',{name:'In Papierkorb',exact:true}).click();
    await proof.locator('.origin-lesson').waitFor({state:'detached'});
-   await proof.getByRole('button',{name:'Rückgängig',exact:true}).click();
+   await panel.getByRole('button',{name:'Rückgängig',exact:true}).click();
    await proof.locator('.origin-lesson').waitFor();
    console.log('Live-generated package: browser import, reload, activities, trash and undo passed');
   }finally{await live.close();}

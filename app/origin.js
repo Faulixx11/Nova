@@ -4,23 +4,38 @@ const originShelf='origin:library';
 let originRow=null, originBusy=null, originStatus='', originLoaded=false, originSelection=null;
 let originFocus='', originTopic='', originProviderChoice='webllm', originEndpoint='http://127.0.0.1:8080', originConsent=false;
 let originModel=null;
-function originSearch(query){
- if(!originRow||!query.trim())return '';
+function originMatches(query){
+ if(!originRow||!query.trim())return [];
  const q=NovaOrigin.normalized(query);
- if(!q)return '';
- return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&
-  NovaOrigin.normalized(p.content.title+' '+p.topic+' '+p.content.goal).includes(q)).slice(0,8)
-  .map(p=>`<div class="line"><strong>${esc(p.content.title)}</strong> ${button('KI-Lektion öffnen','origin-open','ghost',p.id)}</div>`).join('');
+ if(!q)return [];
+ return Object.values(originRow.packages).filter(p=>originRow.meta[p.id]?.status==='active'&&intelligenceVisible(p)&&
+  NovaOrigin.normalized([p.content.title,p.topic,p.content.goal,...(p.attachment?.path||[])].join(' ')).includes(q)).slice(0,8);
+}
+function originSearch(query){
+ return originMatches(query).map(p=>`<div class="line"><strong>${esc(p.content.title)}</strong> ${button('KI-Lektion öffnen','origin-open','ghost',p.id)}</div>`).join('');
 }
 const originEntry=()=>`<section class="card origin-entry"><h2>Was möchtest du lernen?</h2><p>Recherchiere ein neues Thema und erstelle eine quellenbasierte Lektion mit einem Sprachmodell.</p>${button('Neues Thema recherchieren','nav','primary','origin')}</section>`;
 function originRender(){
  if(page==='origin')render();
+ else{
+  intelligenceRefresh();
+  if($('origin-search-results'))$('origin-search-results').innerHTML=originSearch(query);
+ }
 }
 function originMount(){
- if(!['origin','wissen'].includes(page)||originLoaded)return;
+ if(originLoaded)return;
  originLoaded=true;
- NovaVault.readAll('origin').then(rows=>{originRow=rows.find(row=>row.topic===originShelf)||NovaVault.blank(originShelf);originRender();})
+ NovaVault.read(originShelf).then(row=>{originRow=row;originRender();})
   .catch(error=>{originStatus=error.message;originRender();});
+}
+function originProviderOptions(){
+ const options=Object.entries(NovaOriginModels.browserModels).map(([id,{label}])=>
+  `<option value="${id}"${originProviderChoice===id?' selected':''}>${esc(label)}</option>`);
+ return options.join('')+`<option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option>`;
+}
+function originModelRequirements(){
+ return 'WebLLM benötigt WebGPU mit Shader-f16. '+Object.values(NovaOriginModels.browserModels)
+  .map(({label,memory,download})=>`${label}: ${memory} Grafikspeicher, ${download} Download`).join(' · ')+'. Modellgewichte unter Apache 2.0.';
 }
 function originView(){
  const row=originRow, items=Object.values(row?.packages||{}).reverse();
@@ -29,9 +44,9 @@ function originView(){
  <label for="origin-topic">Bildungsthema</label><input id="origin-topic" name="topic" required minlength="4" maxlength="160" value="${esc(originTopic)}" placeholder="z. B. Wie wurde ein Astrolabium verwendet?">
  <label for="origin-focus">Schwerpunkt (optional)</label><input id="origin-focus" name="focus" maxlength="160" value="${esc(originFocus)}" placeholder="z. B. Zeitablesung oder praktische Anwendung">
  <label for="origin-provider">Sprachmodell</label><select name="provider" id="origin-provider">
- <option value="webllm"${originProviderChoice==='webllm'?' selected':''}>WebLLM · Qwen 2.5 1,5B lokal</option><option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option></select>
+ ${originProviderOptions()}</select>
  <details${originProviderChoice==='local'?' open':''}><summary>Anbieter und Download</summary>
- <p>WebLLM benötigt WebGPU mit Shader-f16 und laut Modellkatalog rund 1,6 GB Grafikspeicher. Beim ersten Start werden ungefähr 1 GB Modell- und Laufzeitdaten geladen. Die Modellgewichte stehen unter Apache 2.0.</p>
+ <p>${esc(originModelRequirements())}</p>
  <label for="origin-endpoint">Lokale Serveradresse</label><input id="origin-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
  <p>Die Themensuche sendet den Suchbegriff an die deutschsprachige Wikipedia. Die Textgenerierung läuft lokal im gewählten Modell.</p></details>
  <label class="origin-check"><input name="consent" type="checkbox"${originConsent?' checked':''}> Internetrecherche und gegebenenfalls Modelldownload erlauben</label>
@@ -51,37 +66,45 @@ function originLesson(pack){
  const hidden=originRow.meta[pack.id].hidden;
  return `<section class="card origin-lesson"><h2>${esc(pack.content.title)}</h2><p>${esc(pack.content.goal)}</p>
  <p>${pack.sources.length} Quellenabschnitte aus ${new Set(pack.sources.map(s=>s.revision)).size} Artikelrevisionen · ${pack.content.lessons.length} neue Lektion(en) · ${pack.content.lessons.length*2} Aktivitäten</p><p>KI-generiert · Quellenverweise und Aufgabenformat technisch geprüft · ${esc(pack.model)}. Fachliche Aussagen und Reihenfolgen können Fehler enthalten.</p>
- ${button('Mehr neues Wissen generieren','origin-more','primary',pack.id)}
+ ${pack.attachment?'':button('Mehr neues Wissen generieren','origin-more','primary',pack.id)}
  ${pack.content.lessons.map((lesson,i)=>{
   const key=JSON.stringify([pack.id,i]);
   if(hidden.includes(String(i)))return `<div class="line"><strong>${esc(lesson.title)}</strong> ${button('Lektion wiederherstellen','origin-restore-lesson','ghost',key)}</div>`;
   const question=lesson.exercise, seq=lesson.sequence;
   const order=seq.steps.map((_,j)=>(j+1)%seq.steps.length).map(j=>`<option value="${j}">${esc(seq.steps[j])}</option>`).join('');
-  return `<article><h3>${esc(lesson.title)}</h3><p class="lesson-body">${esc(lesson.text)}</p>
+  return `<article>${lesson.title===pack.content.title?'':`<h3>${esc(lesson.title)}</h3>`}<p class="lesson-body">${esc(lesson.text)}</p>
   <p>Quellenabschnitte ${lesson.citations.map(id=>`${esc(pack.sources.find(s=>s.id===id)?.title||id)}`).join(' · ')}</p>
-  <form data-origin-exercise="${i}"><fieldset><legend>${esc(question.prompt)}</legend>
+  <form data-origin-exercise="${i}" data-origin-package="${esc(pack.id)}"><fieldset><legend>${esc(question.prompt)}</legend>
   ${question.options.map((o,j)=>`<label class="origin-check"><input type="radio" name="answer" value="${j}" required>${esc(o)}</label>`).join('')}
   <button type="submit">Antwort prüfen</button><output aria-live="polite"></output></fieldset></form>
-  <form data-origin-sequence="${i}"><fieldset><legend>${esc(seq.prompt)}</legend>${seq.steps.map((_,j)=>`<label>Position ${j+1}<select name="step" required><option value="">Bitte wählen</option>${order}</select></label>`).join('')}
-  <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form>${button('Lektion in Papierkorb','origin-hide-lesson','ghost',key)}</article>`;
+  <form data-origin-sequence="${i}" data-origin-package="${esc(pack.id)}"><fieldset><legend>${esc(seq.prompt)}</legend>${seq.steps.map((_,j)=>`<label>Position ${j+1}<select name="step" required><option value="">Bitte wählen</option>${order}</select></label>`).join('')}
+  <button type="submit">Reihenfolge vergleichen</button><output aria-live="polite"></output></fieldset></form>${button('Lektion in Papierkorb','origin-hide-lesson','ghost',key)}${pack.attachment?intelligenceEntry('lesson:'+pack.id+':'+i):''}</article>`;
  }).join('')}
- <details><summary>Quellen und Abrufdaten</summary><p>Abruf am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
+ <details><summary>Quellen und Revisionen</summary><p>Paket erstellt am ${esc(fmt(pack.createdAt))}. Ausschnitte aus der deutschsprachigen Wikipedia mit Attributionslink zur genauen Revision.</p>
  ${pack.sources.map(s=>`<article id="origin-${esc(s.id)}"><h3>${esc(s.title)}</h3><p>${esc(s.excerpt)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Wikipedia · Revision ${s.revision}</a> · ${esc(s.license)}</article>`).join('')}</details></section>`;
 }
 async function originEdit(update){
  try{
   [originRow]=await NovaVault.transaction([originShelf],update);
- }catch(error){originStatus=error.message;}
+ }catch(error){
+  if($('intelligence-dialog')?.open)intelligenceStatus=error.message;
+  else originStatus=error.message;
+ }
  originRender();
+ if($('intelligence-dialog')?.open)intelligenceRender();
+}
+function originExport(packages,filename){
+ const meta=Object.fromEntries(packages.map(p=>[p.id,originRow.meta[p.id]]));
+ foundryExport({version:1,format:'nova-origin',packages:packages.map(({entries,...pack})=>pack),meta},filename);
 }
 function originAction(action,id){
  if(!action.startsWith('origin-'))return false;
  if(action==='origin-cancel'){originBusy?.abort(new DOMException('Generierung abgebrochen.','AbortError'));return true;}
  if(action==='origin-release'){if(originBusy)return true;originModel?.close();originModel=null;originStatus='Modell freigegeben.';originRender();return true;}
+ if(action==='origin-open'&&originRow?.packages[id]?.attachment){intelligenceOpen(originRow.packages[id].attachment.target,id);return true;}
  if(action==='origin-open'){originSelection=id;if(page==='origin')originRender();else nav('origin');return true;}
  if(action==='origin-export'){
-  const packages=Object.values(originRow?.packages||{}).map(({entries,...pack})=>pack);
-  foundryExport({version:1,format:'nova-origin',packages,meta:originRow?.meta||{}},'nova-origin.json');return true;
+  originExport(Object.values(originRow?.packages||{}),'nova-origin.json');return true;
  }
  if(action==='origin-trash'||action==='origin-restore')void originEdit(r=>NovaVault.change(r,id,action==='origin-trash'?'trash':'active'));
  if(action==='origin-hide-lesson'||action==='origin-restore-lesson'){
@@ -102,6 +125,29 @@ function originAction(action,id){
  }
  return true;
 }
+async function originProvider(choice,endpoint,signal,progress){
+ if(choice==='local')return NovaOriginModels.local(endpoint,signal);
+ if(location.protocol==='file:')throw Error('Starte NOVA über HTTPS oder einen lokalen Webserver, um den Modell-Worker zu laden.');
+ progress('WebGPU wird geprüft und das Modell wird vorbereitet.');
+ const asset=document.querySelector('[data-origin-worker]');
+ if(originModel?.id!==NovaOriginModels.browserModels[choice]?.id){
+  originModel?.close();
+  originModel=null;
+ }
+ originModel??=await NovaOriginModels.webLLM(asset?.href||new URL('app/origin-worker.js',location.href),signal,progress,choice);
+ return originModel;
+}
+async function originSave(result,signal){
+ if(!NovaOrigin.validPackage(result))throw Error('Das Paket besteht die Schema- und Referenzprüfung nicht.');
+ [originRow]=await NovaVault.transaction([originShelf],r=>{
+  if(signal.aborted)throw signal.reason;
+  const compared=Object.values(r.packages);
+  if(compared.some(p=>p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.tooSimilar(old.text,l.text)))))throw Error('Eine sehr ähnliche Lektion ist bereits gespeichert.');
+  if(result.attachment&&compared.some(p=>p.attachment?.target===result.attachment.target&&
+   p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.samePractice(old,l)))))throw Error('Eine ähnliche Übung ist in dieser Sektion bereits gespeichert.');
+  return NovaVault.add(r,[{...result,entries:[]}]);
+ });
+}
 async function originRun(form){
  if(originBusy)return;
  const data=new FormData(form);
@@ -120,24 +166,11 @@ async function originRun(form){
  const progress=message=>{originStatus=message;if($('origin-status'))$('origin-status').textContent=message;};
  originRender();
  try{
-  let provider;
-  if(originProviderChoice==='local')provider=await NovaOriginModels.local(originEndpoint,signal);
-  else{
-   if(location.protocol==='file:')throw Error('Starte NOVA über HTTPS oder einen lokalen Webserver, um den Modell-Worker zu laden.');
-   progress('WebGPU wird geprüft und das Modell wird vorbereitet.');
-   const asset=document.querySelector('[data-origin-worker]');
-   originModel??=await NovaOriginModels.webLLM(asset?.href||new URL('app/origin-worker.js',location.href),signal,progress);
-   provider=originModel;
-  }
+  const provider=await originProvider(originProviderChoice,originEndpoint,signal,progress);
   const earlier=Object.values(originRow?.packages||{}).filter(p=>NovaOrigin.normalized(p.topic)===NovaOrigin.normalized(originTopic));
   const result=await NovaOrigin.generate({topic:originTopic,provider,signal,progress,earlier,focus:originFocus});
-  if(!NovaOrigin.validPackage(result))throw Error('Das Paket besteht die Schema- und Referenzprüfung nicht.');
   progress('Die geprüfte Lektion wird gespeichert.');
-  [originRow]=await NovaVault.transaction([originShelf],r=>{
-   if(signal.aborted)throw signal.reason;
-   if(Object.values(r.packages).some(p=>p.content.lessons.some(old=>result.content.lessons.some(l=>NovaOrigin.tooSimilar(old.text,l.text)))))throw Error('Eine sehr ähnliche Lektion ist bereits gespeichert.');
-   return NovaVault.add(r,[{...result,entries:[]}]);
-  });
+  await originSave(result,signal);
   originSelection=result.id;
   originStatus='Die neue Lektion ist verfügbar.';
  }catch(error){
@@ -151,7 +184,7 @@ document.addEventListener('submit',event=>{
  const index=form.dataset.originExercise??form.dataset.originSequence;
  if(index===undefined)return;
  event.preventDefault();
- const lesson=originRow?.packages[originSelection]?.content.lessons[Number(index)];
+ const lesson=originRow?.packages[form.dataset.originPackage]?.content.lessons[Number(index)];
  if(!lesson)return;
  const data=new FormData(form), out=form.querySelector('output');
  if(form.dataset.originExercise!==undefined){

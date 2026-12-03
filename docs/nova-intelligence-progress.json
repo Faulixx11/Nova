@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "requirements": [
+    {
+      "id": "INT-01",
+      "status": "tested-with-controlled-providers",
+      "criterion": "Exact section ID, Atlas path and free request reach the authoring model",
+      "evidence": [
+        "app/intelligence.js",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Validate live generation for all five pilot topics."
+    },
+    {
+      "id": "INT-02",
+      "status": "integrated",
+      "criterion": "MediaWiki retrieval and two local model providers are wired into the Atlas flow",
+      "evidence": [
+        "engine/origin.js",
+        "engine/origin-models.js",
+        "scripts/live-origin.cjs"
+      ],
+      "next": "Verify live WebGPU and broaden source coverage."
+    },
+    {
+      "id": "INT-03",
+      "status": "tested-with-controlled-providers",
+      "criterion": "New lesson, selection and ordering activity render and can be reopened offline in the selected section",
+      "evidence": [
+        "app/origin.js",
+        "app/intelligence.js",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Add other declarative activities and better ground teaching claims."
+    },
+    {
+      "id": "INT-04",
+      "status": "tested-with-controlled-providers",
+      "criterion": "Persist packages, expand a generated lesson recursively, trash and undo",
+      "evidence": [
+        "engine/vault.js",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Add export by individual section and explicit restoration of version snapshots."
+    },
+    {
+      "id": "INT-05",
+      "status": "partial",
+      "criterion": "Handle large jobs with a persistent curriculum, target counts and checkpoints",
+      "evidence": [
+        "app/intelligence.js"
+      ],
+      "next": "Plan chapter dependencies and track requested versus delivered counts across jobs."
+    },
+    {
+      "id": "INT-06",
+      "status": "partial",
+      "criterion": "Add dynamic content to search, prerequisites, learning paths, and retention",
+      "evidence": [
+        "app/extras.js",
+        "app/intelligence.js"
+      ],
+      "next": "Define reviewed evidence types for generated practice before adding learning progress."
+    },
+    {
+      "id": "INT-07",
+      "status": "open",
+      "criterion": "Support an optional protected premium backend with informed cost consent",
+      "next": "Introduce a deployment-specific authenticated adapter and usage limits."
+    },
+    {
+      "id": "INT-08",
+      "status": "partial",
+      "criterion": "Complete model acceptance on five different topics and a new subtopic",
+      "evidence": [
+        "scripts/live-origin.cjs",
+        "scripts/browser-intelligence.cjs"
+      ],
+      "next": "Run the direct Chromium live target against a capable local model for all five pilot topics and a generated subtopic. Review facts, examples and both exercises before acceptance."
+    }
+  ],
+  "verification": {
+    "controlledBrowser": {
+      "sections": [
+        "node:s1-n1",
+        "topic:13:s13-t4",
+        "topic:63:s63-t3",
+        "topic:71:s71-t5",
+        "topic:21:s21-t2"
+      ],
+      "checks": [
+        "stable path in model request",
+        "exercise feedback",
+        "offline reopen",
+        "trash",
+        "undo",
+        "redo",
+        "nested expansion",
+        "task context",
+        "preserved Atlas nodes and attempt count",
+        "exercise-only retry after an invented citation",
+        "reuse stored evidence without new Wikipedia calls"
+      ],
+      "command": "NOVA_TEST_INTELLIGENCE_ONLY=1 node scripts/browser-smoke.cjs",
+      "result": "passed"
+    },
+    "webgpu": "Two model choices match the pinned WebLLM catalog. Live WebGPU inference pending.",
+    "release": "Draft pull request #84; GitHub Pages deployment pending.",
+    "build": "Reproduced index.html and app/runtime.js without a diff.",
+    "previousLiveAttempts": [
+      {
+        "topic": "Plus-que-parfait",
+        "provider": "Qwen 2.5 Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Qwen 2.5 1.5B and 3B CPU calls completed. Validator rejected invalid citations, title length or exercise structure. Scoped retrieval found a directly relevant French grammar section after the retrieval change."
+      },
+      {
+        "topic": "Inflation",
+        "provider": "Qwen 2.5 3B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "The Qwen 2.5 3B run timed out during repair. A follow-up run with Qwen 2.5 1.5B completed and was rejected for invalid exercise structure."
+      },
+      {
+        "topic": "Genetik",
+        "provider": "Qwen 2.5 3B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Initial response required repair. The two-call run exceeded its test timeout."
+      }
+    ],
+    "currentLiveAttempts": [
+      {
+        "topic": "Plus-que-parfait",
+        "provider": "Qwen 2.5 3B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "The staged CLI generated a package and Chromium verified import, reopening offline in the Atlas section, both interactions, trash and undo. Manual review found a contradictory answer explanation and an inaccurate tense explanation. The response is not an accepted teaching result. A new validator rejects explicitly stated alternative answers in the feedback."
+      },
+      {
+        "topic": "Inflation",
+        "provider": "Qwen 2.5 1.5B Instruct through llama.cpp",
+        "research": "MediaWiki live",
+        "result": "Text stage passed. Exercise validation failed after one repair."
+      }
+    ]
+  }
+}

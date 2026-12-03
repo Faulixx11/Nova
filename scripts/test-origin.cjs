@@ -28,12 +28,47 @@ if(require.main===module)(async()=>{
  const provider={name:'TEST-MODELL',async generate(messages){
   calls++;
   assert.equal(messages[0].role,'system');
-  assert.match(messages[1].content,/wiki-10-0/);
+  assert.match(messages[1].content,/S1\nSonnenuhr/);
   return JSON.stringify(fixture);
  }};
  const pack=await O.generate({topic:'Sonnenuhr',provider,http:api});
  assert.equal(calls,1);
  assert.equal(O.validPackage(pack),true);
+ const topic='Sonnenuhr',attachment={target:'topic:1:clock',path:['Zeitmessung',topic],
+  request:'Erkläre die Anzeige anhand eines Beispiels.',level:'Grundlagen',kind:'Ausgewogen'};
+ const {exercise,sequence,...lesson}=fixture.lessons[0];
+ const stages=[];
+ const stagedProvider={name:'TEST-MODELL',async generate(messages,signal,stage){
+  stages.push(stage);
+  assert.match(messages[1].content,/topic:1:clock/);
+  if(stage==='lesson')return JSON.stringify({...lesson,citations:['S1'],goal:fixture.goal});
+  if(stages.length===2)return JSON.stringify({exercise:{...exercise,citation:'invented'},sequence});
+  return JSON.stringify({exercise:{...exercise,citation:'S1'},sequence});
+ }};
+ const noNetwork=async()=>{throw Error('Keine Netzabfrage erwartet.');};
+ const staged=await O.generate({topic,attachment,provider:stagedProvider,storedSources:pack.sources,http:noNetwork});
+ assert.deepEqual(stages,['lesson','practice','practice']);
+ assert.equal(O.validPackage(staged),true);
+ assert.equal(staged.content.lessons[0].exercise.citation,pack.sources[0].id);
+ let tries=0;
+ const providerWithLimit=await M.local('http://localhost:8000',undefined,async (url,options)=>{
+  if(url.pathname.endsWith('/models'))return {ok:true,json:async()=>({data:[{id:'controlled-test'}]})};
+  const schema=JSON.parse(options.body).response_format.schema.properties;
+  const choice=++tries===1?{finish_reason:'length'}:{finish_reason:'stop',message:{content:JSON.stringify(
+   schema.text?{...lesson,goal:fixture.goal}:{exercise,sequence})}};
+  return {ok:true,json:async()=>({choices:[choice]})};
+ });
+ assert.equal(O.validPackage(await O.generate({topic,attachment,provider:providerWithLimit,storedSources:pack.sources,http:noNetwork})),true);
+ assert.equal(tries,3);
+
+ await assert.rejects(O.generate({topic,attachment,provider:stagedProvider,storedSources:[{...pack.sources[0]}],http:noNetwork}),/keine gültigen Quellen/);
+ const contradictory={name:'TEST-MODELL',generate:async(messages,signal,stage)=>stage==='lesson'?
+  JSON.stringify({...lesson,goal:fixture.goal}):JSON.stringify({exercise:{...exercise,feedback:'Die richtige Antwort ist Wasserstrahl. Er ist in der Quelle erklärt.'},sequence})};
+ await assert.rejects(O.generate({topic,attachment,provider:contradictory,storedSources:pack.sources,http:noNetwork}),/falsche Option/);
+ const neverValid={name:'TEST-MODELL',generate:async(messages,signal,stage)=>stage==='lesson'?
+  JSON.stringify({...lesson,goal:fixture.goal}):JSON.stringify({exercise:{...exercise,citation:'invalid'},sequence})};
+ await assert.rejects(O.generate({topic,attachment,provider:neverValid,storedSources:pack.sources,http:noNetwork}),/wörtlich/);
+
  let attempts=0;
  const repaired=await O.generate({topic:'Sonnenuhr',http:api,provider:{name:'TEST-MODELL',async generate(){
   return ++attempts===1?'{':JSON.stringify(fixture);
@@ -52,6 +87,8 @@ if(require.main===module)(async()=>{
  await assert.rejects(O.research('Sonnenuhr',undefined,async u=>new URL(u).searchParams.has('list')?api(u):{
   ok:true,status:200,json:async()=>({query:{pages:injected}})
  }),/Zu wenig relevante/);
+ assert.equal(M.browserModels['webllm-3b'].id,'Qwen2.5-3B-Instruct-q4f16_1-MLC');
+ await assert.rejects(M.webLLM(null,undefined,undefined,'unknown'),/nicht unterstützt/);
  await assert.rejects(M.local('https://example.com'),/Loopback/);
  await assert.rejects(M.local('http://localhost:1',undefined,async()=>({ok:true,json:async()=>({data:[]})})),/kein verfügbares/);
  const saved=V.add(V.blank('origin:library'),[{...pack,entries:[]}]);

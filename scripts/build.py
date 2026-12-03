@@ -57,7 +57,7 @@ cat = catalog()
 raw = raw_data()
 data = json.loads(raw)
 json.loads(cat)
-runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js","app/district-scene.js","app/district.js","app/foundry.js","app/origin.js"]))
+runtime = read("app/app.js").replace("/*EXTRAS*/", "\n".join(read(p) for p in ["app/extras.js","app/infinity.js","app/universe.js","app/play.js","app/active.js","app/static-visuals.js","app/assessment-data.js","app/assessments.js","app/search.js","app/diagnostic.js","app/materials.js","app/fieldwork.js","app/knowledge.js","app/forge.js","app/reality.js","app/district-scene.js","app/district.js","app/foundry.js","app/origin.js","app/intelligence.js"]))
 write("app/runtime.js", runtime)
 content_paths = ["atlas/genesis-content.js", "atlas/debugger-content.js", "atlas/forge-content.js",
                  "atlas/reality-content.js", "atlas/echo-content.js", "atlas/journeys.js"]

@@ -1,16 +1,29 @@
 'use strict';
 
 const NovaOriginModels = (() => {
- const model='Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
+ const browserModels={
+  webllm:{id:'Qwen2.5-1.5B-Instruct-q4f16_1-MLC',label:'WebLLM · Qwen 2.5 1,5B',memory:'1,6 GB',download:'ca. 1 GB'},
+  'webllm-3b':{id:'Qwen2.5-3B-Instruct-q4f16_1-MLC',label:'WebLLM · Qwen 2.5 3B',memory:'2,5 GB',download:'ca. 2 GB'}
+ };
  const str={type:'string'};
  const array=(items,minItems,maxItems)=>({type:'array',items,minItems,maxItems});
  const object=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
- const schema=object({title:str,goal:str,lessons:array(object({
-  title:str,text:str,citations:array(str,1,3),
-  exercise:object({prompt:str,options:array(str,3,3),answer:{type:'integer',minimum:0,maximum:2},feedback:str,citation:str}),
-  sequence:object({prompt:str,steps:array(str,3,3),explanation:str})
- }),1,1)});
- const settings={temperature:.2,max_tokens:850,response_format:{type:'json_object',schema}};
+ const exercise=object({prompt:str,options:array(str,3,3),answer:{type:'integer',minimum:0,maximum:2},feedback:str,citation:str});
+ const sequence=object({prompt:str,steps:array(str,3,3),explanation:str});
+ const schemas={
+  package:object({title:str,goal:str,lessons:array(object({title:str,text:str,citations:array(str,1,3),exercise,sequence}),1,1)}),
+  lesson:object({title:str,goal:str,text:str,citations:array(str,1,3)}),
+  practice:object({exercise,sequence})
+ };
+ const settings=(stage='package',web=false)=>{
+  const schema=schemas[stage];
+  if(!schema)throw Error('Unbekannter Generierungsschritt.');
+  return {temperature:.25,max_tokens:stage==='package'?850:620,response_format:{type:'json_object',schema:web?JSON.stringify(schema):schema}};
+ };
+ function completionText(choice){
+  if(choice?.finish_reason==='length')throw new DOMException('Die Modellantwort hat das Ausgabelimit erreicht.','ModelOutputLimitError');
+  return choice?.message?.content;
+ }
  async function local(endpoint,signal,http=fetch){
   const base=new URL(endpoint);
   if(!['127.0.0.1','localhost','[::1]'].includes(base.hostname)||!['http:','https:'].includes(base.protocol)||
@@ -23,17 +36,19 @@ const NovaOriginModels = (() => {
   const names=(await send('models')).data;
   const name=names?.find(entry=>typeof entry.id==='string'&&entry.id.length<=180)?.id;
   if(!name)throw Error('Der lokale Server meldet kein verfügbares Modell.');
-  return {name:'Lokal · '+name,close(){},async generate(messages,abort){
+  return {name:'Lokal · '+name,close(){},async generate(messages,abort,stage){
    const output=await send('chat/completions',{signal:abort,method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:name,messages,...settings})});
-   return output.choices?.[0]?.message?.content;
+    body:JSON.stringify({model:name,messages,...settings(stage)})});
+   return completionText(output.choices?.[0]);
   }};
  }
  async function webGpu(){
   const adapter=await globalThis.navigator?.gpu?.requestAdapter();
   return !!adapter?.features.has('shader-f16');
  }
- async function webLLM(workerUrl,signal,progress=()=>{}){
+ async function webLLM(workerUrl,signal,progress=()=>{},choice='webllm'){
+  if(!Object.hasOwn(browserModels,choice))throw Error('Dieses Browsermodell wird nicht unterstützt.');
+  const model=browserModels[choice].id;
   if(!(await webGpu()))throw Error('WebGPU mit Shader-f16 steht in diesem Browser nicht zur Verfügung.');
   if(signal?.aborted)throw signal.reason;
   const worker=new Worker(workerUrl,{type:'module'});
@@ -56,8 +71,8 @@ const NovaOriginModels = (() => {
   }
   try{await request('init',{model},signal);}
   catch(error){close();throw error;}
-  return {name:'WebLLM · '+model,generate:(messages,abort)=>request('generate',{messages,settings:{...settings,response_format:{type:'json_object',schema:JSON.stringify(schema)}}},abort),close};
+  return {name:'WebLLM · '+model,id:model,generate:async(messages,abort,stage)=>completionText(await request('generate',{messages,settings:settings(stage,true)},abort)),close};
  }
- return {model,local,webLLM,webGpu};
+ return {browserModels,local,webLLM,webGpu};
 })();
 if(typeof module!=='undefined')module.exports=NovaOriginModels;
