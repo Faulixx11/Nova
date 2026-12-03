@@ -8,7 +8,7 @@ const NovaVault = (() => {
   for(const [id,value] of Object.entries(updates)){
    if(!Object.hasOwn(row.packages,id))throw Error('Paket fehlt.');
    const old=row.meta[id]||absent;
-   if(JSON.stringify(old)===JSON.stringify(value))continue;
+   if(Object.hasOwn(row.meta,id)&&JSON.stringify(old)===JSON.stringify(value))continue;
    before[id]=old;after[id]=value;
   }
   if(!Object.keys(before).length)return row;

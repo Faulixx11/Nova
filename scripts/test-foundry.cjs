@@ -56,3 +56,6 @@ row=V.history(row,true);
 assert.equal(row.meta[pack.id].status,'active');
 assert.equal(row.packages[pack.id].id,pack.id);
 console.log('FOUNDRY six Atlas pilots, reproducible variants, solution, validation, version, Vault lifecycle and import conflicts passed');
+const fromTrash=V.add(V.blank(n.id),[pack],{[pack.id]:{status:'trash',name:'',hidden:[]}});
+assert.equal(fromTrash.meta[pack.id].status,'trash');
+assert.equal(V.change(fromTrash,pack.id,'active').meta[pack.id].status,'active');

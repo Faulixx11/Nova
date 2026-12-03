@@ -16,6 +16,20 @@ module.exports=async function verifyFoundry(browser,url){
   await Promise.all([open(page),open(other)]);
   const count=()=>page.evaluate(async()=>Object.keys((await NovaVault.readAll())[0].packages).length);
   assert.equal(await count(),1,'two tabs create one initial package');
+  const failed=await page.evaluate(async()=>{
+   try{await NovaVault.transaction(['s11-n1','s16-n1'],row=>{
+    if(row.topic==='s16-n1')throw new DOMException('Test quota','QuotaExceededError');
+    return {...row,initialized:false};
+   });return false;}catch(error){return error.name==='QuotaExceededError';}
+  });
+  assert.equal(failed,true);
+  assert.equal(await page.evaluate(async()=>(await NovaVault.readAll()).find(row=>row.topic==='s11-n1').initialized),true,'failed multi-topic write rolls back earlier writes');
+  await page.evaluate(async()=>{
+   const job=foundryGenerate(foundryCurrent());
+   foundryAction('foundry-cancel','');
+   await job;
+  });
+  assert.equal(await count(),1,'cancelled generation does not persist');
   await page.getByRole('button',{name:'Weitere Lerninhalte generieren'}).click();
   await page.waitForFunction(async()=>Object.keys((await NovaVault.readAll())[0].packages).length===2);
   assert.equal(await count(),2);
@@ -38,6 +52,22 @@ module.exports=async function verifyFoundry(browser,url){
   await page.locator('#foundry-manage').getByRole('button',{name:'Wiederherstellen',exact:true}).first().click();
   assert.equal(await count(),2);
   assert.equal(await page.evaluate(()=>state.attempts.length),1);
+  await page.getByRole('button',{name:'Verwalten und sichern'}).click();
+  const [backup]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Thema exportieren',exact:true}).click()]);
+  const imported=await browser.newContext();
+  try{
+   const fresh=await imported.newPage();
+   fresh.on('dialog',dialog=>dialog.accept());
+   await open(fresh);
+   await fresh.getByRole('button',{name:'Verwalten und sichern'}).click();
+   await fresh.locator('#foundry-import').setInputFiles(await backup.path());
+   await fresh.waitForFunction(async()=>Object.keys((await NovaVault.readAll())[0].packages).length===2);
+   await fresh.getByRole('button',{name:'Verwalten und sichern'}).click();
+   await fresh.locator('#foundry-import').setInputFiles(await backup.path());
+   await fresh.getByText('Import abgeschlossen.',{exact:false}).waitFor();
+   assert.equal(await fresh.evaluate(async()=>Object.keys((await NovaVault.readAll())[0].packages).length),2);
+   assert.equal(await fresh.evaluate(()=>state.attempts.length),0,'An exported content bundle does not copy the source learning profile');
+  }finally{await imported.close()}
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:20000});
   await context.setOffline(true);
   await page.reload({waitUntil:'load'});

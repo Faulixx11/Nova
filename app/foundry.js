@@ -1,6 +1,7 @@
 'use strict';
 
 let foundryTopic=null, foundryRow=null, foundryError='', foundryJob=null, foundryEstimate=null;
+let foundryLimit=12, foundryArchiveLimit=12;
 const foundryUrlKey='nova-foundry-topic';
 const foundryLabel='Themenlabor';
 function foundryCurrent(){
@@ -101,13 +102,15 @@ function foundryView(){
  ${cases.map(c=>button('Fehler genauer prüfen','kos-debug','ghost',c.id)).join('')}
  ${due.slice(0,2).map(d=>button('Fälligen Abruf üben','review','ghost',d.item)).join('')}</div></section>`:'')
  +(student?`<section class="card"><h2>Erkläre es einem Lernpartner</h2><p>Wie würdest du diesen Ansatz erklären?</p><blockquote>${esc(student.diagnostic.prompt)}</blockquote><label>Deine Erklärung<textarea maxlength="1500" rows="3"></textarea></label><details><summary>Mit der fachlichen Erklärung vergleichen</summary><p>${esc(student.explanation)}</p><p>${esc(student.counterexample)}</p><small>Selbstkontrolle · freie Erklärungen bleiben unbewertet.</small></details></section>`:'')
- +active.map(p=>foundryPack(n,p,meta[p.id],primitives)).join('')
+ +active.slice(0,foundryLimit).map(p=>foundryPack(n,p,meta[p.id],primitives)).join('')
+ +(active.length>foundryLimit?button('Weitere Pakete anzeigen','foundry-show-more','ghost'):'')
  +`<details class="card" id="foundry-manage"><summary>Archiv, Papierkorb und Sicherung</summary>
  <p>Originale ATLAS-Inhalte und Lernnachweise bleiben bei diesen Änderungen erhalten.</p>
  ${button('Aktive Pakete in Papierkorb','foundry-reset','ghost')}${button('Thema exportieren','foundry-export','ghost')}${button('Alle Inhalte exportieren','foundry-export-all','ghost')}
  <label for="foundry-import">Inhaltssicherung importieren</label><input id="foundry-import" type="file" accept=".json,application/json">
  ${foundryEstimate?`<p>Geschätzter Browser-Speicher: ${esc(foundryEstimate)}</p>`:''}
- ${saved.map(p=>foundryPack(n,p,meta[p.id],primitives)).join('')||'<p>Der Papierkorb und das Archiv sind leer.</p>'}
+ ${saved.slice(0,foundryArchiveLimit).map(p=>foundryPack(n,p,meta[p.id],primitives)).join('')||'<p>Der Papierkorb und das Archiv sind leer.</p>'}
+ ${saved.length>foundryArchiveLimit?button('Weitere archivierte Pakete anzeigen','foundry-show-archive','ghost'):''}
  </details>`;
 }
 function foundryRefresh(n){
@@ -162,6 +165,7 @@ async function foundryEdit(n,fn){
 }
 function foundryOpen(n){
  foundryTopic=n.id;
+ foundryLimit=12;foundryArchiveLimit=12;
  foundryRow=null;
  foundryError='';
  if(foundryJob){foundryJob.cancelled=true;foundryJob=null;}
@@ -185,6 +189,8 @@ function foundryAction(action,id){
  if(action==='foundry-reveal'){foundryObserve();return true;}
  if(action==='foundry-cancel'&&foundryJob){foundryJob.cancelled=true;foundryJob=null;foundryError='Generierung abgebrochen.';foundryRefresh(n);return true;}
  if(action==='foundry-more'){void foundryGenerate(n);return true;}
+ if(action==='foundry-show-more'){foundryLimit+=12;foundryRefresh(n);return true;}
+ if(action==='foundry-show-archive'){foundryArchiveLimit+=12;foundryRefresh(n);$('foundry-manage').open=true;return true;}
  if(action==='foundry-manage'){
   $('foundry-manage').open=true;$('foundry-manage').scrollIntoView();
   navigator.storage?.estimate?.().then(({usage,quota})=>{

@@ -105,7 +105,7 @@ const NovaFoundry = (() => {
    quality:'rule-validated'};
  }
  function safe(input,index){
-  if(input?.version!==1||typeof input.topic!=='string'||!Number.isFinite(Date.parse(input.createdAt))||
+  if(input?.version!==1||Object.keys(input).some(key=>!['version','id','topic','nodeVersion','seed','level','amount','createdAt','entries','quality'].includes(key))||typeof input.topic!=='string'||!Number.isFinite(Date.parse(input.createdAt))||
    !Array.isArray(input.entries)||!input.entries.length||input.entries.length>30||input.quality!=='rule-validated')return false;
   const node=index.get(input.topic);
   if(!node||node.version!==input.nodeVersion)return false;
