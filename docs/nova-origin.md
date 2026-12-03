@@ -32,7 +32,7 @@ Der Kernumfang ist eine Lektion je Abruf mit zwei deklarativen Interaktionen. Es
 
 ## Beobachtete Live-Prüfung
 
-Drei Themen ohne gleichnamigen ATLAS-Lernknoten lieferten validierte Pakete. Die Recherche und Generierung liefen über die Live-Pipeline des Repositories. Anschließend wurden die echten JSON-Pakete in Chromium importiert und geprüft.
+Drei Themen ohne gleichnamigen ATLAS-Lernknoten lieferten validierte Pakete. Die Recherche und Generierung liefen über die Live-Pipeline des Repositories. Anschließend wurden die drei echten JSON-Pakete in Chromium importiert. Für jedes Paket bestanden Reload, beide Interaktionen, Papierkorb und Undo.
 
 | Thema | Lokales Modell | Wikipedia-Revisionen | Lehrwörter |
 | --- | --- | --- | --- |

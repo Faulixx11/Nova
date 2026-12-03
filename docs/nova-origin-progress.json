@@ -282,7 +282,8 @@
         "model": "Qwen2.5 1,5B",
         "validation": "bestanden",
         "lessonWords": 32,
-        "extension": "nicht vollständig abgenommen"
+        "extension": "Erster fokussierter Lauf erreichte das Zeitlimit bei der Überarbeitung",
+        "browser": "Import, Reload, beide Aktivitäten, Papierkorb und Undo bestanden"
       },
       "Astrolabium": {
         "research": "bestanden",
@@ -294,7 +295,8 @@
         "model": "Qwen2.5 3B",
         "validation": "bestanden",
         "lessonWords": 53,
-        "extension": "nicht vollständig abgenommen"
+        "extension": "nicht vollständig abgenommen",
+        "browser": "Import, Reload, beide Aktivitäten, Papierkorb und Undo bestanden"
       },
       "Heliogravüre": {
         "research": "bestanden",
@@ -306,7 +308,8 @@
         "model": "Qwen2.5 3B",
         "validation": "bestanden",
         "lessonWords": 74,
-        "extension": "nicht vollständig abgenommen"
+        "extension": "nicht vollständig abgenommen",
+        "browser": "Import, Reload, beide Aktivitäten, Papierkorb und Undo bestanden"
       }
     },
     "webllm": "implementiert, live nicht ausgeführt",
