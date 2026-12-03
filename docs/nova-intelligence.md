@@ -27,7 +27,9 @@ VAULT speichert Pakete und Themenreferenzen in IndexedDB. Der Papierkorb erhält
 Paket- und Lektionskennungen. In einer Sektion werden die Schritte zum Rückgängigmachen
 und Wiederholen angeboten, wenn die nächste Änderung im gemeinsamen Verlauf zu ihr gehört.
 Der ORIGIN-Bereich unterstützt Sicherungen und Import für gemeinsame Pakete. Die Sicherung
-enthält den gespeicherten Löschstatus. Gespeicherte Inhalte sind auch offline verfügbar.
+enthält den gespeicherten Löschstatus. Über „KI-Sektion exportieren“ lässt sich eine einzelne
+Sektion mit ihren generierten Unterthemen und den nötigen übergeordneten Paketen exportieren.
+Gespeicherte Inhalte sind auch offline verfügbar.
 
 ## Weiterentwicklung
 

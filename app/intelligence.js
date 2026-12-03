@@ -98,6 +98,22 @@ function intelligenceCatalog(section,activity){
   existingTasks:(n?.items||[]).slice(0,5).map(q=>q.prompt.slice(0,140))
  };
 }
+function intelligenceSuggestions(section,active){
+ const prerequisite=section.node?.prerequisites?.map(id=>node(id)?.title).find(Boolean);
+ if(prerequisite)return [
+  'Erkläre zuerst die Voraussetzung „'+prerequisite+'“. Zeige dann den Zusammenhang zu diesem Thema.',
+  'Zeige ein neues Anwendungsbeispiel.'
+ ];
+ if(active.length)return [
+  'Vertiefe einen Aspekt, den die gespeicherten Erweiterungen noch nicht erklären.',
+  'Entwickle eine andere Übung zum gleichen Lernziel.'
+ ];
+ if(section.children?.length)return [
+  'Vergleiche „'+section.children[0]+'“ mit einem verwandten Konzept.',
+  'Entwickle ein zusätzliches Unterthema.'
+ ];
+ return ['Erkläre das Kernprinzip einfacher.','Zeige ein neues Anwendungsbeispiel.'];
+}
 function intelligenceOpen(target,packageId='',activity=null){
  if(!intelligenceSection(target))return;
  let dialog=$('intelligence-dialog');
@@ -135,9 +151,7 @@ function intelligenceRender(){
  const trash=items.filter(p=>originRow.meta[p.id]?.status==='trash');
  const open=active.find(p=>p.id===intelligencePackage);
  const options=(values,current)=>values.map(v=>`<option${v===current?' selected':''}>${esc(v)}</option>`).join('');
- const suggestions=section.node||section.lesson?
-  ['Erkläre das Kernprinzip einfacher.','Zeige ein neues Anwendungsbeispiel.']:
-  ['Erkläre einen wichtigen Zusammenhang.','Entwickle ein zusätzliches Unterthema.'];
+ const suggestions=intelligenceSuggestions(section,active);
  const parent=intelligenceTarget.startsWith('lesson:')&&section.parent;
  dialog.innerHTML=`<header class="row between"><h2 id="intelligence-title">Mit KI erweitern</h2>${button('Schließen','intel-close','ghost')}</header>
  <p>${esc(section.path.join(' › '))}</p>
