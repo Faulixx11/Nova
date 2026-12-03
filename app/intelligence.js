@@ -128,8 +128,8 @@ function intelligenceRender(){
  <label for="intel-level">Niveau</label><select id="intel-level" name="level">${options(NovaOrigin.levels,draft.level)}</select>
  <label for="intel-count">Kapitel für diesen Durchlauf</label><select id="intel-count" name="count">${options(['1','2','4'],draft.count)}</select>
  <label for="intel-provider">Anbieter</label><select id="intel-provider" name="provider">
- <option value="webllm"${originProviderChoice==='webllm'?' selected':''}>WebLLM · Qwen 2.5 1,5B lokal</option><option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option></select>
- <p>WebLLM braucht WebGPU mit Shader-f16 und rund 1,6 GB Grafikspeicher. Beim Modellstart können etwa 1 GB heruntergeladen werden.</p>
+ ${originProviderOptions()}</select>
+ <p>${esc(originModelRequirements())}</p>
  <label for="intel-endpoint">Lokale Serveradresse</label><input id="intel-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
  </details>
  ${cached?`<label class="origin-check"><input name="useSavedSources" type="checkbox"${draft.useSavedSources?' checked':''}> Gespeicherte Quellen dieser Sektion verwenden</label>`:''}

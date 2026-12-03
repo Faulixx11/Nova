@@ -1,7 +1,10 @@
 'use strict';
 
 const NovaOriginModels = (() => {
- const model='Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
+ const browserModels={
+  webllm:{id:'Qwen2.5-1.5B-Instruct-q4f16_1-MLC',label:'WebLLM · Qwen 2.5 1,5B',memory:'1,6 GB',download:'ca. 1 GB'},
+  'webllm-3b':{id:'Qwen2.5-3B-Instruct-q4f16_1-MLC',label:'WebLLM · Qwen 2.5 3B',memory:'2,5 GB',download:'ca. 2 GB'}
+ };
  const str={type:'string'};
  const array=(items,minItems,maxItems)=>({type:'array',items,minItems,maxItems});
  const object=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
@@ -39,7 +42,9 @@ const NovaOriginModels = (() => {
   const adapter=await globalThis.navigator?.gpu?.requestAdapter();
   return !!adapter?.features.has('shader-f16');
  }
- async function webLLM(workerUrl,signal,progress=()=>{}){
+ async function webLLM(workerUrl,signal,progress=()=>{},choice='webllm'){
+  if(!Object.hasOwn(browserModels,choice))throw Error('Dieses Browsermodell wird nicht unterstützt.');
+  const model=browserModels[choice].id;
   if(!(await webGpu()))throw Error('WebGPU mit Shader-f16 steht in diesem Browser nicht zur Verfügung.');
   if(signal?.aborted)throw signal.reason;
   const worker=new Worker(workerUrl,{type:'module'});
@@ -62,8 +67,8 @@ const NovaOriginModels = (() => {
   }
   try{await request('init',{model},signal);}
   catch(error){close();throw error;}
-  return {name:'WebLLM · '+model,generate:(messages,abort,stage)=>request('generate',{messages,settings:settings(stage,true)},abort),close};
+  return {name:'WebLLM · '+model,id:model,generate:(messages,abort,stage)=>request('generate',{messages,settings:settings(stage,true)},abort),close};
  }
- return {model,local,webLLM,webGpu};
+ return {browserModels,local,webLLM,webGpu};
 })();
 if(typeof module!=='undefined')module.exports=NovaOriginModels;

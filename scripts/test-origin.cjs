@@ -76,6 +76,8 @@ if(require.main===module)(async()=>{
  await assert.rejects(O.research('Sonnenuhr',undefined,async u=>new URL(u).searchParams.has('list')?api(u):{
   ok:true,status:200,json:async()=>({query:{pages:injected}})
  }),/Zu wenig relevante/);
+ assert.equal(M.browserModels['webllm-3b'].id,'Qwen2.5-3B-Instruct-q4f16_1-MLC');
+ await assert.rejects(M.webLLM(null,undefined,undefined,'unknown'),/nicht unterstützt/);
  await assert.rejects(M.local('https://example.com'),/Loopback/);
  await assert.rejects(M.local('http://localhost:1',undefined,async()=>({ok:true,json:async()=>({data:[]})})),/kein verfügbares/);
  const saved=V.add(V.blank('origin:library'),[{...pack,entries:[]}]);

@@ -28,6 +28,15 @@ function originMount(){
  NovaVault.read(originShelf).then(row=>{originRow=row;originRender();})
   .catch(error=>{originStatus=error.message;originRender();});
 }
+function originProviderOptions(){
+ const options=Object.entries(NovaOriginModels.browserModels).map(([id,{label}])=>
+  `<option value="${id}"${originProviderChoice===id?' selected':''}>${esc(label)}</option>`);
+ return options.join('')+`<option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option>`;
+}
+function originModelRequirements(){
+ return 'WebLLM benötigt WebGPU mit Shader-f16. '+Object.values(NovaOriginModels.browserModels)
+  .map(({label,memory,download})=>`${label}: ${memory} Grafikspeicher, ${download} Download`).join(' · ')+'. Modellgewichte unter Apache 2.0.';
+}
 function originView(){
  const row=originRow, items=Object.values(row?.packages||{}).reverse();
  const selected=items.find(p=>p.id===originSelection&&row.meta[p.id]?.status==='active');
@@ -35,9 +44,9 @@ function originView(){
  <label for="origin-topic">Bildungsthema</label><input id="origin-topic" name="topic" required minlength="4" maxlength="160" value="${esc(originTopic)}" placeholder="z. B. Wie wurde ein Astrolabium verwendet?">
  <label for="origin-focus">Schwerpunkt (optional)</label><input id="origin-focus" name="focus" maxlength="160" value="${esc(originFocus)}" placeholder="z. B. Zeitablesung oder praktische Anwendung">
  <label for="origin-provider">Sprachmodell</label><select name="provider" id="origin-provider">
- <option value="webllm"${originProviderChoice==='webllm'?' selected':''}>WebLLM · Qwen 2.5 1,5B lokal</option><option value="local"${originProviderChoice==='local'?' selected':''}>Eigener lokaler Modellserver</option></select>
+ ${originProviderOptions()}</select>
  <details${originProviderChoice==='local'?' open':''}><summary>Anbieter und Download</summary>
- <p>WebLLM benötigt WebGPU mit Shader-f16 und laut Modellkatalog rund 1,6 GB Grafikspeicher. Beim ersten Start werden ungefähr 1 GB Modell- und Laufzeitdaten geladen. Die Modellgewichte stehen unter Apache 2.0.</p>
+ <p>${esc(originModelRequirements())}</p>
  <label for="origin-endpoint">Lokale Serveradresse</label><input id="origin-endpoint" name="endpoint" type="url" value="${esc(originEndpoint)}">
  <p>Die Themensuche sendet den Suchbegriff an die deutschsprachige Wikipedia. Die Textgenerierung läuft lokal im gewählten Modell.</p></details>
  <label class="origin-check"><input name="consent" type="checkbox"${originConsent?' checked':''}> Internetrecherche und gegebenenfalls Modelldownload erlauben</label>
@@ -118,7 +127,11 @@ async function originProvider(choice,endpoint,signal,progress){
  if(location.protocol==='file:')throw Error('Starte NOVA über HTTPS oder einen lokalen Webserver, um den Modell-Worker zu laden.');
  progress('WebGPU wird geprüft und das Modell wird vorbereitet.');
  const asset=document.querySelector('[data-origin-worker]');
- originModel??=await NovaOriginModels.webLLM(asset?.href||new URL('app/origin-worker.js',location.href),signal,progress);
+ if(originModel?.id!==NovaOriginModels.browserModels[choice]?.id){
+  originModel?.close();
+  originModel=null;
+ }
+ originModel??=await NovaOriginModels.webLLM(asset?.href||new URL('app/origin-worker.js',location.href),signal,progress,choice);
  return originModel;
 }
 async function originSave(result,signal){

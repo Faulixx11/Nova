@@ -14,7 +14,7 @@ Die Recherche verwendet die MediaWiki Action API. NOVA übergibt den ausgewählt
 Themennamen an Wikipedia und stellt passende, revisionsgebundene Auszüge als Kontext bereit.
 Die freie Anfrage und der Abschnittskontext gehen an das gewählte lokale Modell. NOVA
 übermittelt hierbei keine Lerndiagnosen, Notizen oder Profile. Das Modell läuft wahlweise als
-WebLLM im Browser oder auf einem eigenen OpenAI-kompatiblen Loopback-Server. Aktuelle
+WebLLM im Browser (Qwen 2.5 1,5B oder 3B) oder auf einem eigenen OpenAI-kompatiblen Loopback-Server. Aktuelle
 Browser können den Zugriff auf lokale Netze von HTTPS-Seiten einschränken.
 Vor Recherche und Modelldownload verlangt NOVA die Zustimmung im Formular.
 
