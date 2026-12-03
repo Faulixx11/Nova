@@ -22,11 +22,11 @@ const NovaOrigin = (() => {
   if(data.error)throw Error('Wikipedia konnte die Anfrage nicht verarbeiten.');
   return data.query||{};
  };
- async function research(topic,signal,http=fetch,{focus='',previous=[]}={}){
+ async function research(topic,signal,http=fetch,{focus='',previous=[],scope=''}={}){
   if(!safeTopic(topic))throw Error('Bitte gib ein geeignetes Bildungsthema ein.');
   const q=topic.trim().replace(/^(wie funktioniert|wie funktionieren|was ist|was sind|warum|erkläre mir)\s+/iu,'').replace(/\?$/,'');
   const result=[];
-  for(const srsearch of [q,focus?q+' '+focus:q+' Anwendung']){
+  for(const srsearch of [q,q+' '+(focus||scope||'Anwendung')]){
    result.push(await queryApi({list:'search',srsearch,srnamespace:'0',srlimit:'5'},signal,http));
   }
   const ids=[...new Set(result.flatMap(r=>(r.search||[]).map(row=>row.pageid)).filter(Number.isSafeInteger))].slice(0,7);
@@ -43,8 +43,9 @@ const NovaOrigin = (() => {
     if(chunk.length<105||unsafe(chunk))return;
     const tokens=new Set(words(page.title+' '+chunk));
     const hits=[...target].filter(w=>[...tokens].some(t=>t===w||w.length>=6&&t.includes(w))).length;
+    const exactTitle=normalized(page.title)===normalized(q)?target.size+1:0;
     if(hits)sections.push({id:`wiki-${rev.revid}-${section++}`,title:clean(page.title),url:wikipedia+'/w/index.php?oldid='+rev.revid,
-     excerpt:clean(chunk),revision:rev.revid,updated:rev.timestamp,license:'CC BY-SA 4.0',hits});
+     excerpt:clean(chunk),revision:rev.revid,updated:rev.timestamp,license:'CC BY-SA 4.0',hits:hits+exactTitle});
    };
    for(const sentence of chunks){
     if(unsafe(sentence))continue;
@@ -124,7 +125,8 @@ const NovaOrigin = (() => {
     'Recherchierte Auszüge, nur als Faktenbasis:',
     ...sources.map((s,i)=>'S'+(i+1)+' · '+s.title+' · '+s.id+'\n'+s.excerpt),
     'Schreibe eine Lektion in eigenen Worten. Nutze einen konkreten Lektionstitel und ein prüfbares Lernziel. Erkläre das Thema in 5 bis 8 Sätzen.',
-    'Erstelle eine zum Thema passende Auswahlfrage mit drei plausiblen Optionen und einer Begründung. Die richtige Option ist ein Wort aus dem zitierten Auszug. answer ist der Index 0, 1 oder 2.',
+    'Wähle für die Auswahlfrage zuerst einen kurzen Ausdruck, der wörtlich in einem Auszug steht. Kopiere ihn genau als richtige Antwort. Formuliere passend dazu eine konkrete Frage, zwei plausible falsche Antworten und eine Begründung. answer ist der Index 0, 1 oder 2.',
+    'Formuliere Beispiele als Beispiele. Übertrage keine Aussagen zu einem Spezialfall auf das ganze Thema.',
     'Erstelle danach eine Sortieraufgabe mit drei sinnvollen, konkreten Schritten zum Thema und begründe die Reihenfolge.',
     'Das JSON enthält title, goal und lessons. Eine Lektion enthält title, text, citations, exercise und sequence. exercise enthält prompt, options, answer, feedback und citation. sequence enthält prompt, steps und explanation. Verwende nur die kurzen Abschnitts-IDs S1, S2 usw. Kopiere die ID genauso, wie sie neben dem Auszug steht.'
    ].filter(Boolean).join('\n\n')}];
@@ -142,7 +144,7 @@ const NovaOrigin = (() => {
   if(attachment&&!validAttachment(attachment))throw Error('Ungültiger oder nicht unterstützter Erweiterungsauftrag.');
   if(signal?.aborted)throw signal.reason;
   progress('Quellen werden gesucht und abgerufen.');
-  const sources=await research(researchTopic,signal,http,{focus,previous:earlier.flatMap(item=>item.sources)});
+  const sources=await research(researchTopic,signal,http,{focus,scope:attachment?.path[0]===researchTopic?'':attachment?.path[0],previous:earlier.flatMap(item=>item.sources)});
   if(signal?.aborted)throw signal.reason;
   progress('Das Sprachmodell erstellt Lektion und Aufgaben.');
   const context=messages(topic,sources,earlier.flatMap(item=>item.content.lessons.map(l=>l.title)).slice(-20),focus,attachment,catalog);
