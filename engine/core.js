@@ -264,7 +264,20 @@ function buildLearningPlan(state,nodes,opts={}){
  const reviewCandidates=reviews.map(r=>({n:lookup.get(r.node),q:lookup.get(r.node).items.find(q=>q.id===r.item)})).filter(x=>x.q);
  const revisitCap=Math.max(2,Math.floor(minutes*.4));
  for(const {n,q} of reviewCandidates)add(n,q,'Wiederholen',0,revisitCap);
- const mistakes=[...latest.values()].filter(a=>a.score===0&&lookup.has(a.node)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+ // Count unresolved misses since the last independent success, even for unordered imports.
+ const cleared=new Map(), misses=new Map();
+ for(const a of state.attempts){
+  if(lookup.get(a.node)?.version!==a.version||a.score!==1||a.hint)continue;
+  const key=a.node+'\0'+a.item;
+  cleared.set(key,Math.max(cleared.get(key)??0,Date.parse(a.at)));
+ }
+ for(const a of state.attempts){
+  if(lookup.get(a.node)?.version!==a.version||a.score!==0)continue;
+  const key=a.node+'\0'+a.item;
+  if(Date.parse(a.at)>(cleared.get(key)??0))misses.set(key,(misses.get(key)||0)+1);
+ }
+ const missRank=a=>Math.min(3,misses.get(a.node+'\0'+a.item)||0);
+ const mistakes=[...latest.values()].filter(a=>a.score===0&&lookup.has(a.node)).sort((a,b)=>missRank(b)-missRank(a)||Date.parse(b.at)-Date.parse(a.at));
  for(const a of mistakes){let n=lookup.get(a.node);add(n,n.items.find(q=>q.id===a.item),'Fehler korrigieren',0,Math.max(total,Math.floor(minutes*.55)))}
  // Prefer ready prerequisites and goals, never hard-lock a topic.
  const candidates=active.filter(n=>!encountered.has(n.id)).map(n=>({n,missing:(n.prerequisites||[]).filter(id=>!evidence.has(id)).length})).sort((a,b)=>a.missing-b.missing||Number(state.goals.includes(b.n.subject))-Number(state.goals.includes(a.n.subject))||(a.n.level??1)-(b.n.level??1)||a.n.id.localeCompare(b.n.id));

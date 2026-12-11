@@ -88,3 +88,51 @@ const balanced=E.buildLearningPlan({...rotationState,attempts:[]},rotationNodes,
  }
  console.log('Additional practice fixtures passed: '+Object.keys(extraOracles).length+' families, '+count+' deterministic cases');
 }
+
+// Validate rendered quantities independently of the generator formulas.
+{
+ const engine=require('../engine/infinity.js');
+ const ids=['s11-praxis-packen','s11-praxis-takt','s11-praxis-mischung','s16-praxis-mittelwertausgleich'];
+ for(const [index,id] of ids.entries())for(let level=1;level<=3;level++)for(let seed=0;seed<100;seed++){
+  const item=engine.make(id,seed,level),nums=item.prompt.match(/\d+/g).map(Number);
+  const [u,v,w]=nums,answer=Number(item.answers[0]);
+  assert.ok(Number.isInteger(answer)&&answer>0);
+  if(index===0)assert.ok(answer*u>=v&&(answer-1)*u<v);
+  if(index===1){
+   let first=u;while(first%v)first+=u;
+   assert.equal(first,answer);
+  }
+  if(index===2)assert.equal(answer*v,(w-answer)*u);
+  if(index===3){
+   const mean=nums.pop();
+   assert.equal(nums.reduce((a,b)=>a+b,answer),mean*(nums.length+1));
+  }
+  assert.deepEqual(engine.resolve({id,items:[]},item.id),item);
+ }
+ const miss=(item,day,score=0)=>({node:'a',version:1,item,score,at:'2026-01-0'+day+'T00:00:00Z'});
+ const first=attempts=>E.buildLearningPlan({...E.initial(),attempts},nodes,{minutes:10}).tasks[0].item;
+ const history=[miss('a-2',4),miss('a-1',3),miss('a-1',1)];
+ assert.equal(first(history),'a-1');
+ assert.equal(first([...history,miss('a-1',2,1)]),'a-2');
+}
+
+// Every French variant must survive a review round-trip and accept its own answer.
+{
+ const engine=require('../engine/infinity.js');
+ const french=Object.keys(engine.configs).filter(id=>engine.configs[id].startsWith('fr-'));
+ assert.equal(french.length,12);
+ for(const id of french){
+  const prompts=new Map();
+  for(let level=1;level<=3;level++)for(let seed=0;seed<600;seed++){
+   const q=engine.make(id,seed,level);
+   assert.equal(q.type,'free');
+   assert.ok(q.feedback&&q.hint&&!q.prompt.includes('undefined'));
+   assert.deepEqual(engine.resolve({id,items:[]},q.id),q);
+   for(const a of q.answers)assert.equal(E.grade(q,a),1);
+   assert.equal(E.grade(q,'xyz'),0);
+   if(prompts.has(q.prompt))assert.deepEqual(q.answers,prompts.get(q.prompt));
+   prompts.set(q.prompt,q.answers);
+  }
+  assert.ok(prompts.size>=6);
+ }
+}
