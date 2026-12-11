@@ -1,6 +1,10 @@
 /* Deterministic exercise families. No eval, remote AI, or fabricated independent items. */
 const InfinityEngine=(()=>{
  const configs={
+ 's11-praxis-packen':'boxes',
+ 's11-praxis-takt':'period',
+ 's11-praxis-mischung':'ratio',
+ 's16-praxis-mittelwertausgleich':'missingMean',
  's11-t1-grundlagen':'place','s12-t1-grundlagen':'terms','s13-t1-grundlagen':'triangle','s14-t1-grundlagen':'function','s15-t1-grundlagen':'vector','s16-t1-grundlagen':'median','s17-t1-grundlagen':'combination','s19-t1-grundlagen':'force','s20-t1-grundlagen':'atom','s22-t1-grundlagen':'orbit','s31-t1-grundlagen':'maximum','s41-t1-grundlagen':'series','s61-t1-grundlagen':'density','s75-t1-grundlagen':'accounting','s100-t1-grundlagen':'moment','s11-n1':'percent','s13-n1':'sine','s1-n1':'pqp','s1-n2':'future','s71-n1':'market','s19-n1':'frequency',
  's106-2x01-euclidean-algorithm':'gcd',
  's106-2x01-congruence':'modulo',
@@ -39,6 +43,32 @@ const InfinityEngine=(()=>{
  case 'triangle':{let b=rand(20,65),c=rand(25,85);p=`Ein ebenes Dreieck hat α=${b}° und β=${c}°. Berechne γ in Grad.`;a=180-b-c;ex=`180−${b}−${c}=${a}°.`;h='Die Summe der Innenwinkel ist 180°.';break}
  case 'function':{let b=rand(1,level+2),c=rand(-z,z),d=rand(-level-2,level+2);p=`f(x)=${b}x²+(${c}). Berechne f(${d}).`;a=b*d*d+c;ex=`${b}·(${d})²+(${c})=${a}.`;h='Quadriere zuerst den eingesetzten Wert.';break}
  case 'vector':{let b=rand(-z,z),c=rand(-z,z),d=rand(-z,z),e=rand(-z,z);p=`Addiere (${b}; ${c}) und (${d}; ${e}). Gib die zweite Komponente an.`;a=c+e;ex=`Zweite Komponenten addieren: ${c}+(${e})=${a}.`;h='Addiere komponentenweise.';break}
+ case 'boxes':{
+  const size=rand(3,5*z),count=rand(2,10*z)*size+rand(0,size-1);
+  p=`Wie viele Kartons für je ${size} Bücher brauchst du mindestens für ${count} Bücher?`;
+  a=Math.ceil(count/size);h='Prüfe, ob ein Rest bleibt.';
+  ex=`${a-1} Kartons fassen nur ${(a-1)*size} Bücher. Mit ${a} sind es ${a*size} Plätze.`;break;
+ }
+ case 'period':{
+  const u=rand(2,3*z),v=rand(3,4*z);
+  let x=u,y=v;while(y)[x,y]=[y,x%y];
+  p=`Zwei Lampen blinken jetzt gemeinsam, dann alle ${u} bzw. ${v} Sekunden. Nach wie vielen Sekunden erstmals wieder zusammen?`;
+  a=u*v/x;h='Vergleiche die Vielfachen beider Abstände.';
+  ex=`Der größte gemeinsame Teiler ist ${x}. Das kleinste gemeinsame Vielfache ist ${u} × ${v} ÷ ${x} = ${a}.`;break;
+ }
+ case 'ratio':{
+  const u=rand(1,z),v=rand(2,z+2),unit=rand(2,4*z)*10;
+  p=`Saft und Wasser stehen im Verhältnis ${u} zu ${v}. Wie viele ml Saft enthält die Mischung aus insgesamt ${unit*(u+v)} ml?`;
+  a=u*unit;h='Addiere die Teile vor dem Teilen.';
+  ex=`Jeder der ${u+v} Teile hat ${unit} ml. Für den Saft sind das ${u} × ${unit} = ${a} ml.`;break;
+ }
+ case 'missingMean':{
+  const mean=rand(10,8*z),values=Array.from({length:level+1},()=>mean-rand(1,z));
+  const sum=values.reduce((s,v)=>s+v,0),target=mean*(values.length+1);
+  p=`Die Werte ${values.join(', ')} und ein weiterer Wert haben das arithmetische Mittel ${mean}. Welcher Wert fehlt?`;
+  a=target-sum;h='Berechne die benötigte Gesamtsumme mit dem fehlenden Wert.';
+  ex=`Alle ${values.length+1} Werte ergeben zusammen ${target}. Es fehlen ${target} − ${sum} = ${a}.`;break;
+ }
  case 'median':{let list=Array.from({length:level*2+3},()=>rand(0,20*z));let sorted=list.slice().sort((a,b)=>a-b);p=`Bestimme den Median: ${list.join(', ')}.`;a=sorted[(sorted.length-1)/2];ex=`Sortiert: ${sorted.join(', ')}. Der mittlere Wert ist ${a}.`;h='Sortiere die Werte und wähle den mittleren.';break}
  case 'combination':{let n=rand(5,8+z),k=level===1?2:3;p=`Wie viele ungeordnete Gruppen zu ${k} aus ${n} verschiedenen Personen sind möglich?`;a=k===2?n*(n-1)/2:n*(n-1)*(n-2)/6;ex=`C(${n},${k})=${a}. Geordnete Auswahlen durch ${k}! teilen.`;h='Reihenfolge spielt hier keine Rolle.';break}
  case 'force':{let m=rand(2,5+z),acc=rand(1,z+2),left=rand(1,z),right=m*acc+left;p=`Ein idealisierter Wagen mit m=${m} kg: ${right} N nach rechts, ${left} N nach links. Beschleunigungsbetrag in m/s²?`;a=acc;ex=`Resultierende Kraft ${right}−${left}=${m*acc} N; geteilt durch ${m} kg = ${a} m/s².`;h='Bilde die resultierende Kraft, dann F/m.';break}
