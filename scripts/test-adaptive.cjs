@@ -115,3 +115,24 @@ const balanced=E.buildLearningPlan({...rotationState,attempts:[]},rotationNodes,
  assert.equal(first(history),'a-1');
  assert.equal(first([...history,miss('a-1',2,1)]),'a-2');
 }
+
+// Every French variant must survive a review round-trip and accept its own answer.
+{
+ const engine=require('../engine/infinity.js');
+ const french=Object.keys(engine.configs).filter(id=>engine.configs[id].startsWith('fr-'));
+ assert.equal(french.length,12);
+ for(const id of french){
+  const prompts=new Map();
+  for(let level=1;level<=3;level++)for(let seed=0;seed<600;seed++){
+   const q=engine.make(id,seed,level);
+   assert.equal(q.type,'free');
+   assert.ok(q.feedback&&q.hint&&!q.prompt.includes('undefined'));
+   assert.deepEqual(engine.resolve({id,items:[]},q.id),q);
+   for(const a of q.answers)assert.equal(E.grade(q,a),1);
+   assert.equal(E.grade(q,'xyz'),0);
+   if(prompts.has(q.prompt))assert.deepEqual(q.answers,prompts.get(q.prompt));
+   prompts.set(q.prompt,q.answers);
+  }
+  assert.ok(prompts.size>=6);
+ }
+}

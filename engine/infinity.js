@@ -1,6 +1,18 @@
 /* Deterministic exercise families. No eval, remote AI, or fabricated independent items. */
 const InfinityEngine=(()=>{
  const configs={
+ 's1-praxis-gare':'fr-gare',
+ 's1-praxis-heure':'fr-heure',
+ 's1-praxis-marche':'fr-marche',
+ 's1-praxis-famille':'fr-famille',
+ 's1-praxis-trajets':'fr-trajets',
+ 's1-praxis-rappel':'fr-rappel',
+ 's1-praxis-quantite':'fr-quantite',
+ 's1-praxis-retour':'fr-retour',
+ 's1-praxis-recit':'fr-recit',
+ 's1-praxis-relier':'fr-relier',
+ 's1-praxis-projet':'fr-projet',
+ 's1-praxis-argument':'fr-argument',
  's11-praxis-packen':'boxes',
  's11-praxis-takt':'period',
  's11-praxis-mischung':'ratio',
@@ -37,7 +49,79 @@ const InfinityEngine=(()=>{
  "s134-10x07-efficiency":"energyEfficiency",
  "s143-10x02-soil-index":"porosityPercent",
  "s137-2x03-compound-growth":"compoundTwoYears"};
- function make(nodeId,seed=1,level=1){const family=configs[nodeId];if(!family||!Number.isSafeInteger(seed)||seed<0||seed>2147483647||![1,2,3].includes(level))return null;let x=seed>>>0;const rand=(a,b)=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return a+x%(b-a+1)};const z=level*3;let p,a,ex,h;switch(family){
+ function make(nodeId,seed=1,level=1){const family=configs[nodeId];if(!family||!Number.isSafeInteger(seed)||seed<0||seed>2147483647||![1,2,3].includes(level))return null;let x=seed>>>0;const rand=(a,b)=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return a+x%(b-a+1)};const z=level*3;let p,a,ex,h;const pick=rows=>rows[Math.floor(rand(0,65535)/65536*Math.min(rows.length,level*2))];
+ switch(family){
+ case 'fr-gare':{
+  const [verb,form]=pick([['tourner','tournez'],['continuer','continuez'],['aller','allez'],['prendre','prenez'],['suivre','suivez'],['faire','faites']]);
+  p=`Wegbeschreibung · Imperativ für vous von ${verb}. Schreibe nur das Verb.`;
+  a=form;h='Lass das Subjekt weg und nutze die passende vous-Form.';ex=`Vous ${form} wird zur Aufforderung « ${form} ! ».`;break;
+ }
+ case 'fr-heure':{
+  const hour=rand(2,10),minute=pick([0,30,15,45,20,50]);
+  const words=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze'];
+  const suffix={0:'',15:' et quart',30:' et demie',45:' moins le quart',20:' vingt',50:' moins dix'};
+  p=`Il est ${words[hour+Number(minute>30)]} heures${suffix[minute]}. Schreibe die Uhrzeit vormittags als HH:MM.`;
+  a=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');
+  h='Bei moins gehst du von der nächsten Stunde zurück.';ex=`${minute>30?'Ziehe '+(60-minute)+' Minuten von der nächsten Stunde ab.':'Die Minuten kommen zur genannten Stunde hinzu.'} Ergebnis: ${a}.`;break;
+ }
+ case 'fr-marche':{
+  const [word,article]=pick([['pain','du'],['farine','de la'],['lait','du'],['eau','de l’'],['huile','de l’'],['confiture','de la']]);
+  p=`Ergänze nur den Teilungsartikel für eine unbestimmte Menge: Je voudrais ___ ${word}.`;
+  a=article;h='Prüfe Genus und Anfangslaut.';ex=`Je voudrais ${article}${article.endsWith('’')?'':' '}${word}. Vor Vokal steht de l’.`;break;
+ }
+ case 'fr-famille':{
+  const [word,col]=pick([['frère',0],['sœur',1],['parents',2],['amie',0],['cousines',2],['tante',1]]);
+  const i=rand(0,2);
+  a=[['mon','ma','mes'],['ton','ta','tes'],['son','sa','ses']][i][col];
+  p=`Ergänze den Possessivbegleiter für ${['mich','dich','Lina'][i]} als Besitzer: ___ ${word}.`;
+  h='Bestimme Besitzer, Numerus und Anlaut des Nomens.';ex=`${a} ${word}. ${word==='amie'?'Vor dem Vokal steht trotz femininem Nomen die Form mit n.':col===2?'Im Plural ist das Genus egal.':'Das Genus des Nomens entscheidet.'}`;break;
+ }
+ case 'fr-trajets':{
+  const [place,to,from]=pick([['Paris','à','de'],['France','en','de'],['Canada','au','du'],['Pays-Bas','aux','des'],['Berlin','à','de'],['Suisse','en','de']]);
+  const back=rand(0,1);a=back?from:to;
+  p=`Ergänze die Lücke: Je ${back?'reviens':'vais'} ___ ${place}.`;
+  h='Unterscheide Stadt, Land und Richtung.';ex=`Je vais ${to} ${place}. Je reviens ${from} ${place}.`;break;
+ }
+ case 'fr-rappel':{
+  const [verb,indirect]=pick([['vois',false],['parle',true],['regarde',false],['téléphone',true],['réponds',true],['retrouve',false]]);
+  const i=rand(0,2),name=['Paul','Léa','Paul et Léa'][i];
+  a=indirect?(i===2?'leur':'lui'):['le','la','les'][i];
+  p=`Je ${verb} ${indirect?'à ':''}${name}. Ersetze die Person(en): Je ___ ${verb}.`;
+  h='Steht im ersten Satz à vor dem Namen?';ex=`Je ${a} ${verb}. ${indirect?'Das indirekte Objekt wird zu lui oder leur.':'Direktes Objekt: le, la oder les.'}`;break;
+ }
+ case 'fr-quantite':{
+  const noun=pick(['livres','pommes','billets','crayons','oranges','affiches']),count=rand(2,9);
+  p=`J’ai ${count} ${noun}. Ersetze das Nomen durch en und behalte die Ziffer. Schreibe den Satz ohne Punkt.`;
+  a=`J’en ai ${count}`;h='en steht vor dem Verb. Die Zahl bleibt dahinter.';ex=`${a}. Das Pronomen ersetzt ${noun}, nicht die Menge.`;break;
+ }
+ case 'fr-retour':{
+  const [inf,stem]=pick([['arriver','arrivé'],['partir','parti'],['aller','allé'],['venir','venu'],['revenir','revenu'],['rester','resté']]);
+  const i=rand(0,3),who=['Paul','Léa','Paul et Hugo','Léa et Zoé'][i];
+  a=(i<2?'est ':'sont ')+stem+['','e','s','es'][i];
+  p=`Passé composé · ${who} ___ (${inf}). Nur Hilfsverb und Partizip.`;
+  h='Nutze être und gleiche das Partizip an das Subjekt an.';ex=`${who} ${a}. ${i%2?'Feminin':'Maskulin'}, ${i<2?'Singular':'Plural'}.`;break;
+ }
+ case 'fr-recit':case 'fr-projet':{
+  const [inf,past,conditional]=pick([['parler','parl','parler'],['finir','finiss','finir'],['avoir','av','aur'],['faire','fais','fer'],['être','ét','ser'],['venir','ven','viendr']]);
+  const i=rand(0,5),person=['je','tu','il','nous','vous','elles'][i],ending=['ais','ais','ait','ions','iez','aient'][i];
+  const stem=family==='fr-recit'?past:conditional;
+  p=`${family==='fr-recit'?'Imparfait':'Conditionnel présent'} · ${inf} für ${person}. Gib nur die Verbform an.`;
+  a=stem+ending;h=family==='fr-recit'?'Nimm den nous-Stamm im Präsens, außer bei être.':'Verbinde den Futurstamm mit der Imparfait-Endung.';
+  ex=`Stamm ${stem}- und Endung -${ending} ergeben ${a}.`;break;
+ }
+ case 'fr-relier':{
+  const noun=pick(['le livre','le sac','le vélo','le tableau','le film','le journal']);
+  const subject=rand(0,1);a=subject?'qui':'que';
+  p=`Setze qui oder que ein: Voici ${noun} ___ ${subject?'manque à Paul':'Paul cherche'}.`;
+  h='Wer oder was ist Subjekt des zweiten Verbs?';ex=subject?'Der Gegenstand fehlt Paul. Er ist Subjekt von manque, daher qui.':'Paul sucht den Gegenstand. Dieser ist Objekt von cherche, daher que.';break;
+ }
+ case 'fr-argument':{
+  const [cause,result]=pick([['le bus est en retard','je marche'],['la salle est pleine','nous attendons'],['le pont est fermé','nous faisons un détour'],['le train est annulé','je prends le bus'],['la route est longue','nous partons tôt'],['le ciel est gris','je prends un parapluie']]);
+  const why=rand(0,1);a=why?'parce que':'donc';
+  p=`Wähle donc oder parce que: ${why?result+' ___ '+cause:cause+', ___ '+result}.`;
+  h='Folgt nach der Lücke die Ursache oder die Folge?';ex=why?'Die Begründung folgt auf parce que.':'Die Konsequenz folgt auf donc.';break;
+ }
+
  case 'place':{let v=rand(1,9),pos=rand(1,level+1),n=v*10**pos+rand(0,10**pos-1);p=`Welchen Stellenwert hat die erste Ziffer ${v} in ${n}?`;a=v*10**pos;ex=`${v} × 10^${pos} = ${a}.`;h='Zähle die Stellen von rechts ab der Einerstelle.';break}
  case 'terms':{let b=rand(-z,z),c=rand(1,9),d=rand(-z,z);p=`Vereinfache ${b}x + ${c}x² + (${d}x). Welcher Koeffizient steht danach vor x?`;a=b+d;ex=`Nur die x-Terme zusammenfassen: ${b}+(${d})=${a}.`;h='x und x² sind keine gleichartigen Terme.';break}
  case 'triangle':{let b=rand(20,65),c=rand(25,85);p=`Ein ebenes Dreieck hat α=${b}° und β=${c}°. Berechne γ in Grad.`;a=180-b-c;ex=`180−${b}−${c}=${a}°.`;h='Die Summe der Innenwinkel ist 180°.';break}
@@ -116,7 +200,7 @@ const InfinityEngine=(()=>{
  case 'energyEfficiency':{let incoming=rand(1,level*5)*1000,pct=rand(1,9)*10,out=incoming*pct/100;p='Ein theoretisches Energiemodell erhält '+incoming+' J und gibt '+out+' J als Nutzenergie ab. Berechne den Wirkungsgrad in Prozent.';a=pct;ex='Nutzenergie / zugeführte Energie × 100 = '+a+' %.';h='Teile den nutzbaren Anteil durch die gesamte zugeführte Energie.';break}
  case 'porosityPercent':{let total=rand(1,level*5)*1000,pct=rand(1,9)*5,pore=total*pct/100;p='Eine idealisierte Bodenprobe hat ein Gesamtvolumen von '+total+' cm³ und ein Porenvolumen von '+pore+' cm³. Berechne die Porosität in Prozent.';a=pct;ex='Porosität = Porenvolumen / Gesamtvolumen × 100 = '+a+' %.';h='Verwende das Gesamtvolumen einschließlich der Poren als Nenner.';break}
  case 'compoundTwoYears':{let b=rand(1,level*5)*10000,r=rand(1,z);p='Ein rein mathematisches Zinseszinsmodell startet bei '+b+' Geldeinheiten. Der Wert wächst jedes Jahr um '+r+' %. Berechne den Endwert nach zwei Jahren.';a=b*(100+r)*(100+r)/10000;ex=b+' × ('+(100+r)+'/100)² = '+a+'.';h='Der zweite Jahresfaktor wird auf den bereits erhöhten Wert angewendet.';break}
- }return {id:`${nodeId}-g07-${seed}-${level}`,reviewKey:`${nodeId}-g07-review`,family:`${nodeId}-g07-family`,type:typeof a==='number'?'number':'free',dimension:'Anwendung',prompt:p,answers:[String(a)],feedback:ex,hint:h,points:2,generated:true,strictAnswer:true,level:level};}
+ }return {id:`${nodeId}-g07-${seed}-${level}`,reviewKey:`${nodeId}-g07-review`,family:`${nodeId}-g07-family`,type:typeof a==='number'?'number':'free',dimension:'Anwendung',prompt:p,answers:typeof a==='string'&&a.includes('’')?[a,a.replace('’',"'")]:[String(a)],feedback:ex,hint:h,points:2,generated:true,strictAnswer:true,level:level};}
  function resolve(node,id,seed=1){if(!node||typeof id!=='string')return null;const original=node.items.find(x=>x.id===id);if(original)return original;if(id===`${node.id}-g07-review`)return make(node.id,seed,2);const prefix=`${node.id}-g07-`;if(!id.startsWith(prefix))return null;let match=id.slice(prefix.length).match(/^(\d+)-([123])$/);return match?make(node.id,Number(match[1]),Number(match[2])):null;}
  return {configs,make,resolve};
 })();
